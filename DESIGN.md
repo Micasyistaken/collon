@@ -1,33 +1,33 @@
 ---
 name: Collon
-description: Çöz, öğren, yarış — kontrollü renk vurgulu, yüksek kontrastlı Türkçe quiz deneyimi.
+description: Cool White × Charcoal × Lime Green × Ocean Blue; canlı ama odaklı, yüksek kontrastlı, İngilizce varsayılan quiz deneyimi ve Türkçe seçeneği.
 colors:
-  light-page: "#F7F8FC"
-  light-surface: "#FFFFFF"
-  light-soft: "#EEF0FA"
-  light-text: "#171A2B"
-  light-muted: "#515A70"
-  light-line: "#D9DEED"
-  light-action: "#3E4FAE"
-  light-mint: "#087D69"
-  light-amber: "#9C610E"
-  dark-page: "#11141F"
-  dark-surface: "#1B2030"
-  dark-soft: "#252C40"
-  dark-text: "#F5F7FF"
-  dark-muted: "#BBC4D8"
-  dark-line: "#3D4760"
-  dark-action: "#9AA6FF"
-  dark-mint: "#70DAC0"
-  dark-amber: "#F2BF68"
+  cool-white: "#D7E8FA"
+  charcoal: "#292B3A"
+  lime-green: "#5DFBC2"
+  ocean-blue: "#3B1EFF"
+  light-page: "#D7E8FA"
+  light-surface: "#F0F7FF"
+  light-soft: "#C2D6ED"
+  light-text: "#292B3A"
+  light-muted: "#4D5B73"
+  light-line: "#72829F"
+  light-action: "#3B1EFF"
+  dark-page: "#292B3A"
+  dark-surface: "#33384A"
+  dark-soft: "#3E455A"
+  dark-text: "#D7E8FA"
+  dark-muted: "#B7C9DF"
+  dark-line: "#8D9BB8"
+  dark-action: "#5DFBC2"
 typography:
   family: "Collon UI (self-hosted Manrope), Arial, sans-serif"
   body: "16px / 1.5"
   heading-weight: "750"
   heading-tracking: "-0.045em"
 shape:
-  surface: "14–18px"
-  control: "8–10px"
+  surface: "14px"
+  control: "10px"
   pill: "only for genuine compact status or counters"
 ---
 
@@ -40,22 +40,31 @@ kelime logosu esas alınır. Yerel vektör uyarlamaları `dist/assets/collon-mar
 ve `dist/assets/collon-wordmark.svg` dosyalarındadır. Orijinal tasarımın
 vektör dosyası bulunmadığı için bunlar referanstan yeniden çizilmiştir.
 
-Ürün dili enerjik kalır; arayüz çerçevesi sakin, net ve ölçülü renk vurgulu
-olmalıdır. Wordmark tema metni renginde kalır. Fotoğrafik kategori sahneleri,
-kategoriye özgü vektörler, oyunlaştırma görselleri ve işlevsel animasyonlar
-korunur. Arayüz vurguları bu görsellerle yarışmaz.
+Ürün dili enerjik kalır; arayüz çerçevesi serin beyaz ve koyu charcoal üzerine
+kurulur. Lime ve ocean blue, tema içinde farklı eylem ve vurgu rolleri taşır;
+eşit ağırlıkta her yere dağıtılmaz. Wordmark tema metni renginde kalır. Fotoğrafik kategori sahneleri,
+kategoriye özgü resmî logolar ve işlevsel animasyonlar korunur. Arayüz vurguları
+bu görsellerle yarışmaz. Dekoratif vektör çizimler, kartlar, kategori simgeleri,
+grafikler ve kontroller dört renk ailesinin semantik tonlarına bağlanır. Fotoğraflar
+ve resmî logolar özgün renklerinde kalır; mağazadaki seçilebilir kozmetik renk
+örnekleri ürünün kendisini gösterdiği için değiştirilmez.
 
 ## Renk ve tema
 
-Işık tema: sayfa `#F7F8FC`, yüzey `#FFFFFF`, yumuşak yüzey `#EEF0FA`, metin
-`#171A2B`, ikincil metin `#515A70`, çizgi `#D9DEED`.
-Koyu tema: sayfa `#11141F`, yüzey `#1B2030`, yumuşak yüzey `#252C40`, metin
-`#F5F7FF`, ikincil metin `#BBC4D8`, çizgi `#3D4760`.
-Birincil eylem ve seçili gezinme indigo (`#3E4FAE` / `#9AA6FF`), günlük ve
-ilerleme mint (`#087D69` / `#70DAC0`), ödül ve rekabet amber (`#9C610E` /
-`#F2BF68`) kullanır. Geniş tanıtım yüzeyleri bu vurguların koyu, metni
-okunur tonlarını kullanır. Hata ve başarı semantiği ayrı kalır. Anlam yalnızca
-renge yüklenmez.
+Referans paletin dört sabit tonu cool white `#D7E8FA`, görseldeki koyu alanından
+örneklenen charcoal `#292B3A`, kullanıcının seçtiği RGB lime `#5DFBC2` ve
+ocean blue `#3B1EFF`'tir. Görselin charcoal etiketindeki `#76542C` ile koyu
+swatch uyuşmadığı için görselin gerçek tonu esas alınır. Lime etiketindeki HEX
+ile RGB de farklıdır; burada kullanıcının seçtiği RGB karşılığı geçerlidir.
+
+Varsayılan koyu temada charcoal sayfa, lacivert-gri yüzey, cool white metin ve
+lime ana eylem kullanılır. Açık temada cool white sayfa, daha açık mavi yüzey,
+charcoal metin ve ocean blue ana eylem kullanılır. Diğer canlı ton daha sınırlı
+seçim, ilerleme ve görsel ayrıntıda yer alır. Lime zemin üstünde küçük metin
+`#16242E`, ocean blue zemin üstünde küçük metin `#F0F7FF` kullanır. Türetilmiş
+ara yüzey ve metin tonları her iki temada okunurluğu korur. Durumlar yazı, ikon ve şekille de belirtilir;
+yalnızca renge yüklenmez. Ürün görsellerinin orijinal renkleri ve fotoğraflar
+değişmez.
 
 ## Tipografi ve kompozisyon
 
@@ -72,13 +81,17 @@ odaklı dar çalışma alanı, sıralamada taranabilir satırlar, profil ve mağ
 
 ## Bileşen ve etkileşim
 
-- Birincil buton indigo eylem rengini ve ona karşıt yazıyı kullanır. Fotoğraf
+- Birincil buton tema eylem rengini ve ona karşıt yazıyı kullanır. Fotoğraf
   ya da koyu tanıtım yüzeyindeki buton okunur beyaz olabilir. İkincil eylem
   ince çizgi veya metin-link olabilir.
 - Genel yüzeyde 14–18px, kontrollerde 8–10px köşe yarıçapı kullanılır.
   Belirgin gölge yalnızca gerçek yükseklik/etkileşim gösterdiğinde eklenir.
 - Desktop üst gezinme, Türkiye saati ve yalnızca Günlük/Keşfet/Modlar için
   alt menüler korunur. Mobil alt gezinme ve minimum 44px dokunma hedefi sürer.
+- Tema düğmesinin sağındaki EN/TR seçicisi görünür ve klavyeyle erişilebilir kalır.
+  Varsayılan İngilizcedir; Türkçe tercih cihazda saklanır. Çeviri yalnızca
+  sunum katmanını değiştirir; kategori/quiz kimlikleri ve doğrulanmış soru
+  kaynakları aynı kalır.
 - Quiz ilerlemesi `x/toplam` ve boş bırakılan soru sayısını metinle sunar.
   Mevcut cevap, süre, puan ve mod kuralları tasarımla değiştirilmez.
 - Tilt, fan, magnetic ve tema geçişi mevcut amaçlarında kalır;

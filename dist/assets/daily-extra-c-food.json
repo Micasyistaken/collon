@@ -1,0 +1,331 @@
+[
+  {
+    "id": "paella",
+    "name": {
+      "en": "Paella",
+      "tr": "Paella"
+    },
+    "country": {
+      "en": "Spain",
+      "tr": "İspanya"
+    },
+    "creator": "Slick",
+    "factSource": "https://www.spain.info/en/recipe/paella/",
+    "photo": {
+      "file": "paella.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Paella_(0690).jpg",
+      "creator": "Slick",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Paella (0690).jpg"
+    }
+  },
+  {
+    "id": "pad-thai",
+    "name": {
+      "en": "Pad Thai",
+      "tr": "Pad Thai"
+    },
+    "country": {
+      "en": "Thailand",
+      "tr": "Tayland"
+    },
+    "creator": "Index Librorum Permissorum",
+    "factSource": "https://www.tatnews.org/2016/02/pad-thai/",
+    "photo": {
+      "file": "pad-thai.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pad_Thai_2018-04-19.jpg",
+      "creator": "Index Librorum Permissorum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Pad Thai 2018-04-19.jpg"
+    }
+  },
+  {
+    "id": "sushi",
+    "name": {
+      "en": "Sushi",
+      "tr": "Suşi"
+    },
+    "country": {
+      "en": "Japan",
+      "tr": "Japonya"
+    },
+    "creator": "HuangWending18072009",
+    "factSource": "https://www.japan.travel/en/guide/sushi-in-japan/",
+    "photo": {
+      "file": "sushi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Eight_Different_Types_of_Sushi.jpg",
+      "creator": "HuangWending18072009",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Eight Different Types of Sushi.jpg"
+    }
+  },
+  {
+    "id": "bibimbap",
+    "name": {
+      "en": "Bibimbap",
+      "tr": "Bibimbap"
+    },
+    "country": {
+      "en": "South Korea",
+      "tr": "Güney Kore"
+    },
+    "creator": "Real rism",
+    "factSource": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=181&vcontsId=178062",
+    "photo": {
+      "file": "bibimbap.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sanchae_Bibimbap_in_homemade_style.jpg",
+      "creator": "Real rism",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Sanchae Bibimbap in homemade style.jpg"
+    }
+  },
+  {
+    "id": "tacos",
+    "name": {
+      "en": "Tacos",
+      "tr": "Tako"
+    },
+    "country": {
+      "en": "Mexico",
+      "tr": "Meksika"
+    },
+    "creator": "VinaConstanze",
+    "factSource": "https://www.gob.mx/sectur/articulos/sectur-invita-a-celebrar-el-dia-nacional-del-taco-platillo-emblematico-de-mexico?idiom=es",
+    "photo": {
+      "file": "tacos.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tacos_Mexican_Meal.jpg",
+      "creator": "VinaConstanze",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Tacos Mexican Meal.jpg"
+    }
+  },
+  {
+    "id": "pho",
+    "name": {
+      "en": "Phở",
+      "tr": "Pho"
+    },
+    "country": {
+      "en": "Vietnam",
+      "tr": "Vietnam"
+    },
+    "creator": "Bildflut",
+    "factSource": "https://vietnam.travel/things-to-do/history-pho/",
+    "photo": {
+      "file": "pho.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vietnamese_Ph%E1%BB%9F.jpg",
+      "creator": "Bildflut",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Vietnamese Phở.jpg"
+    }
+  },
+  {
+    "id": "pizza",
+    "name": {
+      "en": "Pizza",
+      "tr": "Pizza"
+    },
+    "country": {
+      "en": "Italy",
+      "tr": "İtalya"
+    },
+    "creator": "Gary Houston",
+    "factSource": "https://www.italia.it/en/campania/naples/things-to-do/pizza",
+    "photo": {
+      "file": "pizza.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cheese-pizza-20150207-012.jpg",
+      "creator": "Gary Houston",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Cheese-pizza-20150207-012.jpg"
+    }
+  },
+  {
+    "id": "schnitzel",
+    "name": {
+      "en": "Wiener schnitzel",
+      "tr": "Viyana şnitzeli"
+    },
+    "country": {
+      "en": "Austria",
+      "tr": "Avusturya"
+    },
+    "creator": "Jan Helebrant",
+    "factSource": "https://www.austria.info/en-gb/recipes/wiener-schnitzel/",
+    "photo": {
+      "file": "schnitzel.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Food_Wiener_schnitzel.jpg",
+      "creator": "Jan Helebrant",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Food Wiener schnitzel.jpg"
+    }
+  },
+  {
+    "id": "poutine",
+    "name": {
+      "en": "Poutine",
+      "tr": "Poutine"
+    },
+    "country": {
+      "en": "Canada",
+      "tr": "Kanada"
+    },
+    "factSource": "https://www.quebec-cite.com/en/restaurants-quebec-city/best-poutines",
+    "creator": "Antonydstevens",
+    "photo": {
+      "file": "poutine.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Poutine_from_Windsor%2C_ON.jpg",
+      "creator": "Antonydstevens",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Poutine from Windsor, ON.jpg",
+      "sha256": "51cef84364aac9f7c32c6b20b3f8b1de5b82c8d9f0a414a8ce87a5f352cbd466"
+    },
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "moussaka",
+    "name": {
+      "en": "Greek moussaka",
+      "tr": "Yunan musakkası"
+    },
+    "country": {
+      "en": "Greece",
+      "tr": "Yunanistan"
+    },
+    "factSource": "https://www.visitgreece.gr/en/experiences/gastronomy/traditional-products/mousaka",
+    "creator": "Andy Li",
+    "photo": {
+      "file": "moussaka.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Meat_Moussaka_-_Kouzina%2C_Brighton_2023-11-24.jpg",
+      "creator": "Andy Li",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Meat Moussaka - Kouzina, Brighton 2023-11-24.jpg",
+      "sha256": "3fbd0a985ea46c931f8a022fa248b93ef6a88b852013b503133e89b4f4a097a1"
+    },
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "pastel",
+    "name": {
+      "en": "Pastel de nata",
+      "tr": "Pastel de nata"
+    },
+    "country": {
+      "en": "Portugal",
+      "tr": "Portekiz"
+    },
+    "factSource": "https://www.visitportugal.com/en/content/traditional-portuguese-recipes-past%C3%A9is-de-nata-custard-tarts",
+    "creator": "Andy Li",
+    "photo": {
+      "file": "pastel.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Pastel_de_Nata_-_Cornish_Bakery%2C_Lewes_2026-07-03.jpg",
+      "creator": "Andy Li",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Pastel de Nata - Cornish Bakery, Lewes 2026-07-03.jpg",
+      "sha256": "78d16a3b6bb7778c834e1d28fbc5eb5b8b004882d688c2747faf442e0bb1c241"
+    },
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "pierogi",
+    "name": {
+      "en": "Pierogi",
+      "tr": "Pierogi"
+    },
+    "country": {
+      "en": "Poland",
+      "tr": "Polonya"
+    },
+    "factSource": "https://www.poland.travel/en/wp-content/uploads/sites/17/2025/12/Kulinaria_EN.pdf#page=4",
+    "creator": "Rakoon",
+    "photo": {
+      "file": "pierogi.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:20250426_Pierogi.jpg",
+      "creator": "Rakoon",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:20250426 Pierogi.jpg",
+      "sha256": "b158a1b199c9a44f489cbea20ff11352715e0d5192e007e0d8757041f5f92821"
+    },
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "fondue",
+    "name": {
+      "en": "Cheese fondue",
+      "tr": "Peynir fondüsü"
+    },
+    "country": {
+      "en": "Switzerland",
+      "tr": "İsviçre"
+    },
+    "factSource": "https://www.myswitzerland.com/en-ch/experiences/events/fondue-a-kaeserberg/",
+    "creator": "Brücke-Osteuropa",
+    "photo": {
+      "file": "fondue.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Swiss_cheese_fondue.JPG",
+      "creator": "Brücke-Osteuropa",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Swiss cheese fondue.JPG",
+      "sha256": "f8bb8f23d5fd1d94eb48a14616c84132a0f8537892fc08b3c51e7d139fa0edab"
+    },
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "fish-chips",
+    "name": {
+      "en": "Fish and chips",
+      "tr": "Balık ve patates kızartması"
+    },
+    "country": {
+      "en": "United Kingdom",
+      "tr": "Birleşik Krallık"
+    },
+    "factSource": "https://www.visitbritain.com/en/things-to-do/britains-best-eats",
+    "creator": "Gvjekoslav",
+    "photo": {
+      "file": "fish-chips.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Fish_and_Chips_Bath%2C_UK.jpg",
+      "creator": "Gvjekoslav",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Fish and Chips Bath, UK.jpg",
+      "sha256": "40e2220e2296a830d8d21a35abb6a669af6408c38303ca3e60061245699019eb"
+    },
+    "checked": "2026-12-13"
+  },
+  {
+    "id": "goulash",
+    "name": {
+      "en": "Goulash",
+      "tr": "Gulaş"
+    },
+    "country": {
+      "en": "Hungary",
+      "tr": "Macaristan"
+    },
+    "factSource": "https://visithungary.com/documents/8/8b/8b8/8b8fc3136daf47bbe036a83fa3ffe62327b1358.pdf#page=35",
+    "creator": "RitaE",
+    "photo": {
+      "file": "goulash.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Goulash_hungarian.jpg",
+      "creator": "RitaE",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalTitle": "File:Goulash hungarian.jpg",
+      "sha256": "2a9345cd0075a943e6efec93c1777ad90ba01f4642cb13a78ab06bec690aad0e"
+    },
+    "checked": "2026-12-13"
+  }
+]

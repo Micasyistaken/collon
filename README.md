@@ -60,9 +60,6 @@ Ardından tarayıcıda `http://localhost:3000` adresini açın.
 
 Vercel yapılandırması [`vercel.json`](./vercel.json) içindedir ve çıktı klasörü `dist` olarak ayarlanmıştır. Vercel projesine bağlı bir dalı güncellediğinizde veya Vercel panelinden yayınlama yaptığınızda bu klasör yayınlanır.
 
-## Depodaki dışa aktarma kopyaları
+## Günlük oyunlar
 
-- `.site-package-stage/`: Önceki Sites paketi için oluşturulmuş dışa aktarma klasörü.
-- `quizlora-site.tar.gz`: Aynı paketin sıkıştırılmış arşivi.
-
-Bu iki öğe istek üzerine tarihsel/export kopyası olarak saklanır. Uygulamayı düzenlerken `dist/index.html` dosyasını kullanın.
+Güncel giriş dosyası [dist/index.html](dist/index.html). Oyunlar yayımlanmış statik içeriklerle çalışır. [İçerik üreticisi](docs/factory.md) için gereken özel bot verileri ve yerel model depoya dahil değildir. Eski dışa aktarma paketlerine Git geçmişinden erişebilirsiniz.

@@ -1,0 +1,184 @@
+/* Daily play art direction. Game rules and status remain in their own engines. */
+.daily-game[data-mini-game]{--game-accent:var(--brand-action);--game-wash:color-mix(in srgb,var(--game-accent) 7%,var(--brand-surface));--game-rule:color-mix(in srgb,var(--game-accent) 35%,var(--brand-line))}
+.daily-game:is([data-mini-game="chain"],[data-mini-game="five"],[data-mini-game="ladder"],[data-mini-game="weave"],[data-mini-game="wend"],[data-mini-game="morse"]){--game-accent:#a9b9ff}
+.daily-game:is([data-mini-game="map"],[data-mini-game="globe"],[data-mini-game="flag"],[data-mini-game="border"],[data-mini-game="food-atlas"]){--game-accent:#75cbe5}
+.daily-game:is([data-mini-game="food-duel"],[data-mini-game="mystery"],[data-mini-game="history"],[data-mini-game="trivia-walk"],[data-mini-game="revealed"]){--game-accent:#f4bd7b}
+.daily-game:is([data-mini-game="mix"],[data-mini-game="gradient"],[data-mini-game="orbs"],[data-mini-game="perception"]){--game-accent:#f49bb7}
+.daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#8de3ad}
+.daily-game:is([data-mini-game="estimate"],[data-mini-game="jar"],[data-mini-game="merge"],[data-mini-game="magnitude"],[data-mini-game="rng"],[data-mini-game="moreless"]){--game-accent:#c1acff}
+.daily-game:is([data-mini-game="putt"],[data-mini-game="lawn"],[data-mini-game="captures"],[data-mini-game="animals"]){--game-accent:#c5e38b}
+:root[data-theme="light"] .daily-game:is([data-mini-game="chain"],[data-mini-game="five"],[data-mini-game="ladder"],[data-mini-game="weave"],[data-mini-game="wend"],[data-mini-game="morse"]){--game-accent:#5340b5}
+:root[data-theme="light"] .daily-game:is([data-mini-game="map"],[data-mini-game="globe"],[data-mini-game="flag"],[data-mini-game="border"],[data-mini-game="food-atlas"]){--game-accent:#176c96}
+:root[data-theme="light"] .daily-game:is([data-mini-game="food-duel"],[data-mini-game="mystery"],[data-mini-game="history"],[data-mini-game="trivia-walk"],[data-mini-game="revealed"]){--game-accent:#a25121}
+:root[data-theme="light"] .daily-game:is([data-mini-game="mix"],[data-mini-game="gradient"],[data-mini-game="orbs"],[data-mini-game="perception"]){--game-accent:#a33267}
+:root[data-theme="light"] .daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#15734d}
+:root[data-theme="light"] .daily-game:is([data-mini-game="estimate"],[data-mini-game="jar"],[data-mini-game="merge"],[data-mini-game="magnitude"],[data-mini-game="rng"],[data-mini-game="moreless"]){--game-accent:#6941a5}
+:root[data-theme="light"] .daily-game:is([data-mini-game="putt"],[data-mini-game="lawn"],[data-mini-game="captures"],[data-mini-game="animals"]){--game-accent:#5d7519}
+
+/* Move the interaction into the first viewport. The global Back and Retry stay visible. */
+.daily-game[data-mini-game] .daily-play-head h1{font-size:clamp(2.1rem,4vw,3rem);letter-spacing:-.055em}
+.daily-game[data-mini-game] .daily-play-head{padding-bottom:0}
+.daily-game[data-mini-game] .daily-play-head p{max-width:56ch}
+.daily-game[data-mini-game] .daily-play{gap:13px}
+.daily-game[data-mini-game] .daily-b-panel,
+.daily-game[data-mini-game] .daily-c-panel,
+.daily-game[data-mini-game] .daily-d-panel,
+.daily-game[data-mini-game] .daily-e-panel,
+.daily-game[data-mini-game] .daily-ml-panel,
+.daily-game[data-mini-game] .daily-puzzle{border-top:3px solid var(--game-accent);background:var(--game-wash);box-shadow:none}
+.daily-game[data-mini-game] :is(.daily-b-play,.daily-c-play) .eyebrow,
+.daily-game[data-mini-game] :is(.daily-d-header>span,.daily-e-kicker,.daily-c-kicker,.daily-kicker){color:var(--game-accent)}
+.daily-game[data-mini-game] .daily-d-header{margin-bottom:16px}
+.daily-game[data-mini-game] .daily-d-header h1{font-size:clamp(2rem,4vw,2.9rem)}
+.daily-game[data-mini-game] .daily-d-shell{position:relative;padding-top:8px}
+.daily-game[data-mini-game] .daily-d-back{position:absolute;right:0;top:8px;margin:0}
+.daily-game[data-mini-game] .daily-e-shell{position:relative;padding-top:8px}
+.daily-game[data-mini-game] .daily-e-back{position:absolute;right:0;top:8px;margin:0}
+.daily-game[data-mini-game] .daily-e-head{gap:6px;margin-bottom:17px}
+.daily-game[data-mini-game] .daily-e-head h1{margin:0;font-size:clamp(2.15rem,4vw,3.2rem)}
+.daily-game[data-mini-game] .daily-e-panel{border-radius:16px}
+.daily-game[data-mini-game] .daily-e-stat{border-bottom-color:var(--game-rule)}
+.daily-game[data-mini-game] :is(.daily-b-stat strong,.daily-c-toolbar strong,.daily-d-stat strong,.daily-e-stat strong){font-variant-numeric:tabular-nums}
+.daily-game[data-mini-game] :is(.daily-b-board button,.daily-d-cell,.daily-e-cell,.daily-c-one-cell,.daily-five-row span){transition:background-color .16s,border-color .16s,transform .16s,box-shadow .16s}
+.daily-game[data-mini-game] :is(.daily-b-board button,.daily-d-cell,.daily-e-cell,.daily-c-one-cell):active{transform:scale(.96)}
+
+/* Letter puzzles: make the alphabet the hero rather than the generic panel. */
+.daily-game[data-mini-game="chain"] .daily-clues span{border-bottom:3px solid var(--game-accent);background:var(--brand-surface);box-shadow:0 4px 0 color-mix(in srgb,var(--game-accent) 15%,transparent)}
+.daily-game[data-mini-game="five"] .daily-five-row span{border-width:2px;border-radius:5px;box-shadow:0 3px 0 color-mix(in srgb,var(--brand-text) 14%,transparent)}
+.daily-game[data-mini-game="five"] .daily-five-row span:not(:empty):not(.correct):not(.present):not(.absent){border-color:var(--game-accent)}
+.daily-game[data-mini-game="ladder"] .daily-d-words span{border-bottom:3px solid var(--game-accent);background:var(--brand-surface)}
+.daily-game[data-mini-game="weave"] .daily-d-grid.weave{padding:10px;border:1px solid var(--game-rule);border-radius:13px;background:var(--brand-surface)}
+.daily-game[data-mini-game="wend"] .daily-e-grid{padding:12px;border:1px solid var(--game-rule);border-radius:14px;background:var(--brand-surface)}
+.daily-game[data-mini-game="morse"] .daily-e-morse{padding:20px;border:1px solid var(--game-rule);border-radius:12px;background:var(--brand-surface);text-align:center;letter-spacing:.32em}
+
+/* Geography and food: preserve the real flags and photos; frame their playable visual. */
+.daily-game:is([data-mini-game="map"],[data-mini-game="globe"],[data-mini-game="border"]) :is(.daily-world,.daily-c-border-map){box-shadow:0 0 0 6px color-mix(in srgb,var(--game-accent) 12%,transparent);border-color:var(--game-rule)}
+.daily-game[data-mini-game="flag"] .daily-flag-visual{border:4px solid var(--brand-surface);outline:1px solid var(--game-rule);box-shadow:0 14px 28px color-mix(in srgb,var(--brand-text) 14%,transparent)}
+.daily-game[data-mini-game="food-atlas"] .daily-c-food-layout{grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr)}
+.daily-game[data-mini-game="food-atlas"] .daily-c-food-photo img{height:clamp(300px,40vw,460px);border:3px solid var(--brand-surface);outline:1px solid var(--game-rule)}
+.daily-game[data-mini-game="food-duel"] .a-food-choice{background:var(--brand-surface);border-bottom:4px solid var(--game-rule)}
+.daily-game[data-mini-game="food-duel"] .a-plate{box-shadow:0 0 0 2px var(--game-rule),0 18px 22px color-mix(in srgb,var(--brand-text) 14%,transparent)}
+
+/* Color tasks show broad color fields instead of small abstract chips. */
+.daily-game[data-mini-game="mix"] .daily-b-target{height:clamp(190px,24vw,250px);border:4px solid var(--brand-surface);outline:1px solid var(--game-rule)}
+.daily-game[data-mini-game="mix"] .daily-b-swatch i{width:31px;height:31px;border-radius:6px}
+.daily-game[data-mini-game="gradient"] .a-gradient-bar{height:clamp(210px,28vw,290px);box-shadow:inset 0 -12px 18px rgba(0,0,0,.06)}
+.daily-game[data-mini-game="orbs"] .daily-e-options{gap:12px}
+.daily-game[data-mini-game="orbs"] .daily-e-option{min-height:64px;border-bottom:3px solid var(--game-rule);background:var(--brand-surface)}
+.daily-game[data-mini-game="perception"] :is(.a-dotfield,.a-track-field,.a-angle-demo,.a-split-demo){border-color:var(--game-rule);background-color:var(--brand-surface)}
+.daily-game[data-mini-game="perception"] .a-angle-demo{background-image:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--game-accent) 30%,transparent) 0deg 1deg,transparent 1deg 30deg)}
+.daily-game[data-mini-game="perception"] .a-angle-guess{height:4px;background:var(--game-accent)}
+.daily-game[data-mini-game="estimate"] .a-estimate h2{max-width:30ch;margin:12px 0 20px;padding:22px 24px;border-left:4px solid var(--game-accent);background:var(--brand-surface);font-size:clamp(1.65rem,3vw,2.5rem)}
+.daily-game[data-mini-game="estimate"] .a-answer-form input{font-variant-numeric:tabular-nums;font-size:1.4rem}
+.daily-game[data-mini-game="jar"] .a-jar-art::after{content:"";position:absolute;z-index:3;left:21%;top:17%;bottom:18%;width:5%;border-left:3px solid color-mix(in srgb,var(--brand-text) 30%,transparent);border-radius:50%;opacity:.6;pointer-events:none}
+.daily-game[data-mini-game="jar"] .a-jar-objects i:nth-child(4n){width:14px;height:8px;border-radius:8px;rotate:18deg}
+.daily-game[data-mini-game="jar"] .a-jar-objects i:nth-child(7n){width:12px;height:12px;background:#f4bd7b;border-radius:3px;rotate:-20deg}
+
+/* Logic boards: the board surface carries the color, controls stay neutral. */
+.daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"]) .daily-b-board{padding:6px;gap:3px;background:var(--game-rule);box-shadow:0 0 0 6px color-mix(in srgb,var(--game-accent) 10%,transparent)}
+.daily-game[data-mini-game="enclose"] .daily-b-field.grass{background:color-mix(in srgb,#8de3ad 34%,var(--brand-surface))}
+.daily-game[data-mini-game="enclose"] .daily-b-field.water{background:color-mix(in srgb,#75cbe5 42%,var(--brand-surface))}
+.daily-game[data-mini-game="enclose"] .daily-b-field.horse{background:color-mix(in srgb,#f4bd7b 70%,var(--brand-surface));color:#292b3a}
+.daily-game[data-mini-game="path"] .daily-b-path-cell.visited{background:color-mix(in srgb,#a9b9ff 32%,var(--brand-surface))}
+.daily-game[data-mini-game="tango"] .daily-b-tango-cell.sun{color:#eeb65a}
+.daily-game[data-mini-game="tango"] .daily-b-tango-cell.moon{color:#a9b9ff}
+:root[data-theme="light"] .daily-game[data-mini-game="tango"] .daily-b-tango-cell.sun{color:#93600d}
+:root[data-theme="light"] .daily-game[data-mini-game="tango"] .daily-b-tango-cell.moon{color:#5340b5}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.region-0{background:color-mix(in srgb,#8de3ad 35%,var(--brand-surface))}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.region-1{background:color-mix(in srgb,#a9b9ff 35%,var(--brand-surface))}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.region-2{background:color-mix(in srgb,#f4bd7b 35%,var(--brand-surface))}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.region-3{background:color-mix(in srgb,#f49bb7 35%,var(--brand-surface))}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.region-4{background:color-mix(in srgb,#75cbe5 35%,var(--brand-surface))}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.region-5{background:color-mix(in srgb,#c1acff 35%,var(--brand-surface))}
+.daily-game[data-mini-game="queens"] .daily-b-queen-cell.queen{color:var(--brand-action);text-shadow:none;font-size:clamp(1.6rem,4vw,2.3rem)}
+.daily-game:is([data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"]) .daily-d-grid{padding:8px;border:1px solid var(--game-rule);border-radius:13px;background:var(--brand-surface)}
+.daily-game:is([data-mini-game="mines"],[data-mini-game="mini-sudoku"]) .daily-d-cell:not(.is-open):not(.is-given){box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--game-accent) 20%,transparent)}
+.daily-game[data-mini-game="mines"] .daily-d-cell.is-flag{color:#e9907e;background:color-mix(in srgb,#e9907e 19%,var(--brand-surface))}
+.daily-game[data-mini-game="mini-sudoku"] .daily-d-cell.is-selected{box-shadow:inset 0 0 0 2px var(--game-accent)}
+.daily-game[data-mini-game="one-up"] .daily-c-one-grid{border-color:var(--game-accent);box-shadow:0 0 0 7px color-mix(in srgb,var(--game-accent) 10%,transparent)}
+.daily-game[data-mini-game="nodes"] .daily-e-canvas{max-width:500px;padding:10px;background:var(--brand-surface);border-color:var(--game-rule)}
+.daily-game[data-mini-game="nodes"] .daily-e-canvas .point{fill:var(--game-accent);stroke:var(--brand-surface);stroke-width:3}
+.daily-game[data-mini-game="districts"] .daily-e-grid{padding:10px;border:1px solid var(--game-rule);border-radius:13px;background:var(--brand-surface)}
+.daily-game[data-mini-game="districts"] .daily-e-cell{font-size:clamp(1.45rem,4vw,2.1rem)}
+.daily-game[data-mini-game="districts"] .daily-e-cell.region-0{background:color-mix(in srgb,#5dfbc2 20%,var(--brand-surface))}
+.daily-game[data-mini-game="districts"] .daily-e-cell.region-1{background:color-mix(in srgb,#3b1eff 24%,var(--brand-surface))}
+.daily-game[data-mini-game="districts"] .daily-e-cell.region-2{background:color-mix(in srgb,#f4bd7b 24%,var(--brand-surface))}
+.daily-game[data-mini-game="districts"] .daily-e-cell.region-3{background:color-mix(in srgb,#a9b9ff 26%,var(--brand-surface))}
+
+/* History and mystery read as a sequence of evidence, not a stack of default cards. */
+.daily-game[data-mini-game="history"] .daily-c-history{gap:0;border-left:2px solid var(--game-rule);margin-left:22px}
+.daily-game[data-mini-game="history"] .daily-c-history li{position:relative;margin:0 0 11px 19px;border-left:3px solid var(--game-accent);background:var(--brand-surface)}
+.daily-game[data-mini-game="history"] .daily-c-history li::before{content:"";position:absolute;left:-30px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--game-accent);box-shadow:0 0 0 4px var(--game-wash)}
+.daily-game[data-mini-game="mystery"] .daily-e-list{counter-reset:clue;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+.daily-game[data-mini-game="mystery"] .daily-e-clue{counter-increment:clue;display:flex;align-items:baseline;gap:14px;padding:15px 18px;border-left:3px solid var(--game-accent);background:var(--brand-surface);line-height:1.45}
+.daily-game[data-mini-game="mystery"] .daily-e-clue::before{content:counter(clue,decimal-leading-zero);color:var(--game-accent);font-size:.76rem;font-weight:800;font-variant-numeric:tabular-nums}
+.daily-game[data-mini-game="revealed"] .daily-e-option{min-height:65px;text-align:left}
+.daily-game[data-mini-game="trivia-walk"] .daily-d-options button{border-left:3px solid var(--game-rule)}
+
+/* Numbers and motion get tangible physical stages without altering their math. */
+.daily-game[data-mini-game="rng"] .daily-e-number{width:max-content;max-width:100%;margin:22px auto;padding:14px 28px;border:2px dashed var(--game-rule);border-radius:14px;background:var(--brand-surface);font-variant-numeric:tabular-nums;text-align:center}
+.daily-game[data-mini-game="merge"] .daily-d-grid{padding:9px;border:1px solid var(--game-rule);border-radius:13px;background:var(--brand-surface)}
+.daily-game[data-mini-game="merge"] .daily-d-cell{box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--game-accent) 20%,transparent)}
+.daily-game[data-mini-game="merge"] .daily-d-cell.tile-1:not(.is-selected){background:color-mix(in srgb,#a9b9ff 20%,var(--brand-surface))}
+.daily-game[data-mini-game="merge"] .daily-d-cell.tile-2:not(.is-selected){background:color-mix(in srgb,#8de3ad 28%,var(--brand-surface))}
+.daily-game[data-mini-game="merge"] .daily-d-cell.tile-4:not(.is-selected){background:color-mix(in srgb,#f4bd7b 34%,var(--brand-surface))}
+.daily-game[data-mini-game="merge"] .daily-d-cell.tile-8:not(.is-selected){background:color-mix(in srgb,#f49bb7 40%,var(--brand-surface))}
+.daily-game[data-mini-game="merge"] .daily-d-cell.tile-16:not(.is-selected){background:color-mix(in srgb,#c1acff 47%,var(--brand-surface))}
+.daily-game[data-mini-game="jar"] .a-jar-art{background:var(--brand-surface);border-color:var(--game-rule)}
+.daily-game[data-mini-game="moreless"] .daily-ml-pair{border-color:var(--game-rule)}
+.daily-game[data-mini-game="putt"] .daily-c-putt-board{border:5px solid var(--brand-surface);outline:1px solid var(--game-rule)}
+.daily-game[data-mini-game="putt"] .daily-c-putt-grass{fill:color-mix(in srgb,var(--game-accent) 25%,var(--brand-surface))}
+.daily-game[data-mini-game="lawn"] .daily-d-grid{padding:10px;border:1px solid var(--game-rule);border-radius:13px;background:color-mix(in srgb,var(--game-accent) 9%,var(--brand-surface))}
+.daily-game[data-mini-game="animals"] .daily-e-panel::before{content:"?";display:grid;place-items:center;width:68px;height:68px;margin:0 0 15px;border:2px dashed var(--game-rule);border-radius:50%;color:var(--game-accent);font-size:2.5rem;font-weight:800;line-height:1}
+.daily-game[data-mini-game="animals"] .daily-e-list>div{border-left:3px solid var(--game-rule);background:var(--brand-surface)}
+.daily-game[data-mini-game="revealed"] .daily-e-panel h2{padding:20px 22px;border-left:3px solid var(--game-accent);background:var(--brand-surface);font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.45}
+.daily-game[data-mini-game="magnitude"] .daily-e-scale-stage{position:relative;display:flex;align-items:end;justify-content:center;gap:clamp(32px,9vw,100px);min-height:205px;margin:18px 0 22px;padding:25px 20px 38px;overflow:hidden;border:1px solid var(--game-rule);border-radius:13px;background-color:var(--brand-surface);background-image:linear-gradient(color-mix(in srgb,var(--game-accent) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--game-accent) 10%,transparent) 1px,transparent 1px);background-size:28px 28px}
+.daily-game[data-mini-game="magnitude"] .daily-e-scale-stage::after{content:"";position:absolute;left:8%;right:8%;bottom:36px;height:2px;background:var(--game-rule)}
+.daily-game[data-mini-game="magnitude"] :is(.daily-e-reference,.daily-e-target){position:relative;z-index:1;flex:none;border:1px solid var(--game-rule);border-radius:50%;box-shadow:inset -12px -10px 18px rgba(0,0,0,.2),0 8px 14px rgba(0,0,0,.12)}
+.daily-game[data-mini-game="magnitude"] .daily-e-reference{width:75px;height:75px;background:radial-gradient(circle at 30% 25%,#9ec7ff 0,#3b1eff 72%)}
+.daily-game[data-mini-game="magnitude"] .daily-e-target{background:radial-gradient(circle at 30% 25%,#d4fff0 0,#5dfbc2 72%)}
+.daily-game[data-mini-game="moreless"] .daily-ml-shell{position:relative;padding-top:8px}
+.daily-game[data-mini-game="moreless"] .daily-ml-head{margin-bottom:14px}
+.daily-game[data-mini-game="moreless"] .daily-ml-head h1{font-size:clamp(2.15rem,4vw,3rem)}
+.daily-game[data-mini-game="moreless"] .daily-ml-back{position:absolute;right:0;top:8px;margin:0}
+.daily-game[data-mini-game="moreless"] .daily-ml-card{min-height:225px;border:1px solid var(--game-rule);background:var(--brand-surface)}
+.daily-game[data-mini-game="moreless"] .daily-ml-card.is-hidden{background:color-mix(in srgb,var(--game-accent) 18%,var(--brand-surface));color:var(--brand-text)}
+.daily-game[data-mini-game="moreless"] .daily-ml-card .daily-ml-name{font-size:clamp(1.1rem,2vw,1.45rem)}
+.daily-game[data-mini-game="moreless"] .daily-ml-planet{display:block;align-self:center;flex:none;width:clamp(74px,10vw,110px);height:clamp(74px,10vw,110px);border:1px solid var(--game-rule);border-radius:50%;box-shadow:inset -16px -12px 22px rgba(0,0,0,.22),0 12px 20px rgba(0,0,0,.13)}
+.daily-game[data-mini-game="moreless"] .daily-ml-pair{position:relative}
+.daily-game[data-mini-game="moreless"] .daily-ml-pair::after{content:"VS";position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--game-rule);border-radius:50%;background:var(--brand-surface);color:var(--brand-text);font-size:.74rem;font-weight:850;letter-spacing:.04em;pointer-events:none}
+.daily-game[data-mini-game] .planet-mercury{background:radial-gradient(circle at 28% 24%,#ede5d8 0,#9d9a95 45%,#51596b 100%)}
+.daily-game[data-mini-game] .planet-venus{background:radial-gradient(circle at 28% 24%,#ffe3ac 0,#d99055 58%,#8f5a45 100%)}
+.daily-game[data-mini-game] .planet-earth{background:radial-gradient(circle at 30% 26%,#b4e6f9 0,#278eb8 36%,#3a936a 56%,#234a8d 100%)}
+.daily-game[data-mini-game] .planet-mars{background:radial-gradient(circle at 28% 24%,#ffc08c 0,#c85d45 58%,#7c3846 100%)}
+.daily-game[data-mini-game] .planet-jupiter{background:repeating-linear-gradient(8deg,#c49368 0 11px,#e2c6a3 12px 20px,#ae735e 21px 27px,#d7b78d 28px 36px)}
+.daily-game[data-mini-game] .planet-saturn{background:radial-gradient(circle at 28% 24%,#f6e7ba 0,#c8a77d 57%,#7f6b70 100%)}
+.daily-game[data-mini-game] .planet-uranus{background:radial-gradient(circle at 28% 24%,#d6fcf4 0,#80d2d5 56%,#488fac 100%)}
+.daily-game[data-mini-game] .planet-neptune{background:radial-gradient(circle at 28% 24%,#a4c2ff 0,#4164c5 56%,#303b89 100%)}
+.daily-game[data-mini-game] .planet-saturn::after{content:"";position:absolute;left:-20%;top:34%;width:140%;height:30%;border:8px solid rgba(214,186,137,.75);border-left-color:rgba(214,186,137,.25);border-right-color:rgba(214,186,137,.25);border-radius:50%;rotate:-18deg;pointer-events:none}
+.daily-game[data-mini-game="moreless"] .daily-ml-planet.planet-saturn,
+.daily-game[data-mini-game="magnitude"] :is(.daily-e-reference,.daily-e-target).planet-saturn{position:relative}
+
+@media(max-width:700px){
+  .daily-game[data-mini-game] .daily-play-head h1,.daily-game[data-mini-game] .daily-e-head h1{font-size:clamp(2rem,9vw,2.55rem)}
+  .daily-game[data-mini-game] .daily-play-head .btn{display:none}
+  .daily-game[data-mini-game] .daily-e-head{margin-bottom:13px}
+  .daily-game[data-mini-game="food-atlas"] .daily-c-food-layout{grid-template-columns:1fr}
+  .daily-game[data-mini-game="food-atlas"] .daily-c-food-photo img{height:clamp(245px,50vw,320px)}
+  .daily-game[data-mini-game="magnitude"] .daily-e-scale-stage{min-height:180px;gap:25px}
+  .daily-game[data-mini-game="moreless"] .daily-ml-card{min-height:180px}
+  .daily-game[data-mini-game="moreless"] .daily-ml-planet{width:70px;height:70px}
+  .daily-game[data-mini-game="mystery"] .daily-e-list{grid-template-columns:1fr}
+}
+@media(max-width:600px){.daily-game[data-mini-game] :is(.daily-d-back,.daily-e-back,.daily-ml-back){display:none}}
+@media(max-width:430px){
+  .daily-game[data-mini-game="moreless"] .daily-ml-head h1{font-size:2rem;line-height:1.07}
+  .daily-game[data-mini-game="moreless"] .daily-ml-head p{font-size:.9rem;line-height:1.42}
+  .daily-game[data-mini-game="moreless"] .daily-ml-panel{padding:14px}
+  .daily-game[data-mini-game="moreless"] .daily-ml-track{margin:8px 0 17px}
+  .daily-game[data-mini-game="moreless"] .daily-ml-question{margin-bottom:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .daily-game[data-mini-game] :is(.daily-b-board button,.daily-d-cell,.daily-e-cell,.daily-c-one-cell,.daily-five-row span){transition:none}
+  .daily-game[data-mini-game] :is(.daily-b-board button,.daily-d-cell,.daily-e-cell,.daily-c-one-cell):active{transform:none}
+}

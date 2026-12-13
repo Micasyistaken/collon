@@ -1,0 +1,54 @@
+.daily-game:has(.daily-d-shell){max-width:960px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.daily-d-shell{max-width:960px;margin:0 auto;padding:8px 0 70px;color:var(--brand-text)}
+.daily-d-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:18px;color:var(--brand-muted);font-size:.88rem;font-weight:700;text-decoration:none}
+.daily-d-back:hover{color:var(--brand-action)}
+.daily-d-header{margin-bottom:22px;max-width:680px}
+.daily-d-header>span{display:block;margin-bottom:7px;color:var(--brand-action);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800}
+.daily-d-header h1{margin:0 0 9px;font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.05;letter-spacing:-.045em}
+.daily-d-header p{margin:0;color:var(--brand-muted);line-height:1.55}
+.daily-d-panel{padding:clamp(18px,3vw,34px);border:1px solid var(--brand-line);border-radius:18px;background:var(--brand-surface);box-shadow:0 15px 45px color-mix(in srgb,var(--brand-text) 6%,transparent)}
+.daily-d-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.daily-d-stat{display:grid;gap:3px;min-width:92px;padding:9px 14px;border:1px solid var(--brand-line);border-radius:10px;background:var(--brand-soft)}
+.daily-d-stat small{color:var(--brand-muted);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.045em}
+.daily-d-stat strong{font-size:1.05rem;line-height:1.25}
+.daily-d-grid{display:grid;width:min(100%,440px);gap:5px;touch-action:manipulation}
+.daily-d-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.daily-d-grid.cols-4{max-width:365px}
+.daily-d-grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.daily-d-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.daily-d-cell,.daily-d-gap{display:grid;place-items:center;aspect-ratio:1;min-width:0;border:1px solid var(--brand-line);border-radius:8px;background:var(--brand-soft);color:var(--brand-text);font:inherit;font-size:clamp(1rem,2.4vw,1.4rem);font-weight:800;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.daily-d-cell:hover{border-color:var(--brand-action);transform:translateY(-2px)}
+.daily-d-cell:focus-visible,.daily-d-action:focus-visible,.daily-d-pieces button:focus-visible,.daily-d-options button:focus-visible,.daily-d-word-form input:focus-visible,.daily-d-word-form button:focus-visible{outline:3px solid var(--brand-action);outline-offset:2px}
+.daily-d-cell.is-selected,.daily-d-action.is-active,.daily-d-pieces .is-active{background:var(--brand-action);color:var(--brand-action-text);border-color:var(--brand-action)}
+.daily-d-cell.is-open,.daily-d-cell.is-mowed{background:var(--brand-surface)}
+.daily-d-cell.is-mine,.daily-d-cell.is-flag{color:var(--brand-action)}
+.daily-d-cell.is-given{font-weight:900;background:color-mix(in srgb,var(--brand-action) 15%,var(--brand-surface))}
+.daily-d-cell.is-correct,.daily-d-cell.is-filled,.daily-d-cell.is-current{background:color-mix(in srgb,var(--brand-accent) 36%,var(--brand-surface));border-color:var(--brand-accent)}
+.daily-d-cell.is-pond{color:var(--brand-muted);background:color-mix(in srgb,var(--brand-action) 13%,var(--brand-soft))}
+.daily-d-cell.is-dark{background:color-mix(in srgb,var(--brand-text) 14%,var(--brand-surface))}
+.daily-d-cell.is-dark.is-selected{background:var(--brand-action)}
+.daily-d-grid.mines,.daily-d-grid.sudoku,.daily-d-grid.patches{max-width:390px}
+.daily-d-grid.weave{max-width:430px}
+.daily-d-grid.domino .daily-d-cell{position:relative}.daily-d-grid.domino .daily-d-cell small{position:absolute;top:5px;left:7px;color:var(--brand-muted);font-size:.6rem;font-weight:650}.daily-d-grid.domino .daily-d-cell b{font-size:1.35rem}
+.daily-d-grid.weave .daily-d-gap{border-color:transparent;background:transparent;pointer-events:none}
+.daily-d-grid.sudoku .daily-d-cell:nth-child(3n):not(:nth-child(6n)){border-right-width:3px;border-right-color:var(--brand-muted)}
+.daily-d-grid.sudoku .daily-d-cell:nth-child(n+7):nth-child(-n+12),.daily-d-grid.sudoku .daily-d-cell:nth-child(n+19):nth-child(-n+24){border-bottom-width:3px;border-bottom-color:var(--brand-muted)}
+.daily-d-actions,.daily-d-numbers{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.daily-d-action,.daily-d-word-form button,.daily-d-pieces button{min-height:44px;padding:9px 15px;border:1px solid var(--brand-line);border-radius:9px;background:var(--brand-soft);color:var(--brand-text);font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}
+.daily-d-action:hover,.daily-d-pieces button:hover,.daily-d-word-form button:hover{border-color:var(--brand-action)}
+.daily-d-action:disabled,.daily-d-pieces button:disabled{opacity:.45;cursor:default}
+.daily-d-numbers .daily-d-action{min-width:48px;font-size:1rem}
+.daily-d-hint,.daily-d-foot{font-size:.8rem;line-height:1.5;color:var(--brand-muted)}
+.daily-d-foot{margin-top:15px}
+.daily-d-notice{margin:16px 0 0;color:var(--brand-action);font-weight:700}
+.daily-d-result{margin-top:22px;padding:20px;border-radius:11px;background:color-mix(in srgb,var(--brand-accent) 19%,var(--brand-soft))}
+.daily-d-result strong{font-size:1.4rem}.daily-d-result p{color:var(--brand-muted)}.daily-d-result a,.daily-d-feedback a{color:var(--brand-action);font-weight:750;text-underline-offset:3px}
+.daily-d-words{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:20px}.daily-d-words span{padding:9px 12px;border:1px solid var(--brand-line);border-radius:7px;font-weight:800;letter-spacing:.12em}
+.daily-d-word-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.daily-d-word-form label{width:100%;font-size:.8rem;font-weight:750;color:var(--brand-muted)}.daily-d-word-form input{width:130px;min-height:44px;padding:8px 12px;border:1px solid var(--brand-line);border-radius:9px;background:var(--brand-soft);color:var(--brand-text);font:inherit;text-transform:uppercase;letter-spacing:.15em}
+.daily-d-clues,.daily-d-pieces{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.daily-d-clues span{padding:7px 10px;border:1px solid var(--brand-line);border-radius:7px;font-size:.8rem;font-weight:700}.daily-d-clues .is-done{opacity:.5;text-decoration:line-through}
+.daily-d-pieces{margin:0 0 12px}.daily-d-pieces button{min-width:64px}.daily-d-domino-layout{display:flex;gap:20px;align-items:start;flex-wrap:wrap;margin-top:20px}.daily-d-totals{display:grid;gap:10px;max-width:220px;color:var(--brand-muted);font-size:.88rem;line-height:1.5}
+.daily-d-question h2{max-width:710px;margin:0 0 18px;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.25;letter-spacing:-.025em}.daily-d-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.daily-d-options button{min-height:62px;padding:13px 16px;border:1px solid var(--brand-line);border-radius:10px;background:var(--brand-soft);color:var(--brand-text);font:inherit;font-weight:700;text-align:left;cursor:pointer}.daily-d-options button:hover:not(:disabled){border-color:var(--brand-action)}.daily-d-options .is-correct{background:color-mix(in srgb,var(--brand-accent) 26%,var(--brand-surface));border-color:var(--brand-accent)}.daily-d-options .is-wrong{opacity:.6;text-decoration:line-through}.daily-d-feedback{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:17px 0}.daily-d-feedback strong{color:var(--brand-action)}
+.daily-d-digits{display:flex;gap:1px;font-variant-numeric:tabular-nums}.daily-d-digits span{display:inline-block}.daily-d-digits span.tick{animation:daily-d-digit .22s ease-out}@keyframes daily-d-digit{from{opacity:.3;filter:blur(4px);transform:translateY(-6px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(max-width:650px){.daily-d-shell{padding-bottom:40px}.daily-d-panel{padding:16px}.daily-d-grid{width:100%}.daily-d-cell{min-height:0;border-radius:6px}.daily-d-options{grid-template-columns:1fr}.daily-d-stats{gap:6px}.daily-d-stat{min-width:75px;padding:7px 10px}.daily-d-domino-layout{display:block}.daily-d-totals{max-width:none;margin-top:12px}}
+@media(max-width:360px){.daily-d-grid.cols-6{width:calc(100% + 26px);max-width:none;margin-left:-13px;gap:2px}.daily-d-grid.cols-6 .daily-d-cell{border-radius:5px}}
+@media(prefers-reduced-motion:reduce){.daily-d-cell{transition:none}.daily-d-cell:hover{transform:none}.daily-d-digits span.tick{animation:none}}

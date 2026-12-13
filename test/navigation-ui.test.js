@@ -19,7 +19,8 @@ test('dock and motion menu retain routes with accessible shared content',()=>{
   assert.match(html,/class="dock-panel" id="dock-panel" aria-hidden="true" inert/);
   assert.match(html,/s\.target=1\+\.28\*Math\.exp/);
   assert.match(html,/MAINS\(\)\.map\(m=>\[`#\/kategori\/\$\{m\.id\}`/);
-  assert.match(html,/DAILY_MODES\.map\(m=>\[`#\/gunluk\/\$\{m\.id\}`/);
+  assert.match(html,/DAILY_FEATURED_IDS\.map\(id=>DAILY_MODES\.find\(mode=>mode\.id===id\)\)/);
+  assert.match(html,/\['#\/gunluk',window\.collonI18n\.current\(\)===/);
   assert.match(html,/nav\.addEventListener\('keydown',e=>\{if\(e\.key==='Escape'/);
 });
 

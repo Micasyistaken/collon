@@ -4,19 +4,24 @@ import test from 'node:test';
 
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
 
-test('hero discovery and symbols reuse the category visual system', () => {
-  assert.match(html, /class="fca hero-card-symbol">\$\{categoryVisual\(subject,m,210\)\}/);
+test('hero fan opens playable daily games and keeps quiz discovery secondary', () => {
+  assert.match(html, /const picked=selectHeroDailyModes\(DAILY_MODES,9/);
+  assert.match(html, /class="fca daily-fan-art">\$\{dailyArt\(mode\.art\)\}/);
+  assert.match(html, /href="#\/gunluk\/\$\{mode\.id\}" tabindex="-1"/);
+  assert.doesNotMatch(html.slice(html.indexOf('function heroHtml(){'),html.indexOf('function countUp(){')), /href="#\/quiz\/\$\{q\.id\}"/);
   assert.match(html, /class="hero-discover desktop"><a href="#\/kesfet">Daha fazlasını keşfet/);
-  assert.match(html, /<div class="hstats">[\s\S]*?class="hero-discover"><a href="#\/kesfet">Daha fazlasını keşfet/);
+  assert.match(html, /<div class="hstats">[\s\S]*?class="hero-discover"><a href="#\/kesfet">\$\{tr\?'Quiz kataloğunu keşfet':'Explore the quiz library'\}/);
 });
 
-test('daily navigation and four mode routes are connected', () => {
+test('daily navigation exposes five playable games and preserves earlier routes', () => {
   assert.match(html, /\['#\/','Ana Sayfa','home'\],\['#\/gunluk','Günlük','sun'\],\['#\/kesfet','Keşfet','compass'\]/);
   assert.match(html, /gunluk:\(\)=>V\.gunluk\(a\)/);
-  for (const id of ['parolla', 'kelime', 'pixel', 'film']) {
+  for (const id of ['chain','map','globe','flag','five','parolla', 'kelime', 'pixel', 'film']) {
     assert.match(html, new RegExp(`id:'${id}'`));
   }
-  assert.match(html, /href="#\/gunluk\/\$\{m\.id\}"[^>]*>Başlat/);
+  assert.match(html, /href="#\/gunluk\/\$\{mode\.id\}"/);
+  assert.match(html, /const playable=DAILY_MODES\.filter\(mode=>mode\.playable\)/);
+  assert.match(html, /module\[mountName\]\(id,host\)/);
   assert.match(html, /data-mini-game="\$\{mode\.id\}"/);
   assert.match(html, /\.mqb\{[^}]*min-height:350px/);
 });
@@ -29,13 +34,14 @@ test('tilt effect is pointer-limited and motion-aware', () => {
   assert.match(html, /state\.tx=sensitivity\(\.5-y\);state\.ty=sensitivity\(x-\.5\)/);
   assert.match(html, /Math\.tanh\(v\*3\.2\)\/Math\.tanh\(1\.6\)\*11/);
   assert.match(html, /state\.frame=requestAnimationFrame\(animate\)/);
-  assert.match(html, /class="daily-float">\$\{dailyArt\(m\.art\)\}/);
+  assert.match(html, /class="daily-tile-art">\$\{dailyArt\(mode\.art\)\}/);
   assert.match(html, /\.daily-card\.is-tilting::after\{clip-path:circle\(110%/);
 });
 
-test('home hero leads directly to daily games without a duplicate search form', () => {
+test('home hero gives daily games the primary call to action', () => {
   const hero=html.slice(html.indexOf('function heroHtml(){'),html.indexOf('function countUp(){'));
-  assert.match(hero, /<h1 class="hh"><span>Bilgini<\/span> <span>konuştur\.<\/span><\/h1>/);
+  assert.match(hero, /What will you/);
+  assert.match(hero, /Explore \$\{playableDaily\.length\} daily games/);
   assert.match(hero, /class="hero-daily-cta" href="#\/gunluk"/);
   assert.doesNotMatch(hero, /class="hsearch"/);
   assert.match(html, /#hero \.hh\{white-space:nowrap/);

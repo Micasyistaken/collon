@@ -1,0 +1,75 @@
+/* Daily games are the primary entry point; the quiz catalogue remains secondary. */
+.daily-directory{max-width:1220px;margin:0 auto}
+.daily-retry-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.daily-retry-toolbar .pageback{margin:0}
+@media(max-width:600px){.daily-game-host .daily-d-back,.daily-game-host .daily-e-back,.daily-game-host .daily-ml-back{display:none}}
+.daily-retry-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--brand-line);border-radius:9px;background:var(--brand-surface);color:var(--brand-text);font:inherit;font-size:.85rem;font-weight:750;cursor:pointer}
+.daily-retry-btn svg{flex:none;color:var(--brand-action)}
+.daily-retry-btn:hover{border-color:var(--brand-action);background:var(--brand-soft)}
+.daily-retry-btn:focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
+.daily-directory .daily-intro{align-items:center;gap:28px;margin:2px 0 18px;padding:0}
+.daily-directory .daily-intro h1{font-size:clamp(2.1rem,3.5vw,3.35rem);line-height:1.03;letter-spacing:-.035em;max-width:none}
+.daily-directory .daily-intro p{max-width:58ch;font-size:.96rem}
+.daily-directory .daily-reset{flex:none;align-self:flex-start;margin-top:10px;padding:8px 12px;border:1px solid var(--brand-line);border-radius:9px;color:var(--brand-text);font-weight:750;font-variant-numeric:tabular-nums}
+.daily-board{min-width:0}
+.daily-board-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.daily-directory .daily-filter{display:flex;flex-wrap:wrap;gap:7px;overflow:visible;padding:0}
+.daily-directory .daily-filter button{min-height:40px;padding:0 13px;border-radius:9px;font-size:.86rem;transition:background .15s,color .15s,transform .15s}
+.daily-directory .daily-filter button:hover{transform:translateY(-2px)}
+.daily-directory .daily-filter-status{flex:none;margin:0;color:var(--brand-muted);font-size:.8rem;font-weight:750}
+.daily-tile-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#app .daily-directory .daily-tile{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;min-height:148px;padding:15px;overflow:hidden;border:0;border-radius:14px;background:var(--tile-bg);color:var(--tile-ink);text-decoration:none;box-shadow:0 9px 18px color-mix(in srgb,var(--brand-charcoal) 11%,transparent)}
+.daily-tile::before{content:"";position:absolute;inset:auto -12% -56% auto;width:82%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.16;pointer-events:none}
+.daily-tile:focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
+#app .daily-directory .daily-tile[hidden]{display:none}
+.daily-tile-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.025em;text-transform:uppercase;opacity:.85}
+.daily-tile-arrow{display:grid;place-items:center;width:25px;height:25px;border:1px solid currentColor;border-radius:50%;transition:transform .2s}
+.daily-tile:hover .daily-tile-arrow{transform:translate(2px,-2px)}
+.daily-tile h2{position:relative;z-index:2;max-width:84%;margin:13px 0 0;font-size:clamp(1.05rem,1.43vw,1.4rem);line-height:1.14;letter-spacing:-.025em;font-weight:800}
+.daily-tile-lead{position:relative;z-index:2;display:-webkit-box;max-width:61%;margin-top:auto;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:.69rem;line-height:1.32;font-weight:650;opacity:.88}
+.daily-tile-art{position:absolute;right:-5px;bottom:2px;display:grid;place-items:center;width:104px;height:88px;opacity:.9;transform:rotate(-8deg);pointer-events:none}
+.daily-tile-art .daily-art{display:grid;place-items:center;width:100%;height:100%;margin:0;color:var(--tile-ink)}
+.daily-tile-art .daily-art-extra svg,.daily-tile-art .daily-art-map svg,.daily-tile-art .daily-art-globe svg,.daily-tile-art .daily-art-flag svg{width:92%;max-width:none;max-height:100%;filter:none}
+.daily-tile-art .daily-art-chain{gap:2px;font-size:1.5rem}.daily-tile-art .daily-art-chain i{width:9px}
+.daily-tile-art .daily-art-five{gap:1px;transform:rotate(-4deg) scale(.55)}
+.daily-tile-art .daily-art-five span{width:30px;height:38px}
+.daily-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.daily-preview{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;min-height:83px;padding:14px 16px;border:1px solid var(--brand-line);border-radius:11px;background:var(--brand-surface);color:var(--brand-text);text-decoration:none}
+.daily-preview span{grid-column:1/-1;color:var(--brand-muted);font-size:.72rem;text-transform:uppercase;font-weight:750}
+.daily-preview b{font-size:.9rem}.daily-preview svg{color:var(--brand-action)}
+.daily-preview:hover{border-color:var(--brand-action)}
+.daily-directory .daily-upcoming{margin-top:30px;padding-top:18px}
+#hero .hfloat{display:none}
+#hero .hgrid,#hero .hglow{display:none}
+#hero .hero2{background:var(--brand-charcoal,#292B3A)}
+#hero .hglow{opacity:.16}
+#hero .hpill{margin-bottom:16px}
+#hero .hh{white-space:normal;max-width:17ch;margin:0 auto 18px;font-size:clamp(2.8rem,6.7vw,5.9rem);line-height:1.03;letter-spacing:-.035em}
+#hero .hh span{display:block;color:var(--collon-cool-white);background:none;-webkit-text-fill-color:currentColor}
+#hero .hh span:last-child{color:var(--brand-mint,#5DFBC2)}
+#hero .hsub{max-width:44ch;margin-bottom:23px}
+#hero .hstats{gap:28px;margin-top:25px}
+#hero .hstats b{font-size:1.35rem}
+#hero .hstats span{font-size:.71rem;letter-spacing:.05em}
+#hero .daily-fan-card{background:var(--a);color:var(--card-foreground)}
+#hero .daily-fan-card::before{background:none;border:1px solid currentColor;border-radius:50%;inset:auto -28% -44% 14%;aspect-ratio:1;opacity:.18}
+#hero .daily-fan-card::after{background:none}
+#hero .daily-fan-card .fct{top:24px;right:20px;left:22px;color:inherit}
+#hero .daily-fan-card .fct b{font-size:clamp(1.25rem,1.9vw,1.8rem);line-height:1.08}
+#hero .daily-fan-card .fct span{display:-webkit-box;max-width:18ch;margin-top:8px;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:inherit;font-size:.76rem;font-weight:650;opacity:.8}
+#hero .daily-fan-card .fcp{top:auto;right:auto;bottom:84px;left:22px;padding:0;border-radius:0;background:none;color:inherit;font-size:.73rem;text-transform:uppercase;letter-spacing:.06em}
+#hero .daily-fan-card .daily-fan-art{bottom:0;left:auto;right:-10px;width:90%;height:65%;display:grid;place-items:center;filter:none;transform:none;animation:none;color:inherit;opacity:.78}
+#hero .daily-fan-card .daily-fan-art .daily-art{display:grid;place-items:center;width:100%;height:100%;color:inherit}
+#hero .daily-fan-card .daily-fan-art svg{width:min(90%,205px);height:auto;filter:none}
+#hero .daily-fan-card .daily-art-five{transform:scale(.75) rotate(-8deg)}
+#hero .daily-fan-card .daily-art-chain{font-size:3rem}
+#hero .daily-fan-card .hero-card-play{background:var(--card-foreground);color:var(--a);box-shadow:0 7px 15px color-mix(in srgb,var(--brand-charcoal) 15%,transparent)}
+.home-daily-copy .home-daily-all{display:inline-flex;align-items:center;gap:7px;margin-top:14px;color:var(--brand-action);font-size:.9rem;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.home-daily-art .daily-art{display:grid;place-items:center;width:100%;height:100%;color:inherit}
+.home-daily-art .daily-art svg{width:85%;height:85%;filter:none}
+.home-daily-art .daily-art-five{transform:scale(.48)}
+.home-daily-art .daily-art-chain{font-size:2rem;gap:3px}.home-daily-art .daily-art-chain i{width:10px}
+@media(max-width:1100px){.daily-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.daily-board-top{display:block}.daily-directory .daily-filter-status{margin:9px 0 0}.daily-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#app .daily-directory .daily-tile{min-height:166px;padding:13px}.daily-tile h2{font-size:1.02rem}.daily-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#hero .hh{font-size:clamp(2.2rem,9vw,3.4rem)}#hero .hstats{gap:15px}#hero .daily-fan-card .fct{top:30px;left:16px;right:12px}#hero .daily-fan-card .fct b{font-size:1.35rem}#hero .daily-fan-card .fct span{font-size:.7rem}#hero .daily-fan-card .fcp{left:16px;bottom:68px;font-size:.65rem}}
+@media(max-width:390px){#app .daily-directory .daily-tile{min-height:156px}.daily-tile-art{width:78px;height:72px}.daily-tile-lead{font-size:.65rem}.daily-directory .daily-filter button{padding:0 10px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.daily-directory .daily-filter button,.daily-tile-arrow{transition:none}.daily-directory .daily-filter button:hover{transform:none}}

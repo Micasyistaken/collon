@@ -1,0 +1,14 @@
+// CC0 thumbnails checked visually against their exact Commons titles and linked cuisine sources.
+export const approvedPhotos={
+ bobcat:'4a31f2f502cda4d6a599bf338b4db22aa6a1633e06faf6e1e3802ca2a763d655',
+ meerkat:'3579b09eb86c86db67e8c23a3245dfcdac6be9f5c06ae57fda04ce5720987ca5',
+ koala:'5b243b44358c5868fa37ec8f353b55e67dc7a916d0c1fbfde3b4d8e5216acbcd',
+ polar:'2cc0843d1db7a2054c4369951bab1557848d5abd00b8918059673061314573ad',
+ tiger:'828f2138ae85e19e9728c296fe37e09cdadb93fbefe4e6216e4de62f611c9ed0',
+ monarch:'485b5c350903fa6575177a2d00e1e40e4593e0eebd53115face160476f5e7a3d',
+ iguana:'a631656c368e21fb996609bd76c1dc0e69ac1b2e3881e9e1a16bc0fab6d71671',
+ kaiserschmarrn:'de71f09eba99a82c2c55e32d664269993127b65e104032043ade384080f1815f',
+ kanelbullar:'1ac469ed63e59ba798baa96573080d193c8224d29262487cd31e1b3a9ec99e45',
+ rendang:'76dbb586a3a0aa34307add0e872785babc7bb0285372e3740705905e7aa5049b',
+ svickova:'ba7397f8afabe59f37a6ef7f7f737d0c33e342ee8184b9e858f9613374611c1f'
+};

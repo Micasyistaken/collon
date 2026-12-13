@@ -25,6 +25,7 @@ export class KnowledgeService {
           subcategory: candidate.subcategory || null, tags: candidate.tags || [], language: category.language || 'tr',
           source_name: candidate.source_name, source_url: candidate.source_url, source_type: candidate.source_type || 'unknown',
           source_date: candidate.source_date || null, retrieved_at: timestamp, verification_status: 'verified',
+          difficulty: candidate.difficulty || null,
           confidence_score: Number(candidate.confidence_score ?? 0.9), content_hash: hash(key), fact_type: candidate.fact_type || 'static',
           verified_at: timestamp, expires_at: candidate.fact_type === 'volatile' ? new Date(Date.now() + DEFAULT_TTL_DAYS * 86_400_000).toISOString() : null,
           is_active: true, source_record_id: sourceRecord?.id || null, external_id: candidate.external_id || null, created_at: timestamp, updated_at: timestamp

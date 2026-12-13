@@ -1,0 +1,15 @@
+{
+  "hours":[2,6],
+  "seconds":180,
+  "requests":18,
+  "records":180,
+  "candidates":1800,
+  "athletes":750,
+  "invocations":2,
+  "threads":3,
+  "freeMB":2700,
+  "rssMB":3000,
+  "diskMB":350,
+  "publicKB":500,
+  "retries":0
+}

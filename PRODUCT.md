@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Collon; gündelik eğlence için kısa bir test çözmek isteyenlerden konu bilgisini tekrar etmek isteyen kullanıcılara, quiz meraklılarına ve rekabetçi oyunculara kadar doğrudan quiz çözmek isteyen herkese yöneliktir.
+Collon, dünyanın farklı yerlerinde gündelik eğlence için kısa bir test çözmek isteyenlerden konu bilgisini tekrar etmek isteyen kullanıcılara, quiz meraklılarına ve rekabetçi oyunculara kadar doğrudan quiz çözmek isteyen herkese yöneliktir. Varsayılan ürün dili İngilizcedir; Türkçe seçilebilir.
 
 Kullanıcılar çoğunlukla boş zamanlarında, bir konu hakkında bilgisini denemek istediğinde veya puan, seviye ve sıralama motivasyonuyla geri döner. Tek bir kullanıcı hem rahat keşif hem de rekabetçi oyun akışlarını kullanabilir.
 
@@ -58,4 +58,4 @@ Gelecekte gerçek kullanıcı sayısı, tutma oranı, liderlik tablosu performan
 
 ## Accessibility & Inclusion
 
-Collon, farklı bilgi seviyelerindeki kullanıcıların anlayabileceği açık Türkçe arayüz, klavye ile kullanılabilir temel etkileşimler, anlamlı etiketler ve azaltılmış hareket tercihlerine saygı gösteren bir web deneyimi sunmalıdır.
+Collon, farklı bilgi seviyelerindeki kullanıcıların anlayabileceği açık İngilizce arayüz ve seçilebilir Türkçe dil desteği, klavye ile kullanılabilir temel etkileşimler, anlamlı etiketler ve azaltılmış hareket tercihlerine saygı gösteren bir web deneyimi sunmalıdır.

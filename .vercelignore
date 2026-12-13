@@ -3,3 +3,5 @@
 /GATES*.md
 /*.png
 /*.yml
+/data/
+/reports/

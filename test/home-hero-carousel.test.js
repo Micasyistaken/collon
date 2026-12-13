@@ -9,8 +9,8 @@ const fan = html.slice(html.indexOf('function initFan(root){'), html.indexOf('A.
 test('hero card carousel keeps its dimensions and uses timed and explicit controls', () => {
   assert.ok(hero.includes('class="hero-fan-arrow prev"') && hero.includes('class="hero-fan-arrow next"'));
   assert.ok(!hero.includes('hero-fan-pause'), 'Separate pause/resume control must be absent.');
-  assert.ok(hero.includes('data-quiz="${q.id}"'), 'Hero cards must open an in-page card, not navigate directly.');
-  assert.ok(hero.includes('class="hero-card-hit"') && hero.includes('class="btn hero-card-play"'), 'Hero cards must reveal the quiz link only after selection.');
+  assert.ok(hero.includes('data-daily="${mode.id}"'), 'Hero cards must represent playable daily games.');
+  assert.ok(hero.includes('class="hero-card-hit"') && hero.includes('class="btn hero-card-play"'), 'Hero cards must reveal the game link only after selection.');
   assert.match(html, /#hero \.fan\{margin-top:180px\}/, 'Desktop card stack must leave room to rise without covering search.');
   assert.match(html, /#hero \.fan\{height:340px;margin-top:82px/, 'Mobile card stack must move down.');
   assert.match(html, /\.fan\{--cw:300px;--ch:446px/, 'Desktop card measurements must remain intact.');
@@ -21,7 +21,7 @@ test('hero card carousel keeps its dimensions and uses timed and explicit contro
   assert.match(fan, /const step=d=>\{\s*const wasOpen=!!expanded/, 'Arrow controls must preserve the open state.');
   assert.match(fan, /expanded=cards\[active\];\s*expanded\.classList\.add\('is-open'\)/, 'The incoming arrow card must remain raised.');
   assert.match(fan, /reduce\.matches/, 'Reduced motion must disable automatic movement.');
-  assert.match(hero, /<a class="btn hero-card-play" id="hero-card-play-\$\{i\}" href="#\/quiz\/\$\{q\.id\}" tabindex="-1">Oyna/, 'Inline card must preserve the correct quiz destination.');
+  assert.match(hero, /<a class="btn hero-card-play" id="hero-card-play-\$\{i\}" href="#\/gunluk\/\$\{mode\.id\}" tabindex="-1">/, 'Inline card must point to its daily game.');
   assert.match(fan, /expanded=c;c\.classList\.add\('is-open'\)/, 'Selected card must open in place.');
   assert.match(fan, /document\.addEventListener\('click',e=>\{if\(expanded&&!expanded\.contains\(e\.target\)&&!e\.target\.closest\('\.hero-fan-arrow'\)\)/, 'Outside click must close the card, excluding carousel arrows.');
   assert.ok(!html.includes('hero-card-dialog'), 'Card must not create a dark modal backdrop.');
@@ -32,7 +32,7 @@ test('hero card carousel keeps its dimensions and uses timed and explicit contro
 
 test('homepage discovery provides a daily pick, switchable quiz list and complete category access', () => {
   const home = html.slice(html.indexOf('V.home=()=>{'), html.indexOf('function searchHtml(q){'));
-  assert.match(home, /timeZone:'Europe\/Istanbul'/);
+  assert.match(home, /const utcDay=new Date\(\)\.toISOString\(\)\.slice\(0,10\)/);
   assert.match(home, /data-a="homepick"/);
   assert.match(home, /data-a="homefeed" data-feed="popular"/);
   assert.match(home, /data-a="homefeed" data-feed="new"/);

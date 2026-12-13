@@ -1,0 +1,112 @@
+.dj{margin:12px auto 22px;max-width:100%;color:var(--brand-text);border-block:1px solid var(--brand-line);padding:15px 0 4px}
+.dj-line,.dj-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dj-line>div{flex:1 1 240px}
+.dj strong{font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.04em}
+.dj p{margin:4px 0;font-size:.9rem;line-height:1.5}
+.dj progress{display:block;appearance:none;width:100%;height:6px;margin:12px 0 0;border:0;background:var(--soft);accent-color:var(--brand-action)}
+.dj progress::-webkit-progress-bar{background:var(--soft)}
+.dj progress::-webkit-progress-value{background:var(--brand-action)}
+.dj summary{cursor:pointer;padding:12px 0;font-weight:750}
+.dj-week{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:.78rem;margin-bottom:12px}
+.dj-week span{padding:8px 0;background:var(--soft);border-radius:6px}
+.dj-week b{display:block;font-size:1rem}
+.dj-week .played{background:var(--brand-action);color:var(--bg)}
+.dj-row{justify-content:space-between;padding:9px 0;font-size:.88rem;border-top:1px solid var(--line)}
+.dj .btn{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.daily-directory .daily-tile[data-state=done] .daily-tile-arrow{background:#292b3a;color:#fff;font-size:1rem}
+.daily-directory .daily-tile[data-state=resume] .daily-tile-arrow{border-width:2px}
+.daily-game :focus-visible,.daily-directory :focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
+.daily-game{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+@media(max-width:600px){.dj-line .btn{width:100%}.dj-line{gap:6px}.dj-row{gap:4px}.dj{margin:8px 0 14px}.daily-game input,.daily-game select{font-size:16px}}
+.daily-directory .daily-intro{margin-bottom:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.daily-directory .daily-intro .daily-reset{border:0;padding:0;background:none;width:auto;font-weight:650}
+.daily-directory .daily-filter button{min-height:44px}
+.daily-directory .daily-intro h1{font-size:clamp(1.9rem,4vw,3rem)}
+.daily-directory .dj{margin-top:12px}
+.daily-directory .daily-board{margin-top:0}
+.daily-directory .dj{width:100%;margin:4px 0 12px}
+.dj-line .dj-preview{display:none}
+@media(min-width:1024px){
+  .daily-directory .dj-line{gap:4%}
+  .dj-line .dj-preview{display:grid;flex:0 0 34%;margin:0}
+  .daily-directory .dj details .dj-week{display:none}
+}
+.daily-page.daily-directory{gap:12px}
+.daily-directory .daily-intro h1{margin:0}
+.daily-directory .daily-tile[data-state=resume] .daily-tile-arrow{background:#fff;color:#292b3a}
+.daily-five-row .correct{border-bottom:4px solid currentColor}
+.daily-five-row .present{border-bottom:4px dotted currentColor}
+.daily-game .daily-game-host:has(+ .dj:not([hidden])){margin-bottom:12px}
+.daily-game .dj:not([hidden]){padding:18px 0;border-top:2px solid var(--game-accent)}
+.daily-save-warning:not([hidden]){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-inline-start:4px solid var(--brand-action);padding:12px;background:var(--soft);font-size:.95rem;line-height:1.45}
+.daily-save-warning span{flex:1 1 220px}
+.daily-save-warning .btn{min-height:44px}
+.daily-save-warning .btn[hidden]{display:none}
+.daily-game .daily-five-row span.correct,.daily-game .daily-five-key.correct{border-bottom:4px solid currentColor}
+.daily-game .daily-five-row span.present,.daily-game .daily-five-key.present{border-bottom:4px dotted currentColor}
+.daily-game .daily-five-key.absent{text-decoration:line-through}
+.daily-game .daily-five-row.current span{border-color:var(--brand-action)}
+.daily-game .daily-five-row.current span:not(:empty){box-shadow:inset 0 -2px var(--brand-action)}
+.daily-game .daily-c-food-layout .daily-c-kicker{display:none}
+.daily-game .daily-guess-form input{min-width:0}
+.daily-game :is(button,input,select,a):focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
+@media(max-width:700px){
+ .daily-game .daily-play:has(.daily-five),.daily-game .daily-play .daily-five,.daily-game .daily-five-keyboard{grid-template-columns:minmax(0,1fr);min-width:0;width:100%}
+ .daily-game .daily-five :is(.daily-guess-form,.daily-five-key-row,.daily-five-legend){min-width:0;max-width:100%}
+ .daily-game .daily-play:has(.daily-five) .daily-play-head h1{font-size:1.7rem;margin:4px 0}
+ .daily-game .daily-play:has(.daily-five) .daily-play-head p{font-size:.9rem;line-height:1.35;margin:0}
+ .daily-game .daily-play .daily-puzzle.daily-five{padding:6px 0 8px;background:none;border:0;box-shadow:none}
+ .daily-game .daily-five-board,.daily-game .daily-five-row{gap:4px}
+ .daily-game .daily-five-row span{width:clamp(29px,4.65svh,43px);height:clamp(29px,4.65svh,43px);font-size:1.25rem}
+ .daily-game .daily-five .daily-guess-form{display:flex;flex-flow:row nowrap;margin:12px 0 0;gap:6px}
+ .daily-game .daily-five .daily-guess-form input{height:44px;flex:1;width:auto;font-size:1rem;padding-inline:10px}
+ .daily-game .daily-five .daily-guess-form input::placeholder{letter-spacing:0;text-transform:none;font-size:.8rem}
+ .daily-game .daily-five .daily-guess-form .btn{height:44px;width:auto;padding:0 14px;font-size:.9rem}
+ .daily-game .daily-five-keyboard{margin-top:10px;gap:4px}
+ .daily-game .daily-five-key{height:44px;min-width:0}
+ .daily-game .daily-five-legend{margin:10px 0 0}
+ .daily-game .daily-c-food-photo img{max-height:clamp(145px,24svh,215px)}
+ .daily-game .daily-c-food-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .daily-game .daily-c-food-option{padding:10px;min-height:48px;overflow-wrap:anywhere}
+}
+@media(max-width:365px){
+ .daily-game .daily-five .daily-guess-form .btn{padding-inline:9px;font-size:.8rem}
+ .daily-game .daily-five-key-row{gap:2px}
+ .daily-game .daily-five .daily-guess-form input::placeholder{font-size:.72rem}
+}
+.dj-marks{color:var(--brand-action);font-size:1.2rem;letter-spacing:.08em;margin-top:8px}
+/* Keep each game's solution in place. The journey owns the return actions. */
+.daily-game-host:has(+ .dj:not([hidden])) :is(.daily-fineprint,.daily-d-foot,.daily-e-foot,.daily-ml-foot,.daily-five-keyboard,.daily-five-legend,.daily-d-result,.daily-ml-link,.daily-e-form),
+.daily-game-host:has(+ .dj:not([hidden])) :is(.daily-finish,.daily-c-finish,.daily-b-finish)>:is(p,a),
+.daily-game-host:has(+ .dj:not([hidden])) :is(.daily-play-head,.daily-e-head,.daily-d-head,.daily-ml-head) p,
+.daily-game-host:has(+ .dj:not([hidden])) .daily-five-row:not(:has(.correct,.present,.absent)){display:none}
+.daily-game-host:has(+ .dj:not([hidden])) :is(.daily-finish,.daily-c-finish,.daily-b-finish){padding:10px 0;min-height:0}
+.daily-game-host:has(+ .dj:not([hidden])) .daily-d-panel:has(>.daily-d-result:only-child){display:none}
+.daily-game-host:has(+ .dj:not([hidden])) .daily-five-board{margin-block:8px}
+.daily-game-host:has(+ .dj:not([hidden])) :is(.daily-five,.daily-d-panel,.daily-e-panel,.daily-ml-panel){min-height:0;align-content:start}
+.daily-game-host:has(+ .dj:not([hidden])) .daily-five .daily-finish:not(:has(strong)){display:none}
+.daily-species{margin:1rem 0}.daily-species img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}.daily-species figcaption{font-size:.9rem;margin-top:.5rem;overflow-wrap:anywhere}
+.daily-game .dj button.btn:not(.pri){border:1px solid var(--brand-line)}
+
+/* Leave room for all three keyboard rows on laptop screens. */
+@media (min-width: 901px) and (max-height: 980px) {
+  .daily-game[data-mini-game="five"] .daily-game-host[data-daily-status="playing"] {
+    --letter-side: clamp(34px, 16svh - 87px, 60px);
+  }
+  .daily-game[data-mini-game="five"] .daily-game-host[data-daily-status="playing"] .daily-five-row span {
+    width: var(--letter-side);
+    height: var(--letter-side);
+    font-size: min(1.7rem, calc(var(--letter-side) * .58));
+  }
+  .daily-game .daily-puzzle.daily-five { padding-block: 14px }
+  .daily-game .daily-five-board, .daily-game .daily-five-row { gap: 4px }
+  .daily-game .daily-five :is(.daily-guess-form,.daily-five-keyboard) { margin-top: 10px }
+}
+@media (min-width: 901px) and (max-height: 750px) {
+  .daily-game[data-mini-game="five"] .daily-play { gap: 6px }
+  .daily-game[data-mini-game="five"] .daily-play-head h1 { font-size: 2rem; margin-block: 2px }
+  .daily-game[data-mini-game="five"] .daily-five-key { height: 44px }
+}
+@media (max-width: 360px) {
+  .daily-game[data-mini-game="nodes"] .daily-e-panel { padding-inline: 9px }
+}

@@ -1,21 +1,24 @@
 <!doctype html>
-<html lang="tr" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collon</title>
-<meta name="description" content="Collon: Çöz, öğren, yarış.">
+<meta name="description" content="Collon: Daily word, geography, number and logic games in English or Turkish. Track your week and share spoiler-free results.">
 <link rel="canonical" href="https://collon.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Collon">
-<meta property="og:description" content="Collon: Çöz, öğren, yarış.">
+<meta property="og:title" content="Collon · Daily games and quizzes">
+<meta property="og:description" content="Discover a new puzzle every day. Play word, geography, logic and number games in English or Turkish.">
+<meta property="og:image" content="https://collon.vercel.app/assets/collon-daily-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Collon daily games featuring word, map and logic puzzles">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://collon.vercel.app/">
 <link rel="icon" href="assets/collon-mark.svg" type="image/svg+xml">
 <style>
 :root{--pu:#5C50F1;--pu2:#4A3FE0;--sun:#FFB548;--mint:#36CFA8;--ink:#19172F;--bg:#F6F6FE;--card:#FFFFFF;--soft:#EEECFF;--txt:#19172F;--mut:#5E5B7A;--line:#E3E1F7;--red:#D93A40;--lnk:#4A3FE0;--sh:0 10px 30px rgba(92,80,241,.12);--r:26px;--blob:#E6E3FF;--cbg:#fff;--cbd:transparent;color-scheme:light;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060616;--card:#0F1030;--soft:#1A1C48;--txt:#EEF0FF;--mut:#A9AEDC;--line:#2A2F6E;--lnk:#93A3FF;--sh:0 14px 36px rgba(0,0,0,.45);--blob:#141C6B;--cbg:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));--cbd:rgba(130,150,255,.24);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#060616;--card:#0F1030;--soft:#1A1C48;--txt:#EEF0FF;--mut:#A9AEDC;--line:#2A2F6E;--lnk:#93A3FF;--sh:0 14px 36px rgba(0,0,0,.45);--blob:#141C6B;--cbg:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));--cbd:rgba(130,150,255,.24);color-scheme:dark}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font:16px/1.5 "Segoe UI",Inter,system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%}
@@ -563,7 +566,7 @@ main:focus{outline:none}
 .mqgrid i{width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.22);animation:mqdot 8s infinite;animation-delay:var(--d)}
 .mqgrid i.skip{background:transparent;border:2px dashed rgba(255,255,255,.75);animation:none}
 .mqgrid i.cur{background:#fff;animation:mqbeat 1.4s ease-in-out infinite}
-@keyframes mqdot{0%,5%{background:rgba(255,255,255,.22)}10%,88%{background:#FFD25E}100%{background:rgba(255,255,255,.22)}}
+@keyframes mqdot{0%,5%{background:rgba(255,255,255,.22)}10%,88%{background:var(--collon-lime)}100%{background:rgba(255,255,255,.22)}}
 /* yolculuk */
 .mqjr{height:240px}
 .mqjr svg{display:block;overflow:visible}
@@ -1472,7 +1475,17 @@ body.hdark .tr-clock{color:#fff}
 @media(max-width:420px){.scene-entry,.scene-entry-content{min-height:570px}.scene-info-items{flex-wrap:wrap}.scene-info-item+.scene-info-item{padding-left:10px}.scene-actions .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/collon.css">
+<link rel="stylesheet" href="assets/collon.css?v=i18n-20261202">
+<link rel="stylesheet" href="assets/daily-games.css?v=2">
+<link rel="stylesheet" href="assets/daily-extra-a.css?v=3">
+<link rel="stylesheet" href="assets/daily-extra-b.css?v=1">
+<link rel="stylesheet" href="assets/daily-extra-c.css?v=1">
+<link rel="stylesheet" href="assets/daily-extra-d.css?v=1">
+<link rel="stylesheet" href="assets/daily-extra-e.css?v=5">
+<link rel="stylesheet" href="assets/daily-discovery.css?v=3">
+<link rel="stylesheet" href="assets/daily-moreless.css?v=2">
+<link rel="stylesheet" href="assets/daily-visual-upgrade.css?v=1">
+<link rel="stylesheet" href="assets/daily-journey.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -1483,6 +1496,8 @@ body.hdark .tr-clock{color:#fff}
 <nav class="bnav" id="bnav" aria-label="Ana gezinme"></nav>
 <script src="assets/category-symbols.js"></script>
 <script src="assets/collon-transfer.js"></script>
+<script src="assets/i18n-en.js"></script>
+<script src="assets/i18n-runtime.js"></script>
 <script>
 'use strict';
 /* ================= yardımcılar ================= */
@@ -1491,7 +1506,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const norm=s=>String(s==null?'':s).toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmtD=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
+const fmtD=t=>new Date(t).toLocaleDateString(window.collonI18n?.current()==='tr'?'tr-TR':'en-US',{day:'numeric',month:'short',year:'numeric'});
 const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const fmtLeft=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+' sa ':'')+m+' dk '+(s%60)+' sn'};
 const dayKey=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -1566,8 +1581,8 @@ const GLY={
 };
 function gl(n,size=22,color){return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" style="${color?'color:'+color+';':''}flex:none">${GLY[n]||''}</svg>`}
 const icon=gl;
-const FXCOL={confetti:'#36CFA8',star:'#FFB548',flame:'#FF6A3D',bolt:'#FACC15',crown:'#FFD25E',swirl:'#38BDF8',target:'#F43F5E',trophy:'#FFC93C'};
-function coin(sz=18){return `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" role="img" aria-label="kredi" style="flex:none;vertical-align:-${Math.round(sz*.2)}px"><circle cx="12" cy="12" r="10.5" fill="#FFB548"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#B86E00" stroke-width="1.8"/><path d="M9.2 9.6a3.6 3.6 0 016 0M8.8 14.6a3.6 3.6 0 006.2 0" fill="none" stroke="#B86E00" stroke-width="1.8" stroke-linecap="round"/></svg>`}
+const FXCOL={confetti:'var(--collon-lime)',star:'var(--collon-cool-white)',flame:'var(--collon-ocean)',bolt:'var(--collon-lime)',crown:'var(--collon-cool-white)',swirl:'var(--collon-ocean)',target:'var(--collon-lime)',trophy:'var(--collon-cool-white)'};
+function coin(sz=18){return `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" role="img" aria-label="kredi" style="flex:none;vertical-align:-${Math.round(sz*.2)}px"><circle cx="12" cy="12" r="10.5" fill="var(--collon-lime)"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="var(--collon-charcoal)" stroke-width="1.8"/><path d="M9.2 9.6a3.6 3.6 0 016 0M8.8 14.6a3.6 3.6 0 006.2 0" fill="none" stroke="var(--collon-charcoal)" stroke-width="1.8" stroke-linecap="round"/></svg>`}
 function ci(c,size=46){
   let m=c;while(m.p){const n=DB.cats.find(x=>x.id===m.p);if(!n)break;m=n}
   return categoryVisual(c,m,size);
@@ -1610,6 +1625,17 @@ const QZ=[
 ['Ünlü Ressamlar','Kültür ve Sanat','Resim ve ressamlar'],['Mimari Akımlar','Kültür ve Sanat','Mimari'],
 ['Psikolojinin Temel Kavramları','İnsan ve Toplum','Psikoloji'],['Ekonominin Temelleri','İnsan ve Toplum','Ekonomi'],
 ['Dünya Mutfakları','Yeme ve İçme','Dünya mutfakları'],['Hayvanlar Alemi','Yaşam ve Hobiler','Hayvanlar alemi']];
+function paletteCategoryColor(c){
+  const name=typeof c==='string'?c:c?.n;
+  const index=TREE.findIndex(([title])=>title===name);
+  const position=index<0?0:index;
+  return `var(--category-color-${position%4+1})`;
+}
+function paletteCategoryForeground(c){
+  const name=typeof c==='string'?c:c?.n;
+  const index=TREE.findIndex(([title])=>title===name);
+  return `var(--category-on-${(index<0?0:index)%4+1})`;
+}
 const GROUP_NAMES=[
 ['Genel Kültür','Tarih','Coğrafya','Bilim','Spor'],
 ['Teknoloji','Mantık','Diller ve Edebiyat','Oyunlar ve E-spor','Film ve Diziler'],
@@ -1740,10 +1766,16 @@ const mainOf=id=>{let c=cat(id);while(c&&c.p)c=cat(c.p);return c};
 const CATEGORY_SCENES={'Genel Kültür':'general-culture','Tarih':'history','Coğrafya':'geography','Bilim':'science','Teknoloji':'technology','Mantık':'logic','Diller ve Edebiyat':'literature','Oyunlar ve E-spor':'gaming','Film ve Diziler':'film','Anime, Manga ve Çizgi Roman':'anime','Spor':'sport','Müzik':'music','Kültür ve Sanat':'arts','İnsan ve Toplum':'society','Yaşam ve Hobiler':'life','Yeme ve İçme':'food','3N 1K':'who-when-where','Diğer':'other'};
 const sceneFor=c=>'assets/category-scenes/'+(CATEGORY_SCENES[(c&&c.p?mainOf(c.id):c)?.n]||'general-culture')+'.jpg';
 const desc=id=>{const r=[id];kids(id).forEach(k=>r.push(...desc(k.id)));return r};
-const quizzesIn=id=>{const s=new Set(desc(id));return DB.quizzes.filter(q=>q.st!=='taslak'&&s.has(q.cat))};
+const quizzesIn=id=>{const s=new Set(desc(id));return DB.quizzes.filter(q=>q.st!=='taslak'&&s.has(q.cat)&&!(['q3','q4','q21','q22'].includes(q.id)&&isVerifiedCategory(q.cat)))};
 const quiz=id=>DB.quizzes.find(q=>q.id===id);
 const crumb=id=>{const a=[];let c=cat(id);while(c){a.unshift(c);c=c.p?cat(c.p):null}return a};
+let VERIFIED_POOL=[];
+let VERIFIED_POOL_READY=Promise.resolve();
+let drawVerifiedQuestions=null;
+let drawFreshQuestions=null;
+const isVerifiedCategory=id=>['Spor','Tarih'].includes(mainOf(id)?.n);
 function poolFor(mid){
+  if(isVerifiedCategory(mid))return VERIFIED_POOL.filter(q=>q.cat===mid);
   const out=[];
   for(let n=1;n<=60;n++)out.push({id:mid+'-'+n,q:'Soru '+n,o:['Cevap A','Cevap B','Cevap C','Cevap D'],a:(n*7)%4,e:'Açıklama',d:1+n%3,cat:mid,sub:mid});
   DB.extra.filter(x=>x.st==='yayin'&&mainOf(x.cat)&&mainOf(x.cat).id===mid).forEach(x=>out.push({...x,cat:mid,sub:x.cat}));
@@ -1920,8 +1952,9 @@ function rememberRoute(h=routeHash()){
 function pageBack(){
   if(isHomeRoute())return '';
   const target=NAVTRAIL.length>1?NAVTRAIL[NAVTRAIL.length-2]:'#/';
-  const label=target==='#/'?'Ana sayfaya dön':'Önceki sayfaya dön';
-  return `<button type="button" class="pageback" data-a="navback" aria-label="${label}" title="${label}">${gl('arrow',16)}<span>Geri</span></button>`;
+  const tr=window.collonI18n?.current()==='tr';
+  const label=target==='#/'?(tr?'Ana sayfaya dön':'Return to home page'):(tr?'Önceki sayfaya dön':'Return to previous page');
+  return `<button type="button" class="pageback" data-a="navback" aria-label="${label}" title="${label}">${gl('arrow',16)}<span>${tr?'Geri':'Back'}</span></button>`;
 }
 function setApp(h){app.innerHTML=pageBack()+h;window.scrollTo(0,0)}
 function go(h){location.hash=h}
@@ -1964,7 +1997,7 @@ function initClock(){
   tick();
 }
 function navMenuItems(key){
-  if(key==='gunluk')return DAILY_MODES.map(m=>[`#/gunluk/${m.id}`,m.title,'sun']);
+  if(key==='gunluk')return [...DAILY_FEATURED_IDS.map(id=>DAILY_MODES.find(mode=>mode.id===id)).map(m=>[`#/gunluk/${m.id}`,dailyModeTitle(m),'sun']),['#/gunluk',window.collonI18n.current()==='tr'?'Tüm günlük oyunlar':'All daily games','sun']];
   if(key==='kesfet')return MAINS().map(m=>[`#/kategori/${m.id}`,m.n,m]);
   if(key==='modlar')return [['#/sinav','Süreli sınav','timer'],['#/yolculuk','Yolculuk','flag'],['#/duello','1’e 1 düello','swords']];
   return [];
@@ -2046,20 +2079,23 @@ function chrome(){
   const u=U(),h=location.hash||'#/';
   const on=p=>p==='#/'?h==='#/'||h==='':h.startsWith(p);
   const prof=u?['#/profil','Profilim','user']:['#/giris','Giriş Yap','user'];
-  $('#topbar').innerHTML=`${clockHtml()}<a class="brand" href="#/" aria-label="Collon ana sayfa">${logo(28)}<span class="brand-word">collon</span></a>
+  $('#topbar').innerHTML=`<div class="top-left">${clockHtml()}<a class="brand" href="#/" aria-label="Collon ana sayfa">${logo(28)}<span class="brand-word">collon</span></a></div>
    <nav class="docknav" id="desktop-dock" aria-label="Üst gezinme"><div class="dock-list">${NAV.map(n=>{const hasMenu=['gunluk','kesfet','modlar'].includes(n[0].slice(2));return `<a class="dock-link${on(n[0])?' on':''}" href="${n[0]}" data-nav="${n[0].slice(2)||'home'}" aria-label="${n[1]}" ${hasMenu?'aria-controls="dock-panel" aria-expanded="false"':''} ${on(n[0])?'aria-current="page"':''}>${gl(n[2],18)}<span class="dock-label">${n[1]}</span></a>`}).join('')}<a class="dock-link${on(prof[0])?' on':''}" href="${prof[0]}" aria-label="${prof[1]}" ${on(prof[0])?'aria-current="page"':''}>${gl(prof[2],18)}<span class="dock-label">${prof[1]}</span></a>${u&&u.admin?`<a class="dock-link" href="#/yonetim" aria-label="Yönetim">${gl('settings',18)}<span class="dock-label">Yönetim</span></a>`:''}</div><div class="dock-panel" id="dock-panel" aria-hidden="true" inert><div class="dock-panel-inner"></div></div></nav>
    <div class="tright">
     <form class="hs" id="hs" role="search">${gl('search',18)}<input id="hsq" type="search" placeholder="Quiz ara" aria-label="Quiz ara" autocomplete="off"></form>
     <a class="ibtn mob-only" href="#/gorevler" aria-label="Görevler">${gl('tasks',22)}</a><a class="ibtn mob-only" href="#/magaza" aria-label="Mağaza">${gl('bag',22)}</a>
     ${u?`<a class="chipc" href="#/magaza" aria-label="Kredi: ${u.credits}">${coin(20)} ${u.credits}<span class="plus">${gl('plus',13)}</span></a>`:''}
     <button class="theme-switch" id="theme-switch" type="button" aria-label="${isDark()?'Açık temaya geç':'Koyu temaya geç'}" title="${isDark()?'Açık temaya geç':'Koyu temaya geç'}"><span class="theme-switch-icon">${gl(isDark()?'moon':'sun',17)}</span></button>
+    <div class="language-switch" role="group" aria-label="Language / Dil"><button type="button" data-language="en" lang="en" aria-pressed="${window.collonI18n.current()==='en'}">EN</button><button type="button" data-language="tr" lang="tr" aria-pressed="${window.collonI18n.current()==='tr'}">TR</button></div>
     ${u?`<a href="#/profil" aria-label="Profilim">${avatar(u,40)}</a>`:''}
    </div>`;
   const tl=$('#tlogin');if(tl&&innerWidth>=900)tl.style.display='inline-flex';
   const bn=[NAV[0],NAV[1],NAV[2],NAV[3],prof];
   $('#bnav').innerHTML=bn.map(n=>`<a href="${n[0]}" class="${on(n[0])?'on':''}" ${on(n[0])?'aria-current="page"':''}><b>${gl(n[2],24)}</b>${n[1]}</a>`).join('');
   initClock();initDock();initThemeSwitch();
+  window.collonI18n.sync($('#topbar'));
 }
+document.addEventListener('click',event=>{const button=event.target.closest('[data-language]');if(button)window.collonI18n.setLocale(button.dataset.language)});
 function setHdark(){const home=!location.hash||location.hash==='#/';const hh=($('#hero2')&&$('#hero2').offsetHeight)||600;document.body.classList.toggle('hdark',home&&(window.scrollY||0)<Math.max(80,hh-160))}
 function isDark(){const t=DB.theme;return t?t==='dark':true}
 function applyTheme(){document.documentElement.setAttribute('data-theme',DB.theme||'dark')}
@@ -2167,31 +2203,67 @@ function scoreRing(c,n){const p=n?Math.round(c/n*100):0;return `<div class="scor
 
 /* ================= görünümler ================= */
 const V={};
+function selectHeroQuizzes(quizzes,limit=9,random=Math.random,previousIds=[]){
+  const shuffle=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
+  const groups=new Map();
+  for(const q of shuffle(quizzes.filter(q=>q.st!=='taslak'&&cat(q.cat)&&mainOf(q.cat)))){
+    const key=mainOf(q.cat).id;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(q);
+  }
+  const mains=shuffle([...groups.keys()]),selected=[],usedCats=new Set();
+  while(selected.length<limit){
+    let added=false;
+    for(const key of mains){
+      const group=groups.get(key);
+      while(group.length&&usedCats.has(group[0].cat))group.shift();
+      if(!group.length)continue;
+      const q=group.shift();selected.push(q);usedCats.add(q.cat);added=true;
+      if(selected.length===limit)break;
+    }
+    if(!added)break;
+  }
+  if(selected.length>1&&previousIds.length===selected.length&&selected.every((q,i)=>q.id===previousIds[i]))selected.push(selected.shift());
+  return selected;
+}
+function selectHeroDailyModes(modes,limit,random=Math.random,previousIds=[]){
+  const available=modes.filter(mode=>mode.playable&&mode.family);
+  const shuffle=list=>[...list].sort(()=>random()-.5);
+  const byFamily=new Map();shuffle(available).forEach(mode=>{const group=byFamily.get(mode.family)||[];group.push(mode);byFamily.set(mode.family,group)});
+  const picked=[];for(const family of shuffle([...byFamily.keys()])){if(picked.length<limit)picked.push(byFamily.get(family).shift())}
+  const rest=shuffle([...byFamily.values()].flat());picked.push(...rest.slice(0,Math.max(0,limit-picked.length)));
+  if(picked.length>1&&picked.length===previousIds.length&&picked.every((mode,i)=>mode.id===previousIds[i]))picked.push(picked.shift());
+  return picked;
+}
+const DAILY_CARD_TONES=[['#FFB9A1','#2F2442'],['#B9DAFF','#172846'],['#F4DB76','#292B3A'],['#C7B7FF','#241A51'],['#80E3C9','#123C3B'],['#F3A4C5','#41253D'],['#A5D8EE','#183644'],['#D3E98E','#28351C'],['#FFB57F','#482A26']];
+function dailyCardTone(mode){const n=[...mode.id].reduce((sum,ch)=>sum+ch.charCodeAt(0),0);return DAILY_CARD_TONES[n%DAILY_CARD_TONES.length]}
 function heroHtml(){
-  const pick=['Tarih','Bilim','Genel Kültür','Oyunlar ve E-spor','Müzik'];
-  const cards=pick.map((mn,i)=>{
-    const m=MAINS().find(x=>x.n===mn);if(!m)return '';
-    const q=DB.quizzes.find(x=>x.st!=='taslak'&&mainOf(x.cat)&&mainOf(x.cat).id===m.id);if(!q)return '';
-    const subject=cat(q.cat)||m;
-    return `<div class="fc f${i+1}" data-slot="${i-2}" data-quiz="${q.id}" style="--i:${i}"><span class="fg"></span><span class="fct"><b>${esc(q.t)}</b><span>${esc(m.n)}</span></span><span class="fcp"><i>?</i>${q.qs.length} soru</span><span class="fca hero-card-symbol">${categoryVisual(subject,m,210)}</span><button type="button" class="hero-card-hit" aria-label="${esc(q.t)} kartını aç" aria-expanded="false" aria-controls="hero-card-play-${i}"></button><a class="btn hero-card-play" id="hero-card-play-${i}" href="#/quiz/${q.id}" tabindex="-1">Oyna ${gl('arrow',18)}</a></div>`;
+  const tr=window.collonI18n.current()==='tr';
+  const playableDaily=DAILY_MODES.filter(mode=>mode.playable),dailyTypes=new Set(playableDaily.map(mode=>mode.family)).size;
+  let previous=[];try{previous=JSON.parse(sessionStorage.getItem('collon:hero-daily-cards')||'[]')}catch{}
+  const picked=selectHeroDailyModes(DAILY_MODES,9,Math.random,Array.isArray(previous)?previous:[]);
+  try{sessionStorage.setItem('collon:hero-daily-cards',JSON.stringify(picked.map(mode=>mode.id)))}catch{}
+  const cards=picked.map((mode,i)=>{
+    const [tone,ink]=dailyCardTone(mode),title=dailyModeTitle(mode);
+    return `<div class="fc daily-fan-card" data-slot="${i-Math.floor(picked.length/2)}" data-daily="${mode.id}" style="--i:${i};--a:${tone};--b:${tone};--card-foreground:${ink}"><span class="fct"><b>${esc(title)}</b><span>${esc(dailyModeLead(mode))}</span></span><span class="fcp">${tr?'Günlük oyun':'Daily game'}</span><span class="fca daily-fan-art">${dailyArt(mode.art)}</span><button type="button" class="hero-card-hit" aria-label="${esc(title)} ${tr?'kartını aç':'open card'}" aria-expanded="false" aria-controls="hero-card-play-${i}"></button><a class="btn hero-card-play" id="hero-card-play-${i}" href="#/gunluk/${mode.id}" tabindex="-1">${tr?'Oyna':'Play'} ${gl('arrow',18)}</a></div>`;
   }).join('');
   const pub=DB.quizzes.filter(q=>q.st!=='taslak');
   const nQ=pub.length,nC=DB.cats.length,nS=pub.reduce((s,q)=>s+q.qs.length,0);
-  return `<div class="hero2" id="hero2">
+  return `<div class="hero2" id="hero2" data-i18n-ignore>
    <div class="hgrid" aria-hidden="true"></div><div class="hglow g1" aria-hidden="true"></div><div class="hglow g2" aria-hidden="true"></div>
    <div class="hfloat hl" aria-hidden="true"><div class="tiles2"><i class="t0"><b>A</b></i><i class="t1"><b>B</b></i><i class="t2"><b>C</b></i><i class="t3"><b>D</b><em>${gl('check',22)}</em></i></div></div>
-   <div class="hfloat hr" aria-hidden="true"><div class="chart"><svg viewBox="0 0 200 120"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36CFA8" stop-opacity=".45"/><stop offset="1" stop-color="#36CFA8" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M10 100L50 78L90 86L130 48L170 30L190 18V112H10Z" fill="url(#ag)"/><path class="ln" d="M10 100L50 78L90 86L130 48L170 30L190 18" fill="none" stroke="#36CFA8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="dt" cx="190" cy="18" r="6" fill="#FFB548"/></svg><div class="ringw"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="6"/><circle class="rg" cx="22" cy="22" r="16" fill="none" stroke="#FFB548" stroke-width="6" stroke-linecap="round" pathLength="1" transform="rotate(-90 22 22)"/></svg></div><span>Gelişim</span></div></div>
+   <div class="hfloat hr" aria-hidden="true"><div class="chart"><svg viewBox="0 0 200 120"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="ar" d="M10 100L50 78L90 86L130 48L170 30L190 18V112H10Z" fill="url(#ag)"/><path class="ln" d="M10 100L50 78L90 86L130 48L170 30L190 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="dt" cx="190" cy="18" r="6" fill="var(--collon-cream)"/></svg><div class="ringw"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="16" fill="none" stroke="var(--collon-taupe)" stroke-width="6"/><circle class="rg" cx="22" cy="22" r="16" fill="none" stroke="var(--collon-orange)" stroke-width="6" stroke-linecap="round" pathLength="1" transform="rotate(-90 22 22)"/></svg></div><span>Gelişim</span></div></div>
    <div class="wrap hc">
-    <p class="hpill"><span class="hi">${gl('crown',14)}</span><b>Collon</b><span class="hm"> — Çöz, öğren, yarış.</span></p>
-    <h1 class="hh"><span>Bilgini</span> <span>konuştur.</span></h1>
-    <p class="hsub">Test çöz, yeni konular keşfet, rakiplerinle yarış.</p>
-    <a class="hero-daily-cta" href="#/gunluk"><span class="hero-daily-cta-icon" aria-hidden="true">${gl('sun',24)}</span><span>Günlük testleri çöz!</span>${gl('arrow',22)}</a>
-    <div class="hstats"><div><b data-n="${nQ}">0</b><span>Quiz</span></div><div><b data-n="${nC}">0</b><span>Kategori</span></div><div><b data-n="${nS}">0</b><span>Soru</span></div></div><div class="hero-discover"><a href="#/kesfet">Daha fazlasını keşfet ${gl('arrow',18)}</a></div>
+    <p class="hpill"><span class="hi">${gl('sun',14)}</span><b>Collon Daily</b><span class="hm"> — ${tr?'Her gün yeni bir oyun.':'A new play every day.'}</span></p>
+    <h1 class="hh"><span>${tr?'Bugün ne':'What will you'}</span> <span>${tr?'oynayacaksın?':'play today?'}</span></h1>
+    <p class="hsub">${tr?'Kelimeler, haritalar, mantık ve daha fazlası. Bir oyunla başla, kendi yolunu bul.':'Words, maps, logic and more. Pick one game and see where today takes you.'}</p>
+    <a class="hero-daily-cta" href="#/gunluk"><span class="hero-daily-cta-icon" aria-hidden="true">${gl('sun',24)}</span><span>${tr?`${playableDaily.length} günlük oyunu keşfet`:`Explore ${playableDaily.length} daily games`}</span>${gl('arrow',22)}</a>
+    <div class="hstats"><div><b data-n="${playableDaily.length}">0</b><span>${tr?'Günlük oyun':'Daily games'}</span></div><div><b data-n="${dailyTypes}">0</b><span>${tr?'Oyun türü':'Game types'}</span></div><div><b data-n="${nQ}">0</b><span>${tr?'Klasik quiz':'Classic quizzes'}</span></div></div><div class="hero-discover"><a href="#/kesfet">${tr?'Quiz kataloğunu keşfet':'Explore the quiz library'} ${gl('arrow',18)}</a></div>
    </div>
-   <div class="fan fanroot" role="region" aria-label="Öne çıkan quiz kartları" aria-roledescription="karusel">
-    <button type="button" class="hero-fan-arrow prev" data-a="heroprev" aria-label="Önceki kart">${gl('arrow',20)}</button>
+   <div class="fan fanroot" role="region" aria-label="${tr?'Günlük oyun kartları':'Daily game cards'}" aria-roledescription="${tr?'karusel':'carousel'}">
+    <button type="button" class="hero-fan-arrow prev" data-a="heroprev" aria-label="${tr?'Önceki kart':'Previous card'}">${gl('arrow',20)}</button>
     ${cards}
-    <button type="button" class="hero-fan-arrow next" data-a="heronext" aria-label="Sonraki kart">${gl('arrow',20)}</button>
+    <button type="button" class="hero-fan-arrow next" data-a="heronext" aria-label="${tr?'Sonraki kart':'Next card'}">${gl('arrow',20)}</button>
    </div></div>`;
 }
 function countUp(){
@@ -2210,7 +2282,7 @@ function initFan(root){
   const cards=[...root.querySelectorAll('.fc')],n=cards.length;
   if(n<3)return null;
   const hero=!!root.closest('#hero');
-  let active=Math.min(2,n-1),lock=performance.now()+1600,last=0;
+  let active=hero?Math.floor(n/2):Math.min(2,n-1),lock=performance.now()+1600,last=0;
   const setK=()=>{const w=root.parentElement?root.parentElement.clientWidth:innerWidth,k=Math.min(1,Math.max(.5,(w||1180)/1180));root.style.setProperty('--k',k);if(hero)root.style.setProperty('--hero-arrow-offset',`${150*k+62}px`)};
   function layout(){cards.forEach((c,i)=>{const o=slotOf(i,active,n);c.dataset.slot=o;c.classList.toggle('hid',Math.abs(o)>2);if(hero){c.querySelector('.hero-card-hit').tabIndex=o===0?0:-1;c.setAttribute('aria-current',o===0?'true':'false')}})}
   function go(i,o){active=i;last=o;lock=performance.now()+650;layout()}
@@ -2277,8 +2349,8 @@ const hsec=(t,sub,body,more)=>`<section class="hsec"><h2 class="ht">${t}</h2>${s
 function carHtml(list){
   const n=list.length,a=Math.min(2,n-1);
   const cards=list.map((q,i)=>{
-    const m=mainOf(q.cat),k=KEYBYNAME[m.n]||'pin',o=slotOf(i,a,n);
-    return `<a class="fc pc k${i%5+1}${Math.abs(o)>2?' hid':''}" data-slot="${o}" style="--i:${i}" href="#/quiz/${q.id}" aria-label="${esc(q.t)} quizini aç"><svg class="fca" viewBox="0 0 100 100" aria-hidden="true">${ART[k]}</svg><span class="pcb"><b>${esc(q.t)}</b><span>${esc(cat(q.cat).n)}<i>${q.qs.length} soru</i></span></span></a>`;
+    const m=mainOf(q.cat),o=slotOf(i,a,n),subject=cat(q.cat);
+    return `<a class="fc pc k${i%5+1}${Math.abs(o)>2?' hid':''}" data-slot="${o}" style="--i:${i};--a:${paletteCategoryColor(m)};--b:color-mix(in srgb,${paletteCategoryColor(m)} 60%,var(--collon-charcoal));--card-foreground:${paletteCategoryForeground(m)}" href="#/quiz/${q.id}" aria-label="${esc(q.t)} quizini aç"><span class="fca hero-card-symbol">${categoryVisual(subject,m,160)}</span><span class="pcb"><b>${esc(q.t)}</b><span>${esc(subject.n)}<i>${q.qs.length} soru</i></span></span></a>`;
   }).join('');
   return `<div class="carw"><button class="carbtn l" data-a="carprev" aria-label="Önceki quiz"><span style="display:grid;transform:rotate(180deg)">${gl('arrow',22)}</span></button><div class="car fanroot" id="car">${cards}</div><button class="carbtn r" data-a="carnext" aria-label="Sonraki quiz">${gl('arrow',22)}</button></div>`;
 }
@@ -2287,7 +2359,7 @@ function rowCard(q,badge){
   return `<a class="rw" href="#/quiz/${q.id}">${categoryVisual(subject,m,52)}<span class="rb"><b>${esc(q.t)}</b><span>${esc(subject.n)} · ${q.qs.length} soru</span></span>${badge}</a>`;
 }
 function exCard(c){
-  const key=ART[c.i]?c.i:(KEYBYNAME[c.n]||'pin'),art=ART[key]||ART.calc,subs=kids(c.id),nq=quizzesIn(c.id).length,col=c.c;
+  const key=ART[c.i]?c.i:(KEYBYNAME[c.n]||'pin'),art=ART[key]||ART.calc,subs=kids(c.id),nq=quizzesIn(c.id).length,col=paletteCategoryColor(c);
   const sv=(sc,tx,ty,rot)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="transform:translate(${tx}%,${ty}%) scale(${sc}) rotate(${rot}deg)">${art}</svg>`;
   const g=(a,b)=>`linear-gradient(135deg,${a},${b})`;
   return `<a class="ex" href="#/kategori/${c.id}" style="--c:${col}"><span class="mos">
@@ -2298,9 +2370,9 @@ function exCard(c){
   </span><span class="exf"><b>${esc(c.n)}</b><em>${nq} quiz</em></span></a>`;
 }
 let HOME_PICK_ID=null;
-function homeDailyFocus(q){
-  const c=cat(q.cat),m=mainOf(q.cat);
-  return `<div class="home-daily-art" style="--c:${m.c}">${categoryVisual(c,m,104)}</div><div class="home-daily-info"><span class="home-daily-sub">${esc(m.n)} · ${q.qs.length} soru</span><h3>${esc(q.t)}</h3><p>${esc(c.n)} konusuna kısa bir dalış yap.</p><a class="btn sun" href="#/quiz/${q.id}">Teste başla ${gl('arrow',18)}</a></div>`;
+function homeDailyFocus(mode){
+  const tr=window.collonI18n.current()==='tr',[tone,ink]=dailyCardTone(mode);
+  return `<div class="home-daily-art" style="--c:${tone};color:${ink}">${dailyArt(mode.art)}</div><div class="home-daily-info"><span class="home-daily-sub">${tr?'Bugünün oyunu':'Today’s game'} · ${tr?'Günlük':'Daily'}</span><h3>${esc(dailyModeTitle(mode))}</h3><p>${esc(dailyModeLead(mode))}</p><a class="btn sun" href="#/gunluk/${mode.id}">${tr?'Şimdi oyna':'Play now'} ${gl('arrow',18)}</a></div>`;
 }
 function homeFeedHtml(kind){
   const pub=DB.quizzes.filter(q=>q.st!=='taslak');
@@ -2308,9 +2380,8 @@ function homeFeedHtml(kind){
   return list.slice(0,6).map((q,i)=>rowCard(q,kind==='new'?`<em class="home-row-end">${gl('arrow',16)}</em>`:`<em class="rk">${i+1}</em>`)).join('')||'<p class="mut">Henüz yayınlanmış quiz yok.</p>';
 }
 A.homepick=()=>{
-  const pub=DB.quizzes.filter(q=>q.st!=='taslak');if(pub.length<2)return;
-  const options=pub.filter(q=>q.id!==HOME_PICK_ID),q=rnd(options);
-  HOME_PICK_ID=q.id;const el=$('#home-daily-focus');if(el)el.innerHTML=homeDailyFocus(q);
+  const modes=DAILY_MODES.filter(mode=>mode.playable&&mode.id!==HOME_PICK_ID);if(!modes.length)return;
+  const mode=rnd(modes);HOME_PICK_ID=mode.id;const el=$('#home-daily-focus');if(el)el.innerHTML=homeDailyFocus(mode);
 };
 A.homefeed=t=>{
   const kind=t.dataset.feed;
@@ -2323,9 +2394,10 @@ V.home=()=>{
   const pub=DB.quizzes.filter(q=>q.st!=='taslak');
   let h=`<div id="sr" aria-live="polite"></div><div class="sstrip"><div><b data-n="${pub.length}">0</b><span>Quiz</span></div><div><b data-n="${DB.cats.length}">0</b><span>Kategori</span></div><div><b data-n="${pub.reduce((s,q)=>s+q.qs.length,0)}">0</b><span>Soru</span></div></div><div class="hero-discover desktop"><a href="#/kesfet">Daha fazlasını keşfet ${gl('arrow',18)}</a></div>`;
   if(u&&u.resume){const q=quiz(u.resume.quizId);if(q)h+=`<section class="hsec" style="margin-top:40px"><div class="card row between"><div><p class="eyebrow">Kaldığın yerden devam et</p><h3>${esc(q.t)}</h3><span class="mut sm">Soru ${u.resume.i+1} / ${q.qs.length}</span></div><a class="btn pri" href="#/oyna/${q.id}">Devam et</a></div></section>`}
-  const localDay=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
-  const daily=pub[Math.floor(Date.parse(localDay+'T00:00:00Z')/864e5)%pub.length];HOME_PICK_ID=daily?.id||null;
-  if(daily)h+=`<section class="home-daily" aria-labelledby="home-daily-title"><div class="home-daily-copy"><p class="eyebrow">GÜNÜN ÖNERİSİ</p><h2 id="home-daily-title">Bugün ne çözsem?</h2><p>Her gün farklı bir konuyla başla; ister öneriyi oyna, ister yeni bir quiz seç.</p><button class="home-pick-btn" type="button" data-a="homepick">Başka bir quiz öner ${gl('arrow',16)}</button></div><div class="home-daily-focus" id="home-daily-focus" aria-live="polite">${homeDailyFocus(daily)}</div></section>`;
+  const tr=window.collonI18n.current()==='tr';
+  const utcDay=new Date().toISOString().slice(0,10);
+  const dailyModes=DAILY_MODES.filter(mode=>mode.playable),daily=dailyModes[Math.floor(Date.parse(utcDay+'T00:00:00Z')/864e5)%dailyModes.length];HOME_PICK_ID=daily?.id||null;
+  if(daily)h+=`<section class="home-daily" aria-labelledby="home-daily-title" data-i18n-ignore><div class="home-daily-copy"><h2 id="home-daily-title">${tr?'Bir oyunla başla.':'Start with one game.'}</h2><p>${tr?'Bugünün oyunu burada. Sonra farklı türlere geçebilir, kendi günlük rotanı kurabilirsin.':'Here’s one place to begin. Then find your next game across seven different types.'}</p><button class="home-pick-btn" type="button" data-a="homepick">${tr?'Başka bir oyun seç':'Pick another game'} ${gl('arrow',16)}</button><a class="home-daily-all" href="#/gunluk">${tr?'Tüm günlük oyunlar':'All daily games'} ${gl('arrow',16)}</a></div><div class="home-daily-focus" id="home-daily-focus" aria-live="polite">${homeDailyFocus(daily)}</div></section>`;
   const feat=pub.filter(q=>q.feat);
   const qsb=`<a class="qsb" href="#/kesfet?f=1" aria-label="Quiz ara">${gl('search',26)}<span class="qst"><b>Quiz ara</b><em>Quiz, konu veya kategori adı yaz</em></span><span class="qsa">${gl('arrow',22)}</span></a>`;
   h+=hsec('Bu hafta öne çıkanlar','Editörün seçtiği quizler',feat.length>=3?carHtml(feat):(feat.length?`<div class="grid g2">${feat.map(qcard).join('')}</div>`:'<div class="card empty">Yönetim panelinden öne çıkan quiz seçilebilir.</div>'),qsb);
@@ -2343,13 +2415,14 @@ V.home=()=>{
 
 function searchHtml(q){
   const k=norm(q);
-  const cs=DB.cats.filter(c=>norm(c.n).includes(k)),qs=DB.quizzes.filter(x=>x.st!=='taslak'&&norm(x.t).includes(k));
+  const matches=name=>norm(name).includes(k)||norm(window.collonI18n.english(name)).includes(k);
+  const cs=DB.cats.filter(c=>matches(c.n)),qs=DB.quizzes.filter(x=>x.st!=='taslak'&&matches(x.t));
   if(!cs.length&&!qs.length)return `<div class="card" style="margin-top:14px"><p>“${esc(q)}” için sonuç yok.</p><p class="mut">Başka bir sözcük dene ya da <a href="#/kesfet">kategorilere göz at</a>.</p></div>`;
   return `<div class="grid g2" style="margin-top:14px">${cs.slice(0,6).map(c=>`<a class="catc" href="#/kategori/${c.id}">${ci(c,50)}<span>${esc(c.n)} ${premiumBadge(c)}<br><span class="mut sm" style="font-weight:600">${c.p?esc(mainOf(c.id).n):'Ana kategori'}</span></span></a>`).join('')}${qs.slice(0,6).map(qcard).join('')}</div>`;
 }
 function modeCards(){
   const m=[['#/sinav','timer','Süreli sınav','25 soru, geri sayım.','#FFB548','#19172F'],['#/yolculuk','flag','Yolculuk','Taşları geç, seviye atla.','#6C5CFF','#fff'],['#/duello','swords','1’e 1 düello','Yakın seviyede biriyle yarış.','#F2475C','#fff']];
-  return `<div class="modes4">${m.map((x,i)=>`<a class="mode2" href="${x[0]}" style="--c:${x[4]}"><span class="home-mode-no">0${i+1}</span><span class="mi2" style="color:${x[5]}">${gl(x[1],30)}</span><b>${x[2]}</b><span class="mt2">${x[3]}</span><span class="home-mode-go">Moda git ${gl('arrow',16)}</span></a>`).join('')}</div>`;
+  return `<div class="modes4">${m.map((x,i)=>`<a class="mode2" href="${x[0]}" style="--c:var(--category-color-${i+1})"><span class="home-mode-no">0${i+1}</span><span class="mi2" style="color:var(--category-color-${i+1})">${gl(x[1],30)}</span><b>${x[2]}</b><span class="mt2">${x[3]}</span><span class="home-mode-go">Moda git ${gl('arrow',16)}</span></a>`).join('')}</div>`;
 }
 let KSEL=null;
 function kxPanel(id){
@@ -2376,7 +2449,7 @@ A.kxsel=t=>{
 A.krnd=()=>{const l=DB.quizzes.filter(q=>q.st!=='taslak');if(l.length)go('#/quiz/'+rnd(l).id)};
 function kxq(q,badge){
   const m=mainOf(q.cat),subject=cat(q.cat);
-  return `<a class="kxq" href="#/quiz/${q.id}" style="--c:${m.c}"><span class="kxqi">${badge?`<span class="kxbd">${badge}</span>`:''}${categoryVisual(subject,m,80)}</span><span class="kxqb"><b>${esc(q.t)}</b><small>${esc(subject.n)}</small><span class="kxrow"><span class="tag">${q.qs.length} soru</span><span class="kxplay">${gl('arrow',16)}</span></span></span></a>`;
+  return `<a class="kxq" href="#/quiz/${q.id}" style="--c:${paletteCategoryColor(m)}"><span class="kxqi">${badge?`<span class="kxbd">${badge}</span>`:''}${categoryVisual(subject,m,80)}</span><span class="kxqb"><b>${esc(q.t)}</b><small>${esc(subject.n)}</small><span class="kxrow"><span class="tag">${q.qs.length} soru</span><span class="kxplay">${gl('arrow',16)}</span></span></span></a>`;
 }
 V.kesfet=(arg)=>{
   if(!KSEL||!cat(KSEL))KSEL=MAINS()[0].id;
@@ -2386,7 +2459,7 @@ V.kesfet=(arg)=>{
   const se=DB.seasons[DB.seasons.length-1],days=Math.max(1,Math.ceil((Date.now()-se.a)/864e5)),players=Object.keys(DB.users).length;
   const cards=MAINS().map(m=>{
     const nq=quizzesIn(m.id).length,on=m.id===KSEL;
-    return `<button class="kxc${on?' on':''}" data-a="kxsel" data-id="${m.id}" aria-pressed="${on}" style="--c1:${m.c};--c2:color-mix(in srgb,${m.c} 45%,#000)">${categoryVisual(m,m,104)}<span class="kxb"><span class="kxbt"><b>${esc(m.n)}</b><small>${kids(m.id).length} alt kategori · ${nq} quiz</small></span><span class="kxa">${gl(on?'check':'arrow',16)}</span></span></button>`;
+    return `<button class="kxc${on?' on':''}" data-a="kxsel" data-id="${m.id}" aria-pressed="${on}" aria-label="${esc(m.n)}: ${kids(m.id).length} alt kategori, ${nq} quiz" style="--category-color:${paletteCategoryColor(m)}">${categoryVisual(m,m,104)}<span class="kxb"><span class="kxbt"><b>${esc(m.n)}</b><small>${kids(m.id).length} alt kategori · ${nq} quiz</small></span></span></button>`;
   }).join('');
   const feats=[['check','Sabit quizler','Herkes aynı soruları çözer.'],['coin','İlk çözümde kredi','Her doğru cevap 1 kredi.'],['timer','Süreli sınav','25 soru, geri dönüş serbest.'],['flag','Yolculuk','Taş taş ilerle, seviye atla.'],['swords','1’e 1 düello','Yakın seviyede rakiple yarış.']];
   setApp(`<section class="kxh"><div class="kxht"><span class="kxtag">Keşfet</span><h1>Merak ettiğin konuyu <em>bul</em>, hemen çöz.</h1><p>${MAINS().length} ana kategori, yüzlerce alt başlık. Aramaya başla ya da bir kategori seç.</p>
@@ -2440,12 +2513,22 @@ V.quiz=id=>{
   setApp(h);
 };
 A.restart=t=>{const u=U();if(u){u.resume=null;save()}go('#/oyna/'+t.dataset.id)};
-V.oyna=id=>{
+V.oyna=async id=>{
+  await VERIFIED_POOL_READY;
   const q=quiz(id);if(!q)return V.nf();
   const u=U();
   let resume=null;
   if(u&&u.resume&&u.resume.quizId===id&&u.resume.ver===q.ver)resume={i:u.resume.i,ans:u.resume.ans};
   else if(u&&u.resume&&u.resume.quizId===id){u.resume=null;save()}
+  if(isVerifiedCategory(q.cat)&&!resume){
+    const available=poolOf(q.cat);
+    if(!available.length)return setApp('<div class="card empty"><h2>Bu konuda doğrulanmış soru bulunamadı</h2><p>Kaynaklı sorular eklenene kadar bu quiz başlatılamaz.</p><a class="btn out" href="#/kesfet">Keşfet</a></div>');
+    const seen=u?u.seen:(G.seen||(G.seen={}));
+    q.qs=drawFreshQuestions(available,Math.min(10,available.length),seen);
+    q.qs.forEach(item=>{seen[item.id]=Date.now()});
+    q.ver=(q.ver||0)+1;
+    if(u)save();else saveG();
+  }
   play({qs:q.qs,title:q.t,resume,
     onProgress:S=>{const u=U();if(u){u.resume={quizId:id,ver:q.ver,i:Math.min(S.i+1,q.qs.length-1),ans:S.ans.slice()};save()}},
     onEnd:res=>finishQuiz(q,res)});
@@ -2490,34 +2573,126 @@ function mqDuel(){
    <div class="mqrounds">${rounds.map(([k,n])=>`<span><b class="mqri"><svg viewBox="0 0 100 100" width="34" height="34">${ART[k]}</svg></b><small>${n}</small></span>`).join('')}</div></div>`;
 }
 const MQ=[
- {id:'mq-sinav',href:'#/sinav',cta:'Sınavı başlat',t:'Süreli sınav',ic:'timer',ac:'#FFD25E',bg:'linear-gradient(115deg,#4a1d0a 0%,#a8470d 52%,#e9951c 100%)',art:mqTim,
+ {id:'mq-sinav',href:'#/sinav',cta:'Sınavı başlat',t:'Süreli sınav',ic:'timer',ac:'var(--collon-lime)',bg:'var(--brand-feature)',art:mqTim,
   tags:['Misafir olarak denenebilir','25 soru · 10 dk'],
   lead:'Sınav 25 sorudan oluşur. Standart süre 10 dakikadır; zorluğa göre değişir.',
   items:['Kullanıcı cevap verip sonraki soruya geçebilir veya pas diyerek soruyu boş bırakabilir.','Önceki soruya dönüp cevap ekleme ya da değiştirme hakkı yalnızca bu modda vardır.','Ek zorluk seçeneğinde şıklar kaldırılır ve cevap yazılarak verilir.','Doğru yanıtlar sınav sonunda açıklanır.']},
- {id:'mq-yolculuk',href:'#/yolculuk',cta:'Yola çık',t:'Yolculuk',ic:'flag',ac:'#C9C2FF',bg:'linear-gradient(115deg,#171058 0%,#3329c9 52%,#7b5cff 100%)',art:mqJr,
+ {id:'mq-yolculuk',href:'#/yolculuk',cta:'Yola çık',t:'Yolculuk',ic:'flag',ac:'var(--collon-cool-white)',bg:'var(--brand-feature-mint)',art:mqJr,
   tags:['Hesap gerekir','5 taş = 1 seviye'],
   lead:'Oyuncu taşlardan oluşan tek bir yolda adım adım ilerler. Bir taşta 5 soru vardır ve her soru farklı bir ana alandan gelir. Beş taş geçildiğinde bir seviye tamamlanır. İlk dört taş süresizdir. Beşinci taş seviye atlama taşıdır ve süresi seviyenin zorluğuna göre değişir.',
   items:['Tek yanlış cevap taş denemesini hemen bitirir. Süreli taşta sürenin dolması da başarısızlık sayılır.','Oyuncu tamamladığı taşları kaybetmez. Aynı taşı 2 saat sonra yeniden deneyebilir.','Yeni denemede 5 sorunun tamamı değişir. Sorular ayrı bir yolculuk listesinden değil, sürekli büyüyen ortak havuzdan seçilir.','Her 5 seviyede, taşlarda kullanılan 5 ana alanın tamamı değişir.','Bu modda önceki cevaba dönme veya cevap düzeltme yoktur.']},
- {id:'mq-duello',href:'#/duello',cta:'Eşleşme ara',t:'1’e 1 düello',ic:'swords',ac:'#FF9EC0',bg:'linear-gradient(115deg,#38093a 0%,#9c1659 52%,#e8456b 100%)',art:mqDuel,
+ {id:'mq-duello',href:'#/duello',cta:'Eşleşme ara',t:'1’e 1 düello',ic:'swords',ac:'var(--collon-lime)',bg:'var(--brand-feature-amber)',art:mqDuel,
   tags:['Hesap gerekir','5 tur · en fazla 50 puan','Şimdilik demo rakiple'],
   lead:'Oyuncu, beceri puanı kendine yakın biriyle eşleşir. Maç 5 turdur: bilim, genel kültür, tarih, spor ve coğrafyadan birer soru gelir. İki oyuncu aynı soruları çözer.',
   items:['Her turda iki taraf cevap verdiğinde veya süre dolduğunda karşılıklı cevaplar ve doğru yanıt gösterilir. Gönderilen cevap değiştirilemez.','Doğru cevaplar puan ve kredi kazandırır. Bu mod, diğer modlardan daha yüksek kredi kazanma imkânı sunar.','Arkadaş davetiyle oynanan düellolar kredi kazandırmaz.','Bir oyuncunun bağlantısı koparsa maç o anda biter. Her oyuncu, kopma anına kadar verdiği doğru cevaplar kadar kredi kazanır.']}
 ];
 A.mscroll=t=>{const e=$('#'+t.dataset.id);if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'})};
-V.modlar=()=>setApp(`<h1 class="visually-hidden">Oyun modları</h1><div class="mqlist">${MQ.map(m=>`<section class="mqb" id="${m.id}" style="background:${m.bg};--ac:${m.ac}"><div class="mqt"><div class="mqtags">${m.tags.map(t=>`<span class="mqtag">${t}</span>`).join('')}</div><h2>${m.t}</h2><p>${m.lead}</p><ul class="mql">${m.items.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn" style="background:${m.ac};color:#19172F" href="${m.href}">${m.cta} ${gl('arrow',18)}</a></div>${m.art()}</section>`).join('')}</div>`);
+V.modlar=()=>setApp(`<h1 class="visually-hidden">Oyun modları</h1><div class="mqlist">${MQ.map(m=>`<section class="mqb" id="${m.id}" style="background:${m.bg};--ac:${m.ac}"><div class="mqt"><div class="mqtags">${m.tags.map(t=>`<span class="mqtag">${t}</span>`).join('')}</div><h2>${m.t}</h2><p>${m.lead}</p><ul class="mql">${m.items.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn" href="${m.href}">${m.cta} ${gl('arrow',18)}</a></div>${m.art()}</section>`).join('')}</div>`);
 
 const DAILY_MODES=[
-  {id:'parolla',title:'Günlük Parolla',lead:'Günün parolasını çözmeye hazırlan. Her gün yeni bir kelime seni bekleyecek.',bg:'linear-gradient(130deg,#353073,#171A40)',art:'password'},
-  {id:'kelime',title:'Günlük Kelime Oyunu',lead:'Harfleri bir araya getir, günün kelimesini bul.',bg:'linear-gradient(130deg,#176A73,#122A4C)',art:'word'},
-  {id:'pixel',title:'Günlük Pixel Quiz',lead:'Piksellerin ardındaki görüntüyü tahmin et.',bg:'linear-gradient(130deg,#68419C,#26205A)',art:'pixel'},
-  {id:'film',title:'Günlük Film Quiz',lead:'Film dünyasından bir ipucuyla tahminini yap.',bg:'linear-gradient(130deg,#8D4D60,#3A234C)',art:'film'}
+  {id:'chain',title:'Günlük Kelime Zinciri',enTitle:'Daily Word Chain',lead:'Beş bağlantı, beş tahmin. İpuçlarını birleştiren kelimeyi bul.',enLead:'Five links, five guesses. Find the word connecting each set of clues.',family:'words',bg:'var(--brand-feature)',art:'chain',playable:true},
+  {id:'map',title:'Günlük Harita',enTitle:'Daily Map',lead:'Beş konumu haritada işaretle ve hedefe ne kadar yaklaşabildiğini gör.',enLead:'Pin five places on the map and see how close you can get.',family:'world',bg:'var(--brand-feature-mint)',art:'map',playable:true},
+  {id:'globe',title:'Günlük Dünya',enTitle:'Daily Globe',lead:'Gizli ülkeyi sıcaklık ipuçlarıyla keşfet.',enLead:'Find the hidden country with warmer and colder clues.',family:'world',bg:'var(--brand-feature-amber)',art:'globe',playable:true},
+  {id:'flag',title:'Günlük Bayrak',enTitle:'Daily Flag',lead:'Açılan bayrağı ve yön ipuçlarını kullanarak ülkeyi bul.',enLead:'Reveal the flag and use direction clues to name the country.',family:'world',bg:'var(--brand-feature)',art:'flag',playable:true},
+  {id:'five',title:'Günlük Beş Harf',enTitle:'Daily Five',lead:'Altı tahminde beş harfli günün kelimesini çöz.',enLead:'Solve today’s five-letter word in six guesses.',family:'words',bg:'var(--brand-feature-mint)',art:'five',playable:true},
+  {id:'food-duel',title:'Yemek Düellosu',enTitle:'Food Faceoff',lead:'Collon tariflerinden hangisinde daha fazla farklı malzeme var?',enLead:'Which of two Collon recipes has more distinct ingredients?',family:'food',group:'a',bg:'var(--brand-feature-amber)',art:'food-duel',playable:true},
+  {id:'perception',title:'Beş Algı Oyunu',enTitle:'Perception Five',lead:'Say, izle, ölç ve ritmi yakala: beş kısa algı turu.',enLead:'Count, track, measure and keep time in five quick rounds.',family:'visual',group:'a',bg:'var(--brand-feature)',art:'perception',playable:true},
+  {id:'estimate',title:'Üç Tahmin',enTitle:'Estimate Three',lead:'Üç kaynaklı tarihi olayın üzerinden geçen yılı tahmin et.',enLead:'Estimate the years elapsed since three sourced historical events.',family:'numbers',group:'a',bg:'var(--brand-feature-mint)',art:'estimate',playable:true},
+  {id:'gradient',title:'Renk Sırası',enTitle:'Gradient Order',lead:'Karışmış renkleri kusursuz bir geçişe dönüştür.',enLead:'Put scrambled swatches into a smooth color sequence.',family:'visual',group:'a',bg:'var(--brand-feature-amber)',art:'gradient',playable:true},
+  {id:'jar',title:'Kavanozu Say',enTitle:'Count the Jar',lead:'Kısa süre görünen nesneleri sayıp tahminini yap.',enLead:'Estimate how many objects appeared before time runs out.',family:'visual',group:'a',bg:'var(--brand-feature)',art:'jar',playable:true},
+  {id:'mix',title:'Renk Karışımı',enTitle:'Color Mix',lead:'Üç rengin karışımını altı tahminde bul.',enLead:'Find the three-color mix in six guesses.',family:'visual',group:'b',bg:'var(--brand-feature-mint)',art:'mix',playable:true},
+  {id:'enclose',title:'Alanı Çevir',enTitle:'Fence the Field',lead:'Sınırlı çitlerle kaçış yolunu kapat.',enLead:'Place a few fences to close the escape route.',family:'logic',group:'b',bg:'var(--brand-feature-amber)',art:'enclose',playable:true},
+  {id:'path',title:'Sayı Yolu',enTitle:'Number Path',lead:'Tüm karelerden geçerek sayıları sırayla bağla.',enLead:'Visit every square while connecting numbered checkpoints.',family:'logic',group:'b',bg:'var(--brand-feature)',art:'path',playable:true},
+  {id:'tango',title:'Güneş ve Ay',enTitle:'Sun & Moon',lead:'Satır, sütun ve komşuluk kurallarıyla ızgarayı doldur.',enLead:'Fill the grid using row, column and neighbor rules.',family:'logic',group:'b',bg:'var(--brand-feature-mint)',art:'tango',playable:true},
+  {id:'queens',title:'Vezir Bölgeleri',enTitle:'Queen Regions',lead:'Her satır, sütun ve bölgede tek vezir bırak.',enLead:'Place one queen in each row, column and region.',family:'logic',group:'b',bg:'var(--brand-feature-amber)',art:'queens',playable:true},
+  {id:'history',title:'Tarih Sıralaması',enTitle:'History Order',lead:'Altı kaynaklı olayı tarihe göre sırala.',enLead:'Arrange six sourced events from earliest to latest.',family:'world',group:'c',bg:'var(--brand-feature)',art:'history',playable:true},
+  {id:'border',title:'Sınırı Çiz',enTitle:'Border Trace',lead:'Haritadaki kayıp ülke sınırını yeniden çiz.',enLead:'Trace the missing border on the map.',family:'world',group:'c',bg:'var(--brand-feature-mint)',art:'border',playable:true},
+  {id:'food-atlas',title:'Lezzet Atlası',enTitle:'Food Atlas',lead:'Yemeğin kökenini fotoğraf ve ipuçlarından bul.',enLead:'Find a dish’s origin from its photo and clues.',family:'food',group:'c',bg:'var(--brand-feature-amber)',art:'food-atlas',playable:true},
+  {id:'one-up',title:'Sayı Dizileri',enTitle:'Number Segments',lead:'Her bölmeye 1’den uzunluğuna kadar sayıları yerleştir.',enLead:'Fill every segment with the numbers from one to its length.',family:'logic',group:'c',bg:'var(--brand-feature)',art:'one-up',playable:true},
+  {id:'putt',title:'Günlük Putt',enTitle:'Daily Putt',lead:'Günün sahasında az vuruşla deliğe ulaş.',enLead:'Reach the hole in as few shots as you can.',family:'sports',group:'c',bg:'var(--brand-feature-mint)',art:'putt',playable:true},
+  {id:'mines',title:'Mayın Tarlası',enTitle:'Daily Mines',lead:'Güvenli kareleri aç, mayınları işaretle.',enLead:'Reveal safe squares and mark the hidden mines.',family:'logic',group:'d',art:'mines',playable:true},
+  {id:'ladder',title:'Kelime Merdiveni',enTitle:'Word Ladder',lead:'Bir kelimeden diğerine her adımda tek harf değiştirerek ulaş.',enLead:'Change one letter at a time to reach the target word.',family:'words',group:'d',art:'ladder',playable:true},
+  {id:'mini-sudoku',title:'Mini Sudoku',enTitle:'Mini Sudoku',lead:'Altıya altı günlük sayı ızgarasını tamamla.',enLead:'Complete today’s six by six number grid.',family:'numbers',group:'d',art:'mini-sudoku',playable:true},
+  {id:'merge',title:'Sayı Birleştir',enTitle:'Sum Break',lead:'Komşu eş sayıları birleştirerek tek taş bırak.',enLead:'Merge equal neighbors until one tile remains.',family:'numbers',group:'d',art:'merge',playable:true},
+  {id:'weave',title:'Kelime Örgüsü',enTitle:'Word Weave',lead:'Harfleri değiştirerek kesişen altı kelimeyi tamamla.',enLead:'Swap letters to complete six crossing words.',family:'words',group:'d',art:'weave',playable:true},
+  {id:'patches',title:'Alan Parçaları',enTitle:'Patchwork',lead:'Izgarayı ipuçlarına uygun dikdörtgenlerle kapla.',enLead:'Cover the grid with rectangles that fit the clues.',family:'logic',group:'d',art:'patches',playable:true},
+  {id:'domino',title:'Domino Mantığı',enTitle:'Domino Logic',lead:'Taşları yerleştir; satır ve sütun toplamlarını tuttur.',enLead:'Place dominoes to match each row and column total.',family:'logic',group:'d',art:'domino',playable:true},
+  {id:'captures',title:'Son Taş',enTitle:'Last Piece',lead:'Satranç taşlarını sadece alarak tahtada tek taş bırak.',enLead:'Capture pieces until only one remains on the board.',family:'logic',group:'d',art:'captures',playable:true},
+  {id:'lawn',title:'Çim Yolu',enTitle:'Lawn Route',lead:'Çimlerin tamamından geç ve kulübeye dön.',enLead:'Visit every grass square and finish at the shed.',family:'logic',group:'d',art:'lawn',playable:true},
+  {id:'trivia-walk',title:'Bilgi Yolu',enTitle:'Trivia Walk',lead:'Kaynaklı dokuz soruyu üç hata hakkıyla geç.',enLead:'Cross nine sourced questions with three misses allowed.',family:'trivia',group:'d',art:'trivia-walk',playable:true},
+  {id:'orbs',title:'Günlük Eşleştirme',enTitle:'Daily Pairs',lead:'Dört işlemi doğru sonuçla eşleştir.',enLead:'Match four expressions to their results.',family:'logic',group:'e',art:'orbs',playable:true},
+  {id:'rng',title:'Günün Sayısı',enTitle:'Daily Roll',lead:'Sayı çek, örüntülerini keşfet ve yeniden dene.',enLead:'Roll a number, discover its patterns and try again.',family:'numbers',group:'e',art:'rng',playable:true},
+  {id:'moreless',title:'Daha mı fazla, daha mı az?',enTitle:'More or Less',lead:'Verilen ölçüte göre iki değeri karşılaştır.',enLead:'Compare two values using the measure shown.',family:'numbers',group:'f',art:'moreless',playable:true},
+  {id:'wend',title:'Kelime Yolu',enTitle:'Word Trail',lead:'Komşu harfleri izleyerek bütün kareleri kelimelere ayır.',enLead:'Trace adjacent letters and use every tile exactly once.',family:'words',group:'e',art:'wend',playable:true},
+  {id:'nodes',title:'Düğüm Sanatı',enTitle:'Node Canvas',lead:'Noktaları üçgenlere bağlayarak günün görselini tamamla.',enLead:'Connect dots into triangles to complete today’s canvas.',family:'visual',group:'e',art:'nodes',playable:true},
+  {id:'magnitude',title:'Gezegen Ölçeği',enTitle:'Planet Scale',lead:'Beş gezegenin büyüklüğünü referansa göre tahmin et.',enLead:'Estimate five planet sizes against a reference.',family:'numbers',group:'e',art:'magnitude',playable:true},
+  {id:'districts',title:'Bölge Haritası',enTitle:'District Map',lead:'Seçmenleri dört bitişik bölgeye ayır ve üç bölge kazan.',enLead:'Draw four connected districts and win three seats.',family:'logic',group:'e',art:'districts',playable:true},
+  {id:'revealed',title:'Açılan İpucu',enTitle:'Clue Reveal',lead:'Kaynaklı soruyu adım adım açıp cevabı bul.',enLead:'Reveal a sourced question bit by bit and solve it.',family:'trivia',group:'e',art:'revealed',playable:true},
+  {id:'animals',title:'Hayvan Ağacı',enTitle:'Animal Tree',lead:'Taksonomi akrabalığını izleyerek gizli hayvanı bul.',enLead:'Use taxonomy clues to identify the mystery animal.',family:'world',group:'e',art:'animals',playable:true},
+  {id:'morse',title:'Mors Kelimesi',enTitle:'Morse Word',lead:'Sesi dinle, Mors alfabesindeki kelimeyi çöz.',enLead:'Listen to Morse code and decode the daily word.',family:'words',group:'e',art:'morse',playable:true},
+  {id:'mystery',title:'Günün Vakası',enTitle:'Daily Mystery',lead:'Şüpheli, nesne ve oda ipuçlarından suçluyu çıkar.',enLead:'Deduce the culprit, object and room from the clues.',family:'logic',group:'e',art:'mystery',playable:true},
+  {id:'parolla',title:'Günlük Parolla',enTitle:'Daily Password',lead:'Günün parolasını çözmeye hazırlan. Her gün yeni bir kelime seni bekleyecek.',enLead:'A new password challenge is being prepared.',bg:'var(--brand-feature)',art:'password'},
+  {id:'kelime',title:'Günlük Kelime Oyunu',enTitle:'Daily Word Game',lead:'Harfleri bir araya getir, günün kelimesini bul.',enLead:'A new word game is being prepared.',bg:'var(--brand-feature-mint)',art:'word'},
+  {id:'pixel',title:'Günlük Pixel Quiz',enTitle:'Daily Pixel Quiz',lead:'Piksellerin ardındaki görüntüyü tahmin et.',enLead:'A new picture puzzle is being prepared.',bg:'var(--brand-feature-amber)',art:'pixel'},
+  {id:'film',title:'Günlük Film Quiz',enTitle:'Daily Film Quiz',lead:'Film dünyasından bir ipucuyla tahminini yap.',enLead:'A new movie challenge is being prepared.',bg:'var(--brand-feature)',art:'film'}
 ];
+const DAILY_FEATURED_IDS=['trivia-walk','weave','moreless','globe','five'];
+const dailyModeTitle=mode=>window.collonI18n.current()==='tr'?mode.title:mode.enTitle;
+const dailyModeLead=mode=>window.collonI18n.current()==='tr'?mode.lead:mode.enLead;
+const DAILY_EXTRA_ART={
+  'food-duel':'<circle cx="49" cy="60" r="29"/><circle cx="111" cy="60" r="29"/><circle cx="49" cy="60" r="17"/><circle cx="111" cy="60" r="17"/><path d="M76 60h8"/>',
+  perception:'<circle cx="48" cy="38" r="8"/><circle cx="78" cy="38" r="8"/><circle cx="108" cy="38" r="8"/><path d="M25 88c25-37 60-42 108-15"/><circle cx="122" cy="69" r="5"/>',
+  estimate:'<path d="M33 48h38m-38 16h38M91 42c7-10 29-10 36 1 8 13-3 22-17 25v10"/><circle cx="110" cy="90" r="2"/>',
+  gradient:'<rect x="24" y="28" width="20" height="64" rx="5"/><rect x="47" y="28" width="20" height="64" rx="5"/><rect x="70" y="28" width="20" height="64" rx="5"/><rect x="93" y="28" width="20" height="64" rx="5"/><rect x="116" y="28" width="20" height="64" rx="5"/>',
+  jar:'<path d="M48 27h64v15l-7 9v47H55V51l-7-9z"/><circle cx="68" cy="67" r="5"/><circle cx="86" cy="61" r="5"/><circle cx="93" cy="82" r="5"/><circle cx="70" cy="85" r="5"/>',
+  mix:'<circle cx="63" cy="54" r="30"/><circle cx="98" cy="54" r="30"/><circle cx="80" cy="81" r="30"/>',
+  enclose:'<path d="M24 28h112v64H24zM52 28v18m0 18v28m28-64v25m0 22v17m28-64v19m0 20v25M24 60h35m18 0h59"/><circle cx="85" cy="60" r="7"/>',
+  path:'<path d="M29 87h27V59h33V32h42"/><circle cx="29" cy="87" r="8"/><circle cx="89" cy="59" r="8"/><circle cx="131" cy="32" r="8"/>',
+  tango:'<circle cx="52" cy="61" r="21"/><path d="M109 38a23 23 0 1 0 0 46 26 26 0 0 1 0-46zM52 25v-9m0 90v-9M16 61h9m54 0h-9"/>',
+  queens:'<path d="M28 89h104M38 80h84l7-42-25 23-24-32-24 32-25-23z"/><circle cx="31" cy="33" r="4"/><circle cx="80" cy="25" r="4"/><circle cx="129" cy="33" r="4"/>',
+  history:'<path d="M27 61h106"/><circle cx="37" cy="61" r="9"/><circle cx="80" cy="61" r="9"/><circle cx="123" cy="61" r="9"/><path d="M37 48V28m43 23V28m43 20V28M37 74v20m43-20v20m43-20v20"/>',
+  border:'<path d="M28 36l29-15 27 14 25-8 27 24-9 38-34 12-27-17-30 11-13-27zM77 37l-8 19 12 17-3 25"/>',
+  'food-atlas':'<circle cx="77" cy="60" r="38"/><circle cx="77" cy="60" r="25"/><path d="M23 24v45m-7-45v24m14-24v24m105-24v70m-11-70h22l-11 28z"/>',
+  'one-up':'<path d="M27 28h106v64H27zM62 28v64m35-64v64M27 60h106"/><text x="39" y="51">1</text><text x="73" y="51">2</text><text x="110" y="51">3</text><text x="39" y="82">2</text><text x="73" y="82">3</text><text x="110" y="82">1</text>',
+  putt:'<path d="M24 90c27-8 35-6 57-31 17-19 30-10 54-22M112 30v35"/><path d="M112 30l22 7-22 8"/><circle cx="46" cy="82" r="7"/><ellipse cx="112" cy="65" rx="10" ry="4"/>',
+  mines:'<path d="M25 22h110v76H25zM61 22v76m37-76v76M25 60h110"/><circle cx="80" cy="60" r="14"/><path d="M80 39v-8m0 58v-8m-21-21h-8m58 0h-8"/>',
+  ladder:'<path d="M34 90h34V66h35V42h25M34 90V71m34-5V48m35-6V24"/><circle cx="35" cy="90" r="5"/><circle cx="128" cy="42" r="5"/>',
+  'mini-sudoku':'<path d="M29 22h102v76H29zM63 22v76m34-76v76M29 47h102M29 72h102"/><text x="41" y="42">1</text><text x="75" y="67">6</text><text x="109" y="93">3</text>',
+  merge:'<rect x="27" y="31" width="43" height="43" rx="5"/><rect x="90" y="31" width="43" height="43" rx="5"/><path d="M71 53h18M82 47l7 6-7 6M52 83h56"/>',
+  weave:'<path d="M28 24h104v72H28zM54 24v72m26-72v72m26-72v72M28 48h104m-104 24h104"/><circle cx="54" cy="48" r="5"/><circle cx="106" cy="72" r="5"/>',
+  patches:'<path d="M24 23h112v74H24zM70 23v74m66-40H24M106 57v40"/><path d="M38 39h17m42 0h21M43 77h15m62 0h7"/>',
+  domino:'<rect x="33" y="25" width="43" height="70" rx="6"/><rect x="85" y="25" width="43" height="70" rx="6"/><path d="M33 60h43m9 0h43"/><circle cx="54" cy="43" r="4"/><circle cx="106" cy="77" r="4"/>',
+  captures:'<path d="M24 91h112M35 81h36l-7-12 4-26-15-17-15 17 4 26zM92 81h32l-6-17 2-30-12-11-12 11 2 30z"/><path d="M49 48h10m49-10v16m-8-8h16"/>',
+  lawn:'<path d="M25 24h110v72H25zM52 24v72m28-72v72m28-72v72M25 48h110M25 72h110M40 84l13-12 27 0 27-24 14 0"/><circle cx="40" cy="84" r="5"/>',
+  'trivia-walk':'<path d="M24 86h112M31 86V67h22v19m13 0V54h22v32m12 0V39h24v47"/><circle cx="42" cy="51" r="8"/><path d="M42 39v-8m0 38v-8"/>'
+  ,orbs:'<circle cx="43" cy="42" r="13"/><circle cx="117" cy="42" r="13"/><circle cx="43" cy="83" r="13"/><circle cx="117" cy="83" r="13"/><path d="M56 42h48M56 83h48"/>',
+  rng:'<rect x="45" y="25" width="70" height="70" rx="13"/><circle cx="62" cy="43" r="3"/><circle cx="97" cy="43" r="3"/><circle cx="80" cy="60" r="3"/><circle cx="62" cy="77" r="3"/><circle cx="97" cy="77" r="3"/>',
+  moreless:'<path d="M31 28h98M31 93h98M44 67l23-23 18 18 31-31M102 31h14v14"/><circle cx="44" cy="67" r="5"/><circle cx="85" cy="62" r="5"/>',
+  wend:'<path d="M27 28h106v64H27zM53 28v64m27-64v64m27-64v64M27 60h106M40 44h27v32h27v-32h27"/>',
+  nodes:'<path d="M30 90 80 23 130 90zM30 90 80 60 130 90M80 23v37"/><circle cx="30" cy="90" r="5"/><circle cx="80" cy="23" r="5"/><circle cx="130" cy="90" r="5"/>',
+  magnitude:'<circle cx="47" cy="64" r="17"/><circle cx="107" cy="64" r="34"/><path d="M20 108h120M47 40V27m60-2v-8"/>',
+  districts:'<path d="M28 25h104v70H28zM54 25v70m26-70v70m26-70v70M28 60h104M28 25l52 35 52-35"/>',
+  revealed:'<rect x="29" y="22" width="102" height="76" rx="8"/><path d="M44 42h72M44 58h47M44 74h58"/><circle cx="114" cy="78" r="7"/>',
+  animals:'<path d="M80 93V30m0 28-35-23m35 23 35-23M45 35l-16 20m16-20 16 20m54-20-16 20m16-20 16 20"/><circle cx="80" cy="96" r="6"/>',
+  morse:'<circle cx="29" cy="60" r="5"/><path d="M46 60h21"/><circle cx="84" cy="60" r="5"/><path d="M101 60h21"/><circle cx="139" cy="60" r="5"/>',
+  mystery:'<circle cx="70" cy="53" r="25"/><path d="m90 75 30 30M62 53h16m-8-8v16"/>'
+};
 function dailyArt(type){
+  if(DAILY_EXTRA_ART[type])return `<div class="daily-art daily-art-extra daily-art-${type}" aria-hidden="true"><svg viewBox="0 0 160 120">${DAILY_EXTRA_ART[type]}</svg></div>`;
+  if(type==='chain')return `<div class="daily-art daily-art-chain" aria-hidden="true"><span>○</span><i></i><span>○</span><i></i><span>○</span></div>`;
+  if(type==='map')return `<div class="daily-art daily-art-map" aria-hidden="true">${gl('compass',100)}</div>`;
+  if(type==='globe')return `<div class="daily-art daily-art-globe" aria-hidden="true">${gl('globe',110)}</div>`;
+  if(type==='flag')return `<div class="daily-art daily-art-flag" aria-hidden="true">${gl('flag',110)}</div>`;
+  if(type==='five')return `<div class="daily-art daily-art-five" aria-hidden="true">${['C','O','L','L','O'].map((letter,i)=>`<span style="--i:${i}">${letter}</span>`).join('')}</div>`;
   if(type==='password')return `<div class="daily-art password" aria-hidden="true">••••<span>?</span></div>`;
-  if(type==='word')return `<div class="daily-art word" aria-hidden="true"><span>K</span><span>E</span><span>L</span><span>İ</span><span>M</span><span>E</span></div>`;
+  if(type==='word')return `<div class="daily-art word" aria-hidden="true" data-i18n-ignore>${(window.collonI18n.current()==='tr'?['K','E','L','İ','M','E']:['W','O','R','D','L','E']).map(letter=>`<span>${letter}</span>`).join('')}</div>`;
   if(type==='pixel')return `<div class="daily-art pixel" aria-hidden="true">${Array.from({length:64},(_,i)=>`<i class="${[10,11,12,13,18,21,26,29,34,35,36,37,42,45,50,53].includes(i)?'on':[19,20,27,28,43,44].includes(i)?'mid':''}"></i>`).join('')}</div>`;
   return `<div class="daily-art film" aria-hidden="true"><svg viewBox="0 0 240 200"><path d="M42 67h156v110H42zM42 67l15-39h151l-15 39M67 29l-12 38M114 29l-12 38M161 29l-12 38"/><path d="m105 101 48 26-48 27z" fill="currentColor" stroke="none"/></svg></div>`;
 }
+window.addEventListener('collon:languagechange',event=>{
+  const letters=event.detail.language==='tr'?['K','E','L','İ','M','E']:['W','O','R','D','L','E'];
+  document.querySelectorAll('.daily-art.word span').forEach((span,index)=>{span.textContent=letters[index]});
+});
 function initDailyTilt(){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   if(reduced.matches)return;
@@ -2556,14 +2731,52 @@ function initDailyTilt(){
   });
 }
 V.gunluk=id=>{
+  const attachJourney=root=>import('./assets/daily-journey.js').then(({journey})=>{
+    if(root.isConnected)FAN_CLEANUPS.push(journey(root,DAILY_MODES.filter(m=>m.playable),id,dailyModeTitle,route));
+  }).catch(()=>{if(root.isConnected)root.dataset.history='unavailable'});
+  const tr=window.collonI18n.current()==='tr';
+  const copy=tr?{daily:'Günlük',intro:'Her gün yeni bir meydan okuma. Bugünün oyunlarını keşfet, çöz ve yarın tekrar gel.',featured:'Bugünün öne çıkanları',featuredLead:'Bugün başlamak için beş oyun.',more:'Daha fazla günlük oyun',moreLead:'Dünyalar, mantık, renkler ve lezzetler arasında seçimini yap.',all:'Tümü',words:'Kelimeler',world:'Dünya',visual:'Görsel',numbers:'Sayılar',logic:'Mantık',food:'Lezzet',sports:'Spor',trivia:'Bilgi',next:'Sıradaki oyunlar',nextLead:'Geliştirme aşamasındaki günlük deneyimler.',ready:'Bugün oynanabilir',soon:'Yakında',play:'Başlat',preview:'Önizle',count:'oyun gösteriliyor'}:{daily:'Daily',intro:'A new challenge every day. Explore today’s games, play and come back tomorrow.',featured:'Today’s picks',featuredLead:'Five places to start today.',more:'More daily games',moreLead:'Explore worlds, logic, colors and food.',all:'All',words:'Words',world:'World',visual:'Visual',numbers:'Numbers',logic:'Logic',food:'Food',sports:'Sports',trivia:'Trivia',next:'Coming next',nextLead:'More daily experiences are in development.',ready:'Playable today',soon:'Coming soon',play:'Play',preview:'Preview',count:'games shown'};
   if(id){
     const mode=DAILY_MODES.find(m=>m.id===id);if(!mode)return V.nf();
-    return setApp(`<section class="daily-game" data-mini-game="${mode.id}"><p class="eyebrow">Günlük oyun</p><h1>${mode.title}</h1><p>${mode.lead}</p><div class="daily-stage" role="status"><div><strong>Bu oyun henüz hazır değil</strong><p>Diğer günlük oyunlara göz atabilirsin.</p></div></div><a class="btn pri" href="#/gunluk">Günlük oyunlara dön</a></section>`);
+    if(mode.playable){
+      setApp(`<section class="daily-game" data-mini-game="${mode.id}" data-i18n-ignore><div class="daily-retry-toolbar"><button type="button" class="daily-retry-btn" data-daily-retry aria-label="${tr?'Günlük oyunu baştan başlat':'Restart daily game from the beginning'}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 2.2 6.8"/><path d="M3.5 4.5V11H10"/></svg>${tr?'Yeniden dene':'Try again'}</button></div><div class="daily-game-host"><div class="daily-stage" role="status">Loading today’s game…</div></div></section>`);
+      const host=$('.daily-game-host');
+      attachJourney(host.parentElement);
+      const backButton=app.querySelector(':scope > .pageback');
+      if(backButton)host.parentElement.querySelector('.daily-retry-toolbar').prepend(backButton);
+      const retryButton=host.parentElement.querySelector('[data-daily-retry]');
+      const updateRetryLabel=()=>{const isTurkish=window.collonI18n.current()==='tr';retryButton.setAttribute('aria-label',isTurkish?'Günlük oyunu baştan başlat':'Restart daily game from the beginning');retryButton.lastChild.textContent=isTurkish?'Yeniden dene':'Try again';if(backButton){const target=NAVTRAIL.length>1?NAVTRAIL[NAVTRAIL.length-2]:'#/';const label=target==='#/'?(isTurkish?'Ana sayfaya dön':'Return to home page'):(isTurkish?'Önceki sayfaya dön':'Return to previous page');backButton.setAttribute('aria-label',label);backButton.title=label;backButton.querySelector('span').textContent=isTurkish?'Geri':'Back'}};
+      window.addEventListener('collon:languagechange',updateRetryLabel);
+      FAN_CLEANUPS.push(()=>window.removeEventListener('collon:languagechange',updateRetryLabel));
+      retryButton.addEventListener('click',async()=>{
+        if(host.querySelector('.daily-stage[role=alert]')){route();return}
+        if(!host.querySelector('h1'))return;
+        const {clearDailyProgress}=await import('./assets/daily-retry.js?v=2');
+        const {dailyStorage}=await import('./assets/daily-storage.js');
+        clearDailyProgress(dailyStorage,new Date().toISOString().slice(0,10),id,window.collonI18n.current());
+        route();
+      });
+      const extraModules={a:['./assets/daily-extra-a.js?v=5','mountGroupA'],b:['./assets/daily-extra-b.js?v=2','mountGroupB'],c:['./assets/daily-extra-c.js?v=2','mountGroupC'],d:['./assets/daily-extra-d.js?v=3','mountGroupD'],e:['./assets/daily-extra-e.js?v=8','mountGroupE'],f:['./assets/daily-moreless.js?v=3','mountMoreLess']};
+      const [modulePath,mountName]=mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=3','mountDailyGame'];
+      import(modulePath).then(module=>module[mountName](id,host)).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
+      return;
+    }
+    return setApp(`<section class="daily-game" data-mini-game="${mode.id}" data-i18n-ignore><p class="eyebrow">${copy.daily}</p><h1>${dailyModeTitle(mode)}</h1><p>${dailyModeLead(mode)}</p><div class="daily-stage" role="status"><div><strong>${tr?'Bu oyun henüz hazır değil':'This game is not ready yet'}</strong><p>${tr?'Diğer günlük oyunlara göz atabilirsin.':'Explore the other daily games while it is being built.'}</p></div></div><a class="btn pri" href="#/gunluk">${tr?'Günlük oyunlara dön':'Back to daily games'}</a></section>`);
   }
-  const day=new Date().toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric'});
-  setApp(`<div class="daily-page"><header class="daily-intro"><div><h1>Günlük</h1><p>Kısa bir mola, yeni bir meydan okuma. Her gün oynayabileceğin mini oyunlar burada.</p></div><span class="daily-reset">${day}</span></header><div class="mqlist">${DAILY_MODES.map(m=>`<section class="mqb daily-card" style="background:${m.bg}" aria-labelledby="daily-${m.id}"><div class="mqt"><span class="daily-badge"><span>Günlük</span><span>Mini oyun</span></span><h2 id="daily-${m.id}">${m.title}</h2><p>${m.lead}</p><a class="btn" href="#/gunluk/${m.id}" aria-label="${m.title} başlat">Başlat ${gl('arrow',18)}</a></div><div class="daily-float">${dailyArt(m.art)}</div></section>`).join('')}</div></div>`);
+  const day=new Date().toLocaleDateString(tr?'tr-TR':'en-US',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+  const families=['words','world','logic','visual','food','numbers','sports','trivia'];
+  const priority=mode=>mode.group==='e'?2:mode.group==='d'?1:0;
+  const playable=DAILY_MODES.filter(mode=>mode.playable).sort((a,b)=>priority(b)-priority(a));
+  const shown=count=>tr?`${count} oyun gösteriliyor`:`${count} ${count===1?'game':'games'} shown`;
+  const filters=['all',...families];
+  const tiles=playable.map((mode,index)=>{const [tone,ink]=dailyCardTone(mode);return `<a class="daily-tile daily-card" href="#/gunluk/${mode.id}" data-family="${mode.family}" style="--tile-bg:${tone};--tile-ink:${ink}" aria-label="${esc(dailyModeTitle(mode))} — ${copy.play}"><span class="daily-tile-top"><span>${esc(copy[mode.family])}</span><span class="daily-tile-arrow" aria-hidden="true">${gl('arrow',17)}</span></span><h2>${esc(dailyModeTitle(mode))}</h2><span class="daily-tile-art">${dailyArt(mode.art)}</span><span class="daily-tile-lead">${esc(dailyModeLead(mode))}</span></a>`}).join('');
+  const previews=DAILY_MODES.filter(mode=>!mode.playable).map(mode=>`<a class="daily-preview" href="#/gunluk/${mode.id}"><span>${copy.soon}</span><b>${esc(dailyModeTitle(mode))}</b>${gl('arrow',17)}</a>`).join('');
+  setApp(`<div class="daily-page daily-directory" data-i18n-ignore><header class="daily-intro"><div><h1>${tr?'Günlük oyunlar':'Daily games'}</h1></div><span class="daily-reset">${day}</span></header><section class="daily-board" aria-label="${tr?'Günlük oyunlar':'Daily games'}"><div class="daily-board-top"><div class="daily-filter" role="group" aria-label="${tr?'Oyun türü':'Game type'}">${filters.map((family,index)=>`<button type="button" data-daily-filter="${family}" aria-pressed="${index===0}">${copy[family]}</button>`).join('')}</div><p class="daily-filter-status" role="status">${shown(playable.length)}</p></div><div class="daily-tile-grid">${tiles}</div></section><section class="daily-upcoming"><div class="daily-section-head"><h2>${copy.next}</h2><p>${copy.nextLead}</p></div><div class="daily-preview-grid">${previews}</div></section></div>`);
+  $('.daily-filter')?.addEventListener('click',event=>{const button=event.target.closest('[data-daily-filter]');if(!button)return;const selected=button.dataset.dailyFilter;document.querySelectorAll('[data-daily-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));let count=0;document.querySelectorAll('.daily-tile').forEach(tile=>{tile.hidden=selected!=='all'&&tile.dataset.family!==selected&&tile.dataset.state!==selected;if(!tile.hidden)count++});$('.daily-filter-status').textContent=shown(count)});
+  attachJourney($('.daily-directory'));
   initDailyTilt();
 };
+window.addEventListener('collon:languagechange',()=>{if(location.hash.replace(/\?.*$/,'')==='#/gunluk')V.gunluk()});
 
 /* --- yardımcı: konu seçici --- */
 function topicSelect(id,sel){
@@ -2571,6 +2784,7 @@ function topicSelect(id,sel){
 }
 function poolOf(v){
   if(v==='mix')return poolMix();
+  if(isVerifiedCategory(v))return VERIFIED_POOL.filter(q=>cat(v)?.p?q.sub===v:q.cat===v);
   const m=mainOf(v);return m?poolFor(m.id):[];
 }
 
@@ -2582,13 +2796,16 @@ V.sinav=id=>{
    <label class="mode-check"><input type="checkbox" id="ty"><span>Ek zorluk: şıksız, cevabı yazarak ver</span></label>
    <button class="btn pri" id="go">Sınavı başlat</button></div></section>`);
   if(id&&$('#tp'))$('#tp').value=id;
-  $('#go').onclick=()=>{
+  $('#go').onclick=async()=>{
+    await VERIFIED_POOL_READY;
     const v=$('#tp').value,df=+$('#df').value,typed=$('#ty').checked,pool=poolOf(v);
     if(!pool.length)return toast('Bu konuda soru bulunamadı.');
     const want=q=>df===1?q.d<=2:df===3?q.d>=2:true;
-    let qs=shuffle(pool.filter(want)).slice(0,25);
-    if(qs.length<25)qs=qs.concat(shuffle(pool.filter(q=>!qs.includes(q))).slice(0,25-qs.length));
-    const mins=[0,12,10,8][df],u=U();
+    const u=U(),seen=u?u.seen:(G.seen||(G.seen={}));
+    let qs=isVerifiedCategory(v)?drawFreshQuestions(pool.filter(want),25,seen):shuffle(pool.filter(want)).slice(0,25);
+    if(qs.length<25)qs=qs.concat(isVerifiedCategory(v)?drawFreshQuestions(pool.filter(q=>!qs.includes(q)),25-qs.length,seen):shuffle(pool.filter(q=>!qs.includes(q))).slice(0,25-qs.length));
+    if(isVerifiedCategory(v)){qs.forEach(item=>{seen[item.id]=Date.now()});if(u)save();else saveG()}
+    const mins=[0,12,10,8][df];
     play({qs,title:'Süreli sınav',back:true,typed,limit:mins*60,
       onEnd:res=>{
         const c=res.ok.filter(Boolean).length;let earned=0;
@@ -2925,7 +3142,7 @@ Object.assign(GLY,{
  palette:sc(12,12,9)+'<circle cx="8.5" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="10" r="1.4" fill="currentColor"/>'+sp('M12 21c-2 0-2-2 0-3s3-3 1-4'),
  image:sp('M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4')
 });
-const SPC={species:'#FFB26B',finish:'#FF8FD0',hair:'#FF9A6B',hat:'#4CC9F0',glasses:'#9B8CFF',beard:'#D9B08C',mark:'#FF6B6B',jewel:'#5EE6FF',outfit:'#4ADE80',frame:'#FFB548',bg:'#FF5C70',pbg:'#7C9CFF',theme:'#36CFA8',intro:'#4CC9F0',fx:'#D946EF',stone:'#FF8FB1',icon:'#FFD25E'};
+const SPC={species:'var(--collon-ocean)',finish:'var(--collon-lime)',hair:'var(--collon-ocean)',hat:'var(--collon-cool-white)',glasses:'var(--collon-lime)',beard:'var(--collon-cool-white)',mark:'var(--collon-ocean)',jewel:'var(--collon-lime)',outfit:'var(--collon-ocean)',frame:'var(--collon-lime)',bg:'var(--collon-ocean)',pbg:'var(--collon-cool-white)',theme:'var(--collon-lime)',intro:'var(--collon-ocean)',fx:'var(--collon-lime)',stone:'var(--collon-cool-white)',icon:'var(--collon-lime)'};
 const PFSLOT={species:'user',finish:'palette',hair:'hair',hat:'hat',glasses:'glasses',beard:'beard',mark:'scar',jewel:'diamond',outfit:'shirt',frame:'target',bg:'grid',pbg:'image',theme:'tasks',intro:'swirl',fx:'confetti',stone:'flag',icon:'crown'};
 const PFLAB={species:'Tür',finish:'Renk',hair:'Saç',hat:'Şapka',glasses:'Gözlük',beard:'Sakal',mark:'Yara/Ben',jewel:'Takı',outfit:'Kıyafet',frame:'Çerçeve',bg:'Arka plan',pbg:'Sayfa',theme:'Tema',intro:'Giriş',fx:'Efekt',stone:'Taş',icon:'Simge'};
 function pbgLayer(u){const id=u&&u.eq&&u.eq.pbg,d=id&&CHD[id];return d?`<div class="pbgl ${d.d.cls}" aria-hidden="true"></div>`:''}
@@ -3033,7 +3250,7 @@ const lbLv=r=>r.k==='b'?r.b.lv:r.u.j.level;
 const lbAcc=r=>{if(r.k==='b')return r.b.acc+'%';const v=Object.values(r.u.cat),a=v.reduce((s,x)=>s+x.a,0),c=v.reduce((s,x)=>s+x.c,0);return a?Math.round(c/a*100)+'%':'—'};
 const fmtN=n=>n.toLocaleString('tr-TR');
 function lbCard(c,row,on){
-  const col=c?c.c:'#6C5CFF',name=c?c.n:'Genel',key=c?(ART[c.i]?c.i:(KEYBYNAME[c.n]||'pin')):'globe',id=c?c.id:'all';
+  const col=c?paletteCategoryColor(c):'var(--collon-ocean)',name=c?c.n:'Genel',key=c?(ART[c.i]?c.i:(KEYBYNAME[c.n]||'pin')):'globe',id=c?c.id:'all';
   let head,port,link='';
   if(row){
     const ch=row.k==='b'?row.b.ch:charOf(row.u),bgd=ch.bg?CHD[ch.bg]:null,pcls=bgd&&bgd.d.cls?' '+bgd.d.cls:'';
@@ -3179,7 +3396,7 @@ V.gorevler=()=>{
      <div class="row">${!u?`<a class="tkcta big" href="#/giris">Giriş yap ${gl('arrow',18)}</a><a class="tkcta2" href="#/kayit">Hesap aç</a>`:ready.length?`<button class="tkcta big pulse" data-a="claimall">${ready.length} ödülü hemen al${readySum?' · +'+fmtN(readySum):''} ${coin(20)}</button><button class="tkcta2" data-a="tkgo" data-id="tk-d-list">Görevlere git</button>`:`<a class="tkcta big" href="#/kesfet">Quiz keşfet ${gl('arrow',18)}</a><button class="tkcta2" data-a="tkgo" data-id="tk-d-list">Görevlere git</button>`}</div></div>${tkChest()}</section>
    <div class="tkst">${stats.map(s=>`<div class="tkstt ${s[4]}"><span class="tkssi">${s[0]==='coin'?coin(30):gl(s[0],30)}</span><div><b>${s[1]}${s[2]?' <small>'+s[2]+'</small>':''}</b><em>${s[3]}</em></div></div>`).join('')}</div>
    <div class="tkjn" role="group" aria-label="Bölümlere git"><button class="tkj d" data-a="tkgo" data-id="tk-d">${gl('timer',18)} Günlük <b>${by('d').filter(m=>mProg(u,m).done).length}/${by('d').length}</b></button><button class="tkj w" data-a="tkgo" data-id="tk-w">${gl('tasks',18)} Haftalık <b>${by('w').filter(m=>mProg(u,m).done).length}/${by('w').length}</b></button><button class="tkj l" data-a="tkgo" data-id="tk-l">${gl('flag',18)} Özel <b>${by('l').filter(m=>mProg(u,m).done).length}/${by('l').length}</b></button><button class="tkj r" data-a="tkgo" data-id="tk-r">${gl('star',18)} Rozetler <b>${earned}/${BADGES.length}</b></button></div>
-   ${hot.length?`<div class="tkhot"><h2 class="tkh2">${gl('flame',22,'#FF8A3D')} Tamamlamaya çok az kaldı</h2><div class="tkhg">${hot.map(x=>{const rt=tkRoute(x.m);return `<a class="tkhc" href="${u?rt[0]:'#/giris'}"><span class="tkmi">${gl(x.m.ic,24)}</span><span class="tkhb"><b>${esc(x.m.t)}</b><small>${esc(mDesc(x.m))}</small><span class="tkpb"><i style="width:${x.p.pct}%"></i></span></span><span class="tkhg2"><em>${fmtN(x.m.target-x.p.v)}</em><small>kaldı</small></span></a>`}).join('')}</div></div>`:''}
+   ${hot.length?`<div class="tkhot"><h2 class="tkh2">${gl('flame',22,'var(--brand-display-accent)')} Tamamlamaya çok az kaldı</h2><div class="tkhg">${hot.map(x=>{const rt=tkRoute(x.m);return `<a class="tkhc" href="${u?rt[0]:'#/giris'}"><span class="tkmi">${gl(x.m.ic,24)}</span><span class="tkhb"><b>${esc(x.m.t)}</b><small>${esc(mDesc(x.m))}</small><span class="tkpb"><i style="width:${x.p.pct}%"></i></span></span><span class="tkhg2"><em>${fmtN(x.m.target-x.p.v)}</em><small>kaldı</small></span></a>`}).join('')}</div></div>`:''}
    <section class="tks" id="tk-r"><div class="tkb r"><div class="tkbt"><span class="tkbk">ROZET VİTRİNİ</span><h2>Rozet koleksiyonun</h2><p>${bl?`Sıradaki rozetin <b>${esc(bl.b.t)}</b> — ${esc(bl.b.d)} (${bl.p.txt}).`:'Tüm rozetleri kazandın. Tebrikler!'}</p>
       <div class="tkbm"><span class="tkpill">${gl('trophy',15)} ${earned} / ${BADGES.length} rozet kazanıldı</span></div>
       <div class="row">${bl?`<a class="tkcta" href="${(BPR[bl.b.id]||['#/kesfet'])[0]}">Kazanmaya devam et ${gl('arrow',18)}</a>`:''}<button class="tkcta2" data-a="tkgo" data-id="tk-l">Rozet görevleri</button></div></div>
@@ -3210,7 +3427,7 @@ function spArt(it){
     case 'intro':return `<span class="mgin"><span class="${d.k}" style="display:grid">${gl(d.g,50,'#fff')}</span></span>`;
     case 'fx':return `<span class="mgfx">${gl(d.g,30,FXCOL[d.g])}${gl(d.g,54,FXCOL[d.g])}${gl(d.g,30,FXCOL[d.g])}</span>`;
     case 'stone':return `<span class="mgst" style="background:${d.c};border-radius:${d.r}"></span>`;
-    case 'icon':return `<span class="mgic"><b>Oyuncu</b>${gl(d.g,34,'#FFD25E')}</span>`;
+    case 'icon':return `<span class="mgic"><b>Oyuncu</b>${gl(d.g,34,'var(--collon-orange)')}</span>`;
   }
   return pvChar(it,112);
 }
@@ -3221,13 +3438,13 @@ function spCard(it,u,o={}){
   const tr=it.t===2?'<span class="mgtier p">PREMİUM</span>':it.t===1?'<span class="mgtier r">NADİR</span>':'';
   const an=it.an?`<span class="mgan">${gl('bolt',11)} Animasyonlu</span>`:'';
   const price=own?'':(it.price===0?'<span class="mgpr">Ücretsiz</span>':it.price==null?'<span class="mgpr none">Fiyat yok</span>':`<span class="mgpr">${coin(14)} ${fmtN(it.price)}</span>`);
-  return `<button class="mgc${o.big?' big':''}${it.t===2?' prem':''}" data-a="mgdetail" data-id="${it.id}" style="--c:${SPC[it.type]||'#7C5CFF'}" aria-label="${esc(it.n)}, ${esc(spType(it))}${it.t===2?', premium':''}"><span class="mgp">${spArt(it)}${bd}${tr}${an}</span><span class="mgct"><b>${esc(it.n)}</b><small>${esc(spType(it))}</small>${price}</span></button>`;
+  return `<button class="mgc${o.big?' big':''}${it.t===2?' prem':''}" data-a="mgdetail" data-id="${it.id}" style="--c:${SPC[it.type]||'var(--collon-taupe)'}" aria-label="${esc(it.n)}, ${esc(spType(it))}${it.t===2?', premium':''}"><span class="mgp">${spArt(it)}${bd}${tr}${an}</span><span class="mgct"><b>${esc(it.n)}</b><small>${esc(spType(it))}</small>${price}</span></button>`;
 }
 A.mgdetail=t=>{
   const it=item(t.dataset.id),u=U();if(!it)return;
   const own=!!(u&&u.owned.includes(it.id)),used=!!(u&&u.eq[it.type]===it.id),isCh=!!CHD[it.id];
   const act=!u?`<a class="btn pri" href="#/giris">Satın almak için giriş yap</a>`:own?(used?`<button class="btn out" data-a="unuse" data-t="${it.type}">Kullanmayı bırak</button>`:`<button class="btn mint" data-a="use" data-id="${it.id}">Kullan</button>`):(it.price===0?`<button class="btn mint" data-a="use" data-id="${it.id}">Al ve kullan</button>`:it.price==null?`<button class="btn pri" disabled>Fiyat belirlenmedi</button>`:`<button class="btn pri" data-a="buy" data-id="${it.id}">Satın al · ${fmtN(it.price)} kredi</button>`);
-  modal(`<div class="mgm" style="--c:${SPC[it.type]||'#7C5CFF'}"><div class="mgmp"><span class="mgp" style="height:240px">${isCh?pvChar(it,160):spArt(it)}</span></div>
+  modal(`<div class="mgm" style="--c:${SPC[it.type]||'var(--collon-taupe)'}"><div class="mgmp"><span class="mgp" style="height:240px">${isCh?pvChar(it,160):spArt(it)}</span></div>
    <h3 style="margin:14px 0 2px">${esc(it.n)}</h3><p class="mut sm" style="margin:0 0 6px">${esc(spType(it))} · ${TIERL[it.t||0]}${it.an?' · Animasyonlu':''}</p>
    <p class="mut sm">${isCh?'Önizleme: karakterinde böyle görünür. ':''}Bu ürün yalnızca görünümü değiştirir; oyun avantajı vermez.</p>
    <div class="row" style="margin-top:14px">${act}<button class="btn out" data-a="close">Kapat</button></div></div>`);
@@ -3235,31 +3452,31 @@ A.mgdetail=t=>{
 A.mgnav=t=>{const r=$('#'+t.dataset.r);if(r&&r.scrollBy)r.scrollBy({left:(+t.dataset.d)*r.clientWidth*.75,behavior:'smooth'})};
 A.mgall=()=>{const e=$('#mg-all');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})};
 function mgTileIcon(t){
-  const f=(k,c)=>`<span class="mgti" style="color:${c}">${gl(k,28)}</span>`;
+  const f=(k,c)=>`<span class="mgti" style="color:var(--collon-${c})">${gl(k,28)}</span>`;
   switch(t){
-    case 'all':return f('grid','var(--brand-text)');
+    case 'all':return `<span class="mgti" style="color:var(--brand-text)">${gl('grid',28)}</span>`;
     case 'species':return `<span style="display:grid">${chAvatar({species:'species2',jc:0},40)}</span>`;
-    case 'finish':return f('palette','#FF9EDB');
-    case 'hair':return f('hair','#FFB38A');
-    case 'hat':return f('hat','#8BE3FF');
-    case 'glasses':return f('glasses','#B6A4FF');
-    case 'beard':return f('beard','#E7C9A5');
-    case 'mark':return f('scar','#FF8B8B');
-    case 'jewel':return f('diamond','#8BE3FF');
-    case 'outfit':return f('shirt','#9BE3B5');
-    case 'frame':return `<span class="av" style="width:34px;height:34px;box-shadow:0 0 0 3px #FFB548"><svg viewBox="0 0 100 100" width="28" height="28">${AVA.av0}</svg></span>`;
-    case 'bg':return `<span class="mgti" style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#FF5C70,#FFB548)"></span>`;
-    case 'pbg':return f('image','#9AB6FF');
-    case 'theme':return `<span class="mgti" style="width:40px;height:30px;border-radius:7px;background:#EEECFF;border:3px solid #5C50F1"></span>`;
-    case 'intro':return f('swirl','#8BE3FF');
-    case 'fx':return f('confetti','#FF8BF0');
-    case 'stone':return `<span class="mgti" style="width:34px;height:34px;border-radius:50%;background:#FF8FB1"></span>`;
-    case 'icon':return f('crown','#FFD25E');
+    case 'finish':return f('palette','taupe');
+    case 'hair':return f('hair','orange');
+    case 'hat':return f('hat','taupe');
+    case 'glasses':return f('glasses','cream');
+    case 'beard':return f('beard','taupe');
+    case 'mark':return f('scar','orange');
+    case 'jewel':return f('diamond','taupe');
+    case 'outfit':return f('shirt','taupe');
+    case 'frame':return `<span class="av" style="width:34px;height:34px;box-shadow:0 0 0 3px var(--collon-orange)"><svg viewBox="0 0 100 100" width="28" height="28">${AVA.av0}</svg></span>`;
+    case 'bg':return `<span class="mgti" style="width:38px;height:38px;border-radius:10px;background:var(--collon-taupe)"></span>`;
+    case 'pbg':return f('image','taupe');
+    case 'theme':return `<span class="mgti" style="width:40px;height:30px;border-radius:7px;background:var(--collon-cream);border:3px solid var(--collon-orange)"></span>`;
+    case 'intro':return f('swirl','taupe');
+    case 'fx':return f('confetti','orange');
+    case 'stone':return `<span class="mgti" style="width:34px;height:34px;border-radius:50%;background:var(--collon-cream)"></span>`;
+    case 'icon':return f('crown','orange');
   }
   return '';
 }
 function mgRow(id,title,items,u,badge,n){
-  return `<div class="mgsh"><h2>${gl('trophy',18,'#FFC93C')} ${title}</h2><div class="mgsr"><button class="mgall" data-a="mgall">TÜMÜ ${n}</button><button class="mgar" data-a="mgnav" data-r="${id}" data-d="-1" aria-label="Sola kaydır"><span style="display:grid;transform:rotate(180deg)">${gl('arrow',16)}</span></button><button class="mgar" data-a="mgnav" data-r="${id}" data-d="1" aria-label="Sağa kaydır">${gl('arrow',16)}</button></div></div>
+  return `<div class="mgsh"><h2>${gl('trophy',18,'var(--collon-orange)')} ${title}</h2><div class="mgsr"><button class="mgall" data-a="mgall">TÜMÜ ${n}</button><button class="mgar" data-a="mgnav" data-r="${id}" data-d="-1" aria-label="Sola kaydır"><span style="display:grid;transform:rotate(180deg)">${gl('arrow',16)}</span></button><button class="mgar" data-a="mgnav" data-r="${id}" data-d="1" aria-label="Sağa kaydır">${gl('arrow',16)}</button></div></div>
    <div class="mgrw" id="${id}">${items.map(i=>spCard(i,u,{badge})).join('')}</div>`;
 }
 let STX=false;
@@ -3272,16 +3489,16 @@ V.magaza=(arg)=>{
   const pop=[...all].sort((a,b)=>owners(b.id)-owners(a.id)||idxIn(a)-idxIn(b)||tord(a)-tord(b)).slice(0,8);
   const nw=[...all].reverse().slice(0,8);
   const chip=(l,x,y,r,k)=>`<span class="mgxc" style="left:${x}px;top:${y}px;--r:${r}deg;animation-delay:${k}s">${l}</span>`;
-  const poker=`<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="30" fill="#1D6BFF"/><circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="9 6"/><circle cx="32" cy="32" r="16" fill="#0B3FB8"/><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">Q</text></svg>`;
+  const poker=`<svg viewBox="0 0 64 64" width="62" height="62"><circle cx="32" cy="32" r="30" fill="var(--collon-orange)"/><circle cx="32" cy="32" r="24" fill="none" stroke="var(--collon-cream)" stroke-width="4" stroke-dasharray="9 6"/><circle cx="32" cy="32" r="16" fill="var(--collon-espresso)"/><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="var(--collon-cream)">C</text></svg>`;
   const tn=tp==='all'?null:STORE_TYPES.find(t=>t[0]===tp);
-  const promos=[['#/gorevler','linear-gradient(115deg,#3D1D90,#6B2FD0)','Görevlerle','kredi kazan','Günlük ve haftalık görevlerde ödüller seni bekliyor.','fox','#7B3FE4'],['#/kesfet','linear-gradient(115deg,#0A57B0,#1FA6DC)','Quiz çöz,','kredi topla','İlk tamamlamada her doğru cevap 1 kredi kazandırır.','panda','#2B9CFF'],['#/duello','linear-gradient(115deg,#A51E2E,#E8742A)','Düelloda','yarış','Rakibini geç, sıralamada yüksel.','raccoon','#5C50F1']];
+  const promos=[['#/gorevler','Görevlerle','kredi kazan','Günlük ve haftalık görevlerde ödüller seni bekliyor.','fox'],['#/kesfet','Quiz çöz,','kredi topla','İlk tamamlamada her doğru cevap 1 kredi kazandırır.','panda'],['#/duello','Düelloda','yarış','Rakibini geç, sıralamada yüksel.','raccoon']];
   setApp(`<section class="mgxh"><div class="mgxt"><p class="mgxk">Mağaza</p><h1>Kredinle <span class="acc">tarzını</span><br>kur</h1><p class="mgxs">Avatar, çerçeve, efekt ve daha fazlası. Hiçbir ürün oyun avantajı vermez.</p>
     <div class="row"><button class="mgxcta" data-a="mgall">Ürünlere göz at ${gl('arrow',18)}</button>${u?`<span class="mgxbal">${coin(20)} <b>${fmtN(u.credits)}</b> kredi</span>`:`<a class="mgxlog" href="#/giris">Satın almak için giriş yap</a>`}</div></div>
-    <div class="mgxart" aria-hidden="true"><svg class="mgxch" viewBox="12 2 76 98" style="color:#7B3FE4">${PET.fox}</svg>${chip(poker,10,18,-14,0)}${chip(coin(46),300,8,12,-1.2)}${chip(poker,330,150,10,-2.4)}${chip(coin(36),70,150,-8,-3.2)}<span class="mgxb b1">${gl('bolt',46,'#FFD25E')}</span><span class="mgxb b2">${gl('bolt',34,'#FFD25E')}</span></div></section>
+    <div class="mgxart" aria-hidden="true"><svg class="mgxch" viewBox="12 2 76 98" style="color:var(--collon-taupe)">${PET.fox}</svg>${chip(poker,10,18,-14,0)}${chip(coin(46),300,8,12,-1.2)}${chip(poker,330,150,10,-2.4)}${chip(coin(36),70,150,-8,-3.2)}<span class="mgxb b1">${gl('bolt',46,'var(--collon-orange)')}</span><span class="mgxb b2">${gl('bolt',34,'var(--collon-orange)')}</span></div></section>
    <div class="mgtl" role="group" aria-label="Ürün türleri">${[['all','Tümü'],...STORE_TYPES].map(([k,l])=>`<a class="mgt${tp===k?' on':''}" href="#/magaza${k==='all'?'':'?t='+k}"><span class="mgtb">${mgTileIcon(k)}</span><small>${l}</small></a>`).join('')}</div>
-   <div class="mgpm">${promos.map(p=>`<a class="mgpb" href="${p[0]}" style="background:${p[1]}"><span class="mgorn">${gl('crown',16,'#FFC93C')}</span><span class="mgpt"><h3>${p[2]}<br><span class="acc">${p[3]}</span></h3><p>${p[4]}</p></span><svg class="mgpc" viewBox="12 4 76 96" style="color:${p[6]}" aria-hidden="true">${PET[p[5]]}</svg></a>`).join('')}</div>
+   <div class="mgpm">${promos.map(p=>`<a class="mgpb" href="${p[0]}"><span class="mgorn">${gl('crown',16,'var(--collon-orange)')}</span><span class="mgpt"><h3>${p[1]}<br><span class="acc">${p[2]}</span></h3><p>${p[3]}</p></span><svg class="mgpc" viewBox="12 4 76 96" aria-hidden="true">${PET[p[4]]}</svg></a>`).join('')}</div>
    ${tp==='all'?mgRow('mgr1','POPÜLER',pop,u,'',all.length)+mgRow('mgr2','YENİ',nw,u,'YENİ',all.length):''}
-   <div class="mgsh" id="mg-all"><h2>${gl('trophy',18,'#FFC93C')} ${tn?esc(tn[1]).toUpperCase():'TÜM ÜRÜNLER'} <small>${list.length} ürün</small></h2></div>
+   <div class="mgsh" id="mg-all"><h2>${gl('trophy',18,'var(--collon-orange)')} ${tn?esc(tn[1]).toUpperCase():'TÜM ÜRÜNLER'} <small>${list.length} ürün</small></h2></div>
    ${list.length?`<div class="mgg">${(tp==='all'&&!STX?list.slice(0,24):list).map(i=>spCard(i,u,{big:true})).join('')}</div>${tp==='all'&&list.length>24?`<div class="tkmw"><button class="tkmore w" data-a="stxmore">${STX?'Daha az göster':'Devamını gör (+'+(list.length-24)+' ürün)'} <span style="display:grid;transform:rotate(${STX?-90:90}deg)">${gl('arrow',16)}</span></button></div>`:''}`:'<div class="card empty">Bu türde ürün yok.</div>'}
    <p class="mut sm" style="margin-top:24px">Kazanılması gereken başarı rozetleri mağazada satılmaz; <a href="#/gorevler">görevlerle</a> kazanılır. Aynı ürün iki kez satın alınamaz.</p>`);
 };
@@ -3748,12 +3965,33 @@ function route(){
   if(!(document.activeElement&&document.activeElement.id==='sq'))app.focus({preventScroll:true});
 }
 window.addEventListener('hashchange',route);
+window.addEventListener('collon:languagechange',()=>{if(!location.hash||location.hash==='#/'){const y=window.scrollY;route();window.scrollTo(0,y)}});
 window.addEventListener('scroll',setHdark,{passive:true});
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='hs'){e.preventDefault();const v=$('#hsq').value.trim();go('#/kesfet'+(v?'?q='+encodeURIComponent(v):''))}});
 window.addEventListener('resize',()=>{const tl=$('#tlogin');if(tl)tl.style.display=innerWidth>=900?'inline-flex':'none'});
 load();applyTheme();initMagneticButtons();
 if(DB.me&&!DB.users[DB.me])DB.me=null;
 route();
+VERIFIED_POOL_READY=import('./assets/question-pool.js').then(async module=>{
+  const response=await fetch('./question-pool.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Soru havuzu yüklenemedi: HTTP '+response.status);
+  VERIFIED_POOL=module.hydrateVerifiedPool(await response.json(),DB.cats);
+  drawVerifiedQuestions=module.drawQuestions;
+  drawFreshQuestions=module.drawAvoidingSeen;
+  ['Spor','Tarih'].forEach(name=>{
+    const main=DB.cats.find(c=>c.n===name&&!c.p);
+    if(!main)return;
+    [main,...kids(main.id)].forEach(c=>{
+      const available=poolOf(c.id);
+      if(available.length<10||DB.quizzes.some(q=>q.id===`pool-${c.id}`))return;
+      const generated=module.makeVerifiedQuiz(c,available);
+      if(generated)DB.quizzes.push(generated);
+    });
+  });
+  save();
+  // A late question-pool response must not remount an in-progress daily game.
+  if(!CUR&&!location.hash.startsWith('#/oyna/')&&!location.hash.startsWith('#/gunluk/'))route();
+}).catch(error=>{console.error('Doğrulanmış soru havuzu:',error)});
 </script>
 </body>
 </html>

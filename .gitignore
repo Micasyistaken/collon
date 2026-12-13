@@ -4,5 +4,18 @@ node_modules/
 data/*.json
 data/*.lock
 reports/
+data/factory/
 
 .vercel
+
+# Local export archives, QA sessions and screenshots
+/.site-package-stage/
+/quizlora-site.tar.gz
+/.playwright-cli/
+/.impeccable/
+/artifacts/
+/*.png
+/*.yml
+/GATES*.md
+.env
+.env.*

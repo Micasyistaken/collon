@@ -1,4 +1,5 @@
 import { hash, id, isExpired, normalize, now, shuffleStable, unique } from './utils.js';
+import { localizeHistorySubject } from './history-labels.js';
 
 const DEFAULTS = { maxQuestionsPerKnowledgeItem: Number(process.env.MAX_QUESTIONS_PER_KNOWLEDGE_ITEM || 3), threshold: Number(process.env.QUESTION_VALIDATION_THRESHOLD || 0.9) };
 const TEMPLATE = {
@@ -9,7 +10,15 @@ const TEMPLATE = {
   icracı: (fact) => `${fact.subject} eserini seslendiren ya da icra eden kişi/grup hangisidir?`,
   kâşif: (fact) => `${fact.subject} ile ilişkilendirilen kâşif kimdir?`,
   'doğum yeri': (fact) => `${fact.subject} nerede doğmuştur?`,
+  'doğum yılı': (fact) => `${fact.subject} hangi yılda doğmuştur?`,
+  'ölüm yeri': (fact) => `${fact.subject} nerede ölmüştür?`,
+  'ölüm yılı': (fact) => `${fact.subject} hangi yılda ölmüştür?`,
+  'olay yılı': (fact) => `${fact.subject} hangi yılda gerçekleşmiştir?`,
+  'gerçekleştiği yer': (fact) => `${fact.subject} nerede gerçekleşmiştir?`,
+  'gerçekleştiği ülke': (fact) => `${fact.subject} hangi ülkede gerçekleşmiştir?`,
   'vatandaşı olduğu ülke': (fact) => `${fact.subject} hangi ülkenin vatandaşıdır?`,
+  'oynadığı mevki': (fact) => `${fact.subject} hangi mevkide oynamıştır?`,
+  'temsil ettiği millî takım': (fact) => `${fact.subject} hangi millî takımı temsil etmiştir?`,
   kıta: (fact) => `${fact.subject} hangi kıtada yer alır?`,
   'idari konum': (fact) => `${fact.subject} hangi idari konumda bulunur?`,
   yaratıcı: (fact) => `${fact.subject} eserinin yaratıcısı kimdir?`,
@@ -17,8 +26,18 @@ const TEMPLATE = {
   , 'para birimi': (fact) => `${fact.subject} ülkesinin para birimi hangisidir?`
 };
 
-const questionText = (fact) => (TEMPLATE[fact.predicate] || ((entry) => `${entry.subject} için “${entry.predicate}” bilgisi hangisidir?`))(fact);
+const questionText = (fact) => {
+  const localized = { ...fact, subject: localizeHistorySubject(fact.subject, fact.entity) };
+  const result = (TEMPLATE[fact.predicate] || ((entry) => `${entry.subject} için “${entry.predicate}” bilgisi hangisidir?`))(localized);
+  return result[0].toLocaleUpperCase('tr-TR') + result.slice(1);
+};
 const difficultyFor = (fact) => fact.predicate === 'başkent' || fact.predicate === 'kıta' ? 'easy' : fact.predicate === 'idari konum' ? 'hard' : 'medium';
+const yearWindow = { 'doğum yılı': 15, 'ölüm yılı': 30, 'olay yılı': 100 };
+const numericYear = value => String(value).startsWith('MÖ ') ? -Number(String(value).slice(3)) : Number(value);
+const sameEra = (a, b) => String(a).startsWith('MÖ ') === String(b).startsWith('MÖ ');
+const distractorChoices = (facts, fact) => unique(facts.filter((item) => item.predicate === fact.predicate && item.id !== fact.id).map((item) => item.object).filter((value) => value !== fact.object))
+  .filter((value) => !yearWindow[fact.predicate] || (Number.isInteger(numericYear(value)) && Number.isInteger(numericYear(fact.object)) &&
+    sameEra(value, fact.object) && Math.abs(numericYear(value) - numericYear(fact.object)) <= yearWindow[fact.predicate]));
 
 export class QuestionService {
   constructor(store, knowledge, config = DEFAULTS) { this.store = store; this.knowledge = knowledge; this.config = { ...DEFAULTS, ...config }; }
@@ -29,6 +48,7 @@ export class QuestionService {
     if (candidate.correct_answer !== fact.object) issues.push('answer_does_not_match_fact');
     if (candidate.wrong_answers.length !== 3 || unique(candidate.wrong_answers).length !== 3) issues.push('wrong_answer_count_or_uniqueness');
     if (candidate.wrong_answers.includes(candidate.correct_answer)) issues.push('wrong_answer_equals_correct');
+    if (yearWindow[fact.predicate] && candidate.wrong_answers.some(answer => !Number.isInteger(numericYear(answer)) || !sameEra(answer, fact.object) || Math.abs(numericYear(answer) - numericYear(fact.object)) > yearWindow[fact.predicate])) issues.push('implausible_year_distractor');
     if (isExpired(fact)) issues.push('expired_fact');
     if (!category || fact.category_id !== category.id) issues.push('wrong_category_assignment');
     if (fact.verification_status !== 'verified' || !fact.source_url) issues.push('unverified_fact');
@@ -36,21 +56,22 @@ export class QuestionService {
     return { valid: issues.length === 0, confidence: issues.length ? Math.max(0, 0.98 - issues.length * 0.2) : 0.98, issues };
   }
 
-  async generate(category, { count, questionType = 'multiple_choice' } = {}) {
+  async generate(category, { count, questionType = 'multiple_choice', tag = null } = {}) {
     if (questionType !== 'multiple_choice') throw new Error('Bu sürümde yalnızca multiple_choice üretimi aktiftir.');
     const db = await this.store.load();
     const facts = await this.knowledge.verified(category.id);
+    const eligibleFacts = tag ? facts.filter(fact => fact.tags?.includes(tag)) : facts;
     const approved = db.questions.filter((q) => q.category_id === category.id && q.status === 'approved');
     const report = { requested: Number(count), generated: 0, approved: 0, review: 0, rejected: 0, duplicate: 0, skipped: { cap: 0, noPlausibleDistractors: 0 }, items: [] };
-    for (const fact of shuffleStable(facts, `${category.id}:${approved.length}`)) {
+    for (const fact of shuffleStable(eligibleFacts, `${category.id}:${approved.length}`)) {
       if (report.approved >= count) break;
       const fromFact = approved.filter((question) => question.knowledge_item_id === fact.id);
       if (fromFact.length >= this.config.maxQuestionsPerKnowledgeItem) { report.skipped.cap += 1; continue; }
       // A same-predicate, independently sourced fact is our only distractor source: no hallucinated choices.
-      const choices = unique(facts.filter((item) => item.predicate === fact.predicate && item.id !== fact.id).map((item) => item.object).filter((value) => value !== fact.object));
+      const choices = distractorChoices(facts, fact);
       if (choices.length < 3) { report.skipped.noPlausibleDistractors += 1; continue; }
       const wrongAnswers = shuffleStable(choices, fact.id).slice(0, 3);
-      const candidate = { question: questionText(fact), correct_answer: fact.object, wrong_answers: wrongAnswers, difficulty: difficultyFor(fact), language: category.language || 'tr' };
+      const candidate = { question: questionText(fact), correct_answer: fact.object, wrong_answers: wrongAnswers, difficulty: fact.difficulty || difficultyFor(fact), language: category.language || 'tr' };
       report.generated += 1;
       const validation = await this.validate(candidate, fact, category);
       const questionKey = `${fact.fact_key}|${questionType}`;
@@ -73,6 +94,54 @@ export class QuestionService {
         if (keys.has(key)) { question.status = 'archived'; question.updated_at = now(); archived += 1; } else keys.add(key);
       }
       return { checked: questions.length, archived };
+    });
+  }
+
+  async refreshDistractors(category) {
+    const facts = await this.knowledge.verified(category.id);
+    const byId = new Map(facts.map(fact => [fact.id, fact]));
+    return this.store.transaction(async db => {
+      let repaired = 0; let review = 0;
+      for (const question of db.questions.filter(item => item.category_id === category.id && ['approved', 'review'].includes(item.status))) {
+        const fact = byId.get(question.knowledge_item_id);
+        if (!fact || !yearWindow[fact.predicate]) continue;
+        const choices = distractorChoices(facts, fact);
+        if (choices.length < 3) { question.status = 'review'; question.validation_issues = ['no_plausible_year_distractors']; review += 1; continue; }
+        const replacement = shuffleStable(choices, fact.id).slice(0, 3);
+        if (replacement.join('|') !== question.wrong_answers.join('|')) { question.wrong_answers = replacement; repaired += 1; }
+        const validation = await this.validate(question, fact, category);
+        question.validation_score = validation.confidence; question.validation_issues = validation.issues;
+        question.status = validation.valid && validation.confidence >= this.config.threshold ? 'approved' : 'review';
+        question.updated_at = now();
+        if (question.status === 'review') review += 1;
+      }
+      return { repaired, review };
+    });
+  }
+
+  async rebalanceDifficulty(category) {
+    return this.store.transaction(db => {
+      const facts = new Map(db.knowledge_items.map(item => [item.id, item]));
+      const questions = db.questions.filter(item => item.category_id === category.id && item.status === 'approved');
+      const specificity = { 'vatandaşı olduğu ülke': 0, 'oynadığı mevki': 2,
+        'temsil ettiği millî takım': 4, 'doğum yılı': 6, 'doğum yeri': 8 };
+      const score = question => {
+        const fact = facts.get(question.knowledge_item_id);
+        return ({ easy: 0, medium: 10, hard: 20 }[fact?.difficulty || question.difficulty] ?? 10) +
+          (specificity[fact?.predicate] ?? 4);
+      };
+      const medium = () => questions.filter(item => item.difficulty === 'medium');
+      const easyNeeded = Math.max(0, Math.ceil(questions.length * 0.1) - questions.filter(item => item.difficulty === 'easy').length);
+      for (const question of medium().sort((a, b) => score(a) - score(b) || a.id.localeCompare(b.id)).slice(0, easyNeeded)) {
+        question.difficulty = 'easy'; question.updated_at = now();
+      }
+      const hardNeeded = Math.max(0, Math.ceil(questions.length * 0.15) - questions.filter(item => item.difficulty === 'hard').length);
+      for (const question of medium().sort((a, b) => score(b) - score(a) || a.id.localeCompare(b.id)).slice(0, hardNeeded)) {
+        question.difficulty = 'hard'; question.updated_at = now();
+      }
+      return { easy: questions.filter(item => item.difficulty === 'easy').length,
+        medium: questions.filter(item => item.difficulty === 'medium').length,
+        hard: questions.filter(item => item.difficulty === 'hard').length };
     });
   }
 

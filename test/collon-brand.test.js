@@ -12,7 +12,7 @@ test('public document identity uses Collon assets', () => {
   assert.match(html, /<title>Collon<\/title>/);
   assert.match(html, /<meta name="description" content="Collon:/);
   assert.match(html, /<link rel="icon" href="assets\/collon-mark\.svg"/);
-  assert.match(html, /<link rel="stylesheet" href="assets\/collon\.css"/);
+  assert.match(html, /<link rel="stylesheet" href="assets\/collon\.css(?:\?[^\"]+)?"/);
 });
 
 test('brand art is scalable vector, not embedded raster', () => {

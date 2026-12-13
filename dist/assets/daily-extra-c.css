@@ -1,0 +1,72 @@
+.daily-c-play{--daily-c-line:var(--brand-line);--daily-c-soft:var(--brand-soft);--daily-c-ink:var(--brand-text)}
+.daily-c-panel{padding:clamp(18px,3vw,32px);border:1px solid var(--daily-c-line);border-radius:17px;background:var(--brand-surface);min-height:320px}
+.daily-c-panel:has(.daily-c-finish){min-height:0}
+.daily-c-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;color:var(--brand-muted);font-size:.9rem}
+.daily-c-toolbar strong{color:var(--daily-c-ink);font-size:1.07rem}
+.daily-c-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.daily-c-actions .btn,.daily-c-food-task>.btn,.daily-c-putt-controls .btn{min-height:48px}
+.daily-c-notice{margin:14px 0 0;color:var(--brand-action);font-weight:700}
+.daily-c-hint{margin:12px 0;color:var(--brand-muted);font-size:.85rem}
+.daily-c-kicker{display:block;color:var(--brand-action);font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.daily-c-finish{display:grid;justify-items:start;gap:10px;padding:18px 0}
+.daily-c-finish span{font-size:.82rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--brand-action)}
+.daily-c-finish strong{color:var(--daily-c-ink);font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.1}
+.daily-c-finish p{margin:0;color:var(--brand-muted)}
+.daily-c-finish a{margin-top:4px}
+.daily-c-history{list-style:none;display:grid;gap:8px;margin:0 0 22px;padding:0}
+.daily-c-history li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:14px;min-height:70px;padding:9px 12px;border:1px solid var(--daily-c-line);border-radius:11px;background:var(--daily-c-soft)}
+.daily-c-position{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--brand-action);color:var(--brand-action-text);font-weight:800}
+.daily-c-event{color:var(--daily-c-ink);font-weight:700;line-height:1.35}
+.daily-c-event small{display:block;margin-top:5px;color:var(--brand-muted);font-weight:500}
+.daily-c-event a,.daily-c-credit a,.daily-c-food-photo a,.daily-c-source{color:var(--brand-action);text-decoration:underline;text-underline-offset:3px}
+.daily-c-movers{display:flex;gap:5px}
+.daily-c-movers button{min-width:44px;min-height:44px;border:1px solid var(--daily-c-line);border-radius:8px;background:var(--brand-surface);color:var(--daily-c-ink);font:inherit;font-size:1.3rem;cursor:pointer}
+.daily-c-movers button:disabled{opacity:.42;cursor:default}
+.daily-c-answer{margin-top:18px;padding:18px;border-radius:10px;background:var(--daily-c-soft)}
+.daily-c-answer p{margin:8px 0 0;line-height:1.6}
+.daily-c-border-map,.daily-c-putt-board{display:block;width:100%;height:auto;aspect-ratio:700/360;overflow:hidden;border:1px solid var(--daily-c-line);border-radius:13px;touch-action:none}
+.daily-c-border-map{cursor:crosshair}
+.daily-c-border-map:focus-visible,.daily-c-putt-board:focus-visible,.daily-c-history button:focus-visible,.daily-c-food-option:focus-visible,.daily-c-one-cell:focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
+.daily-c-sea{fill:var(--daily-sea)}
+.daily-c-land{fill:var(--daily-land);stroke:var(--daily-map-line);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.daily-c-land.secondary{fill:color-mix(in srgb,var(--daily-land) 72%,var(--brand-accent))}
+.daily-c-border-stroke{fill:none;stroke:var(--brand-action);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.daily-c-border-answer{fill:none;stroke:var(--brand-accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.daily-c-border-cursor{fill:var(--brand-action);stroke:var(--brand-action-text);stroke-width:2}
+.daily-c-credit{margin:15px 0 0;color:var(--brand-muted);font-size:.77rem}
+.daily-c-food-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:25px;align-items:start}
+.daily-c-food-photo{margin:0;min-width:0}
+.daily-c-food-photo img{display:block;width:100%;height:340px;object-fit:cover;border-radius:11px;border:1px solid var(--daily-c-line)}
+.daily-c-food-photo.close{overflow:hidden;border-radius:11px}
+.daily-c-food-photo.close img{object-position:center;transform:scale(1.28)}
+.daily-c-food-photo figcaption{margin-top:8px;color:var(--brand-muted);font-size:.76rem;line-height:1.5}
+.daily-c-food-task h2{margin:8px 0 18px;color:var(--daily-c-ink);font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.2}
+.daily-c-food-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.daily-c-food-option{min-height:70px;padding:12px;border:1px solid var(--daily-c-line);border-radius:10px;background:var(--daily-c-soft);color:var(--daily-c-ink);font:inherit;font-weight:750;text-align:left;cursor:pointer}
+.daily-c-food-option:hover:not(:disabled),.daily-c-food-option.chosen{border-color:var(--brand-action);background:color-mix(in srgb,var(--brand-action) 11%,var(--daily-c-soft))}
+.daily-c-food-option:disabled{cursor:default;opacity:.72}
+.daily-c-food-task .daily-feedback{margin:8px 0}
+.daily-c-source{display:inline-block;margin:0 0 16px;font-size:.82rem}
+.daily-c-one-layout{display:grid;grid-template-columns:auto minmax(220px,1fr);gap:30px;align-items:start}
+.daily-c-one-grid{display:grid;grid-template-columns:repeat(4,clamp(54px,8vw,70px));grid-template-rows:repeat(4,clamp(54px,8vw,70px));width:max-content;border:2px solid var(--brand-text);border-radius:9px;overflow:hidden}
+.daily-c-one-cell{display:grid;place-items:center;border:1px solid var(--daily-c-line);border-radius:0;background:var(--brand-page);color:var(--daily-c-ink);font:800 1.55rem 'Collon UI',Arial,sans-serif;cursor:pointer}
+.daily-c-one-cell.edge-right{border-right:3px solid var(--brand-text)}
+.daily-c-one-cell.edge-bottom{border-bottom:3px solid var(--brand-text)}
+.daily-c-one-cell.given{background:var(--daily-c-soft);color:var(--brand-muted);cursor:default}
+.daily-c-one-side p{margin:0;color:var(--brand-muted)}
+.daily-c-one-side .daily-c-actions{margin-top:22px}
+.daily-c-putt-board{background:var(--daily-c-soft);cursor:crosshair}
+.daily-c-putt-grass{fill:color-mix(in srgb,var(--brand-accent) 22%,var(--brand-surface));stroke:var(--brand-line);stroke-width:2}
+.daily-c-putt-fairway{fill:none;stroke:color-mix(in srgb,var(--brand-accent) 28%,transparent);stroke-width:120;stroke-linecap:round}
+.daily-c-putt-water{fill:var(--brand-action);opacity:.48}
+.daily-c-putt-obstacle{fill:var(--brand-text);opacity:.75}
+.daily-c-putt-cup{fill:var(--brand-page);stroke:var(--brand-text);stroke-width:4}
+.daily-c-putt-flag{fill:none;stroke:var(--brand-text);stroke-width:3}
+.daily-c-putt-aim{stroke:var(--brand-text);stroke-width:2;stroke-dasharray:5 5;pointer-events:none}
+.daily-c-putt-ball{fill:var(--brand-cool-white);stroke:var(--brand-text);stroke-width:3;pointer-events:none}
+.daily-c-putt-controls{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-top:18px}
+.daily-c-putt-controls label{display:grid;gap:6px;min-width:170px;color:var(--brand-muted);font-size:.84rem;font-weight:700}
+.daily-c-putt-controls input{accent-color:var(--brand-action);height:26px}
+@media(max-width:700px){.daily-c-food-layout,.daily-c-one-layout{grid-template-columns:1fr}.daily-c-food-photo img{height:255px}.daily-c-history li{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:8px}.daily-c-position{width:30px;height:30px}.daily-c-movers{display:grid}.daily-c-movers button{min-width:42px;min-height:42px}.daily-c-one-grid{grid-template-columns:repeat(4,min(18vw,68px));grid-template-rows:repeat(4,min(18vw,68px))}}
+@media(max-width:430px){.daily-c-panel{padding:15px}.daily-c-food-options{grid-template-columns:1fr}.daily-c-food-option{min-height:54px}.daily-c-border-map,.daily-c-putt-board{aspect-ratio:1.5}.daily-c-putt-controls label{width:100%}}
+@media(prefers-reduced-motion:reduce){.daily-c-play *{scroll-behavior:auto!important}}
