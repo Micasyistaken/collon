@@ -1486,7 +1486,7 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-moreless.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-visual-upgrade.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-journey.css">
-<link rel="stylesheet" href="assets/daily-studio.css">
+<link rel="stylesheet" href="assets/daily-studio.css?v=20261214c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -2732,7 +2732,7 @@ function initDailyTilt(){
   });
 }
 V.gunluk=id=>{
-  const attachJourney=root=>import('./assets/daily-journey.js?v=20261214b').then(({journey})=>{
+  const attachJourney=root=>import('./assets/daily-journey.js?v=20261214c').then(({journey})=>{
     if(root.isConnected)FAN_CLEANUPS.push(journey(root,DAILY_MODES.filter(m=>m.playable),id,dailyModeTitle,route));
   }).catch(()=>{if(root.isConnected)root.dataset.history='unavailable'});
   const tr=window.collonI18n.current()==='tr';
@@ -2771,10 +2771,19 @@ V.gunluk=id=>{
   const playable=DAILY_MODES.filter(mode=>mode.playable).sort((a,b)=>priority(b)-priority(a));
   const shown=count=>tr?`${count} oyun gösteriliyor`:`${count} ${count===1?'game':'games'} shown`;
   const filters=['all',...families];
-  const tiles=playable.map((mode,index)=>{const [tone,ink]=dailyCardTone(mode);return `<a class="daily-tile daily-card" href="#/gunluk/${mode.id}" data-family="${mode.family}" data-label="${esc(copy[mode.family])}" data-game="${mode.id}" style="--tile-bg:${tone};--tile-ink:${ink}" aria-label="${esc(dailyModeTitle(mode))} — ${copy.play}"><span class="daily-tile-top"><span>${esc(copy[mode.family])}</span><span class="daily-tile-arrow" aria-hidden="true">${gl('arrow',17)}</span></span><h2>${esc(dailyModeTitle(mode))}</h2><span class="daily-tile-art">${dailyArt(mode.art)}</span><span class="daily-tile-lead">${esc(dailyModeLead(mode))}</span></a>`}).join('');
+  const tiles=playable.map((mode,index)=>{const [tone,ink]=dailyCardTone(mode);return `<a class="daily-tile daily-card" href="#/gunluk/${mode.id}" data-family="${mode.family}" data-label="${esc(copy[mode.family])}" data-game="${mode.id}" data-find="${esc(mode.title+" "+mode.enTitle)}" style="--tile-bg:${tone};--tile-ink:${ink}" aria-label="${esc(dailyModeTitle(mode))} — ${copy.play}"><span class="daily-tile-top"><span>${esc(copy[mode.family])}</span><span class="daily-tile-arrow" aria-hidden="true">${gl('arrow',17)}</span></span><h2>${esc(dailyModeTitle(mode))}</h2><span class="daily-tile-art">${dailyArt(mode.art)}</span><span class="daily-tile-lead">${esc(dailyModeLead(mode))}</span></a>`}).join('');
   const previews=DAILY_MODES.filter(mode=>!mode.playable).map(mode=>`<a class="daily-preview" href="#/gunluk/${mode.id}"><span>${copy.soon}</span><b>${esc(dailyModeTitle(mode))}</b>${gl('arrow',17)}</a>`).join('');
-  setApp(`<div class="daily-page daily-directory" data-i18n-ignore><header class="daily-intro"><div><h1>${tr?'Günlük oyunlar':'Daily games'}</h1></div><span class="daily-reset">${day}</span></header><section class="daily-board" aria-label="${tr?'Günlük oyunlar':'Daily games'}"><div class="daily-board-top"><div class="daily-filter" role="group" aria-label="${tr?'Oyun türü':'Game type'}">${filters.map((family,index)=>`<button type="button" data-daily-filter="${family}" aria-pressed="${index===0}">${copy[family]}</button>`).join('')}</div><p class="daily-filter-status" role="status">${shown(playable.length)}</p></div><div class="daily-tile-grid">${tiles}</div></section><section class="daily-upcoming"><div class="daily-section-head"><h2>${copy.next}</h2><p>${copy.nextLead}</p></div><div class="daily-preview-grid">${previews}</div></section></div>`);
-  $('.daily-filter')?.addEventListener('click',event=>{const button=event.target.closest('[data-daily-filter]');if(!button)return;const selected=button.dataset.dailyFilter;document.querySelectorAll('[data-daily-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));let count=0;document.querySelectorAll('.daily-tile').forEach(tile=>{tile.hidden=selected!=='all'&&tile.dataset.family!==selected&&tile.dataset.state!==selected;if(!tile.hidden)count++});$('.daily-filter-status').textContent=shown(count)});
+  setApp(`<div class="daily-page daily-directory" data-i18n-ignore><header class="daily-intro"><div><h1>${tr?'Günlük oyunlar':'Daily games'}</h1></div><span class="daily-reset">${day}</span></header><section class="daily-board" aria-label="${tr?'Günlük oyunlar':'Daily games'}"><div class="daily-board-top"><div class="daily-filter" role="group" aria-label="${tr?'Oyun türü':'Game type'}">${filters.map((family,index)=>`<button type="button" data-daily-filter="${family}" aria-pressed="${index===0}">${copy[family]}</button>`).join('')}</div><p class="daily-filter-status" role="status">${shown(playable.length)}</p></div><input class="daily-find" type="search" maxlength="80" aria-label="${tr?"Oyun ara":"Find a game"}" placeholder="${tr?"Oyun ara":"Find a game"}"><button class="daily-clear" type="button" hidden>${tr?"Eşleşme yok · Filtreleri temizle":"No matches · Clear filters"}</button><div class="daily-tile-grid">${tiles}</div></section><section class="daily-upcoming"><div class="daily-section-head"><h2>${copy.next}</h2><p>${copy.nextLead}</p></div><div class="daily-preview-grid">${previews}</div></section></div>`);
+  $('.daily-filter')?.addEventListener('click',event=>{const button=event.target.closest('[data-daily-filter]');if(!button)return;filterGames(button)});
+  const find=$('.daily-find');
+  const fold=value=>value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i').trim();
+  find.addEventListener('input',()=>filterGames($('.daily-filter [aria-pressed=true]')));
+  $('.daily-clear').onclick=()=>{find.value='';filterGames($('[data-daily-filter=all]'));find.focus()};
+  function filterGames(button){
+    const query=fold(find.value);
+    const selected=button.dataset.dailyFilter;document.querySelectorAll('[data-daily-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));let count=0;document.querySelectorAll('.daily-tile').forEach(tile=>{tile.hidden=selected!=='all'&&tile.dataset.family!==selected&&tile.dataset.state!==selected||!fold(tile.dataset.find).includes(query);if(!tile.hidden)count++});$('.daily-filter-status').textContent=shown(count);
+    $('.daily-clear').hidden=count!==0;
+  }
   attachJourney($('.daily-directory'));
   initDailyTilt();
 };

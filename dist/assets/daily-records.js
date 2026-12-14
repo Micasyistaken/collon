@@ -110,7 +110,13 @@ export function readLedger(storage,modes,day,lang,selected){
     if(result&&date<day&&id===selected)history.push(result);
     if(saved||date!==day||(['tr','en'].includes(locale)&&locale!==lang))continue;
     if(result)current.set(id,result);
-    else if(s?.status==='playing'||Number.isInteger(s?.round))active.add(id);
+    else if(s && (s.status==='playing'||s.status==null)){
+      if(Object.hasOwn(limits,id)){
+        if(Number.isInteger(s.round)&&s.round>0&&s.round<limits[id])active.add(id);
+      }else if(['five','flag','globe','rng','animals','morse'].includes(id)){
+        if(s.status==='playing'&&Array.isArray(s.guesses)&&s.guesses.length>0)active.add(id);
+      }else if(s.status==='playing'||(Number.isInteger(s.round)&&s.round>0))active.add(id);
+    }
   }
   return {...summary(rows,day,ids.size),active,current,perfect,prior:priorBest(selected,history)};
 }
