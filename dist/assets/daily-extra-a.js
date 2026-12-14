@@ -14,7 +14,7 @@ const copy={
 };
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const locale=()=>window.collonI18n?.current()==='tr'?'tr':'en';
-const storageKey=(id,day)=>`collon-daily-a-v1:${day}:${id}`;
+const storageKey=(id,day)=>`collon-daily-a-${id==='gradient'?'v2':'v1'}:${day}:${id}`;
 
 export function foodPairs(day){
   const available=dailySample(editorialRecipes,day,'collon-recipes',editorialRecipes.length);
@@ -48,21 +48,21 @@ export function jarPhase(now,deadline){
  if(!Number.isFinite(deadline)||deadline>now+17300)return 'idle';
  return now>=deadline?'expired':now<deadline-15000?'show':'answer';
 }
-export function gradientPuzzle(day){
-  const order=dailySample(Array.from({length:9},(_,i)=>i),day,'gradient-order',9);
+export function gradientPuzzle(day,size=9){
+  const order=dailySample(Array.from({length:size},(_,i)=>i),day,'gradient-order',size);
   if(order.every((value,index)=>value===index))[order[0],order[1]]=[order[1],order[0]];
   return order;
 }
 export function jarTargets(day){return dailySample(Array.from({length:46},(_,i)=>i+25),day,'jar-counts',5)}
 
-function initialState(id,day){return id==='gradient'?{order:gradientPuzzle(day),lives:3,status:'playing',notice:''}:{round:0,results:[],notice:''}}
+function initialState(id,day){return id==='gradient'?{order:gradientPuzzle(day,11),lives:3,status:'playing',notice:''}:{round:0,results:[],notice:''}}
 function loadState(id,day){
   const fallback=initialState(id,day);
   try{
     const value=JSON.parse(dailyStorage.getItem(storageKey(id,day)));
     if(!value||typeof value!=='object')return fallback;
     if(id==='gradient'){
-      if(!Array.isArray(value.order)||value.order.length!==9||new Set(value.order).size!==9||!value.order.every(x=>Number.isInteger(x)&&x>=0&&x<9)||!Number.isInteger(value.lives)||value.lives<0||value.lives>3||!['playing','won','lost'].includes(value.status))return fallback;
+      if(!Array.isArray(value.order)||value.order.length!==11||new Set(value.order).size!==11||!value.order.every(x=>Number.isInteger(x)&&x>=0&&x<11)||!Number.isInteger(value.lives)||value.lives<0||value.lives>3||!['playing','won','lost'].includes(value.status))return fallback;
       return {...fallback,...value,notice:''};
     }
     const limit=id==='food-duel'?10:id==='estimate'?3:5;
@@ -117,14 +117,14 @@ export function mountGroupA(id,element){
   function renderGradient(){
     const order=state.order,solved=state.status==='won',lost=state.status==='lost';
     const hue=today<'2026-12-15'?205+dailyIndex(today,'gradient-hue',30):dailyIndex(today,'gradient-hue',360),sat=62+dailyIndex(today,'gradient-saturation',18),light=36+dailyIndex(today,'gradient-lightness',10);
-    const swatch=index=>`hsl(${hue-index*6} ${sat}% ${Math.min(78,light+index*5)}%)`;
+    const swatch=index=>`hsl(${hue-index*6} ${sat}% ${Math.min(78,light+index*3.3)}%)`;
     const bars=order.map((index,slot)=>`<button type="button" class="a-gradient-bar${selected===slot?' is-selected':''}" style="background:${swatch(index)}" data-slot="${slot}" aria-label="${t().select} ${slot+1}, ${swatch(index)}" aria-pressed="${selected===slot}" ${solved||lost?'disabled':''}></button>`).join('');
-    const solution=lost?`<div class="a-gradient-solution"><span>${t().review}</span><div>${Array.from({length:9},(_,i)=>`<i style="background:${swatch(i)}"></i>`).join('')}</div></div>`:'';
-    shell(`<section class="daily-puzzle a-gradient"><p class="a-subtle">${state.lives} ${t().checks}</p><div class="a-endpoints"><span style="--stop:${swatch(0)}">${language==='tr'?'Başlangıç':'Start'}</span><span style="--stop:${swatch(8)}">${language==='tr'?'Bitiş':'End'}</span></div><div class="a-gradient-bars" role="group" aria-label="${t().gradientIntro}">${bars}</div>${state.notice?issue(state.notice):''}${solved||lost?finish(solved?t().gradientWon:t().gradientLost):`<button type="button" class="btn pri a-gradient-check">${t().check}</button>`}${solution}</section>`);
+    const solution=lost?`<div class="a-gradient-solution"><span>${t().review}</span><div>${Array.from({length:11},(_,i)=>`<i style="background:${swatch(i)}"></i>`).join('')}</div></div>`:'';
+    shell(`<section class="daily-puzzle a-gradient"><p class="a-subtle">${state.lives} ${t().checks}</p><div class="a-endpoints"><span style="--stop:${swatch(0)}">${language==='tr'?'Başlangıç':'Start'}</span><span style="--stop:${swatch(10)}">${language==='tr'?'Bitiş':'End'}</span></div><div class="a-gradient-bars" role="group" aria-label="${t().gradientIntro}">${bars}</div>${state.notice?issue(state.notice):''}${solved||lost?finish(solved?t().gradientWon:t().gradientLost):`<button type="button" class="btn pri a-gradient-check">${t().check}</button>`}${solution}</section>`);
     element.querySelectorAll('[data-slot]').forEach(button=>button.addEventListener('click',()=>{const slot=Number(button.dataset.slot);
       const refresh=()=>{render();element.querySelectorAll('[data-slot]')[slot]?.focus({preventScroll:true})};
       if(selected<0){selected=slot;refresh();return}if(selected!==slot){[state.order[selected],state.order[slot]]=[state.order[slot],state.order[selected]];state.notice='';save()}selected=-1;refresh()}));
-    element.querySelector('.a-gradient-check')?.addEventListener('click',()=>{const correct=state.order.filter((index,slot)=>index===slot).length;if(correct===9){state.status='won';state.notice=t().gradientWon}else{state.lives--;state.status=state.lives===0?'lost':'playing';state.notice=`${correct} / 9 ${t().positions}`}save();render()});
+    element.querySelector('.a-gradient-check')?.addEventListener('click',()=>{const correct=state.order.filter((index,slot)=>index===slot).length;if(correct===11){state.status='won';state.notice=t().gradientWon}else{state.lives--;state.status=state.lives===0?'lost':'playing';state.notice=`${correct} / 11 ${t().positions}`}save();render()});
   }
 
   function scorePerception(kind,value,target){
@@ -179,8 +179,11 @@ export function mountGroupA(id,element){
     if(state.round>=max){const avg=Math.round(state.results.reduce((sum,row)=>sum+row.points,0)/max);shell(`${progress(max,max)}<section class="daily-puzzle a-jar">${finish(`${avg} / 100`)}</section>`);return}
     const answer=counts[state.round],result=state.results[state.round];
     if(!result&&jarPhase(Date.now(),state.deadline)==='expired'){completeJar(0);return}
-    const dots=dailySample(Array.from({length:100},(_,i)=>i),today,`jar-layout-${state.round}`,answer).map((n,index)=>`<i style="--x:${5+(n%10)*9}%;--y:${9+Math.floor(n/10)*8}%;--delay:${Math.min(1.4,index*.024)}s"></i>`).join('');
-    const art=`<div class="a-jar-art${phase==='show'||result?'':' is-obscured'}" aria-hidden="true"><div class="a-jar-objects">${dots}</div></div>`;
+    const dots=dailySample(Array.from({length:100},(_,i)=>i),today,`jar-layout-${state.round}`,answer).map((n,i)=>{
+      const jitter=axis=>dailyIndex(today,'flash-'+state.round+'-'+i+axis,41)/10-2;
+      return `<circle cx="${5+n%10*10+jitter('x')}" cy="${5+Math.floor(n/10)*10+jitter('y')}" r="2.25" fill="white"/>`;
+    }).join('');
+    const art=`<div style="background:black;display:grid;place-items:center"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:min(100%,340px)">${phase==='show'||result?dots:''}</svg></div>`;
     const controls=result?feedback(`<b>${result.points} / 100</b><span>${t().review}: ${answer} · ${t().jarGuess} ${esc(result.guess)}</span>`,state.round===max-1?t().results:t().next):phase==='idle'?`<button class="btn pri a-start">${t().start}</button>`:phase==='answer'?`${numberForm(t().jarGuess)}<p class="a-subtle">${t().time}: <b data-time>${Math.max(0,Math.ceil((jarDeadline-Date.now())/1000))}</b> ${t().seconds}</p>`:'';
     shell(`${progress(state.round+1,max)}<section class="daily-puzzle a-jar">${art}<div class="a-jar-controls">${controls}${state.notice?issue(state.notice):''}</div></section>`);
     bindNext();

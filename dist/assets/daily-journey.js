@@ -1,5 +1,5 @@
 import {dailyStorage} from './daily-storage.js';
-import {readLedger,improves} from './daily-records.js?v=20261214c';
+import {readLedger,improves} from './daily-records.js?v=20261215';
 const utc=()=>new Date().toISOString().slice(0,10);
 export function journey(root,modes,id,title,refresh){
   const day=utc(),lang=window.collonI18n.current(),t=(en,tr)=>lang==='tr'?tr:en;
@@ -44,7 +44,7 @@ export function journey(root,modes,id,title,refresh){
     // No history scan on each move, typed guess or drag.
     if(host?.dataset.dailyStatus==='playing'){panel.hidden=true;return}
     let stats;
-    try{stats=readLedger(dailyStorage,modes,day,lang,id)}catch{panel.hidden=false;panel.textContent=t('Local history unavailable','Cihaz geçmişi kullanılamıyor');return}
+    try{stats=readLedger(dailyStorage,modes,day,lang,id,host?.dataset.level)}catch{panel.hidden=false;panel.textContent=t('Local history unavailable','Cihaz geçmişi kullanılamıyor');return}
     const {today,active,current,total,streak,best,days}=stats;
     const result=current.get(id);
     const metric=result?.display?[result.display,unit].filter(Boolean).join(' '):'';

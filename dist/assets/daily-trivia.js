@@ -37,8 +37,9 @@ export function arrange(pool,day){
  for(let i=0;sequence.length<pool.length;i++)for(const deck of decks)if(deck[i])sequence.push(deck[i]);
  return sequence[dailyIndex(day,'revealed-edition-1',sequence.length)];
 }
-export function walk(valid,date){
+export function walk(valid,date,size=3){
  valid=dailyPool(valid,date);
+ if(size===4)valid=valid.filter(q=>!/(Süper Lig|Osmanlı|Türkiye Cumhuriyeti|Tarihi şahsiyetler|Yakın dönem)/i.test(q.category_name)&&!/Baykal|Türkiye|Osmanlı|Türk |İstanbul/i.test(q.question));
  const seen=new Set();
  const run=['easy','medium','hard'].flatMap(difficulty=>{
  const group=valid.filter(q=>q.difficulty===difficulty);
@@ -52,14 +53,14 @@ export function walk(valid,date){
  const ordered=deck.slice(start).concat(deck.slice(0,start));
  const selected=[];
  for(const q of ordered)if(!seen.has(q.category_name)){
- selected.push(q);seen.add(q.category_name);if(selected.length===3)break;
+ selected.push(q);seen.add(q.category_name);if(selected.length===size)break;
  }
- for(const q of ordered)if(selected.length<3&&!selected.includes(q))selected.push(q);
- if(selected.length!==3)throw Error('Missing trivia rounds');
+ for(const q of ordered)if(selected.length<size&&!selected.includes(q))selected.push(q);
+ if(selected.length!==size)throw Error('Missing trivia rounds');
  return selected;
  });
  const extra=extras(active(date));
- if(extra.length){
+ if(size===3&&extra.length){
   const addition=extra[dailyIndex(date,'new-trivia',extra.length)];
   const index=run.findIndex(q=>q.difficulty===addition.difficulty);
   if(index>=0)run[index]=addition;

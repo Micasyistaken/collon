@@ -100,3 +100,37 @@
 .daily-find:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .daily-directory .daily-clear{background:transparent;color:inherit;text-decoration:underline;min-height:44px}
 .daily-directory .daily-clear[hidden]{display:none}
+.game-lab{margin:22px auto;border-block:1px solid color-mix(in srgb,currentColor 22%,transparent);padding:6px 0}
+.game-lab summary{padding:14px 4px;cursor:pointer;font-weight:750}
+.game-lab div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px}
+.game-lab a{display:block;padding:14px 12px;border-radius:10px;background:color-mix(in srgb,currentColor 7%,transparent)}
+.game-lab a:first-child{background:#5dfbc2;color:#232537}
+.game-lab a:hover{text-decoration:underline}
+.daily-game .daily-puzzle.daily-globe{grid-template-columns:minmax(0,1fr);gap:12px}
+.daily-game .daily-globe .daily-world,.daily-game .daily-map .daily-world{width:100%;max-width:none;max-height:none;aspect-ratio:2;height:auto;cursor:grab}
+.daily-game .daily-world:active{cursor:grabbing}
+.geo-tools{display:flex;gap:8px;justify-content:center;padding:6px;position:relative;z-index:2}
+.geo-tools button{min-width:44px;min-height:44px;border:1px solid #7084a3;border-radius:12px;background:#162941;color:#eff8ff;font-size:19px}
+.daily-game .daily-flag .daily-flag-mask{grid-template-rows:repeat(3,1fr)}
+@media(prefers-reduced-motion:no-preference){.daily-flag-mask i.open.uncover{animation:flag-lift .44s ease-out both}}
+@keyframes flag-lift{from{transform:scale(1);opacity:1}to{transform:scale(.6) rotate(6deg);opacity:0}}
+.ladder-log{display:grid;justify-content:center;gap:6px}
+.ladder-log div{display:flex;gap:5px}
+.ladder-log span{display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,currentColor 9%,transparent);width:clamp(34px,10vw,52px);aspect-ratio:1;font-size:1.35rem;font-weight:750}
+.ladder-log .changed{color:#242636;background:#5dfbc2;text-decoration:underline}
+.daily-c-food-photo.close img{transform:none}
+.daily-game .daily-c-food-option.chosen{outline:3px solid currentColor;outline-offset:2px}
+.daily-game .daily-d-grid.cols-4 .daily-d-cell{font-size:clamp(2rem,7vw,4rem)}
+.daily-c-border-map .daily-c-sea{fill:#88c8e8}
+.daily-c-border-map .daily-c-land,.daily-c-border-map .daily-c-land.secondary{fill:#ede1b8}
+.daily-c-border-map .daily-c-border-stroke{stroke:#29205e}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:460px;margin:auto}
+.memory-grid button{aspect-ratio:1;border:0;border-radius:12px;font-size:28px;color:#fff;text-shadow:0 1px 4px black;opacity:1}
+.e-rng .roll-scale{position:relative;margin:22px 0 8px;height:42px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10%) top/100% 100%,repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 2%) center/100% 33% no-repeat;border-right:1px solid}
+.roll-scale i{position:absolute;inset-block:0;background:#38cfb066;border-inline:3px solid #15ae90;min-width:3px}
+.roll-extent{display:flex;align-items:center;justify-content:space-between;font-size:clamp(11px,2.8vw,15px);font-variant-numeric:tabular-nums}
+.e-rng .roll-log span{font-weight:700;padding:9px 14px;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:8px}
+.daily-c-history{position:relative;padding-left:14px;border-inline-start:2px solid color-mix(in srgb,currentColor 28%,transparent)}
+.daily-c-history li{position:relative}
+.daily-c-history li:before{content:"";position:absolute;left:-20px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:currentColor}
+.daily-c-history .daily-c-event{font-weight:650;line-height:1.45}

@@ -4,8 +4,8 @@ import {dailyIndex,dailySample,distinctDaily} from './daily-core.js';
 const range=n=>Array.from({length:n},(_,i)=>i);
 export const oneLetterApart=(a,b)=>a.length===b.length&&[...a].filter((letter,i)=>letter!==[...b][i]).length===1;
 
-export function makeMines(day,first){
-  const mines=distinctDaily(day,d=>dailySample(range(36).filter(i=>i!==first&&(day<'2026-12-15'||Math.max(Math.abs(i%6-first%6),Math.abs(Math.floor(i/6)-Math.floor(first/6)))>1)),d,`collon-mines-${first}`,6).sort((a,b)=>a-b),v=>v);
+export function makeMines(day,first,count=6){
+  const mines=distinctDaily(day,d=>dailySample(range(36).filter(i=>i!==first&&(day<'2026-12-15'||Math.max(Math.abs(i%6-first%6),Math.abs(Math.floor(i/6)-Math.floor(first/6)))>1)),d,count===6?`collon-mines-${first}`:`mines-${first}-${count}`,count).sort((a,b)=>a-b),v=>v);
   const around=i=>range(36).filter(j=>j!==i&&Math.abs(Math.floor(j/6)-Math.floor(i/6))<=1&&Math.abs(j%6-i%6)<=1);
   return {mines,counts:range(36).map(i=>around(i).filter(j=>mines.includes(j)).length)};
 }
@@ -31,7 +31,24 @@ export function countSudokuSolutions(givens,limit=2){
   const search=()=>{if(count>=limit)return;let index=-1,options=[];for(let i=0;i<36;i++){if(board[i])continue;const used=peers(i),next=[1,2,3,4,5,6].filter(n=>!used.has(n));if(!next.length)return;if(index<0||next.length<options.length){index=i;options=next;if(next.length===1)break}}if(index<0){count++;return}for(const n of options){board[index]=n;search();board[index]=0;if(count>=limit)return}};
   search();return count;
 }
-export function makeSudoku(day){
+export function makeSudoku(day,level){
+  if(level){
+    const seed=day+'-'+level;
+    const digits=dailySample([1,2,3,4,5,6],day,'digits-'+level,6);
+    const rows=[0,1,2].flatMap(r=>dailySample([r*2,r*2+1],day,seed+r,2));
+    const cols=[0,1].flatMap(c=>dailySample([3*c,3*c+1,3*c+2],day,seed+c+'c',3));
+    const solution=range(36).map(i=>{
+      const r=rows[Math.floor(i/6)];
+      return digits[(r*3+Math.floor(r/2)+cols[i%6])%6];
+    });
+    const givens=solution.slice(),target={easy:24,medium:18,hard:11}[level];
+    for(const i of dailySample(range(36),day,seed,36)){
+      if(givens.filter(Boolean).length<=target)break;
+      givens[i]=0;
+      if(countSudokuSolutions(givens)!==1)givens[i]=solution[i];
+    }
+    return {givens,solution};
+  }
   const mask=new Set(dailySample(range(36),day,"given-v1",14));
   const digits=dailySample([1,2,3,4,5,6],day,'collon-sudoku-digits',6),flip=dailyIndex(day,'collon-sudoku-flip',2);
   const solution=range(36).map(i=>{const r=Math.floor(i/6),c=i%6,rr=flip?5-r:r;return digits[(rr*3+Math.floor(rr/2)+c)%6]});

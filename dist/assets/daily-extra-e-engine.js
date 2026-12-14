@@ -86,7 +86,7 @@ export function animalRank(guess,target){for(const rank of ['species','genus','f
 
 export const MORSE=Object.fromEntries('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c,i)=>[c,['.-','-...','-.-.','-..','.','..-.','--.','....','..','.---','-.-','.-..','--','-.','---','.--.','--.-','.-.','...','-','..-','...-','.--','-..-','-.--','--..'][i]]));
 const MORSE_WORDS={en:['WAVE','STAR','BIRD','MOON','FIRE','TREE','MINT','LION'],tr:['MASA','KAPI','KARA','SARI','ELMA','KUZU','YAZI','ARMA']};
-export function makeMorse(day,lang){const pool=day<"2026-12-14"?MORSE_WORDS[lang]:wordPool(day,lang,'morse'),word=pool[dailyIndex(day,`morse-${lang}`,pool.length)];return {word,code:[...word].map(ch=>MORSE[ch]).join(' '),limit:21}}
+export function makeMorse(day,lang){const pool=day<"2026-12-14"?MORSE_WORDS[lang]:wordPool(day,lang,'morse'),word=pool[dailyIndex(day,`morse-${lang}`,pool.length)];return {word,code:[...word].map(ch=>MORSE[ch]).join(' '),limit:8}}
 
 const MYSTERY_NAMES={en:['Avery','Blake','Casey'],tr:['Ada','Bora','Cem']},WEAPONS={en:['key','rope','vase'],tr:['anahtar','ip','vazo']},ROOMS={en:['library','garden','study'],tr:['kütüphane','bahçe','çalışma odası']};
 export function makeMystery(day,lang){

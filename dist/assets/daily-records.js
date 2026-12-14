@@ -1,15 +1,21 @@
 const limits={chain:5,map:5,moreless:10,perception:5,estimate:3,jar:5,'food-duel':10};
 const iso=n=>new Date(n*86400000).toISOString().slice(0,10);
 const terminalArrays={
-  path:['path',1,25],tango:['cells',36],queens:['marks',36],gradient:['order',9],
-  history:['order',6],mix:['guesses',1,6],'one-up':['cells',16],'food-atlas':['answers',3],
+  path:['path',1,25],tango:['cells',36],queens:['marks',36],gradient:['order',9,11],
+  history:['order',6],mix:['guesses',1,6],'one-up':['cells',16],'food-atlas':['answers',3,5],
   ladder:['path',2,60],'mini-sudoku':['cells',36],merge:['tiles',16],weave:['letters',25],
   patches:['patches',6],domino:['placements',8],captures:['board',16],lawn:['path',1,100000],
-  mines:['visible',0,31],orbs:['matches',4],wend:['used',16],nodes:['faces',8],
+  mines:['visible',0,33],orbs:['matches',4],wend:['used',16],nodes:['faces',8],
   districts:['assigned',16],animals:['guesses',1,12],morse:['guesses',1,21]
 };
-export function outcome(id,s){
+export function outcome(id,s,level){
   if(!s||typeof s!=='object')return null;
+  if(id==='flag'&&Array.isArray(s.flags)){
+    if(s.flags.length!==2||!s.flags.every(n=>Number.isInteger(n)&&n>=0&&n<=9)||!['won','lost'].includes(s.status)||!Array.isArray(s.guesses)||!s.guesses.length||s.guesses.length>9)return null;
+    const results=[...s.flags,s.status==='won'?s.guesses.length:0];
+    const score=results.filter(Boolean).length;
+    return {status:score===3?'won':'lost',display:score+'/3',marks:results.map(x=>x?'◆':'·').join(' '),perfect:results.every(x=>x===1)};
+  }
   const n=Object.hasOwn(limits,id)&&limits[id];
   if(n){
     const rows=id==='moreless'?s.answers:s.results;
@@ -35,10 +41,11 @@ export function outcome(id,s){
   if(id==='putt'&&!within(s.shots,1,8))return null;
   if(id==='border'&&(!within(s.attempts,1,3)||!within(s.best,0,100)))return null;
   if(id==='enclose'&&!within(s.score,0,49))return null;
-  if(id==='trivia-walk'&&(!within(s.round,0,9)||!within(s.misses,0,3)||(s.status==='won'?s.round!==9:s.misses!==3)))return null;
+  if(id==='trivia-walk'&&(!within(s.round,0,s.total===12?12:9)||!within(s.misses,0,3)||(s.status==='won'?s.round!==(s.total===12?12:9):s.misses!==3)))return null;
   if(id==='revealed'&&(!within(s.score,0,100)||!within(s.attempts,1,4)))return null;
   if(id==='mystery'&&(!within(s.attempts,0,3)||!s.person||!s.weapon||!s.room))return null;
-  if(id==='food-atlas'&&s.round!==3)return null;
+  if(id==='gradient'&&![9,11].includes(s.order.length))return null;
+  if(id==='food-atlas'&&(![3,5].includes(s.round)||s.answers.length!==s.round))return null;
   if(id==='rng'&&s.roll===null){
     const n=s.guesses?.length;
     if(!Array.isArray(s.guesses)||!within(n,1,17)||!s.guesses.every(g=>typeof g==='string'&&/^[1-9]\d{0,4}$/.test(g))||new Set(s.guesses).size!==n)return null;
@@ -50,10 +57,10 @@ export function outcome(id,s){
   if(id==='five'&&(!Array.isArray(s.guesses)||s.guesses.some(w=>typeof w!=='string'||!/^\p{L}{5}$/u.test(w))))return null;
   if(['five','flag','globe'].includes(id)&&(!Array.isArray(s.guesses)||!s.guesses.length||!s.guesses.every(g=>typeof g==='string')||(id!=='globe'&&s.guesses.length>6)))return null;
   const metrics={
-    five:[s.guesses?.length,6],flag:[s.guesses?.length,6],magnitude:[s.score,500],'food-atlas':[s.score,3],
-    'trivia-walk':[Math.max(0,Math.min(9,s.round+(s.answered!==null?1:0))-s.misses),9],
-    revealed:[s.score,100],border:[s.best,100],mines:[s.visible?.length-(s.status==='lost'?1:0),30],
-    weave:[s.swaps,15],putt:[s.shots,8],mix:[s.guesses?.length,6],morse:[s.guesses?.length,21],
+    five:[s.guesses?.length,6],flag:[s.guesses?.length,6],magnitude:[s.score,500],'food-atlas':[s.score,s.round],
+    'trivia-walk':[Math.max(0,Math.min(s.total===12?12:9,s.round+(s.answered!==null?1:0))-s.misses),s.total===12?12:9],
+    revealed:[s.score,100],border:[s.best,100],mines:[s.visible?.length-(s.status==='lost'?1:0),level==='easy'?32:level==='hard'?28:30],
+    weave:[s.swaps,15],putt:[s.shots,8],mix:[s.guesses?.length,6],morse:[s.guesses?.length,s.limit===8?8:21],
     gradient:[s.lives,3],mystery:[Math.min(3,s.attempts+1),3],history:[s.checks,3]
   };
   const [value,max]=metrics[id]||[];
@@ -92,29 +99,34 @@ export function improves(id,old,result){
  const better=priorBest(id,[old,result]);
  return !!better&&better===result.display&&better!==old.display;
 }
-export function readLedger(storage,modes,day,lang,selected){
+export function readLedger(storage,modes,day,lang,selected,level){
   const ids=new Set(modes.map(m=>m.id)),rows=[],active=new Set(),current=new Map();
   let perfect=false;
   const history=[];
   const keys=typeof storage.keys==='function'?storage.keys():Array.from({length:storage.length},(_,i)=>storage.key(i));
   for(const key of keys){
-    const match=/^(collon-daily-(?:extra-b-|[acde]-|moreless-)?v[12]|collon-finish-v1):(\d{4}-\d\d-\d\d):(?:(tr|en|shared|geo):)?([a-z-]+)$/.exec(key);
+    const match=/^(collon-daily-(?:extra-b-|[acde]-|moreless-)?v[123]|collon-finish-v1):(\d{4}-\d\d-\d\d):(?:(tr|en|shared|geo|easy|medium|hard):)?([a-z-]+)$/.exec(key);
     if(!match)continue;
     const [,prefix,date,locale,id]=match;
     if(!ids.has(id)||date>day||!Number.isFinite(Date.parse(date))||iso(Date.parse(date)/86400000)!==date)continue;
     let s;
     try{s=JSON.parse(storage.getItem(key))}catch{continue}
     const saved=prefix==='collon-finish-v1';
-    const result=saved?(['won','lost','completed'].includes(s?.status)&&s.version===1?s:null):outcome(id,s);
+    const result=saved?(['won','lost','completed'].includes(s?.status)&&s.version===1?s:null):outcome(id,s,locale);
     if(result){rows.push([date,id]);perfect ||= result.perfect===true}
     if(result&&date<day&&id===selected)history.push(result);
     if(saved||date!==day||(['tr','en'].includes(locale)&&locale!==lang))continue;
+    if(level&&selected===id&&level!==locale)continue;
     if(result)current.set(id,result);
     else if(s && (s.status==='playing'||s.status==null)){
       if(Object.hasOwn(limits,id)){
         if(Number.isInteger(s.round)&&s.round>0&&s.round<limits[id])active.add(id);
       }else if(['five','flag','globe','rng','animals','morse'].includes(id)){
-        if(s.status==='playing'&&Array.isArray(s.guesses)&&s.guesses.length>0)active.add(id);
+        if((id==='flag'&&Array.isArray(s.flags)&&s.flags.length)||(s.status==='playing'&&Array.isArray(s.guesses)&&s.guesses.length>0))active.add(id);
+      }else if(id==='orbs'){
+        if(s.matches?.length||s.route?.length)active.add(id);
+      }else if(id==='mines'){
+        if(s.visible?.length||s.flags?.length)active.add(id);
       }else if(s.status==='playing'||(Number.isInteger(s.round)&&s.round>0))active.add(id);
     }
   }

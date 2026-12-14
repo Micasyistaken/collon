@@ -5,14 +5,14 @@ import {fiveLetterWords} from './daily-words.js';
 import {chainAccepts,chainRounds} from './daily-chain.js';
 
 const labels={
-  en:{back:'All daily games',today:'Today’s challenge',play:'Play',round:'Round',of:'of',score:'Score',next:'Next round',finish:'See results',again:'Come back tomorrow for a new challenge.',answer:'Answer',yourGuess:'Your guess',time:'Time left',seconds:'seconds',mapHelp:'Tap the map as close as you can to the named country. You have 25 seconds for each of five rounds.',mapKey:'Keyboard: focus the map, move with arrow keys and press Enter to place your pin.',mapSubmit:'Place pin',timeout:'Time is up',km:'km away',points:'points',globeHelp:'Guess today’s hidden country. Every guess colors that country by distance from the answer. Warmer means closer.',flagHelp:'Guess the country behind the flag in six tries. Each try reveals more of the flag and gives a direction clue.',wordHelp:'Guess the five-letter word in six tries. Green is in the right place; yellow is in the word elsewhere.',chainHelp:'Five quick association rounds. Each round gives one guess; find the word linking the clues.',guess:'Guess',typeCountry:'Type a country',typeWord:'Type a five-letter word',typeAnswer:'Your connecting word',submit:'Submit guess',invalidCountry:'Choose a country from the list.',invalidWord:'Enter exactly five letters.',invalidDictionary:'That word is not in the dictionary.',already:'You already guessed that country.',correct:'Correct!',incorrect:'Not quite',lost:'No attempts left',won:'Solved',done:'Completed',progress:'Progress saved for today',two:'Find the word that links both clues',three:'One word fits all three clues',closest:'Find the synonym',share:'Copy result',copied:'Result copied',rank:'Daily games',instructions:'How to play',remaining:'Attempts left',target:'Find this place',distance:'Distance',direction:'Direction',newDay:'A new challenge starts at 00:00 UTC.',browserStore:'Progress is saved on this browser.'},
-  tr:{back:'Tüm günlük oyunlar',today:'Günün oyunu',play:'Oyna',round:'Tur',of:'/',score:'Puan',next:'Sonraki tur',finish:'Sonuçları gör',again:'Yeni oyun için yarın tekrar gel.',answer:'Cevap',yourGuess:'Tahminin',time:'Kalan süre',seconds:'saniye',mapHelp:'Adı verilen ülkeye haritada olabildiğince yakın dokun. Beş turun her biri için 25 saniyen var.',mapKey:'Klavye: haritaya odaklan, ok tuşlarıyla hareket et ve Enter ile işaretle.',mapSubmit:'İşaretle',timeout:'Süre doldu',km:'km uzakta',points:'puan',globeHelp:'Günün gizli ülkesini bul. Her tahminde ülkenin rengi hedefe uzaklığına göre değişir. Daha sıcak renk daha yakın demektir.',flagHelp:'Bayrağın ait olduğu ülkeyi altı tahminde bul. Her tahmin bayrağın bir bölümünü ve yön ipucunu açar.',wordHelp:'Beş harfli kelimeyi altı tahminde bul. Yeşil doğru yerde, sarı kelimede başka bir yerde demektir.',chainHelp:'Beş kısa kelime bağlantısı turu. Her turda tek tahmin hakkın var; ipuçlarını birleştiren kelimeyi bul.',guess:'Tahmin et',typeCountry:'Ülke yaz',typeWord:'Beş harfli kelime yaz',typeAnswer:'Bağlantı kelimesi',submit:'Tahmini gönder',invalidCountry:'Listeden bir ülke seç.',invalidWord:'Tam olarak beş harf gir.',invalidDictionary:'Bu kelime sözlükte bulunmuyor.',already:'Bu ülkeyi zaten tahmin ettin.',correct:'Doğru!',incorrect:'Olmadı',lost:'Tahmin hakkın bitti',won:'Bildin',done:'Tamamlandı',progress:'Bugünkü ilerlemen kaydedildi',two:'İki ipucunu bağlayan kelimeyi bul',three:'Üç ipucuna da uyan tek kelimeyi bul',closest:'Eş anlamlı kelimeyi bul',share:'Sonucu kopyala',copied:'Sonuç kopyalandı',rank:'Günlük oyunlar',instructions:'Nasıl oynanır',remaining:'Kalan hak',target:'Bu yeri bul',distance:'Uzaklık',direction:'Yön',newDay:'Yeni oyun 00.00 UTC’de başlar.',browserStore:'İlerlemen bu tarayıcıda saklanır.'}
+  en:{back:'All daily games',today:'Today’s challenge',play:'Play',round:'Round',of:'of',score:'Score',next:'Next round',finish:'See results',again:'Come back tomorrow for a new challenge.',answer:'Answer',yourGuess:'Your guess',time:'Time left',seconds:'seconds',mapHelp:'Tap to move your pin, then confirm. Drag to pan. You have 25 seconds for each of five rounds.',mapKey:'Keyboard: focus the map, move with arrow keys and press Enter to place your pin.',mapSubmit:'Confirm pin',timeout:'Time is up',km:'km away',points:'points',globeHelp:'Guess today’s hidden country. Every guess colors that country by distance from the answer. Warmer means closer.',flagHelp:'Three flags, nine guesses each. Each try reveals more of the flag and gives a direction clue.',wordHelp:'Guess the five-letter word in six tries. Green is in the right place; yellow is in the word elsewhere.',chainHelp:'Five quick association rounds. Each round gives one guess; find the word linking the clues.',guess:'Guess',typeCountry:'Type a country',typeWord:'Type a five-letter word',typeAnswer:'Your connecting word',submit:'Submit guess',invalidCountry:'Choose a country from the list.',invalidWord:'Enter exactly five letters.',invalidDictionary:'That word is not in the dictionary.',already:'You already guessed that country.',correct:'Correct!',incorrect:'Not quite',lost:'No attempts left',won:'Solved',done:'Completed',progress:'Progress saved for today',two:'Find the word that links both clues',three:'One word fits all three clues',closest:'Find the synonym',share:'Copy result',copied:'Result copied',rank:'Daily games',instructions:'How to play',remaining:'Attempts left',target:'Find this place',distance:'Distance',direction:'Direction',newDay:'A new challenge starts at 00:00 UTC.',browserStore:'Progress is saved on this browser.'},
+  tr:{back:'Tüm günlük oyunlar',today:'Günün oyunu',play:'Oyna',round:'Tur',of:'/',score:'Puan',next:'Sonraki tur',finish:'Sonuçları gör',again:'Yeni oyun için yarın tekrar gel.',answer:'Cevap',yourGuess:'Tahminin',time:'Kalan süre',seconds:'saniye',mapHelp:'Pini yerleştir, ardından onayla. Sürükleyerek haritayı kaydır. Beş turun her biri için 25 saniyen var.',mapKey:'Klavye: haritaya odaklan, ok tuşlarıyla hareket et ve Enter ile işaretle.',mapSubmit:'Seçimi onayla',timeout:'Süre doldu',km:'km uzakta',points:'puan',globeHelp:'Günün gizli ülkesini bul. Her tahminde ülkenin rengi hedefe uzaklığına göre değişir. Daha sıcak renk daha yakın demektir.',flagHelp:'Üç bayrak, her biri için dokuz tahmin. Her tahmin bayrağın bir bölümünü ve yön ipucunu açar.',wordHelp:'Beş harfli kelimeyi altı tahminde bul. Yeşil doğru yerde, sarı kelimede başka bir yerde demektir.',chainHelp:'Beş kısa kelime bağlantısı turu. Her turda tek tahmin hakkın var; ipuçlarını birleştiren kelimeyi bul.',guess:'Tahmin et',typeCountry:'Ülke yaz',typeWord:'Beş harfli kelime yaz',typeAnswer:'Bağlantı kelimesi',submit:'Tahmini gönder',invalidCountry:'Listeden bir ülke seç.',invalidWord:'Tam olarak beş harf gir.',invalidDictionary:'Bu kelime sözlükte bulunmuyor.',already:'Bu ülkeyi zaten tahmin ettin.',correct:'Doğru!',incorrect:'Olmadı',lost:'Tahmin hakkın bitti',won:'Bildin',done:'Tamamlandı',progress:'Bugünkü ilerlemen kaydedildi',two:'İki ipucunu bağlayan kelimeyi bul',three:'Üç ipucuna da uyan tek kelimeyi bul',closest:'Eş anlamlı kelimeyi bul',share:'Sonucu kopyala',copied:'Sonuç kopyalandı',rank:'Günlük oyunlar',instructions:'Nasıl oynanır',remaining:'Kalan hak',target:'Bu yeri bul',distance:'Uzaklık',direction:'Yön',newDay:'Yeni oyun 00.00 UTC’de başlar.',browserStore:'İlerlemen bu tarayıcıda saklanır.'}
 };
 const titles={chain:{en:'Daily Word Chain',tr:'Günlük Kelime Zinciri'},map:{en:'Daily Map',tr:'Günlük Harita'},globe:{en:'Daily Globe',tr:'Günlük Dünya'},flag:{en:'Daily Flag',tr:'Günlük Bayrak'},five:{en:'Daily Five',tr:'Günlük Beş Harf'}};
 const descriptions={chain:'chainHelp',map:'mapHelp',globe:'globeHelp',flag:'flagHelp',five:'wordHelp'};
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const normalizeCountry=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLocaleLowerCase('en').replace(/[^a-z]/g,'');
-const gameKey=(day,id,locale)=>`collon-daily-v2:${day}:${['map','globe','flag'].includes(id)?'geo':locale}:${id}`;
+const gameKey=(day,id,locale)=>`collon-daily-${id==='flag'?'v3':'v2'}:${day}:${['map','globe','flag'].includes(id)?'geo':locale}:${id}`;
 function readState(key,id,initial){
   try{
     const value=JSON.parse(dailyStorage.getItem(key));
@@ -27,7 +27,7 @@ function readState(key,id,initial){
     }
     if(!Array.isArray(value.guesses)||value.guesses.some(guess=>typeof guess!=='string')||!['playing','won','lost'].includes(value.status))return initial;
     if(id==='five'&&(value.guesses.length>6||value.guesses.some(guess=>[...guess].length!==5)))return initial;
-    if(id==='flag'&&value.guesses.length>6)return initial;
+    if(id==='flag'&&(value.guesses.length>9||!Array.isArray(value.flags)||value.flags.length>2||value.flags.some(r=>!Number.isInteger(r)||r<0||r>9)))return initial;
     return {...initial,...value,notice:''};
   }catch{return initial}
 }
@@ -109,7 +109,7 @@ export async function mountDailyGame(id,element){
   let timer=null,disposed=false,crosshair={lat:0,lon:0};
   const t=()=>labels[language];
   const save=()=>storeState(key,state);
-  function initialState(kind){return kind==='chain'||kind==='map'?{round:0,results:[],notice:''}:{guesses:[],status:'playing',notice:''}}
+  function initialState(kind){if(kind==='flag')return {flags:[],guesses:[],status:'playing',notice:''};return kind==='chain'||kind==='map'?{round:0,results:[],notice:''}:{guesses:[],status:'playing',notice:''}}
   function targetCountry(){return dailyRegion(today,id,countries)}
   function mapTargets(){return dailySample(countries,today,'map',5)}
   function finishBanner(won,answer){return `<div class="daily-finish" role="status"><span>${won?t().won:t().done}</span>${answer?`<strong>${esc(answer)}</strong>`:''}<p>${t().again}</p><a class="btn pri" href="#/gunluk">${t().back}</a></div>`}
@@ -136,8 +136,50 @@ export async function mountDailyGame(id,element){
     const transformed=point.matrixTransform(svg.getScreenCTM().inverse());
     return {lon:Math.max(-180,Math.min(180,transformed.x/2.5-180)),lat:Math.max(-90,Math.min(90,90-transformed.y/2.5))};
   }
+  const view={x:0,y:0,k:1};
+  function explore(svg,pick){
+    const tools=document.createElement('div');
+    tools.className='geo-tools';
+    tools.innerHTML='<button type="button" aria-label="'+(language==='tr'?'Uzaklaştır':'Zoom out')+'">−</button><button type="button">1×</button><button type="button" aria-label="'+(language==='tr'?'Yakınlaştır':'Zoom in')+'">+</button>';
+    svg.after(tools);
+    const clamp=(n,max)=>Math.max(0,Math.min(n,max));
+    function draw(){
+      const w=900/view.k,h=450/view.k;
+      view.x=clamp(view.x,900-w);view.y=clamp(view.y,450-h);
+      svg.setAttribute('viewBox',[view.x,view.y,w,h].join(' '));
+      svg.style.touchAction=view.k===1?'pan-y':'none';
+      svg.querySelectorAll('circle').forEach(c=>c.setAttribute('r',6/view.k));
+    }
+    function zoom(to,x=.5,y=.5){
+      const k=Math.min(10,Math.max(1,to)),diff=1/view.k-1/k;
+      view.x+=900*x*diff;view.y+=450*y*diff;view.k=k;draw();
+    }
+    [...tools.children].forEach((b,i)=>b.onclick=()=>zoom([view.k/1.5,1,view.k*1.5][i]));
+    svg.addEventListener('wheel',e=>{
+      if(e.ctrlKey)return;
+      const r=svg.getBoundingClientRect();
+      e.preventDefault();zoom(view.k*(e.deltaY<0?1.25:.8),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+    },{passive:false});
+    let start;
+    svg.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0)return;
+      svg.setPointerCapture(e.pointerId);
+      start={x:e.clientX,y:e.clientY,u:view.x,v:view.y};
+    };
+    svg.onpointermove=e=>{
+      if(!start||!e.isPrimary)return;
+      const dx=e.clientX-start.x,dy=e.clientY-start.y;
+      if(Math.hypot(dx,dy)<5&&!start.drag)return;
+      start.drag=true;
+      const scale=900/svg.getBoundingClientRect().width/view.k;
+      view.x=start.u-dx*scale;view.y=start.v-dy*scale;draw();
+    };
+    svg.onpointercancel=()=>{start=null};
+    svg.onpointerup=e=>{if(!e.isPrimary)return;if(start&&!start.drag&&pick)pick(mapPoint(svg,e));start=null};
+    draw();
+  }
   function renderMap(){
-    const targets=mapTargets();
+    const targets=mapTargets();if(Number.isFinite(state.pending?.lat)&&Number.isFinite(state.pending?.lon))crosshair=state.pending;
     const score=state.results.reduce((sum,row)=>sum+row.points,0);
     if(state.round>=5){shell(`${progress(t().round,5,5)}${finishBanner(false,`${score} / 5000 ${t().points}`)}`);return}
     const target=targets[state.round],result=state.results[state.round];
@@ -153,23 +195,44 @@ export async function mountDailyGame(id,element){
       line.classList.add('chart-course');svg.append(line);
     }
     const place=pin=>{if(disposed||!svg.isConnected||day()!==today||state.results[state.round])return;if(Date.now()>=state.deadline){state.results[state.round]={timeout:true,points:0};save();render();return}const distance=haversineKm(pin.lat,pin.lon,target.lat,target.lon);state.results[state.round]={pin,distance,points:mapScore(distance)};save();render()};
-    svg.addEventListener('click',event=>place(mapPoint(svg,event)));
-    svg.addEventListener('keydown',event=>{const move={ArrowUp:[5,0],ArrowDown:[-5,0],ArrowLeft:[0,-5],ArrowRight:[0,5]}[event.key];if(result)return;if(move){event.preventDefault();crosshair={lat:Math.max(-90,Math.min(90,crosshair.lat+move[0]*(event.shiftKey ? 0.2 : 1))),lon:Math.max(-180,Math.min(180,crosshair.lon+move[1]*(event.shiftKey ? 0.2 : 1)))};svg.querySelector('.daily-map-crosshair')?.setAttribute('cx',(crosshair.lon+180)*2.5);svg.querySelector('.daily-map-crosshair')?.setAttribute('cy',(90-crosshair.lat)*2.5)}else if(event.key==='Enter'||event.key===' '){event.preventDefault();place(crosshair)}});
+    const confirm=element.querySelector('.daily-map-place');
+    if(confirm)confirm.disabled=!state.pending;
+    explore(svg,result?null:point=>{
+      crosshair=point;state.pending=point;save();
+      const dot=svg.querySelector('.daily-map-crosshair');
+      dot.setAttribute('cx',(point.lon+180)*2.5);dot.setAttribute('cy',(90-point.lat)*2.5);
+      confirm.disabled=false;
+    });
+    svg.addEventListener('keydown',event=>{const move={ArrowUp:[5,0],ArrowDown:[-5,0],ArrowLeft:[0,-5],ArrowRight:[0,5]}[event.key];if(result)return;if(move){event.preventDefault();crosshair={lat:Math.max(-90,Math.min(90,crosshair.lat+move[0]*(event.shiftKey ? 0.2 : 1))),lon:Math.max(-180,Math.min(180,crosshair.lon+move[1]*(event.shiftKey ? 0.2 : 1)))};state.pending=crosshair;save();confirm.disabled=false;svg.querySelector('.daily-map-crosshair')?.setAttribute('cx',(crosshair.lon+180)*2.5);svg.querySelector('.daily-map-crosshair')?.setAttribute('cy',(90-crosshair.lat)*2.5)}else if(event.key==='Enter'||event.key===' '){event.preventDefault();place(crosshair)}});
     element.querySelector('.daily-map-place')?.addEventListener('click',()=>place(crosshair));
-    element.querySelector('.daily-next')?.addEventListener('click',()=>{state.round++;crosshair={lat:0,lon:0};state.deadline=null;save();render()});
+    element.querySelector('.daily-next')?.addEventListener('click',()=>{state.round++;state.pending=null;Object.assign(view,{x:0,y:0,k:1});crosshair={lat:0,lon:0};state.deadline=null;save();render()});
   }
   function renderGlobe(){
     const target=targetCountry(),won=state.status==='won';
     const nearest=Math.round(Math.min(...state.guesses.map(code=>{const c=countries.find(v=>v.code===code);return haversineKm(c.lat,c.lon,target.lat,target.lon)})));
     const heat=Object.fromEntries(state.guesses.map(code=>{const c=countries.find(item=>item.code===code);const km=haversineKm(c.lat,c.lon,target.lat,target.lon);return [code,`hsl(${Math.min(210,Math.round(km/100))} 85% 54%)`]}));
-    shell(`<section class="daily-puzzle daily-globe">${mapSvg(countries,{heat,target:won?target:null})}<div class="daily-globe-side"><div class="locator"><small>${language==="tr"?"En yakın tahmin":"Closest approach"}</small><b>${state.guesses.length?nearest.toLocaleString(language):"—"} km</b><div class="heatScale">${language==="tr"?"Uzak":"Cold"} <span></span> ${language==="tr"?"Yakın":"Hot"}</div></div>${state.status==='playing'?countryForm(countries,t()):finishBanner(won,name(target,language))}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const country=countries.find(c=>c.code===code),km=Math.round(haversineKm(country.lat,country.lon,target.lat,target.lon));return `<div><b>${esc(name(country,language))}</b><span>${km===nearest?"★ ":""}${km} ${t().km}</span></div>`}).join('')}</div></div></section>`);
-    element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries);if(!country){state.notice=t().invalidCountry;render();return}if(state.guesses.includes(country.code)){state.notice=t().already;render();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
+    shell(`<section class="daily-puzzle daily-globe">${mapSvg(countries,{heat,target:state.status!=="playing"?target:null})}<div class="daily-globe-side">${progress(t().remaining,20-state.guesses.length,20)}<div class="locator"><small>${language==="tr"?"En yakın tahmin":"Closest approach"}</small><b>${state.guesses.length?nearest.toLocaleString(language):"—"} km</b><div class="heatScale">${language==="tr"?"Uzak":"Cold"} <span></span> ${language==="tr"?"Yakın":"Hot"}</div></div>${state.status==='playing'?countryForm(countries,t()):finishBanner(won,name(target,language))}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const country=countries.find(c=>c.code===code),km=Math.round(haversineKm(country.lat,country.lon,target.lat,target.lon));return `<div><b>${esc(name(country,language))}</b><span>${km===nearest?"★ ":""}${km} ${t().km}</span></div>`}).join('')}</div></div></section>`);
+    explore(element.querySelector('.daily-world'));
+    element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries);if(!country){state.notice=t().invalidCountry;render();return}if(state.guesses.includes(country.code)){state.notice=t().already;render();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':state.guesses.length>=20?'lost':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
   }
   function renderFlag(){
-    const target=targetCountry(),won=state.status==='won',done=state.status!=='playing';
-    const reveal=done?6:Math.min(5,state.guesses.length+1);
-    shell(`<section class="daily-puzzle daily-flag"><div class="daily-flag-visual"><img src="assets/daily-flags/${target.code.toLowerCase()}.svg" alt="${done?esc(name(target,language)):language==='tr'?'Gizli bayrak':'Hidden flag'}"><div class="daily-flag-mask">${Array.from({length:6},(_,i)=>`<i aria-hidden="true" class="${i<reveal?'open':''}">${i+1}</i>`).join('')}</div></div><div class="daily-flag-side">${done?'':`<p>${t().remaining}: <b>${6-state.guesses.length}</b></p>`}${done?finishBanner(won,name(target,language)):countryForm(countries,t())}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const c=countries.find(item=>item.code===code),km=Math.round(haversineKm(c.lat,c.lon,target.lat,target.lon));return `<div><b>${esc(name(c,language))}</b><span>${code===target.code?t().correct:`${km} ${t().km} · ${bearingDirection(c.lat,c.lon,target.lat,target.lon)}`}</span></div>`}).join('')}</div></div></section>`);
-    element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries);if(!country){state.notice=t().invalidCountry;render();return}if(state.guesses.includes(country.code)){state.notice=t().already;render();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':state.guesses.length>=6?'lost':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
+    const round=state.flags.length, target=dailySample(countries,today,'flags-v3',3)[round],won=state.status==='won',done=state.status!=='playing';
+    const order=dailySample([0,1,2,3,4,5,6,7,8],today,'tile-'+round,9);
+    const wins=state.flags.filter(Boolean).length+Number(won);
+    element.dataset.dailyStatus='playing';
+    const reveal=done?9:Math.min(9,state.guesses.length+1);
+    shell(`${progress(t().round,round+1,3)}<section class="daily-puzzle daily-flag"><div class="daily-flag-visual"><img src="assets/daily-flags/${target.code.toLowerCase()}.svg" alt="${done?esc(name(target,language)):language==='tr'?'Gizli bayrak':'Hidden flag'}"><div class="daily-flag-mask">${Array.from({length:9},(_,i)=>`<i aria-hidden="true" class="${order.indexOf(i)<reveal?'open':''} ${order[reveal-1]===i&&!done?'uncover':''}">${i+1}</i>`).join('')}</div></div><div class="daily-flag-side">${done?'':`<p>${t().remaining}: <b>${9-state.guesses.length}</b></p>`}${done?finishBanner(won,name(target,language)):countryForm(countries,t())}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const c=countries.find(item=>item.code===code),km=Math.round(haversineKm(c.lat,c.lon,target.lat,target.lon));return `<div><b>${esc(name(c,language))}</b><span>${code===target.code?t().correct:`${km} ${t().km} · ${bearingDirection(c.lat,c.lon,target.lat,target.lon)}`}</span></div>`}).join('')}</div></div></section>`);
+    if(done&&round<2){
+      element.dataset.dailyStatus='playing';
+      const next=document.createElement('button');next.className='btn pri';next.textContent=t().next+' →';
+      next.onclick=()=>{if(!next.isConnected)return;state.flags.push(won?state.guesses.length:0);state.guesses=[];state.status='playing';state.notice='';save();render()};
+      element.querySelector('.daily-flag-side').prepend(next);
+    }else if(done){
+      element.dataset.dailyStatus=wins===3?'won':'lost';
+      const tally=document.createElement('strong');tally.textContent=t().score+' · '+wins+'/3';
+      element.querySelector('.daily-flag-side').prepend(tally);
+    }
+    element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries);if(!country){state.notice=t().invalidCountry;render();return}if(state.guesses.includes(country.code)){state.notice=t().already;render();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':state.guesses.length>=9?'lost':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
   }
   function renderFive(){
     const bank=today>="2026-12-14"?lexicon[language].five:fiveLetterWords[language],answer=bank[dailyIndex(today,`five-${language}`,bank.length)],done=state.status!=='playing';
@@ -209,7 +272,7 @@ export async function mountDailyGame(id,element){
       if(!matchMedia('(pointer:coarse)').matches)focusGuess();
     }));
   }
-  function render(){if(disposed)return;language=locale();const current=day();if(current!==today){today=current;key=gameKey(today,id,language);state=readState(key,id,initialState(id))}else{const nextKey=gameKey(today,id,language);if(nextKey!==key){key=nextKey;state=readState(key,id,initialState(id))}}
+  function render(){if(disposed)return;language=locale();const current=day();if(current!==today){crosshair={lat:0,lon:0};Object.assign(view,{x:0,y:0,k:1});today=current;key=gameKey(today,id,language);state=readState(key,id,initialState(id))}else{const nextKey=gameKey(today,id,language);if(nextKey!==key){key=nextKey;state=readState(key,id,initialState(id))}}
     if(countries&&Array.isArray(state.guesses)&&state.guesses.some(code=>!countries.some(country=>country.code===code)))state=initialState(id);
     ({chain:renderChain,map:renderMap,globe:renderGlobe,flag:renderFlag,five:renderFive})[id]();
   }

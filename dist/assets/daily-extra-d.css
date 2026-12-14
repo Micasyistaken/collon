@@ -108,3 +108,10 @@
  @keyframes board-arrive {from{opacity:.5;transform:translateY(6px)}}
  .daily-d-result,.daily-d-feedback,.daily-d-words span:last-child,.daily-d-notice{animation:board-arrive .18s ease-out}
 }
+.grade-tabs,.daily-d-panel .daily-d-numbers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.grade-tabs button,.daily-d-panel .daily-d-numbers button{border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;min-height:46px;border-radius:12px;padding:6px 11px}
+.grade-tabs button[aria-pressed=true],.daily-d-panel .daily-d-numbers .is-active{background:#3b1eff;color:white}
+.daily-d-panel .daily-d-numbers[hidden]{display:none}
+.daily-d-panel .daily-d-numbers button{min-width:46px;font-size:21px}
+.daily-d-grid.sudoku .is-picked{background:#5dfbc2;color:#222438;outline:2px solid #3b1eff}
+.daily-d-panel .daily-d-grid.mines{width:min(100%,510px)}

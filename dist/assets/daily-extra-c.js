@@ -11,7 +11,7 @@ const titles={history:{en:'History Order',tr:'Tarih Sıralaması'},border:{en:'B
 const descriptions={history:'historyHelp',border:'borderHelp','food-atlas':'foodHelp','one-up':'oneHelp',putt:'puttHelp'};
 const day=()=>utcDayKey();
 const readJson=async path=>{const response=await fetch(path);if(!response.ok)throw Error(`Daily data unavailable: ${path}`);return response.json()};
-const stateKey=(date,id)=>`collon-daily-c-v1:${date}:${id}`;
+const stateKey=(date,id)=>`collon-daily-c-${id==='food-atlas'?'v2':'v1'}:${date}:${id}`;
 function readState(key,initial){try{const parsed=JSON.parse(dailyStorage.getItem(key));return parsed&&typeof parsed==='object'&&['playing','won','lost'].includes(parsed.status)?{...initial,...parsed}:initial}catch{return initial}}
 function saveState(key,state){try{dailyStorage.setItem(key,JSON.stringify(state))}catch{}}
 
@@ -35,13 +35,13 @@ export function scoreBorder(target,stroke){
   if(target.length===0||stroke.length<2)return 0;
   const distance=(point,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((point[0]-a[0])*dx+(point[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(point[0]-a[0]-t*dx,point[1]-a[1]-t*dy)};
   const targetPoints=target.flatMap(([a,b])=>[a,[a[0]*.5+b[0]*.5,a[1]*.5+b[1]*.5],b]);
-  const coverage=targetPoints.filter(point=>stroke.slice(1).some((end,i)=>distance(point,stroke[i],end)<18)).length/targetPoints.length;
+  const coverage=targetPoints.filter(point=>stroke.slice(1).some((end,i)=>!end[2]&&distance(point,stroke[i],end)<18)).length/targetPoints.length;
   const precision=stroke.filter(point=>target.some(([a,b])=>distance(point,a,b)<25)).length/stroke.length;
   return Math.round((coverage*.7+precision*.3)*100);
 }
 import {active} from './daily-factory.js';
 const foodEdition='paella pad-thai sushi bibimbap tacos pho pizza schnitzel poutine moussaka pastel pierogi fondue fish-chips goulash'.split(' ');
-export function planFoodRounds(records,date){
+export function planFoodRounds(records,date,count=3){
   const added=active(date)?.food??[];
   const edition=date<'2026-12-14'?foodEdition.slice(0,8):foodEdition.concat(added.filter(d=>records.some(r=>r.id===d.id)).map(d=>d.id));
   const byId=new Map(records.map(r=>[r.id,r]));
@@ -58,7 +58,8 @@ export function planFoodRounds(records,date){
     const deck=dailySample(bank,'v1','dishes',n);
     chosen=shifts.map(delta=>deck[(slot+delta)%n]);
   }
-  return chosen.map((answer,index)=>({type:index===0?'country':index===1?'dish':'close',answer:answer.id,options:dailySample([answer,...dailySample(bank.filter(item=>item.id!==answer.id),date,`collon-food-distractors-${index}`,3)],date,`collon-food-options-${index}`,4).map(item=>item.id)}));
+  if(count===5)chosen.push(...dailySample(bank.filter(d=>!chosen.includes(d)),date,'extra-plates',2));
+  return chosen.map((answer,index)=>({type:index%3===0?'country':index%3===1?'dish':'close',answer:answer.id,options:dailySample([answer,...dailySample(bank.filter(item=>item.id!==answer.id),date,`collon-food-distractors-${index}`,3)],date,`collon-food-options-${index}`,4).map(item=>item.id)}));
 }
 
 function oneSegments(size,walls){
@@ -153,10 +154,10 @@ function checkedState(key,id,puzzle,date){
     const value=JSON.parse(dailyStorage.getItem(key));
     if(!value||!['playing','won','lost'].includes(value.status))return initial;
     if(id==='history'&&Array.isArray(value.order)&&value.order.length===6&&new Set(value.order).size===6&&value.order.every(n=>Number.isInteger(n)&&n>=0&&n<6)&&Number.isInteger(value.checks)&&value.checks>=0&&value.checks<=3)return {...initial,...value,notice:''};
-    if(id==='border'&&Array.isArray(value.stroke)&&value.stroke.length<=1500&&value.stroke.every(point=>Array.isArray(point)&&point.length===2&&point.every(Number.isFinite))&&Number.isInteger(value.attempts)&&value.attempts>=0&&value.attempts<=3&&Number.isFinite(value.best))return {...initial,...value,notice:''};
-    if(id==='food-atlas'&&Number.isInteger(value.round)&&value.round>=0&&value.round<=3&&Array.isArray(value.answers)&&value.answers.length<=3&&value.answers.length>=value.round&&value.answers.length<=value.round+1&&value.answers.every((answer,i)=>puzzle[i].options.includes(answer))){
+    if(id==='border'&&Array.isArray(value.stroke)&&value.stroke.length<=1500&&value.stroke.every(point=>Array.isArray(point)&&(point.length===2||point.length===3&&point[2]===1)&&point.every(Number.isFinite))&&Number.isInteger(value.attempts)&&value.attempts>=0&&value.attempts<=3&&Number.isFinite(value.best))return {...initial,...value,notice:''};
+    if(id==='food-atlas'&&Number.isInteger(value.round)&&value.round>=0&&value.round<=5&&Array.isArray(value.answers)&&value.answers.length<=5&&value.answers.length>=value.round&&value.answers.length<=value.round+1&&value.answers.every((answer,i)=>puzzle[i].options.includes(answer))){
       const right=value.answers.filter((answer,i)=>answer===puzzle[i].answer).length;
-      return {...initial,round:value.round,answers:value.answers,score:right,status:value.round<3?'playing':right>=2?'won':'lost'};
+      return {...initial,round:value.round,answers:value.answers,score:right,status:value.round<5?'playing':right>=3?'won':'lost'};
     }
     if(id==='one-up'&&Array.isArray(value.cells)&&value.cells.length===16&&value.cells.every(n=>Number.isInteger(n)&&n>=0&&n<=(puzzle.walls?4:2))&&value.cells.every((n,i)=>!puzzle.givens[i]||n===puzzle.givens[i]))return {...initial,...value,notice:''};
     if(id==='putt'&&value.ball&&Number.isFinite(value.ball.x)&&Number.isFinite(value.ball.y)&&value.ball.x>=0&&value.ball.x<=700&&value.ball.y>=0&&value.ball.y<=360&&Number.isInteger(value.shots)&&value.shots>=0&&value.shots<=8&&Number.isFinite(value.angle)&&Number.isFinite(value.power))return {...initial,...value,notice:''};
@@ -172,7 +173,7 @@ export async function mountGroupC(id,element){
   if(id==='food-atlas')bank=await readJson('./assets/daily-extra-c-food.json');
   if(id==='border')bank=(await readJson('./assets/daily-world.json')).countries;
   const original=bank;
-  const foodFor=date=>{bank=original.concat(active(date)?.food??[]);return planFoodRounds(bank,date)};
+  const foodFor=date=>{bank=original.concat(active(date)?.food??[]);return planFoodRounds(bank,date,5)};
   const makePuzzle=date=>id==='history'?selectHistory(bank,date):id==='border'?makeBorderPuzzle(bank,date):id==='food-atlas'?foodFor(date):id==='one-up'?makeOneUp(date):makePuttCourse(date);
   puzzle=makePuzzle(today);
   let key=stateKey(today,id),state=checkedState(key,id,puzzle,today);
@@ -199,17 +200,17 @@ export async function mountGroupC(id,element){
     const from=farthest(points[0]),to=farthest(from);
     const markers=[from,to].map(([x,y])=>'<circle class="trace-end" cx="'+x+'" cy="'+y+'" r="8"/>').join('');
 
-    const done=state.status!=='playing',stroke=state.stroke.map(point=>point.join(',')).join(' '),targetPath=puzzle.target.map(([a,b])=>`M${a.join(' ')}L${b.join(' ')}`).join('');
-    shell(`<section class="daily-c-panel"><div class="daily-c-toolbar"><strong>${escapeHtml(countryName(puzzle.a))} · ${escapeHtml(countryName(puzzle.b))}</strong><span>${t().remaining}: ${3-state.attempts}</span></div><svg class="daily-c-border-map" viewBox="0 0 700 360" role="button" tabindex="${done?'-1':'0'}" aria-label="${t().borderHelp}"><rect width="700" height="360" class="daily-c-sea"/><path d="${puzzle.pathA}" class="daily-c-land"/><path d="${puzzle.pathB}" class="daily-c-land secondary"/>${done?`<path d="${targetPath}" class="daily-c-border-answer"/>`:''}${markers}<polyline class="daily-c-border-stroke" points="${stroke}"/><circle class="daily-c-border-cursor" cx="${cursor.x}" cy="${cursor.y}" r="5"/></svg><p class="daily-c-hint">${t().borderKeyboard}</p>${done?result(state.status==='won'?t().solved:t().complete,`${state.best}%`):`<div class="daily-c-actions"><button class="btn pri" type="button" data-action="border-submit">${t().submit}</button><button class="btn out" type="button" data-action="border-reset">${t().reset}</button></div>`}${notice()}<p class="daily-c-credit">Natural Earth · <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Public domain geography</a></p></section>`);
+    const done=state.status!=='playing',stroke=tracePath(),targetPath=puzzle.target.map(([a,b])=>`M${a.join(' ')}L${b.join(' ')}`).join('');
+    shell(`<section class="daily-c-panel"><div class="daily-c-toolbar"><strong>${escapeHtml(countryName(puzzle.a))} · ${escapeHtml(countryName(puzzle.b))}</strong><span>${t().remaining}: ${3-state.attempts}</span></div>${done?'':`<div class="grade-tabs"><button data-action="pen" aria-pressed="${!erase}">${language()==='tr'?'Kalem':'Pen'}</button><button data-action="eraser" aria-pressed="${erase}">${language()==='tr'?'Silgi':'Eraser'}</button></div>`}<svg class="daily-c-border-map"  viewBox="0 0 700 360" role="button" tabindex="${done?'-1':'0'}" aria-label="${t().borderHelp}"><rect width="700" height="360" class="daily-c-sea"/><path d="${puzzle.pathA}" class="daily-c-land"/><path d="${puzzle.pathB}" class="daily-c-land secondary"/>${done?`<path d="${targetPath}" class="daily-c-border-answer"/>`:''}${markers}<path class="daily-c-border-stroke" d="${stroke}"/><circle class="daily-c-border-cursor" cx="${cursor.x}" cy="${cursor.y}" r="5"/></svg><p class="daily-c-hint">${t().borderKeyboard}</p>${done?result(state.status==='won'?t().solved:t().complete,`${state.best}%`):`<div class="daily-c-actions"><button class="btn pri" type="button" data-action="border-submit">${t().submit}</button><button class="btn out" type="button" data-action="border-reset">${t().reset}</button></div>`}${notice()}<p class="daily-c-credit">Natural Earth · <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Public domain geography</a></p></section>`);
   }
   function renderFood(){
     const done=state.status!=='playing',score=state.answers.filter((answer,index)=>answer===puzzle[index].answer).length;
-    if(done){shell(`${progress(3,3)}<section class="daily-c-panel">${result(state.status==='won'?t().solved:t().complete,`${score} / 3`)}</section>`);return}
-    const round=puzzle[state.round],byId=new Map(bank.map(item=>[item.id,item])),answer=byId.get(round.answer),choice=state.answers[state.round],isPhoto=round.type!=='dish';
+    if(done){shell(`${progress(5,5)}<section class="daily-c-panel">${result(state.status==='won'?t().solved:t().complete,`${score} / 5`)}</section>`);return}
+    const round=puzzle[state.round],byId=new Map(bank.map(item=>[item.id,item])),answer=byId.get(round.answer),choice=state.answers[state.round],isPhoto=true;
     const prompt=round.type==='country'?t().foodCountry:round.type==='dish'?`${escapeHtml(answer.country[language()])} · ${t().foodDish}`:t().foodClose;
     const options=round.options.map(optionId=>{const item=byId.get(optionId),label=round.type==='country'?item.country[language()]:item.name[language()];return `<button type="button" data-food-choice="${escapeHtml(optionId)}" class="daily-c-food-option${choice===optionId?' chosen':''}" ${choice?'disabled':''}>${escapeHtml(label)}</button>`}).join('');
     const photo=isPhoto||choice?`<figure class="daily-c-food-photo${round.type==='close'?' close':''}"><img src="assets/daily-extra-c-food/${escapeHtml(answer.photo.file)}" alt="${choice?escapeHtml(answer.name[language()]):t().photo}" loading="eager">${choice?`<figcaption>${t().photo}: <a href="${escapeHtml(answer.photo.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(answer.photo.creator)}</a> · <a href="${escapeHtml(answer.photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(answer.photo.license)}</a></figcaption>`:''}</figure>`:'';
-    shell(`${progress(state.round+1,3)}<section class="daily-c-panel"><div class="daily-c-food-layout">${photo}<div class="daily-c-food-task"><span class="daily-c-kicker">${t().round} ${state.round+1} / 3</span><h2>${prompt}</h2><div class="daily-c-food-options">${options}</div>${choice?`<div class="daily-feedback"><b>${choice===round.answer?t().correct:t().tryAgain}</b><span>${t().foodAssociation}: ${escapeHtml(answer.name[language()])} · ${escapeHtml(answer.country[language()])}</span></div><a class="daily-c-source" href="${escapeHtml(answer.factSource)}" target="_blank" rel="noopener noreferrer">${t().source} ↗</a><button class="btn pri" type="button" data-action="food-next">${state.round===2?t().finish:t().next}</button>`:''}${notice()}</div></div></section>`);
+    shell(`${progress(state.round+1,5)}<section class="daily-c-panel"><div class="daily-c-food-layout">${photo}<div class="daily-c-food-task"><span class="daily-c-kicker">${t().round} ${state.round+1} / 3</span><h2>${prompt}</h2><div class="daily-c-food-options">${options}</div>${choice?`<div class="daily-feedback"><b>${choice===round.answer?t().correct:t().tryAgain}</b><span>${t().foodAssociation}: ${escapeHtml(answer.name[language()])} · ${escapeHtml(answer.country[language()])}</span></div><a class="daily-c-source" href="${escapeHtml(answer.factSource)}" target="_blank" rel="noopener noreferrer">${t().source} ↗</a><button class="btn pri" type="button" data-action="food-next">${state.round===4?t().finish:t().next}</button>`:''}${notice()}</div></div></section>`);
   }
   function renderOne(){
     const done=state.status!=='playing',cells=state.cells.map((number,index)=>`<button type="button" data-one-cell="${index}" class="daily-c-one-cell${puzzle.givens[index]?' given':''}${index%4===1&&(!puzzle.walls||puzzle.walls.rows.includes(index>>2))?' edge-right':''}${Math.floor(index/4)===1&&(!puzzle.walls||puzzle.walls.columns.includes(index%4))?' edge-bottom':''}" ${puzzle.givens[index]||done?'disabled':''} aria-label="${t().round} ${Math.floor(index/4)+1}, ${index%4+1}: ${number||'—'}">${number||''}</button>`).join('');
@@ -222,7 +223,21 @@ export async function mountGroupC(id,element){
   function render(){if(disposed)return;({history:renderHistory,border:renderBorder,'food-atlas':renderFood,'one-up':renderOne,putt:renderPutt})[id]()}
   function resetDay(){const current=day();if(current===today)return;cancelAnimationFrame(raf);raf=0;today=current;puzzle=makePuzzle(today);key=stateKey(today,id);state=checkedState(key,id,puzzle,today);render()}
   function pointOn(svg,event){const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;const mapped=point.matrixTransform(svg.getScreenCTM().inverse());return [Math.max(0,Math.min(700,mapped.x)),Math.max(0,Math.min(360,mapped.y))]}
-  function updateBorderVisual(){const svg=element.querySelector('.daily-c-border-map');if(!svg)return;svg.querySelector('.daily-c-border-stroke')?.setAttribute('points',state.stroke.map(point=>point.join(',')).join(' '));svg.querySelector('.daily-c-border-cursor')?.setAttribute('cx',cursor.x);svg.querySelector('.daily-c-border-cursor')?.setAttribute('cy',cursor.y)}
+  let erase=false;
+  const tracePath=()=>state.stroke.map(([x,y,start],i)=>(!i||start?'M':'L')+x+' '+y).join(' ');
+  function markPoint(point,start=false){
+    if(!erase){
+      if(state.stroke.length<1500)state.stroke.push(start?[...point,1]:point);
+      return;
+    }
+    let gap=false;
+    state.stroke=state.stroke.filter(p=>{
+      if(Math.hypot(p[0]-point[0],p[1]-point[1])<=15){gap=true;return false}
+      if(gap)p[2]=1;
+      gap=false;return true;
+    });
+  }
+  function updateBorderVisual(){const svg=element.querySelector('.daily-c-border-map');if(!svg)return;svg.querySelector('.daily-c-border-stroke')?.setAttribute('d',tracePath());svg.querySelector('.daily-c-border-cursor')?.setAttribute('cx',cursor.x);svg.querySelector('.daily-c-border-cursor')?.setAttribute('cy',cursor.y)}
   function shoot(){
     if(id!=='putt'||state.status!=='playing'||raf)return;
     const start={...state.ball};let x=start.x,y=start.y,vx=Math.cos(state.angle*Math.PI/180)*state.power*.2,vy=Math.sin(state.angle*Math.PI/180)*state.power*.2,steps=0,water=false;
@@ -268,12 +283,13 @@ export async function mountGroupC(id,element){
       if(state.checkedOrder===state.order.join())return;state.checkedOrder=state.order.join();state.checks++;const sorted=puzzle.map((item,index)=>({year:item.year,index})).sort((a,b)=>a.year-b.year).map(item=>item.index);
       state.status=state.order.every((value,index)=>value===sorted[index])?'won':state.checks>=3?'lost':'playing';state.notice=state.status==='playing'?t().historyIncorrect+' · '+state.order.filter((value,i)=>sorted[i]===value).length+'/6':'';save();render();return
     }
+    if(action==='pen'||action==='eraser'){drawing=false;erase=action==='eraser';render();return}
     if(action==='border-reset'){drawing=false;state.stroke=[];state.notice='';save();render();return}
-    if(action==='border-submit'){if(state.stroke.length<2){state.notice=t().borderShort;render();return}const score=scoreBorder(puzzle.target,state.stroke);state.best=Math.max(state.best,score);state.attempts++;drawing=false;state.status=score>=60?'won':state.attempts>=3?'lost':'playing';if(state.status==='playing')state.stroke=[];state.notice=state.status==='playing'?`${t().borderResult}: ${score}%`:'';save();render();return}
+    if(action==='border-submit'){if(!state.stroke.some((p,i)=>i&&!p[2])){state.notice=t().borderShort;render();return}const score=scoreBorder(puzzle.target,state.stroke);state.best=Math.max(state.best,score);state.attempts++;drawing=false;state.status=score>=60?'won':state.attempts>=3?'lost':'playing';state.notice=state.status==='playing'?`${t().borderResult}: ${score}%`:'';save();render();return}
     if(action==='food-next'){
       if(!state.answers[state.round])return;
       state.score=state.answers.filter((answer,index)=>answer===puzzle[index].answer).length;
-      state.round++;if(state.round>=3)state.status=state.answers.filter((answer,index)=>answer===puzzle[index].answer).length>=2?'won':'lost';state.notice='';save();render();return
+      state.round++;if(state.round>=5)state.status=state.answers.filter((answer,index)=>answer===puzzle[index].answer).length>=3?'won':'lost';state.notice='';save();render();return
     }
     if(action==='one-check'){if(state.cells.some(n=>!n))state.notice=t().oneFill;else if(state.cells.every((n,i)=>n===puzzle.solution[i])){state.status='won';state.notice=''}else state.notice=t().oneInvalid;save();render();return}
     if(action==='one-reveal'){if(state.notice!==t().confirmReveal){state.notice=t().confirmReveal;render()}else{state.status='lost';state.cells=puzzle.solution.slice();state.notice='';save();render()}return}
@@ -282,11 +298,11 @@ export async function mountGroupC(id,element){
   function onInput(event){if(id!=='putt'||state.status!=='playing')return;if(event.target.matches('[data-putt-angle]'))state.angle=Number(event.target.value);if(event.target.matches('[data-putt-power]'))state.power=Number(event.target.value);save();element.querySelector('.daily-c-putt-aim')?.setAttribute('x2',state.ball.x+Math.cos(state.angle*Math.PI/180)*Math.min(80,state.power));element.querySelector('.daily-c-putt-aim')?.setAttribute('y2',state.ball.y+Math.sin(state.angle*Math.PI/180)*Math.min(80,state.power));element.querySelector('.daily-c-toolbar span').textContent=`${t().puttPower}: ${state.power}`}
   function onPointerDown(event){
     if(state.status!=='playing')return;
-    if(id==='border'&&event.target.closest('.daily-c-border-map')){const svg=element.querySelector('.daily-c-border-map');drawing=true;state.stroke=[pointOn(svg,event)];svg.setPointerCapture(event.pointerId);save();updateBorderVisual()}
+    if(id==='border'&&event.target.closest('.daily-c-border-map')){const svg=element.querySelector('.daily-c-border-map');drawing=true;markPoint(pointOn(svg,event),true);svg.setPointerCapture(event.pointerId);save();updateBorderVisual()}
     if(id==='putt'&&!raf&&event.target.closest('.daily-c-putt-board')){dragging={x:event.clientX,y:event.clientY};element.querySelector('.daily-c-putt-board').setPointerCapture(event.pointerId)}
   }
   function onPointerMove(event){
-    if(id==='border'&&drawing){const svg=element.querySelector('.daily-c-border-map'),point=pointOn(svg,event),last=state.stroke.at(-1);if(Math.hypot(point[0]-last[0],point[1]-last[1])>=3&&state.stroke.length<1500){state.stroke.push(point);updateBorderVisual()}}
+    if(id==='border'&&drawing){const svg=element.querySelector('.daily-c-border-map'),point=pointOn(svg,event),last=state.stroke.at(-1);if(erase||!last||Math.hypot(point[0]-last[0],point[1]-last[1])>=3){markPoint(point);updateBorderVisual()}}
     if(id==='putt'&&dragging&&!raf){if(!dragging.moved&&Math.hypot(event.clientX-dragging.x,event.clientY-dragging.y)<4)return;dragging.moved=true;const svg=element.querySelector('.daily-c-putt-board'),point=pointOn(svg,event),dx=state.ball.x-point[0],dy=state.ball.y-point[1];state.angle=Math.round(Math.atan2(dy,dx)*180/Math.PI);state.power=Math.max(10,Math.min(100,Math.round(Math.hypot(dx,dy))));element.querySelector('[data-putt-angle]').value=Math.max(-180,Math.min(180,state.angle));element.querySelector('[data-putt-power]').value=state.power;onInput({target:element.querySelector('[data-putt-power]')})}
   }
   function onPointerUp(event){if(id==='border'&&drawing){drawing=false;save();render()}if(id==='putt'&&dragging){const fire=dragging.moved;dragging=false;if(fire&&event.type!=='pointercancel')shoot()}}
@@ -302,7 +318,7 @@ export async function mountGroupC(id,element){
           if(target){target.focus();break}
         }
       }return}
-    if(id==='border'&&event.target.closest('.daily-c-border-map')){const delta={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[event.key];if(delta){event.preventDefault();cursor={x:Math.max(0,Math.min(700,cursor.x+delta[0])),y:Math.max(0,Math.min(360,cursor.y+delta[1]))};if(drawing&&state.stroke.length<1500)state.stroke.push([cursor.x,cursor.y]);save();updateBorderVisual()}else if(event.key===' '){event.preventDefault();drawing=!drawing;if(drawing)state.stroke=[[cursor.x,cursor.y]];save();updateBorderVisual()}return}
+    if(id==='border'&&event.target.closest('.daily-c-border-map')){const delta={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[event.key];if(delta){event.preventDefault();cursor={x:Math.max(0,Math.min(700,cursor.x+delta[0])),y:Math.max(0,Math.min(360,cursor.y+delta[1]))};if(drawing&&state.stroke.length<1500)markPoint([cursor.x,cursor.y]);save();updateBorderVisual()}else if(event.key===' '){event.preventDefault();drawing=!drawing;if(drawing)markPoint([cursor.x,cursor.y],true);save();updateBorderVisual()}return}
     if(id==='putt'&&!raf&&event.target.closest('.daily-c-putt-board')){if(event.key===' '){event.preventDefault();if(!event.repeat)shoot()}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();state.angle=Math.max(-180,Math.min(180,state.angle+(event.key==='ArrowUp'||event.key==='ArrowLeft'?-5:5)));save();render();element.querySelector('.daily-c-putt-board')?.focus()}else if(event.key==='+'||event.key==='-'){event.preventDefault();state.power=Math.max(10,Math.min(100,state.power+(event.key==='+'?5:-5)));save();render();element.querySelector('.daily-c-putt-board')?.focus()}}
   }
   const onLanguage=()=>render();

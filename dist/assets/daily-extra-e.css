@@ -101,3 +101,16 @@
  .e-nodes polygon.filled{animation:ink .28s ease-out}
  .e-magnitude :is(.daily-e-reference,.daily-e-target){transition:width .1s,height .1s}
 }
+
+.wg-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,9px);margin:14px 0}
+.wg-board .daily-e-option{display:grid;place-items:center;min-height:68px;min-width:0;overflow-wrap:anywhere;font-size:clamp(13px,1.7vw,18px);padding:5px;text-align:center}
+.wg-board .daily-e-option[aria-pressed=true],.wg-tools button:last-child{background:#3b1eff;color:white;box-shadow:inset 0 -4px #5dfbc2}
+.wg-found{padding:10px;text-align:center;margin-top:8px;background:#5dfbc2;color:#222438;border-radius:10px}
+.wg-tools{display:flex;justify-content:center;gap:10px}
+.wg-tools button{color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px;min-height:46px;padding:6px 16px}
+.wg-tools button:disabled{opacity:.6}
+.wg-count{text-align:center;font-weight:600}
+@media(max-width:520px){.wg-board{grid-template-columns:repeat(2,minmax(0,1fr))}.wg-board .daily-e-option{min-height:44px}}
+.signal-mixer{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:18px 0}
+.signal-mixer output{float:right;font-variant-numeric:tabular-nums}
+.signal-mixer input{width:100%;height:40px;accent-color:#5843f8}
