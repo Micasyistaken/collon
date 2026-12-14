@@ -135,3 +135,25 @@ export function solveMystery({weapons,rooms,clues}){
   }
   return possibilities;
 }
+
+// Replay trusted bounds rather than persisting an answer or trusting an old score.
+export function rollGuide(target,guesses){
+ if(!Array.isArray(guesses)||guesses.length>17)return null;
+ let lo=1,hi=99999,status='playing',score=0;
+ for(const [i,v] of guesses.entries()){
+  const guess=Number(v);
+  if(status!=='playing'||!Number.isInteger(guess)||String(guess)!==v||guess<lo||guess>hi)return null;
+  if(guess===target){status='won';score=17-i}
+  else if(guess<target)lo=guess+1;
+  else hi=guess-1;
+ }
+ if(status==='playing'&&guesses.length===17)status='lost';
+ return {lo,hi,status,score};
+}
+export function planetDiameters(ratio){
+ const reference=Math.min(145,200/(1+ratio),145/ratio);
+ return [reference,reference*ratio];
+}
+export function trailMatch(p,route,used){
+ return validWendPath(route,p.grid,used)&&p.routes.some((r,row)=>r.every(i=>route.includes(i))&&route.map(i=>p.grid[i]).join('')===p.words[row]);
+}

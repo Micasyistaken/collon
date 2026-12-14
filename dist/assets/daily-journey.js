@@ -1,5 +1,5 @@
 import {dailyStorage} from './daily-storage.js';
-import {readLedger} from './daily-records.js';
+import {readLedger,improves} from './daily-records.js?v=20261214b';
 const utc=()=>new Date().toISOString().slice(0,10);
 export function journey(root,modes,id,title,refresh){
   const day=utc(),lang=window.collonI18n.current(),t=(en,tr)=>lang==='tr'?tr:en;
@@ -38,7 +38,7 @@ export function journey(root,modes,id,title,refresh){
   const label=m=>title(m).replaceAll('&','&amp;').replaceAll('<','&lt;');
   const dayNo=Date.parse(day)/86400000;
   const ordered=modes.slice(dayNo%modes.length).concat(modes.slice(0,dayNo%modes.length));
-  const unit=({history:t('checks','kontrol'),weave:t('swaps','hamle'),putt:t('strokes','vuruş'),gradient:t('lives left','kalan hak'),mines:t('safe cells','güvenli kare'),mystery:t('attempts','deneme'),mix:t('attempts','deneme'),five:t('attempts','deneme'),flag:t('attempts','deneme'),morse:t('attempts','deneme')})[id]||'';
+  const unit=({rng:t('attempts','deneme'),history:t('checks','kontrol'),weave:t('swaps','hamle'),putt:t('strokes','vuruş'),gradient:t('lives left','kalan hak'),mines:t('safe cells','güvenli kare'),mystery:t('attempts','deneme'),mix:t('attempts','deneme'),five:t('attempts','deneme'),flag:t('attempts','deneme'),morse:t('attempts','deneme')})[id]||'';
   function draw(){
     if(!root.isConnected||day!==utc())return;
     // No history scan on each move, typed guess or drag.
@@ -58,7 +58,7 @@ export function journey(root,modes,id,title,refresh){
         const previous=dailyStorage.getItem(key);
         let old;
         try{old=JSON.parse(previous)}catch{old=null}
-        if(old?.version!==1||!['won','lost','completed'].includes(old.status)||result.perfect&&old.perfect!==true)dailyStorage.setItem(key,JSON.stringify({...result,version:1}));
+        if(improves(id,old,result))dailyStorage.setItem(key,JSON.stringify({...result,version:1}));
       }catch{}
     }
     const remaining=ordered.filter(m=>m.id!==id&&(!today.has(m.id)||active.has(m.id)));
@@ -75,9 +75,9 @@ export function journey(root,modes,id,title,refresh){
       const d=dayNo-6+i,done=days.get(d)?.size||0;
       return '<span class="'+(done?'played':'')+'">'+new Date(d*86400000).toLocaleDateString(lang,{timeZone:'UTC',weekday:'short'})+'<b>'+done+'</b></span>';
     }).join('');
-    const status=id==='rng'||id==='magnitude'?t('Completed','Tamamlandı'):result?.status==='won'?t('Solved','Çözüldü'):result?.status==='lost'?t('Round over','Tur bitti'):t('Completed','Tamamlandı');
+    const status=(id==='rng'&&!metric)||id==='magnitude'?t('Completed','Tamamlandı'):result?.status==='won'?t('Solved','Çözüldü'):result?.status==='lost'?t('Round over','Tur bitti'):t('Completed','Tamamlandı');
     const expanded=panel.querySelector('details')?.open;
-    panel.hidden=false;
+    panel.hidden=false;panel.dataset.outcome=result?.status||'hub';
     panel.innerHTML=`<div class="dj-line"><div><strong>${result?status+' '+metric:count===modes.length?t('All done for today','Bugünün tüm oyunları bitti'):count+' / '+modes.length+' '+t('finished','tamamlandı')}</strong>
       ${result&&stats.prior?'<p>'+t('Previous best','Önceki rekor')+' · '+stats.prior+' '+unit+'</p>':''}
       <p>${result?count+'/'+modes.length+' · ':''}${streak} ${t('day streak','günlük seri')} · ${t('Best','Rekor')} ${best} · ${t('Reset','Yenilenme')} 00:00 UTC</p></div>
@@ -100,6 +100,7 @@ export function journey(root,modes,id,title,refresh){
     }else for(const tile of root.querySelectorAll('.daily-tile')){
       const key=tile.hash.split('/').pop(),arrow=tile.querySelector('.daily-tile-arrow');
       const done=today.has(key),started=active.has(key);
+      tile.querySelector('.daily-tile-top span').textContent=started?t('Resume','Devam et'):done?t('Finished','Tamamlandı'):tile.dataset.label;
       arrow.textContent=started?'◐':done?'✓':'→';
       tile.dataset.state=started?'resume':done?'done':'new';
       tile.setAttribute('aria-label',tile.querySelector('h2').textContent+' · '+(started?t('Resume','Devam et'):done?t('Completed','Tamamlandı'):t('Play','Başlat')));

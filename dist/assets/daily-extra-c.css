@@ -70,3 +70,25 @@
 @media(max-width:700px){.daily-c-food-layout,.daily-c-one-layout{grid-template-columns:1fr}.daily-c-food-photo img{height:255px}.daily-c-history li{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:8px}.daily-c-position{width:30px;height:30px}.daily-c-movers{display:grid}.daily-c-movers button{min-width:42px;min-height:42px}.daily-c-one-grid{grid-template-columns:repeat(4,min(18vw,68px));grid-template-rows:repeat(4,min(18vw,68px))}}
 @media(max-width:430px){.daily-c-panel{padding:15px}.daily-c-food-options{grid-template-columns:1fr}.daily-c-food-option{min-height:54px}.daily-c-border-map,.daily-c-putt-board{aspect-ratio:1.5}.daily-c-putt-controls label{width:100%}}
 @media(prefers-reduced-motion:reduce){.daily-c-play *{scroll-behavior:auto!important}}
+.daily-game .daily-c-border-map .daily-c-land{stroke:none;fill:#adccae}
+.daily-game .daily-c-border-map .daily-c-sea{fill:#254857}
+.daily-c-border-map .trace-end{fill:#ffd061;stroke:#122b37;stroke-width:4}
+.daily-c-border-map .daily-c-border-stroke{stroke:#8a1763;stroke-width:5}
+.daily-game .daily-c-panel:has(.daily-c-food-layout){border-block:3px double #c78849}
+.daily-c-food-task h2,.daily-c-history .daily-c-event{font-family:Georgia,serif}
+.daily-game .daily-c-food-layout:not(:has(figure)){display:block;max-width:550px;margin:auto}
+.daily-c-history li.exact .daily-c-position:after{content:"✓"}
+.daily-game .daily-c-history{border-inline-start:3px solid #b99762;padding-left:10px}
+.daily-game .daily-c-one-grid{gap:0;border:3px solid var(--brand-text)}
+.daily-game .daily-c-one-grid .daily-c-one-cell{border-radius:0}
+.daily-game .daily-c-one-cell.edge-right{border-right:5px solid var(--brand-text)}
+.daily-game .daily-c-one-cell.edge-bottom{border-bottom:5px solid var(--brand-text)}
+.daily-game .daily-c-putt-grass{fill:#467939}
+.daily-game .daily-c-putt-aim{stroke:white}
+.daily-game .daily-c-putt-ball{fill:white;stroke:#112a19}
+.daily-game .daily-c-putt-water{fill:#64d7f5}
+.daily-game .daily-c-putt-controls input{min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes cTurn{from{opacity:.4;transform:translateY(5px)}}
+ .daily-c-finish,.daily-c-food-task .daily-feedback,.daily-c-notice{animation:cTurn .22s ease-out}
+}

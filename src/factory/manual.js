@@ -13,13 +13,14 @@ numbers estimate perception jar:5 rng magnitude:5 moreless:10
 visual gradient mix putt
 knowledge history:6 trivia-walk:9 revealed
 animals animals`;
+const names=new Map(Array.from(fs.readFileSync('dist/index.html','utf8').matchAll(/\{id:'([a-z-]+)',title:'[^']*',enTitle:'([^']+)'/g),m=>[m[1],m[2]]));
 const clean=s=>s.toLowerCase().replace(/[ -]/g,'').replace('moreorless','moreless').replace('animaltree','animals');
 export const games=specs.split('\n').flatMap(line=>{
  const [category,...ids]=line.split(' ');
  return ids.map(s=>{
   const [id,n]=s.split(':');
   const mode=['morse','wend'].includes(id)?'dictionary':['trivia-walk','revealed'].includes(id)?'shared sports + WDI':['animals','food-atlas','moreless'].includes(id)?'registry':['logic','visual'].includes(category)||['perception','jar','rng'].includes(id)?'generator':'existing pool';
-  return {id,category,rounds:Number(n||1),mode};
+  return {id,name:names.get(id)||id,category,rounds:Number(n||1),mode};
  });
 });
 export function report(){
@@ -41,7 +42,7 @@ export function parse(args){
    else{
     assert.ok(['--game','--category'].includes(k),'unknown argument');
     const value=clean(args[++i]);
-    ids=games.filter(g=>clean(k==='--game'?g.id:g.category)===value).map(g=>g.id);
+    ids=games.filter(g=>clean(k==='--game'?g.id:g.category)===value||k==='--game'&&clean(g.name)===value).map(g=>g.id);
     assert.ok(ids.length,'unknown game/category');
    }
   }

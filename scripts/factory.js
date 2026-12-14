@@ -86,7 +86,15 @@ async function run(){
    write(saved,{...state,phase:'registry',result});
    result.registry=await stage(job);
   }
-  result.existingOnly=ids.filter(id=>!['trivia-walk','revealed','animals','food-atlas','moreless','wend','morse'].includes(id));
+  const cycles=Math.min(state.plan.limit||365,{quick:7,balanced:60,deep:365}[state.plan.profile]);
+  write(saved,{...state,phase:'checking published game engines',cycles,result});
+  const {simulate}=await import('./daily-capacity.mjs');
+  const today=Math.max(Date.UTC(2026,11,18),Date.parse(new Date().toISOString().slice(0,10)));
+  const batch=simulate(cycles,today,job.check);
+  result.window={first:new Date(today).toISOString().slice(0,10),cycles,
+   distinct:Object.fromEntries(Object.entries(batch.unique).filter(([key])=>ids.includes(key.replace(/-(en|tr)$/,''))))};
+  for(const id of ids)assert.ok(result.window.distinct[id]||result.window.distinct[id+'-en']&&result.window.distinct[id+'-tr'],'missing game '+id);
+  write(root+'last-window.json',result.window);
   write(saved,{...state,result,state:'finished',elapsed:Date.now()-state.started});
   return print(result);
  }

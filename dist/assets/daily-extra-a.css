@@ -70,3 +70,43 @@
 .daily-a button:focus-visible,.daily-a input:focus-visible{outline:2px solid var(--brand-action);outline-offset:3px}
 @media(max-width:700px){.a-food-options,.a-jar{grid-template-columns:1fr}.a-food-choice{min-height:195px}.a-plate{width:110px;height:110px}.a-jar-art{height:290px}.a-gradient-bar{flex:1 1 0;min-width:18px}.a-jar-controls .a-answer-form{grid-template-columns:1fr}.a-jar-controls .a-answer-form label{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.a-food-choice,.a-gradient-bar,.a-tempo-pulse,.a-jar-objects,.a-track-field i{animation:none!important;transition:none!important}.a-track-field i{left:8%;bottom:70%}}
+
+.daily-a .daily-puzzle:is(.a-estimate,.a-food,.a-jar,.a-gradient,.a-perception){min-height:0;background:var(--paper);color:var(--ink);--brand-text:var(--ink);--brand-muted:var(--quiet);--brand-line:var(--rule);--brand-soft:var(--wash);--brand-action:var(--spot);--brand-page:var(--paper);border-color:var(--rule);padding:clamp(14px,3.2vw,32px)}
+.daily-a .daily-puzzle :is(.daily-feedback,.daily-finish){background:var(--wash);color:var(--ink);border-color:var(--rule)}
+.daily-a .daily-puzzle .btn.pri{background:var(--spot);color:var(--paper);border:0}
+.daily-a .daily-puzzle .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.daily-a .a-food{--paper:#fff5da;--wash:#ffe8b5;--ink:#431f11;--quiet:#793f29;--spot:#a13516;--rule:#d3a679;border-block:7px double #ad4329}
+.daily-a .a-food-choice{background:#fffaf0;border-radius:54% 54% 10px 10px / 38% 38% 10px 10px;font-family:Georgia,serif}
+.daily-a .a-food-choice.picked{outline:3px solid var(--spot)}
+.daily-a .a-food-choice small{font:700 .83rem system-ui}
+.daily-a .a-estimate{--paper:#f1ebd9;--wash:#e4ddc9;--ink:#252521;--quiet:#54483b;--spot:#8f3022;--rule:#94876e;border-radius:3px}
+.daily-a .a-estimate h2{font:500 clamp(1.3rem,3vw,2rem)/1.28 Georgia,serif;text-align:left}
+.a-era,.a-endpoints{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:12px;font:700 .94rem monospace;color:var(--ink)}
+.a-era i{flex:1;height:16px;background:repeating-linear-gradient(90deg,var(--quiet) 0 1px,transparent 1px 14px);border-bottom:1px solid}
+.daily-a .a-perception{--paper:#0c2228;--wash:#15383f;--ink:#e2ffff;--quiet:#a6cfcc;--spot:#80f7ce;--rule:#58838d}
+.a-sequence{display:flex;list-style:none;padding:0;gap:4px;font:600 clamp(.69rem,2vw,.86rem) system-ui;justify-content:center;flex-wrap:wrap}
+.a-sequence li{flex:1;text-align:center;padding:6px 1px;border-bottom:3px solid var(--rule)}
+.a-sequence [aria-current]{border-color:var(--spot);color:var(--spot)}
+.a-perception:is([data-task=angle],[data-task=split]) output{display:none}
+.a-perception .a-angle-demo{background:repeating-conic-gradient(var(--rule) 0deg 1deg,transparent 1deg 30deg)}
+.a-perception .a-angle-demo span{background:var(--spot);height:4px}
+.daily-a .a-gradient{--paper:#201939;--wash:#36295d;--ink:#fff7ff;--quiet:#ddcff7;--rule:#736495;--spot:#fac6f3}
+.a-endpoints span{display:flex;align-items:center;gap:6px}
+.a-endpoints span:before{content:'';width:20px;height:20px;border:1px solid currentColor;background:var(--stop);border-radius:50%}
+.daily-a .a-gradient-bars{gap:3px;padding:12px 5px 25px}
+.daily-a .a-gradient-bar{flex:1;min-width:0;border-radius:24px}
+.daily-a .a-jar{--paper:#222b54;--wash:#151c3b;--ink:#f5f9ff;--quiet:#c6d6ff;--spot:#ffd475;--rule:#859adb}
+.daily-a .a-jar-art{border-radius:80px 80px 12px 12px}
+.daily-a .a-jar-objects i:nth-child(3n){background:#f9939f}
+.daily-a .a-jar-objects i:nth-child(5n){background:#70eed8}
+.a-jar [data-time]{font:700 1.5rem monospace;color:var(--spot)}
+@media(max-width:700px){.daily-a .a-food-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.daily-a .a-food-choice{padding-inline:4px;overflow-wrap:anywhere}.daily-a .a-plate{width:min(22vw,100px)}.daily-a .a-food-choice strong{font-size:1.06rem}.daily-a .a-jar-art{height:210px}}
+@media(prefers-reduced-motion:no-preference){
+ .a-food-choice:hover .a-plate{transform:rotate(9deg);transition:transform .2s}
+ .a-era i,.a-perception .daily-feedback{animation:abSweep .32s}
+ .a-gradient-bar.is-selected{animation:abLift .25s}
+ .a-jar [data-time]{transition:color .2s}
+ @keyframes abSweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes abLift{from{translate:0 8px}to{translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){.daily-a .a-track-field i{left:var(--end);bottom:18%}.daily-a .a-jar-objects i{animation:none!important;transform:none!important}}

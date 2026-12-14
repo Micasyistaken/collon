@@ -1,0 +1,96 @@
+/* Board materials only live inside the daily route */
+.daily-game[data-mini-game] :focus-visible{outline:3px solid var(--game-accent);outline-offset:3px}
+.daily-game .dj[data-outcome]:not([data-outcome=hub]){border-inline-start:4px solid var(--game-accent);padding-inline:clamp(12px,3vw,30px);background:var(--game-wash)}
+.daily-game .dj strong{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.daily-game[data-mini-game] .daily-puzzle:is(.daily-five,.daily-chain,.daily-flag,.daily-map,.daily-globe){border:0;isolation:isolate;position:relative}
+.daily-game[data-mini-game] .daily-puzzle.daily-five{background:none;padding:4px 0}
+.daily-game .daily-five-board{padding:14px;background:#182031;border-radius:16px;box-shadow:0 4px 0 #101626}
+.daily-game .daily-five-row span{border-radius:5px;font-weight:800;position:relative}
+.daily-game .daily-five-row span:not(.correct,.absent,.present){background:#263248;color:#fff;border-color:#48556c}
+.daily-game .daily-five-row.current span{border-color:#78eabf;box-shadow:inset 0 -3px #78eabf}
+.daily-game .daily-five-row span:is(.correct,.present):after{content:"";position:absolute;width:6px;height:6px;right:3px;top:3px;background:currentColor;border-radius:50%}
+.daily-game .daily-five-row span.present:after{border-radius:0;transform:rotate(45deg)}
+.daily-game .daily-five-key{border-radius:7px;box-shadow:0 2px 0 var(--brand-line)}
+@media(min-width:900px){
+.daily-game[data-mini-game=five] .daily-puzzle.daily-five{grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:4%;max-width:970px;margin:auto;width:100%}
+.daily-game .daily-five-board{grid-row:1/6}
+.daily-game .daily-five :is(form,.daily-finish){grid-area:2/2}
+.daily-game .daily-five .daily-notice{grid-area:3/2}
+.daily-game .daily-five-keyboard{grid-area:4/2}
+.daily-game .daily-five-legend{grid-area:5/2;align-self:start}
+}
+.daily-game[data-mini-game] .daily-puzzle.daily-chain{background:radial-gradient(#6a457b 1px,transparent 1px) 0 0/20px 20px,#301c43;color:#fff4d8;padding:clamp(14px,4vw,46px);border-radius:24px}
+.daily-game .daily-chain :is(.daily-kicker,.daily-feedback,.daily-clues b){color:#ffd698}
+.chain-strip{display:flex;list-style:none;margin:20px auto 3px;padding:0;justify-content:center;align-items:center;gap:9px}
+.chain-strip li{border:1px solid #bba8d2;border-radius:50%;background:#301c43;width:32px;height:32px;display:grid;place-items:center}
+.chain-strip .hit{background:#97f2cc;color:#192536}.chain-strip .miss{background:#ffaea4;color:#471321}.chain-strip .now{outline:3px solid #ffcc70}
+.daily-game[data-mini-game=chain] .daily-clues span{background:#ffe6b4;color:#342339;box-shadow:0 5px #bb825c;transform:rotate(-3deg);font-family:Georgia,serif;max-width:100%;overflow-wrap:anywhere}
+.daily-game[data-mini-game=chain] .daily-clues span:last-child{transform:rotate(3deg);background:#fff7e8}
+.daily-game .daily-chain .btn.pri{background:#ffcd74;color:#351e36}
+.daily-game[data-mini-game] .daily-puzzle.daily-map{background:#112f38;color:#feefd6;--daily-land:#7ca592;--daily-sea:#103743;--daily-map-line:#244554;--brand-muted:#bcdbd8;--brand-text:#ffdc92;padding:clamp(10px,2.4vw,26px)}
+.daily-game .daily-map-top b{font:700 clamp(18px,2.5vw,30px) Georgia,serif;color:#ffe1a8}
+.daily-game .daily-map-top .daily-timer b{font-family:monospace}
+.chart-frame{position:relative;border:1px solid #8cb8b5;overflow:hidden}
+.chart-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#d5fff526 1px,transparent 1px),linear-gradient(90deg,#d5fff526 1px,transparent 1px);background-size:8.3333% 16.666%}
+.chart-frame .daily-world{border:0;border-radius:0}
+.chart-frame:focus-within{outline:3px solid #ffdc92}
+.chart-frame .daily-world .chart-course{stroke:#fff7ba;stroke-width:2;stroke-dasharray:5 5;fill:none}
+.chart-frame .daily-map-target{fill:#fc6449;stroke:#fff}
+.daily-game .daily-map .daily-map-place{color:#fff7d0;background:#16323c;border-color:#aae2db}
+.daily-game[data-mini-game] .daily-puzzle.daily-globe{background:#0a1e39;--daily-sea:#0a1e39;--daily-land:#406790;--daily-map-line:#112e50;color:#eff9ff}
+.daily-game .daily-globe .daily-world{border:none}
+.locator{display:grid;gap:6px;margin-bottom:18px}
+.locator b{font:700 clamp(24px,3vw,36px) monospace;letter-spacing:-.04em}
+.heatScale{display:flex;align-items:center;gap:10px;font-size:13px}
+.heatScale span{height:6px;flex:1;background:linear-gradient(90deg,#2984ed,#36e89f,#eddb43,#fd6332)}
+.daily-game .daily-globe .daily-guess-list>div{color:white;background:#163659}
+.daily-game .daily-globe .daily-guess-list span{color:#cceaff}
+.daily-game[data-mini-game] .daily-puzzle.daily-flag{background:#f7f0e0;color:#282546;border:6px double #9e4337;border-radius:5px}
+.daily-game .daily-flag-visual{border-radius:2px;box-shadow:3px 4px 0 #cbbda7}
+.daily-game[data-mini-game=flag] .daily-flag-mask i{display:grid;place-items:center;font:italic 24px Georgia,serif;background:#253155;color:#cedaff;border:1px dashed #a6b2d0}
+.daily-game .daily-flag-side>p{color:#57362f}
+.daily-game .daily-flag-side>p b{font:700 2rem Georgia,serif}
+.daily-game .daily-flag-side .btn.pri{background:#a32f26;color:#fff}
+.daily-directory .daily-tile[data-game=five]{--tile-bg:#144e43!important;--tile-ink:#ebfff4!important}
+.daily-directory .daily-tile[data-game=path]{--tile-bg:#fdbe65!important;--tile-ink:#442416!important}
+.daily-directory .daily-tile[data-game=mini-sudoku]{--tile-bg:#dbe6ff!important;--tile-ink:#102f64!important}
+.daily-directory .daily-tile[data-game=flag]{--tile-bg:#ffe3cf!important;--tile-ink:#752116!important}
+.daily-directory .daily-tile[data-game=chain]{--tile-bg:#462654!important;--tile-ink:#ffebbc!important}
+.daily-directory .daily-tile[data-game=map]{--tile-bg:#103743!important;--tile-ink:#ffe1a8!important}
+@media(min-width:1101px){
+.daily-directory .daily-tile-grid:has(.daily-tile:not([hidden])[data-game=five]):not(:has(.daily-tile[hidden])){grid-template-columns:repeat(10,minmax(0,1fr))}
+.daily-directory .daily-tile-grid:not(:has(.daily-tile[hidden])) .daily-tile{grid-column:span 2}
+.daily-directory .daily-tile-grid:not(:has(.daily-tile[hidden])) .daily-tile:nth-child(-n+3){grid-column:span 3;min-height:175px}
+.daily-directory .daily-tile-grid:not(:has(.daily-tile[hidden])) .daily-tile:first-child{grid-column:span 4}
+.daily-directory .daily-tile:nth-child(-n+3) h2{font-size:1.65rem}
+.daily-directory .daily-tile:nth-child(-n+3) .daily-tile-art{width:86px;height:86px}
+}
+@media(prefers-reduced-motion:no-preference){
+.daily-game .daily-five-row.latest span{animation:studioPrint .32s ease-out backwards}
+.daily-five-row.latest span:nth-child(even){animation-delay:.07s}
+.daily-game[data-mini-game=chain] .daily-clues span{animation:studioSlip .28s ease-out}
+.daily-game[data-mini-game=flag] .daily-flag-mask i.open:last-of-type,.daily-game[data-mini-game=flag] .daily-flag-mask i.open:not(:has(+.open)){animation:studioLift .3s ease-in both}
+.chart-course{animation:studioLine .6s linear}
+.daily-game .daily-guess-list>div:first-child,.daily-game .dj:not([hidden]){animation:studioSlip .2s ease-out}
+.daily-game button:active:not(:disabled){scale:.97}
+@keyframes studioPrint{from{transform:rotateX(75deg);opacity:.4}}
+@keyframes studioSlip{from{translate:0 8px;opacity:.4}}
+@keyframes studioLift{from{opacity:1;transform:rotateY(0)}to{opacity:0;transform:rotateY(90deg)}}
+@keyframes studioLine{from{stroke-dashoffset:30}}
+}
+.daily-game .daily-a .daily-puzzle:is(.a-estimate,.a-food,.a-jar,.a-gradient,.a-perception){background:var(--paper);color:var(--ink);--brand-surface:var(--paper)}
+.daily-game[data-mini-game=estimate] .daily-a .a-estimate h2{background:var(--wash);color:var(--ink);font-size:clamp(1.35rem,3vw,2.15rem);padding:14px}
+.daily-game[data-mini-game=food-duel] .daily-a .a-food-choice{background:#fffaf0;color:var(--ink)}
+.daily-game[data-mini-game] .daily-d-panel:has(.daily-d-grid){display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);gap:10px}
+.daily-game[data-mini-game] .daily-d-panel .daily-d-grid{width:min(100%,410px)}
+.daily-game[data-mini-game=nodes] .daily-e-canvas :is(text,.point,.pencil){pointer-events:none}
+.daily-game[data-mini-game=chain] .daily-chain .daily-feedback{background:#432854;color:#fff6db}
+.daily-game .daily-flag-side .daily-finish,.daily-game .daily-flag-side .daily-guess-list>div{color:var(--brand-text);background:var(--brand-surface)}
+.daily-game .daily-globe-side .daily-finish{background:#173860;color:#fff}
+.daily-game .daily-globe .daily-notice{color:#ffc4a0}
+.daily-game .daily-map .daily-feedback{background:#113335;color:#fff}
+.daily-game .daily-five-row.current span:empty{background:#1e2e41}
+.daily-game .daily-d-panel:has(.daily-d-words){text-align:center}
+.daily-game .daily-d-panel:has(.daily-d-words) form{justify-content:center}
+.daily-game[data-mini-game] :is(input,select){font-size:max(16px,1em)}
+@media(max-width:700px){.daily-game[data-mini-game=five] .daily-five-board{padding:8px}.daily-game .daily-play-head h1{margin-block:3px}}

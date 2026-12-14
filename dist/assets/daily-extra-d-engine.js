@@ -5,14 +5,15 @@ const range=n=>Array.from({length:n},(_,i)=>i);
 export const oneLetterApart=(a,b)=>a.length===b.length&&[...a].filter((letter,i)=>letter!==[...b][i]).length===1;
 
 export function makeMines(day,first){
-  const mines=distinctDaily(day,d=>dailySample(range(36).filter(i=>i!==first),d,`collon-mines-${first}`,6).sort((a,b)=>a-b),v=>v);
+  const mines=distinctDaily(day,d=>dailySample(range(36).filter(i=>i!==first&&(day<'2026-12-15'||Math.max(Math.abs(i%6-first%6),Math.abs(Math.floor(i/6)-Math.floor(first/6)))>1)),d,`collon-mines-${first}`,6).sort((a,b)=>a-b),v=>v);
   const around=i=>range(36).filter(j=>j!==i&&Math.abs(Math.floor(j/6)-Math.floor(i/6))<=1&&Math.abs(j%6-i%6)<=1);
   return {mines,counts:range(36).map(i=>around(i).filter(j=>mines.includes(j)).length)};
 }
-export function revealMine(puzzle,visible,index){
+export function revealMine(puzzle,visible,index,flags=[]){
+  if(flags.includes(index))return {visible,exploded:false};
   const seen=new Set(visible),stack=[index],exploded=puzzle.mines.includes(index);
   if(exploded)return {visible:[...seen,index],exploded:true};
-  while(stack.length){const i=stack.pop();if(seen.has(i))continue;seen.add(i);if(puzzle.counts[i])continue;for(const j of range(36)){if(Math.abs(Math.floor(j/6)-Math.floor(i/6))<=1&&Math.abs(j%6-i%6)<=1&&!puzzle.mines.includes(j)&&!seen.has(j))stack.push(j)}}
+  while(stack.length){const i=stack.pop();if(seen.has(i)||flags.includes(i))continue;seen.add(i);if(puzzle.counts[i])continue;for(const j of range(36)){if(Math.abs(Math.floor(j/6)-Math.floor(i/6))<=1&&Math.abs(j%6-i%6)<=1&&!puzzle.mines.includes(j)&&!seen.has(j))stack.push(j)}}
   return {visible:[...seen],exploded:false};
 }
 
@@ -106,10 +107,18 @@ export function makeDomino(day){
   const pieces=values?range(8).map(i=>values.slice(i*2,i*2+2)):range(8).map(i=>[dailyIndex(day,`domino-a-${i}`,7),dailyIndex(day,`domino-b-${i}`,7)]),solution=range(8).map(i=>({piece:i,a:Math.floor(i/2)*4+(i%2)*2,b:Math.floor(i/2)*4+(i%2)*2+1,reverse:false}));
   const cells=range(16).map(i=>{const p=solution.find(x=>x.a===i||x.b===i);return pieces[p.piece][p.a===i?0:1]});
   const pairs=[[0,1],[5,6],[10,11],[14,15]],relations=pairs.map(([a,b],i)=>({a,b,op:i===3?'+':cells[a]===cells[b]?'=':cells[a]>cells[b]?'>':'<',value:i===3?cells[a]+cells[b]:null}));
+  // Keep the puzzle but shuffle the playable tray separately from the proof.
+  if(day>='2026-12-15'){
+    const order=dailySample(range(8),day,'domino-tray',8);
+    if(order.every((n,i)=>n===i))order.reverse();
+    const mixed=order.map(i=>pieces[i]);
+    pieces.splice(0,8,...mixed);
+    for(const step of solution)step.piece=order.indexOf(step.piece);
+  }
   return {pieces,rows:range(4).map(r=>cells.slice(r*4,r*4+4).reduce((a,b)=>a+b,0)),columns:range(4).map(c=>range(4).reduce((a,r)=>a+cells[r*4+c],0)),relations,solution};
 }
 export function checkDomino(puzzle,placements){
-  if(placements.length!==8||new Set(placements.map(p=>p.piece)).size!==8)return false;
+  if(!Array.isArray(placements)||placements.some(p=>!p||![p.a,p.b,p.piece].every(Number.isInteger)||!puzzle.pieces[p.piece])||placements.length!==8||new Set(placements.map(p=>p.piece)).size!==8)return false;
   const cells=Array(16).fill(null);
   for(const p of placements){if(p.a<0||p.b<0||p.a>=16||p.b>=16||cells[p.a]!==null||cells[p.b]!==null||Math.abs(Math.floor(p.a/4)-Math.floor(p.b/4))+Math.abs(p.a%4-p.b%4)!==1)return false;const values=puzzle.pieces[p.piece];cells[p.a]=values[p.reverse?1:0];cells[p.b]=values[p.reverse?0:1]}
   return puzzle.rows.every((sum,r)=>cells.slice(r*4,r*4+4).reduce((a,b)=>a+b,0)===sum)&&puzzle.columns.every((sum,c)=>range(4).reduce((a,r)=>a+cells[r*4+c],0)===sum)&&puzzle.relations.every(({a,b,op,value})=>op==='+'?cells[a]+cells[b]===value:op==='='?cells[a]===cells[b]:op==='>'?cells[a]>cells[b]:cells[a]<cells[b]);

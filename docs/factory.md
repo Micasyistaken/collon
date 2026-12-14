@@ -66,3 +66,21 @@ Qwen2.5-1.5B-Instruct Q4_K_M, Apache 2.0. SHA-256 `6a1a2eb6d15622bf3c96857206351
 ## Kapsam
 
 [Önceki 41 oyunluk ölçüm](daily-master-capacity.md) içindeki son havuzlar bu çalışmanın başlangıcıdır. 36 değişmeyen oyun için önce ve sonra aynıdır. Diğer beş oyun ve sonuçlar [durum kaydında](../COLLON_CONTENT_FACTORY_STATUS.md).
+## Günlük motor kontrolü ve manuel menü
+
+Windows'ta Collon.cmd dosyasını açın. Menü açılışı üretim başlatmaz. İş sırasında pencereyi açık tutun. Oyunun görünen İngilizce adını veya kimliğini kullanabilirsiniz.
+
+```powershell
+node scripts/factory.js games
+node scripts/factory.js start --all --profile quick
+node scripts/factory.js start --game "Daily Roll"
+node scripts/factory.js start --category logic
+node scripts/factory.js start --weakest
+node scripts/factory.js start --all --profile deep --limit 750 --duration 30
+node scripts/factory.js report
+node scripts/factory.js verify-words
+```
+
+Profiller sırasıyla 7, 60, 365 günlük yerel motor kontrolü yapar. Varsayılan balanced. Ortak takvim kontrolü bütün motorları çalıştırır, sonuçta yalnız seçilen oyunlar listelenir. Bu işlem yeni statik soru sayılmaz. Tarihli oyunların özel kurallarını scripts/daily-capacity.mjs doğrular. Son kontrol data/factory/last-window.json içindedir. report tam simulate ölçümünü okur. --limit kontrol günü ve yeni kelime/spor adayları için üst sınırdır, toplu veri kayıtlarının toplamı değildir. --duration dakika cinsinden süre sınırıdır. Tüm profiller CPU kullanır. Zayıflık sıralaması örneklemdeki farklı anahtar sayısını temel alır.
+
+Yeni kelime adayları için src/factory/words.json ve mevcut yerel sözlük kesişimi kullanılır. Uygun yeni adaylar varsa verify-words çıktısındaki tam hash ve son sürümden sonraki UTC tarihiyle publish-words komutunu kullanın. Bu sadece yerel dosya hazırlar. Varsayılan publish komutu olgusal pakete aittir. Oyun motorları üretimden bağımsız çalışır. Codex veya ücretli API gerekmez.

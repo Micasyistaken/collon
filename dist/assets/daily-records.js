@@ -23,7 +23,7 @@ export function outcome(id,s){
       if(field==='ratio')return r.ratio===1?'◆':r.ratio<=1.25?'◈':'·';
       return r.points===ceiling?'◆':r.points>=ceiling/2?'◈':'·';
     }).join(' ');
-    return {status:'completed',marks,display:field==='correct'?total+'/'+n:field==='ratio'?(total/n).toFixed(2)+'×':['map','chain'].includes(id)?total+'/5000':Math.round(total/n)+'/100',perfect:field==='correct'?total===n:field==='ratio'?rows.every(r=>r.ratio===1):total===n*ceiling};
+    return {status:'completed',marks,display:field==='correct'?total+'/'+n:field==='ratio'?(total>n&&total/n<1.005?'≈1.00×':(total/n).toFixed(2)+'×'):['map','chain'].includes(id)?total+'/5000':Math.round(total/n)+'/100',perfect:field==='correct'?total===n:field==='ratio'?rows.every(r=>r.ratio===1):total===n*ceiling};
   }
   if(!['won','lost'].includes(s.status)||Object.keys(s).length<2)return null;
   const shape=terminalArrays[id];
@@ -39,6 +39,12 @@ export function outcome(id,s){
   if(id==='revealed'&&(!within(s.score,0,100)||!within(s.attempts,1,4)))return null;
   if(id==='mystery'&&(!within(s.attempts,0,3)||!s.person||!s.weapon||!s.room))return null;
   if(id==='food-atlas'&&s.round!==3)return null;
+  if(id==='rng'&&s.roll===null){
+    const n=s.guesses?.length;
+    if(!Array.isArray(s.guesses)||!within(n,1,17)||!s.guesses.every(g=>typeof g==='string'&&/^[1-9]\d{0,4}$/.test(g))||new Set(s.guesses).size!==n)return null;
+    if(s.status==='won'?s.score!==18-n:n!==17||s.score!==0)return null;
+    return {status:s.status,display:n+'/17',perfect:false};
+  }
   if(id==='rng'&&(!Number.isInteger(s.roll)||s.roll<1||s.roll>99999))return null;
   if(id==='magnitude'&&(s.round!==5||!Number.isInteger(s.score)||s.score<0||s.score>500))return null;
   if(id==='five'&&(!Array.isArray(s.guesses)||s.guesses.some(w=>typeof w!=='string'||!/^\p{L}{5}$/u.test(w))))return null;
@@ -73,10 +79,18 @@ export function summary(rows,day,size){
   return {today:days.get(today)||new Set(),total:[...counts.values()].reduce((a,b)=>a+b,0),variety:counts.size,streak:prev>=today-1?run:0,best,full:[...days.values()].some(s=>s.size===size),days,counts};
 }
 export function priorBest(id,history){
-  const lower=['five','flag','weave','putt','mix','morse','mystery','history'].includes(id);
+  if(id==='rng')history=history.filter(r=>typeof r?.display==='string'&&r.display.endsWith('/17'));
+  const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id);
   if(!lower&&!['map','chain','moreless','food-duel','magnitude','trivia-walk','revealed','border','perception','jar'].includes(id))return '';
   const scores=history.filter(r=>r&&typeof r.display==='string'&&(!lower||r.status==='won')&&/^\d{1,4}\/[1-9]\d{0,3}$/.test(r.display)&&parseInt(r.display)<=Number(r.display.split('/')[1]));
   return scores.sort((a,b)=>(parseInt(a.display)-parseInt(b.display))*(lower?1:-1))[0]?.display||'';
+}
+export function improves(id,old,result){
+ if(old?.version!==1||!['won','lost','completed'].includes(old.status))return true;
+ if(old.perfect===true)return false;
+ if(result.perfect===true||old.status==='lost'&&result.status==='won')return true;
+ const better=priorBest(id,[old,result]);
+ return !!better&&better===result.display&&better!==old.display;
 }
 export function readLedger(storage,modes,day,lang,selected){
   const ids=new Set(modes.map(m=>m.id)),rows=[],active=new Set(),current=new Map();

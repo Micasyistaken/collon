@@ -17,3 +17,87 @@
 .daily-e-number{font-size:clamp(4rem,15vw,8rem);font-weight:850;line-height:1;letter-spacing:-.09em;margin:24px 0}.daily-e-range{width:100%;accent-color:var(--collon-lime);margin:16px 0}.daily-e-muted{color:var(--mut);font-size:.9rem}.daily-e-select{max-width:300px}.daily-e-clue{display:block;margin:9px 0;padding:10px 12px;background:var(--soft);border-radius:8px}.daily-e-morse{font-size:1.5rem;letter-spacing:.24em;overflow-wrap:anywhere;margin:20px 0}.daily-e-list{display:grid;gap:8px;margin-top:15px}.daily-e-list>div{padding:9px 12px;border:1px solid var(--line);border-radius:8px}.daily-e-panel h2{font-size:1.25rem;margin:0 0 14px}.daily-e-panel input[type=text]{max-width:260px}.daily-e-panel label{font-size:.84rem;color:var(--mut)}.daily-e-field{min-width:0}.daily-e-field select{width:100%}
 @media(max-width:600px){.daily-e-panel{border-radius:15px}.daily-e-options{grid-template-columns:repeat(2,minmax(0,1fr))}.daily-e-head h1{font-size:2.55rem}}
 @media(prefers-reduced-motion:reduce){.daily-e-btn,.daily-e-option{transition:none}.daily-e-btn:hover,.daily-e-option:hover{transform:none}}
+
+/* Local play surfaces. Global navigation and result rail inherit site theme. */
+.daily-game[data-mini-game] .daily-e-shell .daily-e-panel{
+ --soft:color-mix(in srgb,var(--ink) 9%,var(--paper));
+ --txt:var(--ink);--mut:color-mix(in srgb,var(--ink) 83%,var(--paper));
+ --line:color-mix(in srgb,var(--ink) 31%,var(--paper));
+ --collon-lime:var(--signal);--brand-action-text:var(--paper);
+ --brand-surface:var(--paper);--card:var(--paper);--game-rule:var(--line);
+ --game-accent:var(--signal);--collon-blue:var(--signal);--brand-secondary-text:var(--paper);
+ background:var(--scene,var(--paper));color:var(--ink);border-color:var(--line);
+ overflow-wrap:anywhere;padding:clamp(12px,3vw,28px)
+}
+.daily-e-shell .daily-e-panel :is(h2,label,select,input,a){color:var(--ink)}
+.daily-e-shell .daily-e-panel :is(select,input:not([type=checkbox])){background-color:var(--soft);min-width:0;max-width:100%;min-height:44px}
+.daily-e-shell .daily-e-panel :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.daily-e-shell .daily-e-panel .daily-e-row{gap:8px;justify-content:center}
+.daily-e-shell .daily-e-feedback{border-inline-start:4px solid var(--signal)}
+.daily-e-shell .daily-e-panel button{white-space:normal;overflow-wrap:anywhere}
+.e-orbs{--paper:#221643;--ink:#fff3fe;--signal:#ffafce;--scene:radial-gradient(ellipse at center,#502765,#221643)}
+.pair-rack{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(14px,6vw,60px);max-width:440px;margin:auto}
+.daily-game .e-orbs .pair-rack .daily-e-options{grid-template-columns:1fr;margin:0!important}
+.daily-game .e-orbs .pair-rack button{border-radius:999px;font-size:clamp(1rem,3vw,1.3rem);padding-inline:4px}
+.daily-game .e-orbs .pair-rack button[aria-pressed=true]{background:#ffafce;color:#221643}
+.daily-game .e-orbs .pair-rack [data-right]:enabled{background:#aeefef;color:#221643}
+.e-rng{--paper:#132037;--ink:#f0f7fb;--signal:#ffba50;--scene:repeating-linear-gradient(90deg,#fff2 0 1px,transparent 1px 12px) top/100% 12px no-repeat,#132037}
+.e-rng .daily-e-panel{max-width:620px;margin:auto}
+.finder,.roll-log,.e-rng form,.e-rng progress{font-family:ui-monospace,monospace}
+.finder{display:flex;align-items:center;justify-content:space-between;padding:24px 0;gap:8px;font-size:clamp(1rem,5vw,2.8rem)}
+.finder span{font-size:.875rem;color:var(--signal);text-align:center}
+.e-rng progress{width:100%;height:10px;accent-color:var(--signal)}
+.e-rng form{margin:22px 0 0;text-align:center}
+.e-rng #daily-e-roll{width:9ch;font-size:1.5rem}
+.roll-log{display:flex;flex-wrap:wrap;gap:8px}
+.roll-log span{border-bottom:1px solid var(--line);padding:6px}
+.e-wend{--paper:#f3e1ba;--ink:#36281e;--signal:#793319}
+.daily-game .e-wend .daily-e-panel .daily-e-grid{background:#6a4127;gap:4px}
+.daily-game .e-wend .daily-e-panel .daily-e-cell{font:700 clamp(1.3rem,5vw,2rem) Georgia,serif;border-radius:4px;box-shadow:inset 0 -4px #4a170624}
+.daily-game .e-wend .daily-e-cell.done{color:#fff;background:#255f4b}
+.daily-game .e-wend .daily-e-cell[aria-pressed=true]{background:#893000;color:white}
+.e-nodes{--paper:#0a2342;--ink:#efffff;--signal:#79e9ff;--scene:radial-gradient(#79e9ff26 1px,transparent 1px) 0 0/16px 16px,#0a2342}
+.daily-game .e-nodes .daily-e-panel svg{padding:0;background:transparent;border:none}
+.daily-game .e-nodes .daily-e-panel polygon:not(.filled){stroke:#77b6d9;stroke-dasharray:5 3}
+.e-nodes text{pointer-events:none;text-anchor:middle;fill:#081a38;font:bold 14px sans-serif}
+.e-nodes .pencil{stroke:#ffd278;stroke-width:4;pointer-events:none}
+.daily-game .e-nodes .daily-e-panel .point.selected{fill:#ffd278;stroke:#fff}
+.e-magnitude{--paper:#0b1229;--ink:#eef5ff;--signal:#b8c7ff}
+.daily-game .e-magnitude .daily-e-panel .daily-e-scale-stage{gap:10px;padding-inline:0;background:radial-gradient(circle at 25% 70%,#ffffff55 1px,transparent 1.5px) 0 0/43px 51px,linear-gradient(#090d21,#173653);border-radius:40% 40% 8px 8px}
+.e-magnitude .daily-e-panel{text-align:center}
+.e-magnitude .daily-e-panel .daily-e-range{margin:0}
+.e-districts{--paper:#ecece3;--ink:#232c45;--signal:#303e90}
+.daily-game .e-districts .daily-e-panel .daily-e-grid{padding:0;gap:2px;background:#435371;border-radius:0}
+.daily-game .e-districts .daily-e-panel .daily-e-cell{position:relative;border-radius:0;background-color:var(--zone,#fff)}
+.e-districts .daily-e-cell small{position:absolute;right:3px;top:1px;font:bold 13px monospace}
+.e-districts .region-0{--zone:#99eece}.e-districts .region-1{--zone:#afb4ff}.e-districts .region-2{--zone:#ffe098}.e-districts .region-3{--zone:#ffb8c6}
+.e-districts [data-group]{font-size:.875rem;padding-inline:8px}
+.e-revealed{--paper:#f9f5ec;--ink:#161b22;--signal:#96320c}
+.daily-game .e-revealed .daily-e-panel h2{font:700 clamp(1.3rem,3.5vw,2rem)/1.35 Georgia,serif;border-block:2px solid;padding:20px 0}
+.e-revealed .daily-e-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.e-revealed .daily-e-option{text-align:left;border-radius:2px;padding-inline:8px}
+.e-animals{--paper:#ecf4db;--ink:#123f30;--signal:#27643a;--scene:linear-gradient(115deg,#d2eac8,#f4f6d8)}
+.e-animals .daily-e-panel .daily-e-list{border-left:2px solid #508562;padding-left:12px}
+.e-animals .daily-e-list>div{position:relative;background:var(--paper);border-radius:0 20px 20px 0}
+.e-animals .daily-e-list>div::before{content:'';position:absolute;left:-14px;top:50%;width:14px;border-top:2px solid #508562}
+.e-animals .daily-e-panel .daily-e-row select{width:min(100%,300px)}
+.e-morse{--paper:#101e1f;--ink:#b8fadc;--signal:#9ff7a1}
+.e-morse .daily-e-panel{text-align:center;font-family:ui-monospace,monospace}
+.keybook{margin:10px 0 22px;text-align:left}
+.keybook summary{cursor:pointer;padding:12px;border-block:1px dashed var(--line)}
+.keybook div{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:5px;padding-top:10px}
+.e-morse #daily-e-word{text-align:center;width:10ch;font-size:1.4rem;text-transform:uppercase;letter-spacing:.25em}
+.e-mystery{--paper:#f4ecd7;--ink:#39241d;--signal:#8f2f23;--scene:repeating-linear-gradient(0deg,#8c5c250f 0 1px,transparent 1px 24px),#f4ecd7}
+.daily-game .e-mystery .daily-e-panel .daily-e-clue{display:block;font:1.08rem/1.45 Georgia,serif;margin:0;border-radius:0;background:transparent;border-bottom:1px dashed var(--line);cursor:pointer}
+.e-mystery .daily-e-clue:has(:checked){text-decoration:line-through;color:#714533}
+.e-mystery .daily-e-clue input{accent-color:#8f2f23;width:18px;height:18px;vertical-align:middle}
+.e-mystery .daily-e-options{margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes seek{from{opacity:.35;transform:translateY(4px)}}
+ @keyframes swell{from{transform:scale(.93)}}
+ @keyframes ink{from{fill-opacity:0}}
+ .daily-e-shell .daily-e-feedback,.e-animals .daily-e-list>div:first-child,.roll-log span:first-child,.e-morse .daily-e-morse,.e-revealed .daily-e-panel h2,.e-mystery .daily-e-solution{animation:seek .2s ease-out}
+ .e-orbs [aria-pressed=true],.e-wend [aria-pressed=true],.e-districts .done{animation:swell .17s ease-out}
+ .e-nodes polygon.filled{animation:ink .28s ease-out}
+ .e-magnitude :is(.daily-e-reference,.daily-e-target){transition:width .1s,height .1s}
+}

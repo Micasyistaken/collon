@@ -3,7 +3,7 @@ import {loadTrivia,walk} from './daily-trivia.js';
 import {localText} from './daily-factory.js';
 import {lexicon} from './daily-lexicon-v1.js';
 import {utcDayKey,dailyIndex,dailySample,normalizeWord} from './daily-core.js';
-import {makeMines,revealMine,makeSudoku,validSudoku,makeMerge,mergeTiles,makeWeave,makePatches,placePatch,makeDomino,checkDomino,makeCaptures,legalCapture,makeLawn,moveLawn,oneLetterApart} from './daily-extra-d-engine.js';
+import {makeMines,revealMine,makeSudoku,validSudoku,makeMerge,mergeTiles,makeWeave,makePatches,placePatch,makeDomino,checkDomino,makeCaptures,legalCapture,makeLawn,moveLawn,oneLetterApart} from './daily-extra-d-engine.js?v=20261215';
 
 const ids=['mines','ladder','mini-sudoku','merge','weave','patches','domino','captures','lawn','trivia-walk'];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -83,25 +83,37 @@ const pos=(i,size)=>`${Math.floor(i/size)+1},${i%size+1}`;
 const button=(act,label,extra='')=>`<button type="button" class="daily-d-action ${extra}" data-act="${act}">${esc(label)}</button>`;
 const complete=(state,t)=>state.status==='playing'?'':`<div class="daily-d-result" role="status"><strong>${state.status==='won'?t.done:t.lost}</strong><p>${t.tomorrow}</p><a href="#/gunluk">${t.back} →</a></div>`;
 function renderBody(id,p,s,t){
+  const tr=locale()==='tr';
+  const suggested=i=>s.selected!=null&&(id==='merge'?mergeTiles(s.tiles,s.selected,i):legalCapture(s.board,s.selected,i));
+  const dead=board=>board.filter(Boolean).length>1&&!board.some((v,i)=>v&&board.some((w,j)=>w&&(id==='merge'?mergeTiles(board,i,j):legalCapture(board,i,j))));
+  const stuck=board=>dead(board)?'<p class="daily-d-notice" role="status">'+(tr?'Hamle kalmadı. Son hamleni geri al.':'No moves left. Undo the last move.')+'</p>':'';
+  const mark=i=>suggested(i)?' legal-target':'';
+  const rowLabel=(i,size)=>tr?'Satır '+(1+Math.floor(i/size))+', sütun '+(i%size+1):'Row '+(1+Math.floor(i/size))+', column '+(i%size+1);
+
   if(id==='mines'){
-    const mine=p&&new Set(p.mines),visible=new Set(s.visible),flags=new Set(s.flags);
-    return `<div class="daily-d-stats">${badge(t.mines,6)}${badge(t.flags,s.flags.length)}${badge(t.steps,s.visible.length+'/30')}</div><div class="daily-d-grid cols-6 mines" role="group">${Array.from({length:36},(_,i)=>cell(i,visible.has(i)?mine?.has(i)?'✕':p?.counts[i]||'':flags.has(i)?'⚑':'',`${visible.has(i)?'is-open':''} ${flags.has(i)?'is-flag':''} ${mine?.has(i)&&visible.has(i)?'is-mine':''}`,`${i+1}: ${visible.has(i)?mine?.has(i)?(locale()==='tr'?'mayın':'mine'):p?.counts[i]||t.empty:flags.has(i)?(locale()==='tr'?'bayrak':'flag'):(locale()==='tr'?'kapalı':'hidden')}`)).join('')}</div><div class="daily-d-actions">${button('flag',s.flagMode?t.reveal:t.flag,s.flagMode?'is-active':'')}${button('reset',t.reset)}</div>`;
+    const mine=p&&new Set(p.mines),visible=new Set(s.status==='lost'?[...s.visible,...p.mines]:s.visible),flags=new Set(s.flags);
+    return `<div class="daily-d-stats">${badge(t.mines,6)}${badge(t.flags,s.flags.length)}${badge(t.steps,s.visible.filter(i=>!mine?.has(i)).length+'/30')}</div><div class="daily-d-grid cols-6 mines" role="group">${Array.from({length:36},(_,i)=>cell(i,visible.has(i)?mine?.has(i)?'✕':p?.counts[i]||'':flags.has(i)?'⚑':'',`${visible.has(i)?'is-open':''} ${flags.has(i)?'is-flag':''} ${mine?.has(i)&&visible.has(i)?'is-mine':''}`,`${i+1}: ${visible.has(i)?mine?.has(i)?(locale()==='tr'?'mayın':'mine'):p?.counts[i]||t.empty:flags.has(i)?(locale()==='tr'?'bayrak':'flag'):(locale()==='tr'?'kapalı':'hidden')}`)).join('')}</div><div class="daily-d-actions">${button('flag',s.flagMode?t.reveal:t.flag,s.flagMode?'is-active':'')}${button('reset',t.reset)}</div>`;
   }
   if(id==='ladder')return `<div class="daily-d-stats">${badge(t.target,p.target)}${badge(t.steps,s.path.length-1)}</div><div class="daily-d-words">${s.path.map((w,i)=>`<span>${esc(w)}${i<s.path.length-1?' →':''}</span>`).join('')}</div>${s.status==='playing'?`<form class="daily-d-word-form"><label for="daily-d-word">${t.word}</label><input id="daily-d-word" name="word" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button type="submit">${t.add}</button></form>`:''}<div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
-  if(id==='mini-sudoku')return `<div class="daily-d-stats">${badge(locale()==='tr'?'Dolu kare':'Filled',s.cells.filter(Boolean).length+'/36')}</div><div class="daily-d-grid cols-6 sudoku" role="group">${s.cells.map((n,i)=>cell(i,n||'',`${p.givens[i]?'is-given':''} ${n&&!p.givens[i]&&n!==p.solution[i]?'is-checkable':''}`,`${Math.floor(i/6)+1},${i%6+1}: ${n||'empty'}`)).join('')}</div><div class="daily-d-numbers">${[1,2,3,4,5,6].map(n=>button('number-'+n,n,String(s.number===n?'is-active':''))).join('')}${button('number-0','⌫')}</div><p class="daily-d-hint">${t.sudokuPick}</p><div class="daily-d-actions">${button('reset',t.reset)}</div>`;
-  if(id==='merge')return `<div class="daily-d-stats">${badge(t.target,1)}${badge(t.pieces,s.tiles.filter(Boolean).length)}</div><div class="daily-d-grid cols-4 merge" role="group">${s.tiles.map((n,i)=>cell(i,n||'',`${n?'has-number tile-'+n:''} ${s.selected===i?'is-selected':''}`,`${pos(i,4)}: ${n||t.empty}`)).join('')}</div><p class="daily-d-hint">${t.mergePick}</p><div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
-  if(id==='weave')return `${s.status==='lost'?'<p role="status">'+esc([...p.rows,...p.cols].join(' · '))+'</p>':''}<div class="daily-d-stats">${badge(t.swaps,`${s.swaps}/${p.limit}`)}</div><div class="daily-d-grid cols-5 weave" role="group">${s.letters.map((v,i)=>p.active.includes(i)?cell(i,esc(v),`${s.selected===i?'is-selected':''} ${v===p.solution[i]?'is-correct':''}`,`${pos(i,5)}: ${v}`):'<span class="daily-d-gap" aria-hidden="true"></span>').join('')}</div><div class="daily-d-actions">${button('reset',t.reset)}</div>`;
+  if(id==='mini-sudoku')return `<div class="daily-d-stats">${badge(locale()==='tr'?'Dolu kare':'Filled',s.cells.filter(Boolean).length+'/36')}</div><div class="daily-d-grid cols-6 sudoku" role="group">${s.cells.map((n,i)=>cell(i,n||'',`${p.givens[i]?'is-given':''} ${n&&!p.givens[i]&&s.cells.some((v,j)=>i!==j&&n===v&&(i%6===j%6||Math.floor(i/6)===Math.floor(j/6)||(Math.floor(i/12)===Math.floor(j/12)&&Math.floor(i%6/3)===Math.floor(j%6/3))))?'is-checkable':''}`,`${Math.floor(i/6)+1},${i%6+1}: ${n||t.empty}`)).join('')}</div><div class="daily-d-numbers">${[1,2,3,4,5,6].map(n=>button('number-'+n,n,String(s.number===n?'is-active':''))).join('')}${button('number-0','⌫')}</div><p class="daily-d-hint">${t.sudokuPick}</p><div class="daily-d-actions">${button('reset',t.reset)}</div>`;
+  if(id==='merge')return `<div class="daily-d-stats">${badge(t.target,1)}${badge(t.pieces,s.tiles.filter(Boolean).length)}</div><div class="daily-d-grid cols-4 merge" role="group">${s.tiles.map((n,i)=>cell(i,n||'',`${n?'has-number tile-'+n:''} ${s.selected===i?'is-selected':''}${mark(i)}`,`${pos(i,4)}: ${n||t.empty}`)).join('')}</div><p class="daily-d-hint">${t.mergePick}</p>${stuck(s.tiles)}<div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
+  if(id==='weave')return `${s.status==='lost'?'<p role="status">'+esc([...p.rows,...p.cols].join(' · '))+'</p>':''}<div class="daily-d-stats">${badge(t.swaps,`${s.swaps}/${p.limit}`)}</div><div class="daily-d-grid cols-5 weave" role="group">${s.letters.map((v,i)=>p.active.includes(i)?cell(i,esc(v)+(v===p.solution[i]?'<sup aria-hidden="true">✓</sup>':''),`${s.selected===i?'is-selected':''} ${v===p.solution[i]?'is-correct':''}`,`${rowLabel(i,5)}: ${v} ${v===p.solution[i]?t.correct:''}`):'<span class="daily-d-gap" aria-hidden="true"></span>').join('')}</div><div class="daily-d-actions">${button('reset',t.reset)}</div>`;
   if(id==='patches'){
     const filled=new Map(s.patches.flatMap((patch,n)=>patch.cells.map(i=>[i,n])));
-    return `<div class="daily-d-stats">${badge(t.clues,`${s.patches.length}/6`)}</div><div class="daily-d-clues">${p.clues.map(c=>`<span class="${s.patches.some(x=>x.clue===c.id)?'is-done':''}">${c.area} · ${t[c.shape]}</span>`).join('')}</div><div class="daily-d-grid cols-6 patches" role="group">${Array.from({length:36},(_,i)=>cell(i,filled.has(i)?filled.get(i)+1:'',`${filled.has(i)?'is-filled':''} ${s.selected===i?'is-selected':''}`,`${pos(i,6)}: ${filled.has(i)?filled.get(i)+1:t.empty}`)).join('')}</div><div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
+    return `<div class="daily-d-stats">${badge(t.clues,`${s.patches.length}/6`)}</div><div class="daily-d-clues">${p.clues.map(c=>`<span class="${s.patches.some(x=>x.clue===c.id)?'is-done':''}">${c.area} · ${t[c.shape]}</span>`).join('')}</div><div class="daily-d-grid cols-6 patches" role="group">${Array.from({length:36},(_,i)=>cell(i,filled.has(i)?filled.get(i)+1:'',` ${filled.has(i)?'is-filled patch-'+filled.get(i):''} ${s.selected===i?'is-selected':''}`,`${pos(i,6)}: ${filled.has(i)?filled.get(i)+1:t.empty}`)).join('')}</div><div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
   }
   if(id==='domino'){
     const occupied=new Map(s.placements.flatMap(x=>[[x.a,p.pieces[x.piece][x.reverse?1:0]],[x.b,p.pieces[x.piece][x.reverse?0:1]]]));
+    const lineSums=(limits,stride,step)=>limits.map((max,i)=>{
+      const entries=[0,1,2,3].map(k=>occupied.get(i*stride+k*step)),sum=entries.reduce((n,x)=>n+(x??0),0);
+      const status=sum>max?'×':entries.includes(undefined)?'':sum===max?'✓':'×';
+      return '<b>'+sum+'/'+max+' '+status+'</b>';
+    }).join(' · ');
     const pieces=`<div class="daily-d-pieces" role="group" aria-label="${t.choose}">${p.pieces.map((v,i)=>`<button type="button" data-piece="${i}" class="${s.selected===i?'is-active':''}" ${s.placements.some(x=>x.piece===i)?'disabled':''}>${v[0]} | ${v[1]}</button>`).join('')}</div>`;
-    const board=`<div class="daily-d-domino-layout"><div class="daily-d-grid cols-4 domino" role="group">${Array.from({length:16},(_,i)=>cell(i,`<small>${i+1}</small><b>${occupied.has(i)?occupied.get(i):''}</b>`,occupied.has(i)?'is-filled':'',`${pos(i,4)}: ${occupied.has(i)?occupied.get(i):t.empty}`)).join('')}</div><div class="daily-d-totals"><span>${t.rows}: ${p.rows.join(' · ')}</span><span>${t.columns}: ${p.columns.join(' · ')}</span><span>${t.links}: ${p.relations.map(c=>`${c.a+1} ${c.op} ${c.b+1}${c.op==='+'?` = ${c.value}`:''}`).join(' · ')}</span></div></div>`;
-    return `<div class="daily-d-stats">${badge(t.pieces,`${s.placements.length}/8`)}</div>${pieces}<div class="daily-d-actions">${button('rotate',t.rotate,s.vertical?'is-active':'')}${button('flip',t.flip,s.reverse?'is-active':'')}</div>${board}<div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
+    const board=`<div class="daily-d-domino-layout"><div class="daily-d-grid cols-4 domino" role="group">${Array.from({length:16},(_,i)=>cell(i,`<small>${i+1}</small><b>${occupied.has(i)?occupied.get(i):''}</b>`,occupied.has(i)?'is-filled':'',`${pos(i,4)}: ${occupied.has(i)?occupied.get(i):t.empty}`)).join('')}</div><div class="daily-d-totals"><span> ${t.rows}: ${lineSums(p.rows,4,1)}</span><span>${t.columns}: ${lineSums(p.columns,1,4)}</span><span>${t.links}: ${p.relations.map(c=>`${c.a+1} ${c.op} ${c.b+1}${c.op==='+'?` = ${c.value}`:''}`).join(' · ')}</span></div></div>`;
+    return `<div class="daily-d-stats">${badge(t.pieces,`${s.placements.length}/8`)}</div>${pieces}<div class="daily-d-actions">${button('rotate',(s.vertical?'↓ ':'→ ')+t.rotate,s.vertical?'is-active':'')}${button('flip',(s.reverse?'⇄ ':'')+t.flip,s.reverse?'is-active':'')}</div>${board}<div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
   }
-  if(id==='captures')return `<div class="daily-d-stats">${badge(t.pieces,s.board.filter(Boolean).length)}</div><div class="daily-d-grid cols-4 captures" role="group">${s.board.map((v,i)=>cell(i,v||'',`${v?'has-piece':''} ${s.selected===i?'is-selected':''} ${(Math.floor(i/4)+i%4)%2?'is-dark':''}`,`${pos(i,4)}: ${v==="K"?t.king:v==="R"?t.rook:v==="N"?t.knight:t.empty}`)).join('')}</div><div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
+  if(id==='captures')return `<div class="daily-d-stats">${badge(t.pieces,s.board.filter(Boolean).length)}</div><div class="daily-d-grid cols-4 captures" role="group">${s.board.map((v,i)=>cell(i,({K:'♚',N:'♞',R:'♜'})[v]||'',`${v?'has-piece':''}${mark(i)} ${s.selected===i?'is-selected':''}  ${(Math.floor(i/4)+i%4)%2?'is-dark':''}`,`${pos(i,4)}: ${v==="K"?t.king:v==="R"?t.rook:v==="N"?t.knight:t.empty}`)).join('')}</div>${stuck(s.board)}<div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
   if(id==='lawn'){
     const seen=new Set(s.path),current=s.path.at(-1);return `<div class="daily-d-stats">${badge(t.grass,`${p.grass.filter(i=>seen.has(i)).length}/${p.grass.length}`)}${badge(t.steps,s.path.length-1)}</div><div class="daily-d-grid cols-4 lawn" role="group">${Array.from({length:16},(_,i)=>cell(i,i===current?'●':p.pond.includes(i)?'≈':i===p.shed?'⌂':seen.has(i)?'·':'',`${p.pond.includes(i)?'is-pond':''} ${seen.has(i)?'is-mowed':''} ${i===current?'is-current':''}`,`${pos(i,4)}: ${i===p.shed?t.shed:p.pond.includes(i)?t.pond:i===current?t.current:seen.has(i)?t.mowed:t.grassCell}`)).join('')}</div><div class="daily-d-actions">${button('undo',t.undo)}${button('reset',t.reset)}</div>`;
   }
@@ -121,13 +133,27 @@ export async function mountGroupD(id,element){
   let puzzle=puzzleFor(id,date,lang,questions,dictionary),key=stateKey(),state=safeState(id,puzzle,key),disposed=false;
   const t=()=>TEXT[lang];
   const save=()=>{try{dailyStorage.setItem(key,JSON.stringify(state))}catch{}};
-  const render=()=>{if(disposed||!element.isConnected)return;element.dataset.dailyStatus=state.status;const labels=t(),name=names[id][lang==='tr'?0:1];element.innerHTML=`<div class="daily-d-shell"><a class="daily-d-back" href="#/gunluk">← ${labels.back}</a><header class="daily-d-header"><span>${labels.today} · ${date}</span><h1>${esc(name)}</h1><p>${esc(labels.help[id])}</p></header><div class="daily-d-panel">${renderBody(id,id==='mines'&&state.first!==null?makeMines(date,state.first):puzzle,state,labels)}${state.notice?`<p class="daily-d-notice" role="status">${esc(state.notice)}</p>`:''}${complete(state,labels)}</div><p class="daily-d-foot">${labels.saved} ${labels.tomorrow}</p></div>`};
+  const render=()=>{if(disposed||!element.isConnected)return;element.dataset.dailyGame=id;element.dataset.dailyStatus=state.status;const labels=t(),name=names[id][lang==='tr'?0:1];element.innerHTML=`<div class="daily-d-shell"><a class="daily-d-back" href="#/gunluk">← ${labels.back}</a><header class="daily-d-header"><span>${labels.today} · ${date}</span><h1>${esc(name)}</h1><p>${esc(labels.help[id])}</p></header><div class="daily-d-panel">${renderBody(id,id==='mines'&&state.first!==null?makeMines(date,state.first):puzzle,state,labels)}${state.notice?`<p class="daily-d-notice" role="status">${esc(state.notice)}</p>`:''}${complete(state,labels)}</div><p class="daily-d-foot">${labels.saved} ${labels.tomorrow}</p></div>`};
   const update=()=>{
     const active=element.contains(document.activeElement)?document.activeElement:null;
     const cellIndex=active?.getAttribute('data-cell'),action=active?.getAttribute('data-act'),piece=active?.getAttribute('data-piece'),wordInput=active?.id==='daily-d-word';
     save();render();
+    if(state.status!=='playing'){
+      const done=element.querySelector('.daily-d-result');
+      done.tabIndex=-1;done.focus({preventScroll:true});
+      return;
+    }
+    if(id==='trivia-walk'&&state.answered!==null)element.querySelector('[data-act="next"]')?.focus({preventScroll:true});
+    if(id==='ladder')element.querySelector('#daily-d-word')?.focus({preventScroll:true});
     const selector=cellIndex!==null&&cellIndex!==undefined?`[data-cell="${id==='lawn'?state.path.at(-1):cellIndex}"]`:action?`[data-act="${action}"]`:piece?`[data-piece="${piece}"]`:wordInput?'#daily-d-word':null;
-    if(selector)element.querySelector(selector)?.focus({preventScroll:true});
+    if(selector){
+      const target=element.querySelector(selector);
+      target?.focus({preventScroll:true});
+      if(target?.matches('[data-cell]')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const move={merge:'scale(.79)',weave:'rotateY(70deg)',mines:'translateY(-4px)',lawn:'translateY(-9px)',captures:'translateY(-6px) rotate(-5deg)',patches:'scaleY(.8)'};
+        target.animate([{transform:move[id]||'scale(.9)'},{transform:'none'}],{duration:180,easing:'ease-out'});
+      }
+    }
   };
   const reset=()=>{state=initial(id,puzzle);update()};
   const undo=()=>{
@@ -146,7 +172,7 @@ export async function mountGroupD(id,element){
   };
   const onClick=event=>{
     const act=event.target.closest('[data-act]')?.dataset.act,piece=event.target.closest('[data-piece]')?.dataset.piece,answerIndex=event.target.closest('[data-answer]')?.dataset.answer,rawCell=event.target.closest('[data-cell]')?.dataset.cell;
-    if(act==='reset'){reset();return}if(act==='undo'){undo();return}
+    if(act==='reset'){reset();return}if(state.status!=='playing')return;if(act==='undo'){undo();return}
     if(id==='trivia-walk'&&answerIndex!==undefined){answer(Number(answerIndex));return}
     if(id==='trivia-walk'&&act==='next'&&state.answered!==null){state.round++;state.answered=null;state.deadline=Date.now()+15000;if(state.round>=9)state.status='won';update();return}
     if(state.status!=='playing')return;
@@ -159,26 +185,27 @@ export async function mountGroupD(id,element){
     if(id==='mines'){
       if(state.visible.includes(i))return;
       if(state.flagMode){state.flags=state.flags.includes(i)?state.flags.filter(x=>x!==i):state.flags.length<6?[...state.flags,i]:state.flags}
-      else if(!state.flags.includes(i)){if(state.first===null)state.first=i;const outcome=revealMine(makeMines(date,state.first),state.visible,i);state.visible=outcome.visible;if(outcome.exploded)state.status='lost';else if(state.visible.length===30)state.status='won'}
+      else if(!state.flags.includes(i)){if(state.first===null)state.first=i;const outcome=revealMine(makeMines(date,state.first),state.visible,i,state.flags);state.visible=outcome.visible;if(outcome.exploded)state.status='lost';else if(state.visible.length===30)state.status='won'}
     }else if(id==='mini-sudoku'){
-      if(!puzzle.givens[i]){state.cells[i]=state.number;if(validSudoku(state.cells))state.status='won'}
+      if(!puzzle.givens[i]){state.cells[i]=state.cells[i]===state.number?0:state.number;if(validSudoku(state.cells))state.status='won'}
     }else if(id==='merge'){
       if(state.selected===null){if(state.tiles[i])state.selected=i}
-      else{const next=mergeTiles(state.tiles,state.selected,i);if(next){state.history.push(state.tiles.slice());state.tiles=next;if(next.filter(Boolean).length===1)state.status='won'}else if(state.tiles[i]){state.selected=i;update();return}state.selected=null}
+      else{const next=mergeTiles(state.tiles,state.selected,i);if(next){state.history.push(state.tiles.slice());state.tiles=next;if(next.filter(Boolean).length===1)state.status='won'}else if(state.tiles[i]){state.selected=state.selected===i?null:i;update();return}state.selected=null}
     }else if(id==='weave'){
       if(!puzzle.active.includes(i))return;if(state.selected===null)state.selected=i;
+      else if(state.letters[state.selected]===state.letters[i])state.selected=null;
       else if(state.selected!==i){[state.letters[state.selected],state.letters[i]]=[state.letters[i],state.letters[state.selected]];state.swaps++;state.selected=null;if(state.letters.every((v,j)=>v===puzzle.solution[j]))state.status='won';else if(state.swaps>=puzzle.limit)state.status='lost'}else state.selected=null;
     }else if(id==='patches'){
       if(state.selected===null)state.selected=i;else{const result=placePatch(puzzle,state.patches,state.selected,i);if(result.ok){state.patches.push(result.patch);if(state.patches.length===6)state.status='won'}else state.notice=t().wrong;state.selected=null}
     }else if(id==='domino'){
-      const used=state.placements.find(x=>x.a===i||x.b===i);if(used){state.placements=state.placements.filter(x=>x!==used)}
+      const used=state.placements.find(x=>x.a===i||x.b===i);if(used){state.selected=used.piece;state.placements=state.placements.filter(x=>x!==used)}
       else if(state.selected!==null&&!state.placements.some(x=>x.piece===state.selected)){
         const j=i+(state.vertical?4:1),available=j<16&&(state.vertical||Math.floor(j/4)===Math.floor(i/4))&&!state.placements.some(x=>x.a===j||x.b===j);
-        if(available){state.placements.push({piece:state.selected,a:i,b:j,reverse:state.reverse});state.selected=puzzle.pieces.findIndex((_,n)=>!state.placements.some(x=>x.piece===n));if(state.selected<0)state.selected=null;if(checkDomino(puzzle,state.placements))state.status='won'}else state.notice=t().wrong;
+        if(available){state.placements.push({piece:state.selected,a:i,b:j,reverse:state.reverse});state.selected=puzzle.pieces.findIndex((_,n)=>!state.placements.some(x=>x.piece===n));if(state.selected<0)state.selected=null;if(checkDomino(puzzle,state.placements))state.status='won';else if(state.placements.length===8)state.notice=lang==='tr'?'Toplamları ve bağlantıları kontrol et. Kaldırmak için taşa dokun.':'Check sums and links. Tap a piece to remove it.'}else state.notice=t().wrong;
       }
     }else if(id==='captures'){
       if(state.selected===null){if(state.board[i])state.selected=i}
-      else if(legalCapture(state.board,state.selected,i)){state.history.push(state.board.slice());state.board[i]=state.board[state.selected];state.board[state.selected]='';state.selected=null;if(state.board.filter(Boolean).length===1)state.status='won'}else state.selected=state.board[i]?i:null;
+      else if(legalCapture(state.board,state.selected,i)){state.history.push(state.board.slice());state.board[i]=state.board[state.selected];state.board[state.selected]='';state.selected=null;if(state.board.filter(Boolean).length===1)state.status='won'}else state.selected=state.board[i]&&state.selected!==i?i:null;
     }else if(id==='lawn'){
       const result=moveLawn(puzzle,state.path,i);if(result.ok){state.history.push(state.path.length);state.path=result.path;if(i===puzzle.shed&&puzzle.grass.every(x=>state.path.includes(x)))state.status='won'}
     }
@@ -193,8 +220,30 @@ export async function mountGroupD(id,element){
     else{state.path.push(word);state.notice='';if(word===puzzle.target)state.status='won'}update();
   };
   const onKey=event=>{
-    if(!element.isConnected||!element.contains(document.activeElement)||event.target.closest('input,textarea,select'))return;
-    if(id==='mini-sudoku'&&/^[0-6]$/.test(event.key)){state.number=Number(event.key);update()}
+    if(state.status!=='playing'||!element.isConnected||!element.contains(document.activeElement)||event.target.closest('input,textarea,select'))return;
+    if(id==='mini-sudoku'&&/^(?:[0-6]|Backspace|Delete)$/.test(event.key)){
+      event.preventDefault();
+      state.number=Number(event.key)||0;
+      const i=Number(event.target.closest('[data-cell]')?.dataset.cell);
+      if(Number.isInteger(i)&&!puzzle.givens[i]){
+        state.cells[i]=state.number;
+        if(validSudoku(state.cells))state.status='won';
+      }
+      update();return;
+    }
+    const cell=event.target.closest('[data-cell]');
+    if(cell&&id!=='lawn'&&event.key.startsWith('Arrow')){
+      const size=cell.parentElement.classList.contains('cols-6')?6:id==='weave'?5:4;
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-size,ArrowDown:size}[event.key];
+      if(!delta)return;
+      event.preventDefault();
+      const origin=Number(cell.dataset.cell);
+      for(let i=origin+delta;i>=0&&i<size*size;i+=delta){
+        if(Math.abs(delta)===1&&Math.floor(i/size)!==Math.floor(origin/size))break;
+        const next=element.querySelector('[data-cell="'+i+'"]');
+        if(next){next.focus();break}
+      }
+    }
     if(id==='lawn'&&event.key.startsWith('Arrow')){const current=state.path.at(-1),delta={ArrowUp:-4,ArrowDown:4,ArrowLeft:-1,ArrowRight:1}[event.key];if(delta){event.preventDefault();const result=moveLawn(puzzle,state.path,current+delta);if(result.ok){state.history.push(state.path.length);state.path=result.path;checkLawnFinish();update()}}}
   };
   const checkLawnFinish=()=>{if(state.path.at(-1)===puzzle.shed&&puzzle.grass.every(x=>state.path.includes(x)))state.status='won'};

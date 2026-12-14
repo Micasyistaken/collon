@@ -18,7 +18,8 @@ globalThis.window={};await import('../dist/assets/i18n-en.js');
 const dict=window.COLLON_TRANSLATIONS;
 const pool=edition(eligible(read('question-pool').questions,dict),read('assets/daily-ids-v1'));
 const levels=['easy','medium','hard'].map(k=>dailyPool(pool,'2026-12-14').filter(q=>q.difficulty===k));
-const sets={},cycles=Number(process.argv[2]||365);
+export function simulate(cycles=365,start=Date.UTC(2026,11,14),check=()=>{}){
+const sets={};
 const last=new Map(),repeats={},distribution={},questions=new Set(),lastAsked=new Map();
 function record(id,data){
  assert.ok(data!=null,id);
@@ -33,7 +34,8 @@ for(const [l,x] of Object.entries(lexicon)){
  for(const w of x.five)assert.match(w,l==='en'?/^[A-Z]{5}$/:/^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{5}$/);
 }
 for(let i=0;i<cycles;i++){
- const day=new Date(Date.UTC(2026,11,14+i)).toISOString().slice(0,10);
+ if(i%10===0)check();
+ const day=new Date(start+86400000*i).toISOString().slice(0,10);
  const pick=(arr,key)=>arr[dailyIndex(day,key,arr.length)];
  for(const l of ['en','tr']){
  const x=lexicon[l];
@@ -105,7 +107,14 @@ for(let i=0;i<cycles;i++){
  }
  record('trivia-walk',run.map(q=>q.id));
  const clue=arrange(pool,day);if(clue.factory)newClue.add(clue.id);record('revealed',clue.id);
- record('rng',e.makeDailyRoll(day));record('nodes',e.makeNodes(day).points);record('magnitude',e.makeMagnitude(day).rounds.map(r=>r.target.en));
+ const secret=e.makeDailyRoll(day),moves=[];
+ let guide=e.rollGuide(secret,moves);
+ while(guide?.status==='playing'&&moves.length<17){
+  moves.push(String(Math.floor((guide.lo+guide.hi)/2)));
+  guide=e.rollGuide(secret,moves);
+ }
+ assert.equal(guide?.status,'won');
+ record('rng',secret);record('nodes',e.makeNodes(day).points);record('magnitude',e.makeMagnitude(day).rounds.map(r=>r.target.en));
  const district=e.makeDistricts(day);assert.ok(e.checkDistricts(district,district.solution).won);record('districts',district.cells);
  const animal=e.makeAnimals(day);
  assert.equal(new Set(animal.map(r=>r.species)).size,12);
@@ -122,5 +131,7 @@ for(let i=0;i<cycles;i++){
  assert.ok(metrics.every(({left,right})=>left.value>0&&right.value>0&&left.value!==right.value));record('moreless',metrics.map(v=>v.right.value));
 }
 if(cycles===1825)assert.deepEqual(repeats,{});
-const lastDay=new Date(Date.UTC(2026,11,13+cycles)).toISOString().slice(0,10);
-console.log(JSON.stringify({cycles,factory:{eligible:extras(active(lastDay)).length,walk:newWalk.size,clue:newClue.size,observations:facts.size,pairs:pairs.size,animals:animalsSeen.size,food:dishes.size},pool:pool.length,levels:levels.map(v=>v.length),consecutiveRepeats:repeats,walkQuestions:questions.size,distribution,unique:Object.fromEntries(Object.entries(sets).map(([k,v])=>[k,v.size]))}));
+const lastDay=new Date(start+86400000*(cycles-1)).toISOString().slice(0,10);
+return {cycles,factory:{eligible:extras(active(lastDay)).length,walk:newWalk.size,clue:newClue.size,observations:facts.size,pairs:pairs.size,animals:animalsSeen.size,food:dishes.size},pool:pool.length,levels:levels.map(v=>v.length),consecutiveRepeats:repeats,walkQuestions:questions.size,distribution,unique:Object.fromEntries(Object.entries(sets).map(([k,v])=>[k,v.size]))};
+}
+if(process.argv[1]?.endsWith('daily-capacity.mjs'))console.log(JSON.stringify(simulate(Number(process.argv[2]||365))));

@@ -25,7 +25,7 @@
 .daily-game[data-mini-game] .daily-d-panel,
 .daily-game[data-mini-game] .daily-e-panel,
 .daily-game[data-mini-game] .daily-ml-panel,
-.daily-game[data-mini-game] .daily-puzzle{border-top:3px solid var(--game-accent);background:var(--game-wash);box-shadow:none}
+.daily-game[data-mini-game] .daily-puzzle{border-top:3px solid var(--game-accent);box-shadow:none}
 .daily-game[data-mini-game] :is(.daily-b-play,.daily-c-play) .eyebrow,
 .daily-game[data-mini-game] :is(.daily-d-header>span,.daily-e-kicker,.daily-c-kicker,.daily-kicker){color:var(--game-accent)}
 .daily-game[data-mini-game] .daily-d-header{margin-bottom:16px}
