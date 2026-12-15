@@ -23,7 +23,8 @@ test('English is the default and EN/TR controls follow the theme toggle',()=>{
 });
 
 test('every verified question has an English display text without changing source or answer data',()=>{
-  assert.equal(Object.keys(translations.questionText).length,payload.questions.length);
+  const retired=JSON.parse(readFileSync(new URL('../dist/assets/daily-retired-v1.json',import.meta.url),'utf8')).questions;
+  assert.equal(Object.keys(translations.questionText).length,new Set([...payload.questions,...retired].map(q=>q.question)).size);
   for(const question of payload.questions){
     const english=translations.questionText[question.question];
     assert.ok(english&&english!==question.question,question.id);

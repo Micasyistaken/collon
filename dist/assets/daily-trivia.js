@@ -20,7 +20,7 @@ export function withRetired(questions,old,ids,dict){
  const live=new Set(questions.map(q=>q.id)),extra=old.questions.filter(q=>!live.has(q.id)).map(q=>({...q,retired:true}));
  return edition(eligible(questions.concat(extra),dict),ids);
 }
-const open=(q,day)=>!q.retired||day<RETIRE_START;
+const open=(q,day)=>!q.retired||day<(q.from||RETIRE_START);
 export async function loadTrivia(){
  const responses=await Promise.all([fetch('./question-pool.json'),fetch('./assets/daily-ids-v1.json'),fetch('./assets/daily-retired-v1.json')]);
  if(responses.some(r=>!r.ok))throw Error('Daily content unavailable');
@@ -42,9 +42,11 @@ export function arrange(pool,day){
  const decks=Array.from(grouped.values(),g=>dailySample(g,'edition1',g[0].category_name,g.length));
  const sequence=[];
  for(let i=0;sequence.length<pool.length;i++)for(const deck of decks)if(deck[i])sequence.push(deck[i]);
- let at=dailyIndex(day,'revealed-edition-1',sequence.length);
- while(!open(sequence[at],day))at=(at+1)%sequence.length;
- return sequence[at];
+ // A retired record is replaced by the one whose own day is half a cycle away, so nothing comes back early.
+ const on=shift=>sequence[dailyIndex(new Date(Date.parse(day)+shift*86400000).toISOString().slice(0,10),'revealed-edition-1',sequence.length)];
+ let shift=0;
+ while(!open(on(shift),day))shift=shift?shift+1:Math.floor(sequence.length/2);
+ return on(shift);
 }
 export function walk(valid,date,size=3){
  valid=dailyPool(valid,date);

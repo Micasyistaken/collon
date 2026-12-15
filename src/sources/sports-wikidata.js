@@ -58,7 +58,7 @@ export function sportsCandidates(plan, bindings) {
     if (!name || qid(name)) continue;
     const objectId = row.object?.value;
     const rawAnswer = property === 'P569' ? String(objectId || '').match(/[+-]?(\d{4})/)?.[1] : row.objectLabel?.value;
-    if (!rawAnswer || qid(rawAnswer)) continue;
+    if (!rawAnswer || qid(rawAnswer) || /^https?:/.test(rawAnswer)) continue;
     const club = row.clubLabel?.value;
     if (plan.kind === 'league' && (!club || qid(club))) continue;
     const key = `${personId}|${property}`;

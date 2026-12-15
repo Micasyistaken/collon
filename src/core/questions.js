@@ -26,7 +26,7 @@ const TEMPLATE = {
   , 'para birimi': (fact) => `${fact.subject} ülkesinin para birimi hangisidir?`
 };
 
-const questionText = (fact) => {
+export const questionText = (fact) => {
   const localized = { ...fact, subject: localizeHistorySubject(fact.subject, fact.entity) };
   const result = (TEMPLATE[fact.predicate] || ((entry) => `${entry.subject} için “${entry.predicate}” bilgisi hangisidir?`))(localized);
   return result[0].toLocaleUpperCase('tr-TR') + result.slice(1);

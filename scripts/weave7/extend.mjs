@@ -1,10 +1,10 @@
 // Bankayı yalnız zaten incelenmiş kelimelerle büyütür: node scripts/weave7/extend.mjs [hedef tahta]
 // Var olan tahtalar ve sıraları değişmez; yenileri sona eklenir. Yeni tahta, hiçbir tahtayla üçten (Türkçede dörtten) çok kelime paylaşmaz
-// ve son 10 tahtadaki kelimeleri kullanmaz.
+// (bir yıldan eski tahtalarla en çok altı) ve son 10 tahtadaki kelimeleri kullanmaz.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const file='dist/assets/daily-weave-v2.js',source=readFileSync(file,'utf8'),raw=JSON.parse(source.match(/const raw=(\{.*?\});/)[1]);
-const target=Number(process.argv[2]||1100),P=[0,2,4,6],GAP=10,BUDGET=900000;
+const target=Number(process.argv[2]||1100),P=[0,2,4,6],GAP=10,BUDGET=60000;
 for(const lang of ['en','tr']){
   const SHARE=lang==='tr'?4:3; // Türkçe incelenmiş kelime sayısı daha az
   let seed=createHash('sha256').update('weave7-extend-'+lang).digest().readUInt32LE();
@@ -15,16 +15,15 @@ for(const lang of ['en','tr']){
   const trie={},where=new Map(),had=boards.length;
   for(const w of words){let n=trie;for(const ch of key(w))n=n[ch]??={};(n.$??=[]).push(w)}
   const index=(b,i)=>b.forEach(w=>{if(!where.has(w))where.set(w,[]);where.get(w).push(i)});boards.forEach(index);
-  const fresh=b=>{const n=new Map();for(const w of b)for(const i of where.get(w)||[]){const v=(n.get(i)||0)+1;if(v>SHARE)return false;n.set(i,v)}return true};
+  const fresh=b=>{const n=new Map();for(const w of b)for(const i of where.get(w)||[]){const v=(n.get(i)||0)+1;if(v>(boards.length-i>365?6:SHARE))return false;n.set(i,v)}return true};
+  // Her satır, ağaçta yalnız dört sütunun önekini sürdürebilen harflerle aranır; boşa deneme yapılmaz.
   const find=ban=>{
-    const pool=mix(words.filter(w=>!ban.has(w))).sort((a,b)=>(where.get(a)?.length||0)-(where.get(b)?.length||0));let steps=0;
+    const least=list=>mix(list).sort((a,b)=>(where.get(a)?.length||0)-(where.get(b)?.length||0));let steps=0;
+    const rowsFor=(nodes,n=trie,d=0)=>d===4?n.$.filter(w=>!ban.has(w)):Object.keys(n).filter(ch=>ch!=='$'&&nodes[d][ch]).flatMap(ch=>rowsFor(nodes,n[ch],d+1));
     const down=(rows,nodes)=>{
-      if(++steps>4000)return null;
-      if(rows.length===4){const cols=[];for(const n of nodes){const w=mix(n.$).find(x=>!ban.has(x)&&!rows.includes(x)&&!cols.includes(x));if(!w)return null;cols.push(w)}const b=[...rows,...cols];return fresh(b)?b:null}
-      for(const w of rows.length?mix(pool).slice(0,400):pool.slice(Math.floor(rnd()*pool.length*.6)).slice(0,60)){
-        if(rows.includes(w))continue;const next=key(w).map((ch,i)=>nodes[i][ch]);if(next.some(n=>!n))continue;
-        const hit=down([...rows,w],next);if(hit)return hit;if(steps>4000)return null;
-      }
+      if(++steps>20000)return null;
+      if(rows.length===4){const cols=[];for(const n of nodes){const w=least(n.$).find(x=>!ban.has(x)&&!rows.includes(x)&&!cols.includes(x));if(!w)return null;cols.push(w)}const b=[...rows,...cols];return fresh(b)?b:null}
+      for(const w of least(rowsFor(nodes)).slice(0,rows.length?Infinity:40)){if(rows.includes(w))continue;const hit=down([...rows,w],key(w).map((ch,i)=>nodes[i][ch]));if(hit)return hit;if(steps>20000)return null}
       return null;
     };
     return down([],P.map(()=>trie));

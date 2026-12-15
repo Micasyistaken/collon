@@ -13,7 +13,7 @@ test('word weave keeps 5x5 boards before the 7x7 launch',()=>{
 test('7x7 word weave bank entries are consistent crosswords',()=>{
   for(const lang of ['en','tr']){
     const bank=weaveBank(lang),seen=new Set();
-    assert.ok(bank.length>=365,lang+' bank too small');
+    assert.ok(bank.length>=(lang==='en'?1100:502),lang+' bank too small');
     for(const [rows,cols] of bank){
       const all=[...rows,...cols];
       assert.equal(new Set(all).size,8);

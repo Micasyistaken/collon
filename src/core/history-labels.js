@@ -1,10 +1,18 @@
+import { EVENTS } from './labels-tr.js';
+
 const ordinal = { First: 'Birinci', Second: 'İkinci', Third: 'Üçüncü' };
 
 function battlePlace(label) {
-  return label.replace(/^Lake (.+)$/, '$1 Gölü').replace(/^(.+) River$/, '$1 Nehri');
+  return label.replace(/^Lake (.+)$/, '$1 Gölü').replace(/^Mount (.+)$/, '$1 Dağı').replace(/^Strait of (.+)$/, '$1 Boğazı')
+    .replace(/^(.+) River$/, '$1 Nehri').replace(/^(.+) Strait$/, '$1 Boğazı').replace(/^(.+) Islands$/, '$1 Adaları').replace(/^(.+) Island$/, '$1 Adası')
+    .replace(/^(.+) Sea$/, '$1 Denizi').replace(/^(.+) Wood$/, '$1 Ormanı').replace(/^(.+) Pass$/, '$1 Geçidi').replace(/^(.+) Bridge$/, '$1 Köprüsü')
+    .replace(/^(.+) Bight$/, '$1 Körfezi').replace(/^(.+) Canal$/, '$1 Kanalı');
 }
 
 export function localizeHistoryLabel(label) {
+  if (Object.hasOwn(EVENTS, label)) return EVENTS[label];
+  const operation = String(label).match(/^Operation (.+)$/);
+  if (operation) return `${operation[1]} Operasyonu`;
   const offshore = String(label).match(/^Battle off (.+)$/);
   if (offshore) return `${offshore[1]} Açıkları Muharebesi`;
   const air = String(label).match(/^Air Battle of (.+)$/);

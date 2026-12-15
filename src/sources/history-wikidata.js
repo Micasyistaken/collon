@@ -111,7 +111,7 @@ export function historyCandidates(plan, scopeKey, bindings) {
     const name = row.itemLabel?.value;
     if (!name || qid(name)) continue;
     const answer = DATE_PROPERTIES.includes(property) ? yearOf(row.object?.value, { precision: row.precision?.value, calendar: row.calendar?.value }) : row.objectLabel?.value;
-    if (!answer || qid(answer)) continue;
+    if (!answer || qid(answer) || /^https?:/.test(answer)) continue; // "unknown value" comes back as a genid address
     const key = `${itemId}|${property}`;
     const group = groups.get(key) || { itemId, property, name, sitelinks: Number(row.sitelinks?.value || 0), answers: new Set() };
     group.answers.add(answer);

@@ -23,7 +23,7 @@ Aşağıdaki tablolar değişiklikten ÖNCEKİ ölçümdür. O tarihten beri yap
 
 Düzeltme: eski tabloda Flag günde tek bayrak gibi ölçülmüştü; oyun günde üç bayrak sorar. Chain zaten sıralı desteden seçiyor, sorunu havuzun küçüklüğü.
 
-**Kalan (16.12.2026):** Chain (94 farklı cevap), More or Less (veri kaynağı kararı bekliyor), Word Weave (Türkçe tahta bankası).
+**Kalan (16.12.2026):** Chain (94 farklı cevap), More or Less (veri kaynağı kararı bekliyor), Word Weave (Türkçe 502 tahtada; yeni incelenmiş kelime ister).
 Yemekler için plan: Wikidata'da menşe ülkesi (P495) ve fotoğrafı (P18) olan yemekler; malzeme listesi için Wikibooks Cookbook; fotoğraf lisansı Commons'tan kayıt bazında. Wikidata sorgusu tek parça zaman aşımına uğruyor, sınıfları 350'lik gruplara böl.
 
 - **İlk aynı gün:** tahtanın ya da soru setinin tamamı (sıra önemsiz) yeniden gelene kadar geçen gün. 🔴 <365, 🟡 365–730, 🟢 >730.
@@ -45,8 +45,8 @@ Yemekler için plan: Wikidata'da menşe ülkesi (P495) ve fotoğrafı (P18) olan
 | Food Atlas | TR+EN | daily-dishes-data.js, 240 yemek, 56 ülke | dinlenmeli (17.12.2026) | >1100 | ortanca 48 gün, en az 42 | 🟢 | – | – | Wikidata P495 (CC0), foto Commons |
 | Daily Roll | TR+EN | üretici (bulmaca) | rastgele | 279 | – | 🔴 | Gizli sayı tekrarı oyuncuya görünmez; istenirse sıralı karışım | küçük | özgün |
 | Morse | EN | daily-lexicon-v1.js | sıralı | 452 | – | 🟡 | Aynı sözlükten elenmiş kelime ekle (TR 207 → 800) | küçük | kelime listeleri |
-| Word Weave | TR | daily-weave-v2.js | sıralı | 454 | – | 🟡 | Çevrimdışı yeni tahta üret, bankayı 800+ güne çıkar | orta | word-list MIT, TR kök listesi |
-| Word Weave | EN | daily-weave-v2.js | sıralı | 616 | – | 🟡 | Çevrimdışı yeni tahta üret, bankayı 800+ güne çıkar | orta | word-list MIT, TR kök listesi |
+| Word Weave | TR | daily-weave-v2.js | sıralı | 502 | – | 🟡 | Çevrimdışı yeni tahta üret, bankayı 800+ güne çıkar | orta | word-list MIT, TR kök listesi |
+| Word Weave | EN | daily-weave-v2.js | sıralı | 1100 | – | 🟢 | Çevrimdışı yeni tahta üret, bankayı 800+ güne çıkar | orta | word-list MIT, TR kök listesi |
 | Chain | TR | daily-chain.js, 102 ipucu | dinlenmeli (17.12.2026) | >1100 | aynı cevap ortanca 18 gün, en az 13 | 🟢 | İpucu 102 → 300 | orta | özgün editoryal |
 | Chain | EN | daily-chain.js, 102 ipucu | dinlenmeli (17.12.2026) | >1100 | aynı cevap ortanca 18 gün, en az 13 | 🟢 | İpucu 102 → 300 | orta | özgün editoryal |
 | Map | TR+EN | daily-world.json, 175 ülke | rastgele | >1100 | 24 gün, %19 | 🟢 ⚠ | Sıralı deste (aynı ülke 35 gün dinlenir) | küçük | ATTRIBUTIONS.md |
