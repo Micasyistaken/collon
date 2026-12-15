@@ -2,6 +2,7 @@ import {dailyStorage} from './daily-storage.js';
 import {estimates} from './daily-quality-v1.js';
 import {utcDayKey,dailyIndex,dailySample} from './daily-core.js';
 import {editorialRecipes,ingredientNames,verifiedEvents} from './daily-extra-a-data.js';
+import {foodPhotos} from './daily-foods-data.js?v=20261216';
 
 const IDS=new Set(['food-duel','perception','estimate','gradient','jar']);
 const title={
@@ -97,10 +98,15 @@ export function mountGroupA(id,element){
     const pairs=foodPairs(today),max=pairs.length;
     if(state.round>=max){const wins=state.results.filter(row=>row.correct).length;shell(`${progress(max,max)}<section class="daily-puzzle a-food">${finish(`${wins} / ${max}`)}</section>`);return}
     const [a,b]=pairs[state.round],result=state.results[state.round];
-    const dish=(recipe,side)=>`<button type="button" class="a-food-choice${result&&result.pick===side?' picked':''}" data-side="${side}" ${result?'disabled':''}><span class="a-plate" aria-hidden="true"><i></i><b></b><em></em></span><strong>${esc(recipe[language])}</strong><small>${result?`${result.pick===side?(result.correct?'✓':'×'):''} ${recipe.ingredients.length} ${t().ingredients}`:t().choose}</small></button>`;
-    const reveal=result?feedback(`<b>${result.correct?t().correct:t().wrong}</b><span>${t().foodMetric}: ${esc(a[language])} ${a.ingredients.length}, ${esc(b[language])} ${b.ingredients.length}.<br>${t().recipe}: ${[a,b].map(item=>`${esc(item[language])} — ${item.ingredients.map(key=>esc(ingredientNames[key][language==='tr'?1:0])).join(', ')}`).join(' · ')}</span>`,state.round===max-1?t().results:t().next):'';
-    shell(`${progress(state.round+1,max)}<section class="daily-puzzle a-food"><span class="daily-kicker">${t().foodMetric}</span><div class="a-food-options">${dish(a,0)}${dish(b,1)}</div>${reveal}</section>`);
-    element.querySelectorAll('[data-side]').forEach(button=>button.addEventListener('click',()=>{if(result)return;const pick=Number(button.dataset.side),correct=pick===(a.ingredients.length>b.ingredients.length?0:1);state.results[state.round]={pick,correct};save();render()}));
+    const names=recipe=>recipe.ingredients.map(key=>ingredientNames[key][language==='tr'?1:0]).sort((x,y)=>x.localeCompare(y,language));
+    const more=a.ingredients.length>b.ingredients.length?0:1;
+    const dish=(recipe,side)=>{const photo=foodPhotos[recipe.en];return `<button type="button" class="a-food-choice${result&&result.pick===side?' picked':''}${result&&side===more?' is-more':''}" data-side="${side}" ${result?'disabled':''}><img src="assets/daily-foods/${photo.file}" width="${photo.width}" height="${photo.height}" alt="" decoding="async"><strong>${esc(recipe[language])}</strong><small>${result?`${result.pick===side?(result.correct?'✓ ':'× '):''}${recipe.ingredients.length} ${t().ingredients}`:t().choose}</small></button>`};
+    const list=recipe=>`<div class="a-food-list"><h3>${esc(recipe[language])} <span>${recipe.ingredients.length}</span></h3><ul>${names(recipe).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    const credit=[a,b].map(recipe=>{const photo=foodPhotos[recipe.en];return `<a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(recipe[language])}: ${esc(photo.creator)}, ${esc(photo.license)}</a>`}).join(' · ');
+    const reveal=result?`<div class="a-food-reveal" role="status"><p><b>${result.correct?t().correct:t().wrong}.</b> ${language==='tr'?`Daha fazla malzeme: ${esc([a,b][more].tr)}.`:`More ingredients: ${esc([a,b][more].en)}.`}</p><div class="a-food-lists">${list(a)}${list(b)}</div></div><button class="btn pri a-next" type="button">${state.round===max-1?t().results:t().next}</button>`:'';
+    shell(`${progress(state.round+1,max)}<section class="daily-puzzle a-food"><h2 class="a-food-ask">${language==='tr'?'Hangi tarifte daha fazla malzeme var?':'Which recipe has more ingredients?'}</h2><div class="a-food-options">${dish(a,0)}${dish(b,1)}</div>${reveal}<p class="a-food-credit">${language==='tr'?'Fotoğraflar temsilidir.':'Photos are illustrative.'} ${credit}</p></section>`);
+    const upcoming=pairs[state.round+1];if(upcoming)upcoming.forEach(recipe=>{new Image().src='assets/daily-foods/'+foodPhotos[recipe.en].file});
+    element.querySelectorAll('[data-side]').forEach(button=>button.addEventListener('click',()=>{if(result)return;const pick=Number(button.dataset.side),correct=pick===(a.ingredients.length>b.ingredients.length?0:1);state.results[state.round]={pick,correct};save();render();element.querySelector('.a-next')?.focus({preventScroll:true})}));
     bindNext();
   }
 

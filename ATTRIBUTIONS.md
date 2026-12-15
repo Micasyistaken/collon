@@ -42,3 +42,13 @@ fotoğraf veya gerçek bir mekânın belgesel görüntüsü olarak sunulmazlar.
 Her ana kategori için ayrı bir sahne vardır; alt kategoriler ana başlığın sahnesini
 kullanır. Üretim istemleri kategoriye özgü fiziksel mekânı tarif eder ve metin,
 logo, emoji, vektör/çizgi film görünümü ile filigranı dışlar.
+
+## Word Weave 7×7 kelime bankası
+
+`dist/assets/daily-weave-v2.js` çevrimdışı üretildi (`scripts/weave7/`). İngilizce kelimeler `word-list` paketinden (MIT), Türkçe kelimeler wordfreq (Apache-2.0 kod, CC BY-SA 4.0 veri) sıklık listesinden zeyrek (MIT) ile kök/sözlük biçimi süzülerek seçildi. Sıklık yalnız sıralama için kullanıldı; özel isimler, argo ve hassas kelimeler elle ayıklandı.
+
+## Animal Trivia ve Food Face Off fotoğrafları
+
+`dist/assets/daily-animals/` ve `dist/assets/daily-foods/` altındaki fotoğraflar Wikimedia Commons'tan alınmış, en fazla 480 px olacak şekilde küçültülüp WebP'ye çevrilmiştir. Her dosyanın yazarı, kaynağı ve lisansı (CC0, kamu malı, CC BY veya CC BY-SA) `daily-animals-data.js` ve `daily-foods-data.js` kayıtlarında tutulur ve oyunda gösterilir. CC BY-SA görsellerin küçültülmüş hâlleri aynı lisansla sunulur. İndirme ve lisans denetimi: `scripts/media/`. Taksonomi: GBIF Backbone Taxonomy, DOI 10.15468/39omei, CC BY 4.0.
+
+`dist/assets/daily-scale/` fotoğrafları da aynı yöntemle hazırlanmıştır; yazar, kaynak ve lisans `daily-scale-data.js` içinde ve oyunda gösterilir. Boyutlar: NOAA Fisheries tür sayfaları ve NASA Planetary Fact Sheet (kamu malı), Wikidata (CC0); 15.12.2026'da okundu.

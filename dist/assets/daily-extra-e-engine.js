@@ -1,3 +1,4 @@
+import {DECK_START,deal} from './daily-deck.js?v=20261216';
 import {lexicon} from './daily-lexicon-v1.js';
 import {active} from './daily-factory.js';
 import {fauna} from './daily-fauna-v1.js';
@@ -5,7 +6,8 @@ import {dailyIndex,dailySample} from './daily-core.js';
 
 const range=n=>Array.from({length:n},(_,i)=>i);
 const pick=(day,salt,count)=>{let h=2166136261;for(const char of `${day}:${salt}`){h^=char.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x7feb352d);h^=h>>>15;h=Math.imul(h,0x846ca68b);h^=h>>>16;return (h>>>0)%count};
-export const makeDailyRoll=day=>1+pick(day,'daily-roll',99999);
+const ROLLS=Array.from({length:99999},(_,i)=>i+1);
+export const makeDailyRoll=day=>day>=DECK_START?deal(ROLLS,day,'daily-roll')[0]:1+pick(day,'daily-roll',99999);
 const ORBS={
   en:[['2 × 3','6'],['12 ÷ 4','3'],['7 + 2','9'],['5²','25'],['3³','27'],['11 − 4','7'],['√64','8'],['4 × 4','16'],['20 ÷ 2','10'],['6 + 7','13'],['15 − 3','12'],['9 × 2','18']],
   tr:[['2 × 3','6'],['12 ÷ 4','3'],['7 + 2','9'],['5²','25'],['3³','27'],['11 − 4','7'],['√64','8'],['4 × 4','16'],['20 ÷ 2','10'],['6 + 7','13'],['15 − 3','12'],['9 × 2','18']]
@@ -86,7 +88,9 @@ export function animalRank(guess,target){for(const rank of ['species','genus','f
 
 export const MORSE=Object.fromEntries('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((c,i)=>[c,['.-','-...','-.-.','-..','.','..-.','--.','....','..','.---','-.-','.-..','--','-.','---','.--.','--.-','.-.','...','-','..-','...-','.--','-..-','-.--','--..'][i]]));
 const MORSE_WORDS={en:['WAVE','STAR','BIRD','MOON','FIRE','TREE','MINT','LION'],tr:['MASA','KAPI','KARA','SARI','ELMA','KUZU','YAZI','ARMA']};
-export function makeMorse(day,lang){const pool=day<"2026-12-14"?MORSE_WORDS[lang]:wordPool(day,lang,'morse'),word=pool[dailyIndex(day,`morse-${lang}`,pool.length)];return {word,code:[...word].map(ch=>MORSE[ch]).join(' '),limit:8}}
+// Four-letter words plus the five-letter ones that Morse can spell without Turkish letters.
+const morseDeck=lang=>morseDeck[lang]??=[...new Set([...lexicon[lang].morse,...lexicon[lang].five.filter(w=>/^[A-Z]+$/.test(w))])];
+export function makeMorse(day,lang){const pool=day<"2026-12-14"?MORSE_WORDS[lang]:wordPool(day,lang,'morse'),word=day>=DECK_START?deal(morseDeck(lang),day,'morse-'+lang)[0]:pool[dailyIndex(day,`morse-${lang}`,pool.length)];return {word,code:[...word].map(ch=>MORSE[ch]).join(' '),limit:8}}
 
 const MYSTERY_NAMES={en:['Avery','Blake','Casey'],tr:['Ada','Bora','Cem']},WEAPONS={en:['key','rope','vase'],tr:['anahtar','ip','vazo']},ROOMS={en:['library','garden','study'],tr:['kütüphane','bahçe','çalışma odası']};
 export function makeMystery(day,lang){

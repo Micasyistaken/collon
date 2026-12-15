@@ -1475,18 +1475,19 @@ body.hdark .tr-clock{color:#fff}
 @media(max-width:420px){.scene-entry,.scene-entry-content{min-height:570px}.scene-info-items{flex-wrap:wrap}.scene-info-item+.scene-info-item{padding-left:10px}.scene-actions .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/collon.css?v=i18n-20261202">
+<link rel="stylesheet" href="assets/collon.css?v=topbar-20261216">
 <link rel="stylesheet" href="assets/daily-games.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-a.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-b.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-c.css?v=20261214">
-<link rel="stylesheet" href="assets/daily-extra-d.css?v=20261215">
+<link rel="stylesheet" href="assets/daily-extra-d.css?v=20261216y">
 <link rel="stylesheet" href="assets/daily-extra-e.css?v=20261215">
 <link rel="stylesheet" href="assets/daily-discovery.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-moreless.css?v=20261214">
-<link rel="stylesheet" href="assets/daily-visual-upgrade.css?v=20261214">
+<link rel="stylesheet" href="assets/daily-visual-upgrade.css?v=20261216">
 <link rel="stylesheet" href="assets/daily-journey.css">
 <link rel="stylesheet" href="assets/daily-studio.css?v=20261215">
+<link rel="stylesheet" href="assets/daily-v2.css?v=20261216">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -2610,26 +2611,26 @@ const DAILY_MODES=[
   {id:'border',title:'Sınırı Çiz',enTitle:'Border Trace',lead:'Haritadaki kayıp ülke sınırını yeniden çiz.',enLead:'Trace the missing border on the map.',family:'world',group:'c',bg:'var(--brand-feature-mint)',art:'border',playable:true},
   {id:'food-atlas',title:'Lezzet Atlası',enTitle:'Food Atlas',lead:'Yemeğin kökenini fotoğraf ve ipuçlarından bul.',enLead:'Find a dish’s origin from its photo and clues.',family:'food',group:'c',bg:'var(--brand-feature-amber)',art:'food-atlas',playable:true},
   {id:'one-up',title:'Sayı Dizileri',enTitle:'Number Segments',lead:'Her bölmeye 1’den uzunluğuna kadar sayıları yerleştir.',enLead:'Fill every segment with the numbers from one to its length.',family:'logic',group:'c',bg:'var(--brand-feature)',art:'one-up',playable:true},
-  {id:'putt',title:'Günlük Putt',enTitle:'Daily Putt',lead:'Günün sahasında az vuruşla deliğe ulaş.',enLead:'Reach the hole in as few shots as you can.',family:'sports',group:'c',bg:'var(--brand-feature-mint)',art:'putt',playable:true},
+  {id:'putt',title:'Günlük Putt',enTitle:'Daily Putt',lead:'Üç delikli günün sahasını az vuruşla bitir.',enLead:'Finish today’s three holes in as few strokes as you can.',family:'sports',group:'c',bg:'var(--brand-feature-mint)',art:'putt',playable:true},
   {id:'mines',title:'Mayın Tarlası',enTitle:'Daily Mines',lead:'Güvenli kareleri aç, mayınları işaretle.',enLead:'Reveal safe squares and mark the hidden mines.',family:'logic',group:'d',art:'mines',playable:true},
   {id:'ladder',title:'Kelime Merdiveni',enTitle:'Word Ladder',lead:'Bir kelimeden diğerine her adımda tek harf değiştirerek ulaş.',enLead:'Change one letter at a time to reach the target word.',family:'words',group:'d',art:'ladder',playable:true},
   {id:'mini-sudoku',title:'Mini Sudoku',enTitle:'Mini Sudoku',lead:'Altıya altı günlük sayı ızgarasını tamamla.',enLead:'Complete today’s six by six number grid.',family:'numbers',group:'d',art:'mini-sudoku',playable:true},
   {id:'merge',title:'Sayı Birleştir',enTitle:'Sum Break',lead:'Komşu eş sayıları birleştirerek tek taş bırak.',enLead:'Merge equal neighbors until one tile remains.',family:'numbers',group:'d',art:'merge',playable:true},
-  {id:'weave',title:'Kelime Örgüsü',enTitle:'Word Weave',lead:'Harfleri değiştirerek kesişen altı kelimeyi tamamla.',enLead:'Swap letters to complete six crossing words.',family:'words',group:'d',art:'weave',playable:true},
-  {id:'patches',title:'Alan Parçaları',enTitle:'Patchwork',lead:'Izgarayı ipuçlarına uygun dikdörtgenlerle kapla.',enLead:'Cover the grid with rectangles that fit the clues.',family:'logic',group:'d',art:'patches',playable:true},
+  {id:'weave',title:'Kelime Örgüsü',enTitle:'Word Weave',lead:'Harfleri değiştirerek kesişen sekiz kelimeyi tamamla.',enLead:'Swap letters to complete eight crossing words.',family:'words',group:'d',art:'weave',playable:true},
+  {id:'patches',title:'Alan Parçaları',enTitle:'Patchwork',lead:'Izgarayı günün parçalarıyla boşluksuz kapla.',enLead:'Cover the grid with today’s pieces, leaving no gaps.',family:'logic',group:'d',art:'patches',playable:true},
   {id:'domino',title:'Domino Mantığı',enTitle:'Domino Logic',lead:'Taşları yerleştir; satır ve sütun toplamlarını tuttur.',enLead:'Place dominoes to match each row and column total.',family:'logic',group:'d',art:'domino',playable:true},
   {id:'captures',title:'Son Taş',enTitle:'Last Piece',lead:'Satranç taşlarını sadece alarak tahtada tek taş bırak.',enLead:'Capture pieces until only one remains on the board.',family:'logic',group:'d',art:'captures',playable:true},
   {id:'lawn',title:'Çim Yolu',enTitle:'Lawn Route',lead:'Çimlerin tamamından geç ve kulübeye dön.',enLead:'Visit every grass square and finish at the shed.',family:'logic',group:'d',art:'lawn',playable:true},
-  {id:'trivia-walk',title:'Bilgi Yolu',enTitle:'Trivia Walk',lead:'Kaynaklı dokuz soruyu üç hata hakkıyla geç.',enLead:'Cross nine sourced questions with three misses allowed.',family:'trivia',group:'d',art:'trivia-walk',playable:true},
+  {id:'trivia-walk',title:'Bilgi Yolu',enTitle:'Trivia Walk',lead:'Kaynaklı on iki soruyu üç hata hakkıyla geç.',enLead:'Cross twelve sourced questions with three misses allowed.',family:'trivia',group:'d',art:'trivia-walk',playable:true},
   {id:'orbs',title:'Günlük Eşleştirme',enTitle:'Daily Pairs',lead:'16 kelimede dört gizli bağ bul.',enLead:'Find four hidden links in 16 words.',family:'words',group:'e',art:'orbs',playable:true},
   {id:'rng',title:'Günün Sayısı',enTitle:'Daily Roll',lead:'Gizli sayıyı 17 tahminde bul.',enLead:'Narrow the range in 17 guesses.',family:'numbers',group:'e',art:'rng',playable:true},
   {id:'moreless',title:'Daha mı fazla, daha mı az?',enTitle:'More or Less',lead:'Verilen ölçüte göre iki değeri karşılaştır.',enLead:'Compare two values using the measure shown.',family:'numbers',group:'f',art:'moreless',playable:true},
   {id:'wend',title:'Kelime Yolu',enTitle:'Word Trail',lead:'Komşu harfleri izleyerek bütün kareleri kelimelere ayır.',enLead:'Trace adjacent letters and use every tile exactly once.',family:'words',group:'e',art:'wend',playable:true},
   {id:'nodes',title:'Düğüm Sanatı',enTitle:'Node Canvas',lead:'Noktaları üçgenlere bağlayarak günün görselini tamamla.',enLead:'Connect dots into triangles to complete today’s canvas.',family:'visual',group:'e',art:'nodes',playable:true},
-  {id:'magnitude',title:'Gezegen Ölçeği',enTitle:'Planet Scale',lead:'Beş gezegenin büyüklüğünü referansa göre tahmin et.',enLead:'Estimate five planet sizes against a reference.',family:'numbers',group:'e',art:'magnitude',playable:true},
+  {id:'magnitude',title:'Gezegen Ölçeği',enTitle:'Planet Scale',lead:'Hayvan, araç, yapı ve gezegen boyutlarını karşılaştır.',enLead:'Compare the sizes of animals, vehicles, landmarks and planets.',family:'numbers',group:'e',art:'magnitude',playable:true},
   {id:'districts',title:'Bölge Haritası',enTitle:'District Map',lead:'Seçmenleri dört bitişik bölgeye ayır ve üç bölge kazan.',enLead:'Draw four connected districts and win three seats.',family:'logic',group:'e',art:'districts',playable:true},
   {id:'revealed',title:'Açılan İpucu',enTitle:'Clue Reveal',lead:'Kaynaklı soruyu adım adım açıp cevabı bul.',enLead:'Reveal a sourced question bit by bit and solve it.',family:'trivia',group:'e',art:'revealed',playable:true},
-  {id:'animals',title:'Hayvan Ağacı',enTitle:'Animal Tree',lead:'Taksonomi akrabalığını izleyerek gizli hayvanı bul.',enLead:'Use taxonomy clues to identify the mystery animal.',family:'world',group:'e',art:'animals',playable:true},
+  {id:'animals',title:'Hayvan Bilgisi',enTitle:'Animal Trivia',lead:'Fotoğraftan hayvanı tanı, akrabalarını keşfet.',enLead:'Name animals from photos and discover their relatives.',family:'world',group:'e',art:'animals',playable:true},
   {id:'morse',title:'Mors Kelimesi',enTitle:'Morse Word',lead:'Sesi dinle, Mors alfabesindeki kelimeyi çöz.',enLead:'Listen to Morse code and decode the daily word.',family:'words',group:'e',art:'morse',playable:true},
   {id:'mystery',title:'Günün Vakası',enTitle:'Daily Mystery',lead:'Şüpheli, nesne ve oda ipuçlarından suçluyu çıkar.',enLead:'Deduce the culprit, object and room from the clues.',family:'logic',group:'e',art:'mystery',playable:true},
   {id:'parolla',title:'Günlük Parolla',enTitle:'Daily Password',lead:'Günün parolasını çözmeye hazırlan. Her gün yeni bir kelime seni bekleyecek.',enLead:'A new password challenge is being prepared.',bg:'var(--brand-feature)',art:'password'},
@@ -2739,7 +2740,7 @@ function initDailyTilt(){
   });
 }
 V.gunluk=id=>{
-  const attachJourney=root=>import('./assets/daily-journey.js?v=20261215').then(({journey})=>{
+  const attachJourney=root=>import('./assets/daily-journey.js?v=20261216').then(({journey})=>{
     if(root.isConnected)FAN_CLEANUPS.push(journey(root,DAILY_MODES.filter(m=>m.playable),id,dailyModeTitle,route));
   }).catch(()=>{if(root.isConnected)root.dataset.history='unavailable'});
   const tr=window.collonI18n.current()==='tr';
@@ -2766,8 +2767,8 @@ V.gunluk=id=>{
         clearDailyProgress(dailyStorage,new Date().toISOString().slice(0,10),id,window.collonI18n.current());
         route();
       });
-      const extraModules={a:['./assets/daily-extra-a.js?v=20261215','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261215','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261215','mountGroupC'],d:['./assets/daily-extra-d.js?v=20261215','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261215','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
-      const [modulePath,mountName]=mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261215','mountDailyGame'];
+      const extraModules={a:['./assets/daily-extra-a.js?v=20261216','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261216','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261216','mountGroupC'],d:['./assets/daily-extra-d.js?v=20261216y','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261216','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
+      const [modulePath,mountName]=mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261216','mountDailyGame'];
       import(modulePath).then(module=>module[mountName](id,host)).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
       return;
     }
@@ -2779,7 +2780,7 @@ V.gunluk=id=>{
   const priority=mode=>{const i=dailyOrder.indexOf(mode.id);return i<0?-1:dailyOrder.length-i};
   const playable=DAILY_MODES.filter(mode=>mode.playable).sort((a,b)=>priority(b)-priority(a));
   const shown=count=>tr?`${count} oyun gösteriliyor`:`${count} ${count===1?'game':'games'} shown`;
-  const filters=['all',...families];
+  const filters=['all',...families.filter(family=>playable.some(mode=>mode.family===family))];
   const tiles=playable.map((mode,index)=>{const [tone,ink]=dailyCardTone(mode);return `<a class="daily-tile daily-card" href="#/gunluk/${mode.id}" data-family="${mode.family}" data-label="${esc(copy[mode.family])}" data-game="${mode.id}" data-find="${esc(mode.title+" "+mode.enTitle)}" style="--tile-bg:${tone};--tile-ink:${ink}" aria-label="${esc(dailyModeTitle(mode))} — ${copy.play}"><span class="daily-tile-top"><span>${esc(copy[mode.family])}</span><span class="daily-tile-arrow" aria-hidden="true">${gl('arrow',17)}</span></span><h2>${esc(dailyModeTitle(mode))}</h2><span class="daily-tile-art">${dailyArt(mode.art)}</span><span class="daily-tile-lead">${esc(dailyModeLead(mode))}</span></a>`}).join('');
   const previews=DAILY_MODES.filter(mode=>!mode.playable).map(mode=>`<a class="daily-preview" href="#/gunluk/${mode.id}"><span>${copy.soon}</span><b>${esc(dailyModeTitle(mode))}</b>${gl('arrow',17)}</a>`).join('');
   setApp(`<div class="daily-page daily-directory" data-i18n-ignore><header class="daily-intro"><div><h1>${tr?'Günlük oyunlar':'Daily games'}</h1></div><span class="daily-reset">${day}</span></header><section class="daily-board" aria-label="${tr?'Günlük oyunlar':'Daily games'}"><div class="daily-board-top"><div class="daily-filter" role="group" aria-label="${tr?'Oyun türü':'Game type'}">${filters.map((family,index)=>`<button type="button" data-daily-filter="${family}" aria-pressed="${index===0}">${copy[family]}</button>`).join('')}</div><p class="daily-filter-status" role="status">${shown(playable.length)}</p></div><input class="daily-find" type="search" maxlength="80" aria-label="${tr?"Oyun ara":"Find a game"}" placeholder="${tr?"Oyun ara":"Find a game"}"><button class="daily-clear" type="button" hidden>${tr?"Eşleşme yok · Filtreleri temizle":"No matches · Clear filters"}</button><div class="daily-tile-grid">${tiles}</div></section><details class="game-lab"><summary>${tr?"Geliştiriliyor":"In development"} · ${labGames.length}</summary><div>${labGames.map(m=>`<a href="#/gunluk/${m.id}">${m.id==="mix"?"★ ":""}${esc(dailyModeTitle(m))}</a>`).join("")}</div></details><section class="daily-upcoming"><div class="daily-section-head"><h2>${copy.next}</h2><p>${copy.nextLead}</p></div><div class="daily-preview-grid">${previews}</div></section></div>`);
@@ -3992,7 +3993,7 @@ window.addEventListener('resize',()=>{const tl=$('#tlogin');if(tl)tl.style.displ
 load();applyTheme();initMagneticButtons();
 if(DB.me&&!DB.users[DB.me])DB.me=null;
 route();
-VERIFIED_POOL_READY=import('./assets/question-pool.js').then(async module=>{
+VERIFIED_POOL_READY=import('./assets/question-pool.js?v=20261216').then(async module=>{
   const response=await fetch('./question-pool.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Soru havuzu yüklenemedi: HTTP '+response.status);
   VERIFIED_POOL=module.hydrateVerifiedPool(await response.json(),DB.cats);
@@ -4003,7 +4004,9 @@ VERIFIED_POOL_READY=import('./assets/question-pool.js').then(async module=>{
     if(!main)return;
     [main,...kids(main.id)].forEach(c=>{
       const available=poolOf(c.id);
-      if(available.length<10||DB.quizzes.some(q=>q.id===`pool-${c.id}`))return;
+      if(available.length<10)return;
+      const stored=DB.quizzes.find(q=>q.id===`pool-${c.id}`);
+      if(stored){if(!CUR)module.refreshVerifiedQuiz(stored,available);return}
       const generated=module.makeVerifiedQuiz(c,available);
       if(generated)DB.quizzes.push(generated);
     });

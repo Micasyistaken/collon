@@ -1,4 +1,4 @@
-import {walk,arrange,eligible,edition,dailyPool} from '../dist/assets/daily-trivia.js';
+import {walk,arrange,eligible,withRetired,dailyPool} from '../dist/assets/daily-trivia.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {dailyIndex,dailySample,dailyRegion} from '../dist/assets/daily-core.js';
@@ -16,7 +16,7 @@ const read=f=>JSON.parse(fs.readFileSync('dist/'+f+'.json'));
 const countries=read('assets/daily-world').countries,food=read('assets/daily-extra-c-food'),history=read('assets/daily-extra-c-history');
 globalThis.window={};await import('../dist/assets/i18n-en.js');
 const dict=window.COLLON_TRANSLATIONS;
-const pool=edition(eligible(read('question-pool').questions,dict),read('assets/daily-ids-v1'));
+const pool=withRetired(read('question-pool').questions,read('assets/daily-retired-v1'),read('assets/daily-ids-v1'),dict);
 const levels=['easy','medium','hard'].map(k=>dailyPool(pool,'2026-12-14').filter(q=>q.difficulty===k));
 export function simulate(cycles=365,start=Date.UTC(2026,11,14),check=()=>{}){
 const sets={};

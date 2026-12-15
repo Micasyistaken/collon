@@ -14,11 +14,18 @@ export function edition(records,ids){
    return q;
  });
 }
+// Retired records keep their place so every other day's questions stay put, but are never dealt from RETIRE_START on.
+export const RETIRE_START='2026-12-16';
+export function withRetired(questions,old,ids,dict){
+ const live=new Set(questions.map(q=>q.id)),extra=old.questions.filter(q=>!live.has(q.id)).map(q=>({...q,retired:true}));
+ return edition(eligible(questions.concat(extra),dict),ids);
+}
+const open=(q,day)=>!q.retired||day<RETIRE_START;
 export async function loadTrivia(){
- const responses=await Promise.all([fetch('./question-pool.json'),fetch('./assets/daily-ids-v1.json')]);
+ const responses=await Promise.all([fetch('./question-pool.json'),fetch('./assets/daily-ids-v1.json'),fetch('./assets/daily-retired-v1.json')]);
  if(responses.some(r=>!r.ok))throw Error('Daily content unavailable');
- const [pool,ids]=await Promise.all(responses.map(r=>r.json()));
- return edition(eligible(pool.questions,window.COLLON_TRANSLATIONS),ids);
+ const [pool,ids,old]=await Promise.all(responses.map(r=>r.json()));
+ return withRetired(pool.questions,old,ids,window.COLLON_TRANSLATIONS);
 }
 export function eligible(records,dict){
  return records.filter(q=>q&&typeof q.question==='string'&&q.source_knowledge_item_id&&!blocked.has(q.id)&&/^https:\/\/(?:www\.wikidata\.org\/wiki\/Q\d+$|github\.com\/mledoze\/countries\/blob\/master\/countries\.json#[A-Z]{3}$)/.test(q.source_url)&&Number.isInteger(q.answer_index)&&q.answer_index>=0&&q.answer_index<4&&Array.isArray(q.options)&&q.options.length===4&&new Set(q.options).size===4&&dict.questionText[q.question]&&q.options.every(o=>typeof o==='string'&&(dict.options[o]||dict.ui[o])));
@@ -35,7 +42,9 @@ export function arrange(pool,day){
  const decks=Array.from(grouped.values(),g=>dailySample(g,'edition1',g[0].category_name,g.length));
  const sequence=[];
  for(let i=0;sequence.length<pool.length;i++)for(const deck of decks)if(deck[i])sequence.push(deck[i]);
- return sequence[dailyIndex(day,'revealed-edition-1',sequence.length)];
+ let at=dailyIndex(day,'revealed-edition-1',sequence.length);
+ while(!open(sequence[at],day))at=(at+1)%sequence.length;
+ return sequence[at];
 }
 export function walk(valid,date,size=3){
  valid=dailyPool(valid,date);
@@ -50,7 +59,7 @@ export function walk(valid,date,size=3){
  const deck=dailySample(group,'walk-1',difficulty,group.length).filter((_,i)=>i%7===ordinal%7);
  const stride=[17,19,23,29,31,1].find(n=>deck.length%n!==0)||1;
  const start=Math.floor(ordinal/7)*stride%deck.length;
- const ordered=deck.slice(start).concat(deck.slice(0,start));
+ const ordered=deck.slice(start).concat(deck.slice(0,start)).filter(q=>open(q,date));
  const selected=[];
  for(const q of ordered)if(!seen.has(q.category_name)){
  selected.push(q);seen.add(q.category_name);if(selected.length===size)break;

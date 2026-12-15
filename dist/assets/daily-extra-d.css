@@ -16,6 +16,7 @@
 .daily-d-grid.cols-4{max-width:365px}
 .daily-d-grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .daily-d-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.daily-d-grid.cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}
 .daily-d-cell,.daily-d-gap{display:grid;place-items:center;aspect-ratio:1;min-width:0;border:1px solid var(--brand-line);border-radius:8px;background:var(--brand-soft);color:var(--brand-text);font:inherit;font-size:clamp(1rem,2.4vw,1.4rem);font-weight:800;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
 .daily-d-cell:hover{border-color:var(--brand-action);transform:translateY(-2px)}
 .daily-d-cell:focus-visible,.daily-d-action:focus-visible,.daily-d-pieces button:focus-visible,.daily-d-options button:focus-visible,.daily-d-word-form input:focus-visible,.daily-d-word-form button:focus-visible{outline:3px solid var(--brand-action);outline-offset:2px}
@@ -78,6 +79,10 @@
 .daily-game .daily-d-grid.weave .daily-d-cell{position:relative;background:#ffdd99;color:#402008;font:700 clamp(18px,4vw,32px) Georgia,serif;border:3px outset #f0c075}
 .daily-game .daily-d-grid.weave .daily-d-cell.is-correct{background:#186347;color:#fff;border-color:#388567}
 .daily-game .daily-d-grid.weave sup{font-size:.62rem;position:absolute;right:2px;top:1px}
+.daily-game .daily-d-grid.weave .daily-d-cell.is-present{background:#f2c94c;color:#3a2a00;border-color:#d9ac2b}
+.daily-d-grid.weave.cols-7{max-width:470px;gap:4px}
+.daily-game .daily-d-grid.weave.cols-7 .daily-d-cell{font-size:clamp(15px,4.4vw,27px);border-width:2px;aspect-ratio:1}
+@media(max-width:360px){.daily-d-grid.weave.cols-7{width:calc(100% + 20px);max-width:none;margin-left:-10px;gap:3px}}
 .daily-game .daily-d-grid.patches{gap:2px}
 .daily-game .daily-d-grid.patches .is-filled{border:2px dashed currentColor;border-radius:3px;color:#20273b;background:#f2aa90}
 .daily-game .daily-d-grid.patches :is(.patch-1,.patch-4){background:#ace4df}
@@ -88,7 +93,7 @@
 .daily-game .daily-d-grid.domino .daily-d-cell.is-filled{background:#ffeed4;color:#291926}
 .daily-d-totals b{white-space:nowrap;display:inline-block}
 .daily-game .daily-d-grid.captures{gap:0;border:6px solid #644236}
-.daily-game .daily-d-grid.captures .daily-d-cell {background:#ffe4b2;color:#331905;border:0;border-radius:0;font:2.3rem Georgia,serif}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell {background:#ffe4b2;color:#331905;border:0;border-radius:0;font:2.3rem Georgia,serif}
 .daily-game .daily-d-grid.captures .is-dark {background:#ae7254;color:white}
 .daily-game .daily-d-grid.lawn{gap:3px;background:#33623a;padding:8px;border-radius:18px}
 .daily-game .daily-d-grid.lawn .daily-d-cell{background:repeating-linear-gradient(115deg,#84bf55 0 7px,#92cc68 7px 14px);color:#182f16;border:0}
@@ -115,3 +120,31 @@
 .daily-d-panel .daily-d-numbers button{min-width:46px;font-size:21px}
 .daily-d-grid.sudoku .is-picked{background:#5dfbc2;color:#222438;outline:2px solid #3b1eff}
 .daily-d-panel .daily-d-grid.mines{width:min(100%,510px)}
+/* Patchwork v2: tetromino tray and board */
+.tetro-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px}
+.daily-game .tetro-tray button{display:grid;justify-items:center;gap:2px;width:60px;min-height:76px;padding:5px;border:2px solid var(--brand-line);border-radius:10px;background:var(--brand-soft);color:var(--brand-text);font:inherit;cursor:pointer}
+.tetro-tray b{font-size:.95rem}
+.tetro-tray button[aria-pressed=true]{border-color:var(--brand-action);box-shadow:inset 0 0 0 2px var(--brand-action)}
+.tetro-tray button:disabled{opacity:.45;cursor:default}
+.tetro-tray button:focus-visible{outline:3px solid var(--brand-action);outline-offset:2px}
+.tetro-tray rect{fill:var(--tetro);stroke:#20273b;stroke-width:1}
+.tetro-I{--tetro:#8fd3f4}.tetro-O{--tetro:#f7d774}.tetro-T{--tetro:#d8c4ff}.tetro-S{--tetro:#a5e3b4}.tetro-L{--tetro:#f2aa90}
+.daily-game .daily-d-shell .daily-d-grid.tetro{gap:0;width:min(100%,400px);max-width:400px}
+.daily-game .daily-d-grid.tetro .daily-d-cell{border:1px solid var(--brand-line);border-radius:0;background:var(--brand-soft);transform:none}
+.daily-game .daily-d-grid.tetro .daily-d-cell:is(.is-filled,.is-fixed){border:1px solid color-mix(in srgb,#20273b 18%,var(--tetro));background:var(--tetro);color:#20273b}
+.daily-game .daily-d-grid.tetro .daily-d-cell.is-fixed{background:repeating-linear-gradient(45deg,color-mix(in srgb,#20273b 22%,var(--tetro)) 0 3px,var(--tetro) 3px 9px);cursor:default}
+.daily-game .daily-d-grid.tetro .daily-d-cell.daily-d-cell.et{border-top:3px solid #20273b}.daily-game .daily-d-grid.tetro .daily-d-cell.daily-d-cell.eb{border-bottom:3px solid #20273b}.daily-game .daily-d-grid.tetro .daily-d-cell.daily-d-cell.el{border-left:3px solid #20273b}.daily-game .daily-d-grid.tetro .daily-d-cell.daily-d-cell.er{border-right:3px solid #20273b}
+.daily-game .daily-d-grid.tetro .daily-d-cell.is-ghost{background:color-mix(in srgb,var(--tetro) 62%,var(--brand-surface));border:3px dashed var(--brand-action)}
+.daily-game .daily-d-grid.tetro .daily-d-cell.is-clash{box-shadow:inset 0 0 0 3px #c22f3d;background-image:repeating-linear-gradient(135deg,#c22f3d 0 3px,transparent 3px 10px)}
+.tetro-hint{min-height:1.5em;margin:14px 0 0;color:var(--brand-muted);font-weight:650}
+.daily-d-action.tetro-place:not(:disabled){background:var(--brand-action);color:var(--brand-action-text);border-color:var(--brand-action)}
+@media(max-width:360px){.daily-game .tetro-tray button{width:52px;padding:2px}.tetro-tray{gap:5px}.daily-game[data-mini-game] .daily-d-shell .daily-d-grid.tetro{width:calc(100% + 30px);max-width:none;margin-inline:-15px;padding:0}}
+
+/* Last Piece: large pieces, two clear square tones */
+.daily-game .daily-d-grid.captures.cols-4{max-width:460px;width:100%;margin-inline:auto;border-width:8px;border-radius:6px}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell{aspect-ratio:1;min-width:0;padding:0;background:#f4e1bb;color:#22130a;font:clamp(2.9rem,15vw,5.4rem)/1 'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols 2',Georgia,serif;font-variant-emoji:text}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell.is-dark{background:#bd8a62;color:#22130a}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell.is-king{color:#7d0f22}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell.is-selected{background:#ffd23f;box-shadow:inset 0 0 0 4px #22130a;outline:none}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell.legal-target{box-shadow:inset 0 0 0 5px #1d6b3a;outline:none}
+.daily-game .daily-d-grid.captures.cols-4 .daily-d-cell:focus-visible{outline:4px solid #3a16e0;outline-offset:-4px;z-index:1}

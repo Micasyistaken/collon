@@ -1,5 +1,6 @@
 import {dailyStorage} from './daily-storage.js';
 import {lexicon} from './daily-lexicon-v1.js';
+import {DECK_START,deal,rested} from './daily-deck.js?v=20261216';
 import {utcDayKey,dailyIndex,dailySample,dailyRegion,normalizeWord,evaluateFive,fiveKeyGrades,haversineKm,bearingDirection,mapScore} from './daily-core.js?v=2';
 import {fiveLetterWords} from './daily-words.js';
 import {chainAccepts,chainRounds} from './daily-chain.js';
@@ -12,6 +13,17 @@ const titles={chain:{en:'Daily Word Chain',tr:'Günlük Kelime Zinciri'},map:{en
 const descriptions={chain:'chainHelp',map:'mapHelp',globe:'globeHelp',flag:'flagHelp',five:'wordHelp'};
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const normalizeCountry=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').toLocaleLowerCase('en').replace(/[^a-z]/g,'');
+export const flagRound=(countries,day)=>day>=DECK_START?deal(countries,day,'flag',3):dailySample(countries,day,'flags-v3',3);
+// The globe's country never matches one of the day's flags. A far-off reference country gives the opening distance,
+// so a country that returns after months starts from a different clue.
+export function globeRound(countries,day){
+  if(day<DECK_START)return {target:dailyRegion(day,'globe',countries),from:null};
+  const [target]=rested(countries,day,'globe',1,(order,today)=>{const flags=flagRound(countries,today);return [order.find(c=>!flags.includes(c))]});
+  const far=countries.filter(c=>haversineKm(c.lat,c.lon,target.lat,target.lon)>1500);
+  const step=Math.floor((Date.parse(day)-Date.parse(DECK_START))/864e5/100);
+  return {target,from:dailySample(far,'globe-from',target.code,far.length)[step%far.length]};
+}
+export const mapRound=(countries,day)=>day>=DECK_START?deal(countries,day,'map',5):dailySample(countries,day,'map',5);
 const gameKey=(day,id,locale)=>`collon-daily-${id==='flag'?'v3':'v2'}:${day}:${['map','globe','flag'].includes(id)?'geo':locale}:${id}`;
 function readState(key,id,initial){
   try{
@@ -110,8 +122,8 @@ export async function mountDailyGame(id,element){
   const t=()=>labels[language];
   const save=()=>storeState(key,state);
   function initialState(kind){if(kind==='flag')return {flags:[],guesses:[],status:'playing',notice:''};return kind==='chain'||kind==='map'?{round:0,results:[],notice:''}:{guesses:[],status:'playing',notice:''}}
-  function targetCountry(){return dailyRegion(today,id,countries)}
-  function mapTargets(){return dailySample(countries,today,'map',5)}
+  function targetCountry(){return globeRound(countries,today)}
+  function mapTargets(){return mapRound(countries,today)}
   function finishBanner(won,answer){return `<div class="daily-finish" role="status"><span>${won?t().won:t().done}</span>${answer?`<strong>${esc(answer)}</strong>`:''}<p>${t().again}</p><a class="btn pri" href="#/gunluk">${t().back}</a></div>`}
   function shell(content){
     element.dataset.dailyStatus=['chain','map'].includes(id)?(state.round===5?'completed':'playing'):state.status;element.innerHTML=`<div class="daily-play"><div class="daily-play-head"><div><span class="eyebrow">${t().today} · ${today}</span><h1>${titles[id][language]}</h1><p>${t()[descriptions[id]]}</p></div><a class="btn out" href="#/gunluk">← ${t().back}</a></div>${content}<p class="daily-fineprint">${t().progress} · ${t().newDay}</p></div>`;
@@ -208,15 +220,15 @@ export async function mountDailyGame(id,element){
     element.querySelector('.daily-next')?.addEventListener('click',()=>{state.round++;state.pending=null;Object.assign(view,{x:0,y:0,k:1});crosshair={lat:0,lon:0};state.deadline=null;save();render()});
   }
   function renderGlobe(){
-    const target=targetCountry(),won=state.status==='won';
+    const {target,from}=targetCountry(),won=state.status==='won';
     const nearest=Math.round(Math.min(...state.guesses.map(code=>{const c=countries.find(v=>v.code===code);return haversineKm(c.lat,c.lon,target.lat,target.lon)})));
     const heat=Object.fromEntries(state.guesses.map(code=>{const c=countries.find(item=>item.code===code);const km=haversineKm(c.lat,c.lon,target.lat,target.lon);return [code,`hsl(${Math.min(210,Math.round(km/100))} 85% 54%)`]}));
-    shell(`<section class="daily-puzzle daily-globe">${mapSvg(countries,{heat,target:state.status!=="playing"?target:null})}<div class="daily-globe-side">${progress(t().remaining,20-state.guesses.length,20)}<div class="locator"><small>${language==="tr"?"En yakın tahmin":"Closest approach"}</small><b>${state.guesses.length?nearest.toLocaleString(language):"—"} km</b><div class="heatScale">${language==="tr"?"Uzak":"Cold"} <span></span> ${language==="tr"?"Yakın":"Hot"}</div></div>${state.status==='playing'?countryForm(countries,t()):finishBanner(won,name(target,language))}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const country=countries.find(c=>c.code===code),km=Math.round(haversineKm(country.lat,country.lon,target.lat,target.lon));return `<div><b>${esc(name(country,language))}</b><span>${km===nearest?"★ ":""}${km} ${t().km}</span></div>`}).join('')}</div></div></section>`);
+    shell(`<section class="daily-puzzle daily-globe">${mapSvg(countries,{heat,target:state.status!=="playing"?target:null})}<div class="daily-globe-side">${progress(t().remaining,20-state.guesses.length,20)}${from?`<p class="daily-globe-clue"><small>${language==='tr'?'Başlangıç ipucu':'Opening clue'}</small>${language==='tr'?`${esc(name(from,language))} ile arası`:`Distance from ${esc(name(from,language))}`}: <b>${Math.round(haversineKm(from.lat,from.lon,target.lat,target.lon)).toLocaleString(language)} km</b></p>`:''}<div class="locator"><small>${language==="tr"?"En yakın tahmin":"Closest approach"}</small><b>${state.guesses.length?nearest.toLocaleString(language):"—"} km</b><div class="heatScale">${language==="tr"?"Uzak":"Cold"} <span></span> ${language==="tr"?"Yakın":"Hot"}</div></div>${state.status==='playing'?countryForm(countries,t()):finishBanner(won,name(target,language))}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const country=countries.find(c=>c.code===code),km=Math.round(haversineKm(country.lat,country.lon,target.lat,target.lon));return `<div><b>${esc(name(country,language))}</b><span>${km===nearest?"★ ":""}${km} ${t().km}</span></div>`}).join('')}</div></div></section>`);
     explore(element.querySelector('.daily-world'));
     element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries);if(!country){state.notice=t().invalidCountry;render();return}if(state.guesses.includes(country.code)){state.notice=t().already;render();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':state.guesses.length>=20?'lost':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
   }
   function renderFlag(){
-    const round=state.flags.length, target=dailySample(countries,today,'flags-v3',3)[round],won=state.status==='won',done=state.status!=='playing';
+    const round=state.flags.length, target=flagRound(countries,today)[round],won=state.status==='won',done=state.status!=='playing';
     const order=dailySample([0,1,2,3,4,5,6,7,8],today,'tile-'+round,9);
     const wins=state.flags.filter(Boolean).length+Number(won);
     element.dataset.dailyStatus='playing';

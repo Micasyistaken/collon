@@ -3,8 +3,8 @@ const iso=n=>new Date(n*86400000).toISOString().slice(0,10);
 const terminalArrays={
   path:['path',1,25],tango:['cells',36],queens:['marks',36],gradient:['order',9,11],
   history:['order',6],mix:['guesses',1,6],'one-up':['cells',16],'food-atlas':['answers',3,5],
-  ladder:['path',2,60],'mini-sudoku':['cells',36],merge:['tiles',16],weave:['letters',25],
-  patches:['patches',6],domino:['placements',8],captures:['board',16],lawn:['path',1,100000],
+  ladder:['path',2,60],'mini-sudoku':['cells',36],merge:['tiles',16],weave:['letters',25,49],
+  patches:['patches',6,8],domino:['placements',8],captures:['board',16],lawn:['path',1,100000],
   mines:['visible',0,33],orbs:['matches',4],wend:['used',16],nodes:['faces',8],
   districts:['assigned',16],animals:['guesses',1,12],morse:['guesses',1,21]
 };
@@ -31,6 +31,10 @@ export function outcome(id,s,level){
     }).join(' ');
     return {status:'completed',marks,display:field==='correct'?total+'/'+n:field==='ratio'?(total>n&&total/n<1.005?'≈1.00×':(total/n).toFixed(2)+'×'):['map','chain'].includes(id)?total+'/5000':Math.round(total/n)+'/100',perfect:field==='correct'?total===n:field==='ratio'?rows.every(r=>r.ratio===1):total===n*ceiling};
   }
+  if(id==='animals'&&s.version===2){
+    if(s.status!=='completed'||!Array.isArray(s.answers)||s.answers.length!==6||!Number.isInteger(s.score)||s.score<0||s.score>6)return null;
+    return {status:'completed',display:s.score+'/6',perfect:s.score===6};
+  }
   if(!['won','lost'].includes(s.status)||Object.keys(s).length<2)return null;
   const shape=terminalArrays[id];
   if(shape){
@@ -38,6 +42,10 @@ export function outcome(id,s,level){
     if(!Array.isArray(s[field])||s[field].length<min||s[field].length>max)return null;
   }
   const within=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+  if(id==='putt'&&s.version===2){
+    if(!Array.isArray(s.strokes)||s.strokes.length!==3||!s.strokes.every(v=>within(v,1,6)))return null;
+    return {status:s.status,display:s.strokes.reduce((a,b)=>a+b,0)+'/18',perfect:false};
+  }
   if(id==='putt'&&!within(s.shots,1,8))return null;
   if(id==='border'&&(!within(s.attempts,1,3)||!within(s.best,0,100)))return null;
   if(id==='enclose'&&!within(s.score,0,49))return null;
@@ -60,7 +68,7 @@ export function outcome(id,s,level){
     five:[s.guesses?.length,6],flag:[s.guesses?.length,6],magnitude:[s.score,500],'food-atlas':[s.score,s.round],
     'trivia-walk':[Math.max(0,Math.min(s.total===12?12:9,s.round+(s.answered!==null?1:0))-s.misses),s.total===12?12:9],
     revealed:[s.score,100],border:[s.best,100],mines:[s.visible?.length-(s.status==='lost'?1:0),level==='easy'?32:level==='hard'?28:30],
-    weave:[s.swaps,15],putt:[s.shots,8],mix:[s.guesses?.length,6],morse:[s.guesses?.length,s.limit===8?8:21],
+    weave:[s.swaps,s.letters?.length===49?24:15],putt:[s.shots,8],mix:[s.guesses?.length,6],morse:[s.guesses?.length,s.limit===8?8:21],
     gradient:[s.lives,3],mystery:[Math.min(3,s.attempts+1),3],history:[s.checks,3]
   };
   const [value,max]=metrics[id]||[];
@@ -88,7 +96,7 @@ export function summary(rows,day,size){
 export function priorBest(id,history){
   if(id==='rng')history=history.filter(r=>typeof r?.display==='string'&&r.display.endsWith('/17'));
   const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id);
-  if(!lower&&!['map','chain','moreless','food-duel','magnitude','trivia-walk','revealed','border','perception','jar'].includes(id))return '';
+  if(!lower&&!['map','chain','moreless','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals'].includes(id))return '';
   const scores=history.filter(r=>r&&typeof r.display==='string'&&(!lower||r.status==='won')&&/^\d{1,4}\/[1-9]\d{0,3}$/.test(r.display)&&parseInt(r.display)<=Number(r.display.split('/')[1]));
   return scores.sort((a,b)=>(parseInt(a.display)-parseInt(b.display))*(lower?1:-1))[0]?.display||'';
 }
@@ -121,8 +129,12 @@ export function readLedger(storage,modes,day,lang,selected,level){
     else if(s && (s.status==='playing'||s.status==null)){
       if(Object.hasOwn(limits,id)){
         if(Number.isInteger(s.round)&&s.round>0&&s.round<limits[id])active.add(id);
-      }else if(['five','flag','globe','rng','animals','morse'].includes(id)){
+      }else if(['five','flag','globe','rng','animals','morse'].includes(id)&&s.version!==2){
         if((id==='flag'&&Array.isArray(s.flags)&&s.flags.length)||(s.status==='playing'&&Array.isArray(s.guesses)&&s.guesses.length>0))active.add(id);
+      }else if(id==='animals'&&s.version===2){
+        if(s.answers?.length)active.add(id);
+      }else if(id==='putt'&&s.version===2){
+        if(s.strokes?.[0]>0)active.add(id);
       }else if(id==='orbs'){
         if(s.matches?.length||s.route?.length)active.add(id);
       }else if(id==='mines'){

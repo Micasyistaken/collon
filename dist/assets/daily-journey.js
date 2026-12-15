@@ -1,5 +1,5 @@
 import {dailyStorage} from './daily-storage.js';
-import {readLedger,improves} from './daily-records.js?v=20261215';
+import {readLedger,improves} from './daily-records.js?v=20261216';
 const utc=()=>new Date().toISOString().slice(0,10);
 export function journey(root,modes,id,title,refresh){
   const day=utc(),lang=window.collonI18n.current(),t=(en,tr)=>lang==='tr'?tr:en;

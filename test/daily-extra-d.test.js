@@ -34,7 +34,7 @@ test('both daily word ladders have valid one-letter routes',()=>{
 test('ten games are playable catalog routes with a dedicated loader',()=>{
   const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
   for(const id of ['mines','ladder','mini-sudoku','merge','weave','patches','domino','captures','lawn','trivia-walk'])assert.match(html,new RegExp(`id:'${id}'.*group:'d'.*playable:true`));
-  assert.match(html,/daily-extra-d\.js(?:\?v=\d+)?','mountGroupD'/);
+  assert.match(html,/daily-extra-d\.js(?:\?v=\w+)?','mountGroupD'/);
 });
 test('word ladder accepts a broad licensed four-letter dictionary',()=>{
   const words=JSON.parse(readFileSync(new URL('../dist/assets/daily-ladder-words.json',import.meta.url),'utf8'));

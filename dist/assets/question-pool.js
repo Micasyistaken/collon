@@ -42,6 +42,15 @@ export function makeVerifiedQuiz(category, available, random = Math.random) {
     qs: drawQuestions(available, 10, random) };
 }
 
+// Ready quizzes are stored in the browser: corrected records replace their old copy, withdrawn ones give way to another question.
+export function refreshVerifiedQuiz(quiz, available, random = Math.random) {
+  const byId = new Map(available.map(question => [question.id, question]));
+  const used = new Set(quiz.qs.map(question => question.id));
+  const spare = drawQuestions(available.filter(question => !used.has(question.id)), quiz.qs.length, random);
+  quiz.qs = quiz.qs.map(question => byId.get(question.id) || spare.shift()).filter(Boolean);
+  return quiz;
+}
+
 export const makeSportQuiz = makeVerifiedQuiz;
 
 export function drawAvoidingSeen(pool, count, seen = {}, random = Math.random) {

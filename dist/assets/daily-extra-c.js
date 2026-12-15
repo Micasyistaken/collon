@@ -1,4 +1,5 @@
 import {dailyStorage} from './daily-storage.js';
+import {DECK_START,deal,seedDay} from './daily-deck.js?v=20261216';
 import {utcDayKey,dailyIndex,dailySample} from './daily-core.js';
 
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -82,7 +83,8 @@ export function solveOneUp(puzzle,limit=2){
   const dfs=()=>{if(solutions.length>=limit)return;let target=-1,candidates=[];for(let i=0;i<board.length;i++){if(board[i])continue;const used=new Set(cellSets[i].flatMap(set=>set.map(index=>board[index]).filter(Boolean)));const options=[1,2,3,4].filter(n=>n<=Math.min(...cellSets[i].map(s=>s.length))&&!used.has(n));if(!options.length)return;if(target<0||options.length<candidates.length){target=i;candidates=options;if(options.length===1)break}}if(target<0){solutions.push(board.slice());return}for(const n of candidates){board[target]=n;dfs();board[target]=0;if(solutions.length>=limit)return}};
   dfs();return solutions;
 }
-export function makeOneUp(date){
+export const makeOneUp=date=>oneUp(date>=DECK_START?seedDay('one-up',date):date);
+function oneUp(date){
   if(date>='2026-12-15'){
     const pair=axis=>dailySample([[0,1],[2,3]],date,'wall-'+axis,1)[0];
     const walls={rows:pair('row'),columns:pair('column')};
@@ -112,19 +114,31 @@ export function makePuttCourse(date){
 
 const BORDER_PAIRS=[['ES','PT'],['FR','ES'],['DE','FR'],['IT','FR'],['CA','US'],['NO','SE'],['IN','PK'],['AR','CL'],['BR','AR'],['DE','PL'],['FR','BE']];
 const borderCache=new WeakMap();
+// Left out: borders under dispute and those of overseas regions, which the named country would not suggest. Also two that break into far-apart scraps.
+const BORDER_SKIP=/PS|EH|XK|TW|CY|BR-FR|FR-SR|RU-UA|IN-PK|CN-IN|CN-RU|RO-UA/;
+function allBorders(countries){
+  const sorted=countries.slice().sort((a,b)=>a.code<b.code?-1:1),pairs=[];
+  for(let i=0;i<sorted.length;i++)for(let j=i+1;j<sorted.length;j++){
+    const a=sorted[i],b=sorted[j];if(BORDER_SKIP.test(a.code+'-'+b.code))continue;
+    const line=commonBorder(a,b);if(line.length<4)continue;
+    const xs=line.flat().map(p=>p[0]),ys=line.flat().map(p=>p[1]);
+    if(Math.max((Math.max(...xs)-Math.min(...xs))/3,(Math.max(...ys)-Math.min(...ys))/2)>=.6)pairs.push({a,b});
+  }
+  return pairs;
+}
 export function makeBorderPuzzle(countries,date){
-  const version=Number(date>='2026-12-14');
+  const version=date>=DECK_START?2:Number(date>='2026-12-14');
   const cache=borderCache.get(countries)||[];
   if(!cache[version]){
   const byCode=new Map(countries.map(country=>[country.code,country]));
   const pairs=date<'2026-12-14'?BORDER_PAIRS:BORDER_PAIRS.concat('DE-AT DE-NL DE-CH DE-DK DE-CZ FR-CH IT-AT IT-CH AT-CH AT-HU PL-CZ PL-SK SE-FI NO-FI PT-ES RO-BG GR-TR TR-BG IN-NP IN-BD US-MX BR-PE BR-UY BR-CO BR-BO BO-PE PE-CL AR-BO AR-UY CL-BO CO-VE CO-EC TH-LA TH-MM TH-KH VN-LA MN-CN CN-IN ZA-NA ZA-BW ZA-ZW KE-TZ KE-UG AO-ZM GH-CI EG-SD DZ-TN'.split(' ').filter(s=>s!=='PT-ES').map(s=>s.split('-')));
-  const candidates=pairs.map(([a,b])=>({a:byCode.get(a),b:byCode.get(b)})).filter(pair=>pair.a&&pair.b&&commonBorder(pair.a,pair.b).length>=4);
+  const candidates=version===2?allBorders(countries):pairs.map(([a,b])=>({a:byCode.get(a),b:byCode.get(b)})).filter(pair=>pair.a&&pair.b&&commonBorder(pair.a,pair.b).length>=4);
   if(!candidates.length)throw Error('No sourced borders available');
   cache[version]=candidates;
   borderCache.set(countries,cache);
   }
   const available=cache[version];
-  const chosen=available[dailyIndex(date,'collon-border',available.length)];
+  const chosen=version===2?deal(available,date,'border')[0]:available[dailyIndex(date,'collon-border',available.length)];
   // Frame the actual shared border so overseas territories cannot shrink the puzzle map.
   const points=commonBorder(chosen.a,chosen.b).flat();
   const xs=points.map(point=>point[0]),ys=points.map(point=>point[1]);
@@ -167,6 +181,10 @@ function checkedState(key,id,puzzle,date){
 
 export async function mountGroupC(id,element){
   if(!titles[id])throw Error(`Unknown Group C daily game: ${id}`);
+  if(id==='history'&&utcDayKey()>='2026-12-16')return (await import('./daily-history-v2.js?v=20261216')).mountHistory2(element);
+  if(id==='putt'&&utcDayKey()>='2026-12-16')return (await import('./daily-putt-v2.js?v=20261216')).mountPutt2(element);
+ // An open page moves to the new edition the moment its first UTC day begins.
+ if(id==='history'||id==='putt'){const hop=setInterval(()=>{if(!element.isConnected)clearInterval(hop);else if(utcDayKey()>='2026-12-16'){clearInterval(hop);location.reload()}},1000)}
   let today=day(),disposed=false,raf=0,dayTimer=0,dragging=false,drawing=false,cursor={x:350,y:180};
   let bank=null,puzzle=null;
   if(id==='history')bank=await readJson('./assets/daily-extra-c-history.json');

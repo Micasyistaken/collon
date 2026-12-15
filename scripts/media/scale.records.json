@@ -1,0 +1,442 @@
+{
+ "bluewhale": {
+  "file": "bluewhale.webp",
+  "width": 480,
+  "height": 332,
+  "title": "File:Anim1754 - Flickr - NOAA Photo Library.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
+  "creator": "NOAA Photo Library",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+ },
+ "humpback": {
+  "file": "humpback.webp",
+  "width": 480,
+  "height": 336,
+  "title": "File:Humpback whale breaching off Cabo San Lucas.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Humpback_whale_breaching_off_Cabo_San_Lucas.jpg",
+  "creator": "Juan Cruzado Cortés",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "orca": {
+  "file": "orca.webp",
+  "width": 480,
+  "height": 319,
+  "title": "File:Killerwhales jumping.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+  "creator": "Robert Pittman",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg"
+ },
+ "bottlenose": {
+  "file": "bottlenose.webp",
+  "width": 480,
+  "height": 355,
+  "title": "File:Tursiops truncatus 01-cropped.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
+  "creator": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+ },
+ "leatherback": {
+  "file": "leatherback.webp",
+  "width": 480,
+  "height": 279,
+  "title": "File:Leatherback sea turtle Tinglar, USVI (5839996547).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg",
+  "creator": "U.S. Fish and Wildlife Service Southeast Region",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg"
+ },
+ "greenturtle": {
+  "file": "greenturtle.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Green sea turtle (Chelonia mydas) Moorea.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "whiteshark": {
+  "file": "whiteshark.webp",
+  "width": 480,
+  "height": 334,
+  "title": "File:White shark.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+  "creator": "Pterantula (Terry Goss) at en.wikipedia",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "spermwhale": {
+  "file": "spermwhale.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Mother and baby sperm whale.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mother_and_baby_sperm_whale.jpg",
+  "creator": "Gabriel Barathieu",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "beluga": {
+  "file": "beluga.webp",
+  "width": 480,
+  "height": 252,
+  "title": "File:Oceanogràfic 29102004.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Oceanogr%C3%A0fic_29102004.jpg",
+  "creator": "Javier Yaya Tur / CIUDAD DE LAS ARTES Y LAS CIENCIAS from Valencia, España",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "harborseal": {
+  "file": "harborseal.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Common seal (Phoca vitulina) 2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "finwhale": {
+  "file": "finwhale.webp",
+  "width": 480,
+  "height": 360,
+  "title": "File:Finhval (1).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Finhval_(1).jpg",
+  "creator": "Aqqa Rosing-Asvid - Visit Greenland",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "graywhale": {
+  "file": "graywhale.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Ballena gris adulta con su ballenato.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ballena_gris_adulta_con_su_ballenato.jpg",
+  "creator": "José Eugenio Gómez Rodríguez",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "elephantseal": {
+  "file": "elephantseal.webp",
+  "width": 480,
+  "height": 384,
+  "title": "File:Mating scene with elevated Alpha Male. Elephant Seals of Piedras Blancas.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mating_scene_with_elevated_Alpha_Male._Elephant_Seals_of_Piedras_Blancas.jpg",
+  "creator": "Mike Baird",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "b747": {
+  "file": "b747.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Frankfurt Airport Lufthansa Boeing 747-430 D-ABVY (DSC09727).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Boeing_747-430_D-ABVY_(DSC09727).jpg",
+  "creator": "MarcelX42",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "a380": {
+  "file": "a380.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:A6-EDY A380 Emirates 31 jan 2013 jfk (8442269364) (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:A6-EDY_A380_Emirates_31_jan_2013_jfk_(8442269364)_(cropped).jpg",
+  "creator": "Maarten Visser from Capelle aan den IJssel, Nederland",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "concorde": {
+  "file": "concorde.webp",
+  "width": 480,
+  "height": 319,
+  "title": "File:British Airways Concorde G-BOAC 03.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:British_Airways_Concorde_G-BOAC_03.jpg",
+  "creator": "Eduard Marmet",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "an225": {
+  "file": "an225.webp",
+  "width": 480,
+  "height": 318,
+  "title": "File:Antonov Design Bureau Antonov An-225 Mriya at Leipzig Halle (EDDP-LEJ).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Antonov_Design_Bureau_Antonov_An-225_Mriya_at_Leipzig_Halle_(EDDP-LEJ).jpg",
+  "creator": "Myroslav Kaplun",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "titanic": {
+  "file": "titanic.webp",
+  "width": 480,
+  "height": 294,
+  "title": "File:RMS Titanic 3 (cropped to ship).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg",
+  "creator": "Francis Godolphin Osbourne Stuart",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg"
+ },
+ "qm2": {
+  "file": "qm2.webp",
+  "width": 480,
+  "height": 321,
+  "title": "File:Qm2 portboston (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Qm2_portboston_(cropped).jpg",
+  "creator": "Oceanhistory46",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "hubble": {
+  "file": "hubble.webp",
+  "width": 480,
+  "height": 319,
+  "title": "File:Hubble 2009 close-up 2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg",
+  "creator": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg"
+ },
+ "eiffel": {
+  "file": "eiffel.webp",
+  "width": 288,
+  "height": 480,
+  "title": "File:Tour Eiffel Wikimedia Commons (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+  "creator": "Benh LIEU SONG",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
+ },
+ "burj": {
+  "file": "burj.webp",
+  "width": 480,
+  "height": 321,
+  "title": "File:Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+  "creator": "imran shahabuddin",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "liberty": {
+  "file": "liberty.webp",
+  "width": 313,
+  "height": 480,
+  "title": "File:Front view of Statue of Liberty (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+  "creator": "AskALotl",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "pisa": {
+  "file": "pisa.webp",
+  "width": 344,
+  "height": 480,
+  "title": "File:Italy - Pisa - Leaning Tower.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg",
+  "creator": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "christ": {
+  "file": "christ.webp",
+  "width": 320,
+  "height": 480,
+  "title": "File:Christ the Redeemer - Cristo Redentor.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg",
+  "creator": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "skytree": {
+  "file": "skytree.webp",
+  "width": 313,
+  "height": 480,
+  "title": "File:Tokyo Skytree 2014 Ⅲ.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg",
+  "creator": "Kakidai",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "washington": {
+  "file": "washington.webp",
+  "width": 360,
+  "height": 480,
+  "title": "File:Washington Monument 2022.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Washington_Monument_2022.jpg",
+  "creator": "Greyfiveys",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "shanghai": {
+  "file": "shanghai.webp",
+  "width": 234,
+  "height": 480,
+  "title": "File:20191114 Shanghai Tower (2).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:20191114_Shanghai_Tower_(2).jpg",
+  "creator": "Balon Greyjoy",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "willis": {
+  "file": "willis.webp",
+  "width": 360,
+  "height": 480,
+  "title": "File:Sears Tower, Wacker Drive and Jackson Boulevard, Chicago, IL - 54189600901.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg",
+  "creator": "w_lemay",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "cologne": {
+  "file": "cologne.webp",
+  "width": 296,
+  "height": 480,
+  "title": "File:Kölner Dom - Westfassade 2022 ohne Gerüst-0968 b.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_-_Westfassade_2022_ohne_Ger%C3%BCst-0968_b.jpg",
+  "creator": "Raimond Spekking",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "saturnv": {
+  "file": "saturnv.webp",
+  "width": 384,
+  "height": 480,
+  "title": "File:Apollo 11 Launch - GPN-2000-000630.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg",
+  "creator": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch_-_GPN-2000-000630.jpg"
+ },
+ "unity": {
+  "file": "unity.webp",
+  "width": 320,
+  "height": 480,
+  "title": "File:Statue of Unity.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Unity.jpg",
+  "creator": "Snehrashmi",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "milan": {
+  "file": "milan.webp",
+  "width": 480,
+  "height": 361,
+  "title": "File:Milan Cathedral from Piazza del Duomo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Milan_Cathedral_from_Piazza_del_Duomo.jpg",
+  "creator": "Jiuguang Wang",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "mercury": {
+  "file": "mercury.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Mercury in true color.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg",
+  "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Arizona State University/Carnegie",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mercury_in_true_color.jpg"
+ },
+ "venus": {
+  "file": "venus.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Venus from Mariner 10.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Venus_from_Mariner_10.jpg",
+  "creator": "NASA/JPL-Caltech",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Venus_from_Mariner_10.jpg"
+ },
+ "mars": {
+  "file": "mars.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Mars - August 30 2021 - Flickr - Kevin M. Gill.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png",
+  "creator": "Kevin Gill from Los Angeles, CA, United States",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "jupiter": {
+  "file": "jupiter.webp",
+  "width": 480,
+  "height": 435,
+  "title": "File:Jupiter OPAL 2024.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png",
+  "creator": "NASA/STSCI (S.T.A.R.S)",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_OPAL_2024.png"
+ },
+ "saturn": {
+  "file": "saturn.webp",
+  "width": 480,
+  "height": 192,
+  "title": "File:Saturn global view from Cassini, rings open Better Colour.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png",
+  "creator": "NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png"
+ },
+ "uranus": {
+  "file": "uranus.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Uranus Voyager2 color calibrated.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Uranus_Voyager2_color_calibrated.png",
+  "creator": "Ardenau4",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "neptune": {
+  "file": "neptune.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Neptune Voyager2 color calibrated.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Neptune_Voyager2_color_calibrated.png",
+  "creator": "NASA / Voyager 2 / PDS / OPUS / Ardenau4",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "moon": {
+  "file": "moon.webp",
+  "width": 480,
+  "height": 456,
+  "title": "File:FullMoon2010.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:FullMoon2010.jpg",
+  "creator": "Gregory H. Revera",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "pluto": {
+  "file": "pluto.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Pluto in True Color - High-Res.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.png",
+  "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.png"
+ },
+ "petronas": {
+  "file": "petronas.webp",
+  "width": 228,
+  "height": 480,
+  "title": "File:Petronas Twin Towers byD.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_byD.jpg",
+  "creator": "Alexander Vonbun",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "earth": {
+  "file": "earth.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:The Earth seen from Apollo 17.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  "creator": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+ }
+}

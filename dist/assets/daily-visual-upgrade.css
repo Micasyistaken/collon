@@ -13,7 +13,7 @@
 :root[data-theme="light"] .daily-game:is([data-mini-game="mix"],[data-mini-game="gradient"],[data-mini-game="orbs"],[data-mini-game="perception"]){--game-accent:#a33267}
 :root[data-theme="light"] .daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#15734d}
 :root[data-theme="light"] .daily-game:is([data-mini-game="estimate"],[data-mini-game="jar"],[data-mini-game="merge"],[data-mini-game="magnitude"],[data-mini-game="rng"],[data-mini-game="moreless"]){--game-accent:#6941a5}
-:root[data-theme="light"] .daily-game:is([data-mini-game="putt"],[data-mini-game="lawn"],[data-mini-game="captures"],[data-mini-game="animals"]){--game-accent:#5d7519}
+:root[data-theme="light"] .daily-game:is([data-mini-game="putt"],[data-mini-game="lawn"],[data-mini-game="captures"],[data-mini-game="animals"]){--game-accent:#4d6212}
 
 /* Move the interaction into the first viewport. The global Back and Retry stay visible. */
 .daily-game[data-mini-game] .daily-play-head h1{font-size:clamp(2.1rem,4vw,3rem);letter-spacing:-.055em}

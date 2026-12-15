@@ -1,5 +1,6 @@
 import {lexicon} from './daily-lexicon-v1.js';
 import {dailyIndex,dailySample,distinctDaily} from './daily-core.js';
+import {weaveBank} from './daily-weave-v2.js';
 
 const range=n=>Array.from({length:n},(_,i)=>i);
 export const oneLetterApart=(a,b)=>a.length===b.length&&[...a].filter((letter,i)=>letter!==[...b][i]).length===1;
@@ -80,12 +81,24 @@ export function mergeTiles(tiles,from,to,size=4){
 
 const WEAVE_BANK={en:[['HEART','ABUSE','TREND'],['HEART','ABUSE','TREND']],tr:[['BARIŞ','BİBER','KİTAP'],['BARIŞ','BİBER','KUTUP']]};
 const WEAVE_COLUMNS={en:[['HEART','ABUSE','TREND'],['HEART','ABUSE','TREND']],tr:[['BEBEK','ROBOT','ŞARAP'],['BEBEK','ROBOT','ŞARAP']]};
+export const WEAVE7_START='2026-12-16';
+// From WEAVE7_START: 7x7 board, 4 row + 4 column words, 40 letters. Days walk
+// the reviewed bank in order, so no board repeats until the bank is exhausted.
+function makeWeave7(day,locale){
+  const bank=weaveBank(locale),offset=Math.round((Date.parse(day)-Date.parse(WEAVE7_START))/86400000),[rows,cols]=bank[((offset%bank.length)+bank.length)%bank.length];
+  const solution=range(49).map(i=>{const r=Math.floor(i/7),c=i%7;return r%2===0?rows[r/2][c]:c%2===0?cols[c/2][r]:' '});
+  const active=range(49).filter(i=>solution[i]!==' '),start=solution.slice();
+  for(let n=0;n<14;n++){const a=active[dailyIndex(day,`weave7-a-${locale}-${n}`,active.length)],options=active.filter(i=>i!==a&&start[i]!==start[a]),b=options[dailyIndex(day,`weave7-b-${locale}-${n}`,options.length)];[start[a],start[b]]=[start[b],start[a]]}
+  if(start.every((v,i)=>v===solution[i]))[start[active[0]],start[active[1]]]=[start[active[1]],start[active[0]]];
+  return {solution,start,active,limit:24,rows,cols,size:7};
+}
 export function makeWeave(day,locale){
+  if(day>=WEAVE7_START)return makeWeave7(day,locale);
   const variant=dailyIndex(day,`collon-weave-${locale}`,2),[rows,cols]=day>="2026-12-14"?lexicon[locale].weave[dailyIndex(day,"weave-v1",lexicon[locale].weave.length)]:[WEAVE_BANK[locale][variant],WEAVE_COLUMNS[locale][variant]],solution=range(25).map(i=>{const r=Math.floor(i/5),c=i%5;return r%2===0?rows[r/2][c]:c%2===0?cols[c/2][r]:' '});
   const active=range(25).filter(i=>solution[i]!==' '),start=solution.slice(),swaps=[];
   for(let n=0;n<7;n++){const a=active[dailyIndex(day,`weave-a-${locale}-${n}`,active.length)],options=active.filter(i=>i!==a&&start[i]!==start[a]),b=options[dailyIndex(day,`weave-b-${locale}-${n}`,options.length)];[start[a],start[b]]=[start[b],start[a]];swaps.push([a,b])}
   if(start.every((v,i)=>v===solution[i]))[start[0],start[1]]=[start[1],start[0]];
-  return {solution,start,active,limit:15,rows,cols};
+  return {solution,start,active,limit:15,rows,cols,size:5};
 }
 
 export function makePatches(day){
@@ -141,7 +154,30 @@ export function checkDomino(puzzle,placements){
   return puzzle.rows.every((sum,r)=>cells.slice(r*4,r*4+4).reduce((a,b)=>a+b,0)===sum)&&puzzle.columns.every((sum,c)=>range(4).reduce((a,r)=>a+cells[r*4+c],0)===sum)&&puzzle.relations.every(({a,b,op,value})=>op==='+'?cells[a]+cells[b]===value:op==='='?cells[a]===cells[b]:op==='>'?cells[a]>cells[b]:cells[a]<cells[b]);
 }
 
+// Second edition: six or seven pieces with bishops, and careless play nearly always gets stuck.
+export const CAPTURES2_START='2026-12-16';
+// Chance that random legal captures finish the board, and one line that does.
+export function captureOdds(board,memo=new Map()){
+  const key=board.map(v=>v||'.').join('');if(memo.has(key))return memo.get(key);
+  if(board.filter(Boolean).length===1){const end={odds:1,line:[]};memo.set(key,end);return end}
+  let total=0,count=0,line=null;
+  for(let from=0;from<16;from++)if(board[from])for(let to=0;to<16;to++)if(legalCapture(board,from,to)){
+    const next=board.slice();next[to]=next[from];next[from]='';const r=captureOdds(next,memo);count++;total+=r.odds;if(r.line&&!line)line=[[from,to],...r.line];
+  }
+  const result={odds:count?total/count:0,line};memo.set(key,result);return result;
+}
+function makeCaptures2(day){
+  const extra=dailyIndex(day,'captures2-count',2);let best=null;
+  for(let n=0;n<160;n++){
+    const salt='captures2-'+n,pieces=['K',...dailySample(['R','R','N','N','N','B','B','B'],day,salt+'-kind',5+extra)],squares=dailySample(range(16),day,salt+'-at',pieces.length),board=Array(16).fill('');
+    pieces.forEach((v,i)=>{board[squares[i]]=v});const {odds,line}=captureOdds(board);
+    if(!line)continue;if(odds>=.015&&odds<=.1)return {version:2,board,solution:line,odds};
+    if(!best||Math.abs(odds-.05)<Math.abs(best.odds-.05))best={version:2,board,solution:line,odds};
+  }
+  return best;
+}
 export function makeCaptures(day){
+  if(day>=CAPTURES2_START)return makeCaptures2(day);
   const candidates=[];
   for(let king=0;king<16;king++)for(let rook=0;rook<16;rook++){
     if(king===rook||Math.abs(Math.floor(king/4)-Math.floor(rook/4))>1||Math.abs(king%4-rook%4)>1)continue;

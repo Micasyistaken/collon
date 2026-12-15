@@ -1,0 +1,672 @@
+{
+ "Panthera leo": {
+  "file": "panthera-leo.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:020 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+  "creator": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Panthera tigris": {
+  "file": "panthera-tigris.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Bengal tiger (Panthera tigris tigris) female 3 crop.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Panthera pardus": {
+  "file": "panthera-pardus.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:African leopard male (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:African_leopard_male_(cropped).jpg",
+  "creator": "Sumeet Moghe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Canis lupus": {
+  "file": "canis-lupus.webp",
+  "width": 480,
+  "height": 372,
+  "title": "File:Eurasian wolf 2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg",
+  "creator": "User:Mas3cf",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Vulpes vulpes": {
+  "file": "vulpes-vulpes.webp",
+  "width": 480,
+  "height": 360,
+  "title": "File:Portrait of a red fox in Rautas fjällurskog (4×3).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg",
+  "creator": "ClaudiaTen",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Ursus arctos": {
+  "file": "ursus-arctos.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:2010-kodiak-bear-1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Ursus maritimus": {
+  "file": "ursus-maritimus.webp",
+  "width": 478,
+  "height": 480,
+  "title": "File:Polar Bear - Alaska (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg",
+  "creator": "Alan Wilson",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Loxodonta africana": {
+  "file": "loxodonta-africana.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:178 Male African bush elephant in Etosha National Park Photo by Giles Laurent.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+  "creator": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Mus musculus": {
+  "file": "mus-musculus.webp",
+  "width": 480,
+  "height": 289,
+  "title": "File:Домовая мышь (Mus musculus), Москва.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D1%8B%D1%88%D1%8C_(Mus_musculus),_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0.jpg",
+  "creator": "Dion Art",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Falco peregrinus": {
+  "file": "falco-peregrinus.webp",
+  "width": 395,
+  "height": 480,
+  "title": "File:Falco peregrinus m Humber Bay Park Toronto.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_m_Humber_Bay_Park_Toronto.jpg",
+  "creator": "Mykola Swarnyk",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Haliaeetus leucocephalus": {
+  "file": "haliaeetus-leucocephalus.webp",
+  "width": 480,
+  "height": 384,
+  "title": "File:Bald eagle about to fly in Alaska (2016).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg",
+  "creator": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "Panthera onca": {
+  "file": "panthera-onca.webp",
+  "width": 480,
+  "height": 331,
+  "title": "File:Standing jaguar.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg",
+  "creator": "USFWS",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Standing_jaguar.jpg"
+ },
+ "Acinonyx jubatus": {
+  "file": "acinonyx-jubatus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Male cheetah facing left in South Africa.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Male_cheetah_facing_left_in_South_Africa.jpg",
+  "creator": "AfricanConservation",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Lynx lynx": {
+  "file": "lynx-lynx.webp",
+  "width": 480,
+  "height": 322,
+  "title": "File:Lynx Nationalpark Bayerischer Wald 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lynx_Nationalpark_Bayerischer_Wald_01.jpg",
+  "creator": "Aconcagua ( talk )",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Vulpes lagopus": {
+  "file": "vulpes-lagopus.webp",
+  "width": 388,
+  "height": 480,
+  "title": "File:Vulpes lagopus in Iceland (cropped 3).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg",
+  "creator": "Jonatan Pie ( unsplash.com/@r3dmax )",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "Ursus americanus": {
+  "file": "ursus-americanus.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Ursus americanus PO 04.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ursus_americanus_PO_04.jpg",
+  "creator": "Cephas",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Ailuropoda melanoleuca": {
+  "file": "ailuropoda-melanoleuca.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Grosser Panda.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+  "creator": "J. Patrick Fischer",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Elephas maximus": {
+  "file": "elephas-maximus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Elephas maximus (Bandipur).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Equus zebra": {
+  "file": "equus-zebra.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Equus zebra hartmannae - Etosha 2015.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Equus_zebra_hartmannae_-_Etosha_2015.jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Equus quagga": {
+  "file": "equus-quagga.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Equus quagga burchellii - Etosha, 2014.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Hippopotamus amphibius": {
+  "file": "hippopotamus-amphibius.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Portrait Hippopotamus in the water.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg",
+  "creator": "Muhammad Mahdi Karim",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Bison bison": {
+  "file": "bison-bison.webp",
+  "width": 480,
+  "height": 313,
+  "title": "File:American bison k5680-1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg",
+  "creator": "Jack Dykinga",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg"
+ },
+ "Bison bonasus": {
+  "file": "bison-bonasus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:European bison (Bison bonasus) male Białowieza.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:European_bison_(Bison_bonasus)_male_Bia%C5%82owieza.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Capreolus capreolus": {
+  "file": "capreolus-capreolus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Roe deer (Capreolus capreolus) young male Cumnor.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Roe_deer_(Capreolus_capreolus)_young_male_Cumnor.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Lepus europaeus": {
+  "file": "lepus-europaeus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:European hare ( Lepus europaeus).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:European_hare_(_Lepus_europaeus).jpg",
+  "creator": "Nagusb",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Castor fiber": {
+  "file": "castor-fiber.webp",
+  "width": 480,
+  "height": 374,
+  "title": "File:Beaver pho34.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Beaver_pho34.jpg",
+  "creator": "Per Harald Olsen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "Castor canadensis": {
+  "file": "castor-canadensis.webp",
+  "width": 479,
+  "height": 480,
+  "title": "File:American Beaver.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:American_Beaver.jpg",
+  "creator": "Steve from Washington, DC, USA",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "Sciurus vulgaris": {
+  "file": "sciurus-vulgaris.webp",
+  "width": 480,
+  "height": 401,
+  "title": "File:Squirrel posing.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg",
+  "creator": "Peter Trimming",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "Gorilla gorilla": {
+  "file": "gorilla-gorilla.webp",
+  "width": 430,
+  "height": 480,
+  "title": "File:Male gorilla in SF zoo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Male_gorilla_in_SF_zoo.jpg",
+  "creator": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Pan troglodytes": {
+  "file": "pan-troglodytes.webp",
+  "width": 320,
+  "height": 480,
+  "title": "File:015 Chimpanzee at Kibale forest National Park Photo by Giles Laurent.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+  "creator": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Pan paniscus": {
+  "file": "pan-paniscus.webp",
+  "width": 480,
+  "height": 476,
+  "title": "File:Apeldoorn Apenheul zoo Bonobo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Apeldoorn_Apenheul_zoo_Bonobo.jpg",
+  "creator": "natataek",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Balaenoptera musculus": {
+  "file": "balaenoptera-musculus.webp",
+  "width": 480,
+  "height": 333,
+  "title": "File:Anim1754 - Flickr - NOAA Photo Library.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg",
+  "creator": "NOAA Photo Library",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg"
+ },
+ "Orcinus orca": {
+  "file": "orcinus-orca.webp",
+  "width": 480,
+  "height": 319,
+  "title": "File:Killerwhales jumping.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+  "creator": "Robert Pittman",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg"
+ },
+ "Delphinus delphis": {
+  "file": "delphinus-delphis.webp",
+  "width": 480,
+  "height": 313,
+  "title": "File:Common dolphin noaa.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Common_dolphin_noaa.jpg",
+  "creator": "NOAA NMFS",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Common_dolphin_noaa.jpg"
+ },
+ "Falco tinnunculus": {
+  "file": "falco-tinnunculus.webp",
+  "width": 340,
+  "height": 480,
+  "title": "File:Common kestrel falco tinnunculus.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Common_kestrel_falco_tinnunculus.jpg",
+  "creator": "Andreas Trepte",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "Falco subbuteo": {
+  "file": "falco-subbuteo.webp",
+  "width": 360,
+  "height": 480,
+  "title": "File:Eurasian hobby (Falco subbuteo) by Shantanu Kuveskar.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Eurasian_hobby_(Falco_subbuteo)_by_Shantanu_Kuveskar.jpg",
+  "creator": "Shantanu Kuveskar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Haliaeetus albicilla": {
+  "file": "haliaeetus-albicilla.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:NZ7 5265 (52812350718).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:NZ7_5265_(52812350718).jpg",
+  "creator": "Bengt Nyman from Vaxholm, Sweden",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "Aquila chrysaetos": {
+  "file": "aquila-chrysaetos.webp",
+  "width": 384,
+  "height": 480,
+  "title": "File:015 Wild Golden Eagle in flight at Pfyn-Finges (Switzerland) Photo by Giles Laurent.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+  "creator": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Strix aluco": {
+  "file": "strix-aluco.webp",
+  "width": 335,
+  "height": 480,
+  "title": "File:Strix aluco 3 (Martin Mecnarowski).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg",
+  "creator": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "Ciconia ciconia": {
+  "file": "ciconia-ciconia.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:White stork (Ciconia ciconia) Białowieza.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:White_stork_(Ciconia_ciconia)_Bia%C5%82owieza.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Ciconia nigra": {
+  "file": "ciconia-nigra.webp",
+  "width": 319,
+  "height": 480,
+  "title": "File:Ciconia nigra -Kruger National Park-8.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ciconia_nigra_-Kruger_National_Park-8.jpg",
+  "creator": "Chris Eason",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "Passer domesticus": {
+  "file": "passer-domesticus.webp",
+  "width": 480,
+  "height": 374,
+  "title": "File:House sparrow male in Prospect Park (53532).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:House_sparrow_male_in_Prospect_Park_(53532).jpg",
+  "creator": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Passer montanus": {
+  "file": "passer-montanus.webp",
+  "width": 480,
+  "height": 321,
+  "title": "File:Tree Sparrow August 2007 Osaka Japan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg",
+  "creator": "Laitche",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tree_Sparrow_August_2007_Osaka_Japan.jpg"
+ },
+ "Corvus cornix": {
+  "file": "corvus-cornix.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Hooded Crow (Corvus cornix) City Park, Skopje, North Macedonia.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hooded_Crow_(Corvus_cornix)_City_Park,_Skopje,_North_Macedonia.jpg",
+  "creator": "Chuck Homler d/b/a Focus On Wildlife",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Cygnus olor": {
+  "file": "cygnus-olor.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:CygneVaires.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg",
+  "creator": "Sanchezn",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Cygnus cygnus": {
+  "file": "cygnus-cygnus.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Cygnus cygnus Singschwan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Cygnus_cygnus_Singschwan.jpg",
+  "creator": "Andreas Trepte",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "Aptenodytes forsteri": {
+  "file": "aptenodytes-forsteri.webp",
+  "width": 299,
+  "height": 480,
+  "title": "File:Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+  "creator": "Ian Duffy from UK",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "Aptenodytes patagonicus": {
+  "file": "aptenodytes-patagonicus.webp",
+  "width": 409,
+  "height": 480,
+  "title": "File:SGI-2016-South Georgia (Fortuna Bay)–King penguin (Aptenodytes patagonicus) 04.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:SGI-2016-South_Georgia_(Fortuna_Bay)%E2%80%93King_penguin_(Aptenodytes_patagonicus)_04.jpg",
+  "creator": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Rana temporaria": {
+  "file": "rana-temporaria.webp",
+  "width": 480,
+  "height": 300,
+  "title": "File:European Common Frog Rana temporaria.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
+  "creator": "Richard Bartz , Munich aka Makro Freak Image:MFB.jpg",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "Salamandra salamandra": {
+  "file": "salamandra-salamandra.webp",
+  "width": 480,
+  "height": 302,
+  "title": "File:Salamandra salamandra MHNT 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Salamandra_salamandra_MHNT_1.jpg",
+  "creator": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Ambystoma mexicanum": {
+  "file": "ambystoma-mexicanum.webp",
+  "width": 480,
+  "height": 268,
+  "title": "File:Axolotl ganz.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
+  "creator": "LoKiLeCh",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "Apis mellifera": {
+  "file": "apis-mellifera.webp",
+  "width": 480,
+  "height": 399,
+  "title": "File:Apis mellifera Western honey bee.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
+  "creator": "Andreas Trepte",
+  "license": "CC BY-SA 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "Bombus terrestris": {
+  "file": "bombus-terrestris.webp",
+  "width": 480,
+  "height": 336,
+  "title": "File:Bombus terrestris.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bombus_terrestris.jpg",
+  "creator": "Marco Almbauer",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "Papilio machaon": {
+  "file": "papilio-machaon.webp",
+  "width": 480,
+  "height": 322,
+  "title": "File:PapilioMachaon2016 001.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:PapilioMachaon2016_001.JPG",
+  "creator": "Entomolo",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Coccinella septempunctata": {
+  "file": "coccinella-septempunctata.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:7-Spotted-Ladybug-Coccinella-septempunctata-sq1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:7-Spotted-Ladybug-Coccinella-septempunctata-sq1.jpg",
+  "creator": "Photographer: Dominik Stodulski Graphic Processing: User:MathKnight",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Octopus vulgaris": {
+  "file": "octopus-vulgaris.webp",
+  "width": 480,
+  "height": 366,
+  "title": "File:Octopus2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
+  "creator": "albert kok",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Sepia officinalis": {
+  "file": "sepia-officinalis.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Sepia común (Sepia officinalis), Parque natural de la Arrábida, Portugal, 2020-07-21, DD 62.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sepia_com%C3%BAn_(Sepia_officinalis),_Parque_natural_de_la_Arr%C3%A1bida,_Portugal,_2020-07-21,_DD_62.jpg",
+  "creator": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Loxodonta cyclotis": {
+  "file": "loxodonta-cyclotis.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Loxodontacyclotis.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Loxodontacyclotis.jpg",
+  "creator": "Thomas Breuer",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+ },
+ "Cervus elaphus": {
+  "file": "cervus-elaphus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Cervus elaphus Luc Viatour 6.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg",
+  "creator": "Lviatour",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Pongo abelii": {
+  "file": "pongo-abelii.webp",
+  "width": 480,
+  "height": 360,
+  "title": "File:Sumatra-Orang-Utan im Pongoland.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sumatra-Orang-Utan_im_Pongoland.jpg",
+  "creator": "Fiver, der Hellseher",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Tursiops truncatus": {
+  "file": "tursiops-truncatus.webp",
+  "width": 480,
+  "height": 355,
+  "title": "File:Tursiops truncatus 01-cropped.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
+  "creator": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+ },
+ "Bubo bubo": {
+  "file": "bubo-bubo.webp",
+  "width": 480,
+  "height": 343,
+  "title": "File:Bubo bubo 3 (Martin Mecnarowski).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bubo_bubo_3_(Martin_Mecnarowski).jpg",
+  "creator": "Martin Mecnarowski ( http://www.photomecan.eu/ )",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "Corvus corax": {
+  "file": "corvus-corax.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Corvus corax clarionensis, Point Reyes National Seashore.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Corvus_corax_clarionensis,_Point_Reyes_National_Seashore.jpg",
+  "creator": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Struthio camelus": {
+  "file": "struthio-camelus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Struthio camelus - Etosha 2014 (3).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Oryctolagus cuniculus": {
+  "file": "oryctolagus-cuniculus.webp",
+  "width": 441,
+  "height": 480,
+  "title": "File:Oryctolagus cuniculus - euqirneto - 419737670 (cropped).jpeg",
+  "source": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg",
+  "creator": "euqirneto",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "Canis latrans": {
+  "file": "canis-latrans.webp",
+  "width": 413,
+  "height": 480,
+  "title": "File:2009-Coyote-Yosemite.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:2009-Coyote-Yosemite.jpg",
+  "creator": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "Danaus plexippus": {
+  "file": "danaus-plexippus.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Monarch Butterfly on Leaf.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_on_Leaf.jpg",
+  "creator": "Shravans14",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ }
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hydrateVerifiedPool, poolForCategory, makeVerifiedQuiz } from '../dist/assets/question-pool.js';
+import { hydrateVerifiedPool, poolForCategory, makeVerifiedQuiz, refreshVerifiedQuiz } from '../dist/assets/question-pool.js';
 
 const categories = [
   { id: 'h', n: 'Tarih', p: null },
@@ -31,4 +31,14 @@ test('history gets playable parent and child entries from verified questions onl
   assert.equal(child.id, 'pool-ancient');
   assert.equal(child.qs.length, 10);
   assert.equal(makeVerifiedQuiz(categories[2], available.slice(0, 9)), null);
+});
+
+test('stored ready quizzes take corrected records and drop withdrawn ones', () => {
+  const available = Array.from({ length: 12 }, (_, i) => ({ id: `q${i}`, o: ['MÖ 490'] }));
+  const quiz = { id: 'pool-x', plays: 3, qs: [{ id: 'q1', o: ['MÖ 489'] }, { id: 'gone', o: ['MÖ 500'] }, { id: 'q2', o: [] }] };
+  refreshVerifiedQuiz(quiz, available, () => 0);
+  assert.equal(quiz.qs.length, 3); assert.equal(quiz.plays, 3);
+  assert.equal(quiz.qs[0], available[1]); assert.equal(quiz.qs[2], available[2]);
+  assert.equal(new Set(quiz.qs.map(q => q.id)).size, 3);
+  assert.ok(!quiz.qs.some(q => q.id === 'gone'));
 });

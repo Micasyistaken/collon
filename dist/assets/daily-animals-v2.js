@@ -1,0 +1,81 @@
+// Animal Trivia: six photo rounds built only from reviewed taxonomy and licensed photos.
+import {species} from './daily-animals-data.js?v=20261216';
+import {dailySample,dailyIndex} from './daily-core.js';
+import {mountKit,esc,btn} from './daily-kit.js?v=20261216';
+export const ANIMALS2_START='2026-12-16',ROUNDS=6;
+export {species};
+const GROUPS={Mammalia:['Mammals','Memeliler'],Aves:['Birds','Kuşlar'],Amphibia:['Amphibians','Amfibiler'],Insecta:['Insects','Böcekler'],Cephalopoda:['Cephalopods','Kafadanbacaklılar'],
+ Carnivora:['carnivorans','etçiller'],Proboscidea:['elephants and kin','hortumlular'],Rodentia:['rodents','kemirgenler'],Lagomorpha:['rabbits and hares','tavşanımsılar'],Falconiformes:['falcons','doğanlar takımı'],Accipitriformes:['eagles and hawks','yırtıcı kuşlar takımı'],Perissodactyla:['odd-toed ungulates','tek toynaklılar'],Artiodactyla:['even-toed ungulates','çift toynaklılar'],Primates:['primates','primatlar'],Cetacea:['whales and dolphins','balinalar ve yunuslar'],Strigiformes:['owls','baykuşlar takımı'],Ciconiiformes:['storks','leylekler takımı'],Passeriformes:['perching birds','ötücü kuşlar'],Anseriformes:['waterfowl','kaz ve ördekler takımı'],Sphenisciformes:['penguins','penguenler takımı'],Struthioniformes:['ostriches','deve kuşları takımı'],Anura:['frogs and toads','kurbağalar'],Caudata:['salamanders','semenderler'],Hymenoptera:['bees, wasps and ants','zar kanatlılar'],Lepidoptera:['butterflies and moths','kelebekler ve güveler'],Coleoptera:['beetles','kın kanatlılar'],Octopoda:['octopuses','ahtapotlar'],Sepiida:['cuttlefish','mürekkep balıkları'],
+ Felidae:['cat family','kedigiller'],Canidae:['dog family','köpekgiller'],Ursidae:['bear family','ayıgiller'],Elephantidae:['elephant family','filgiller'],Muridae:['mouse family','faregiller'],Leporidae:['rabbit family','tavşangiller'],Falconidae:['falcon family','doğangiller'],Accipitridae:['hawk family','atmacagiller'],Equidae:['horse family','atgiller'],Hippopotamidae:['hippo family','su aygırıgiller'],Bovidae:['cattle family','boynuzlugiller'],Cervidae:['deer family','geyikgiller'],Castoridae:['beaver family','kunduzgiller'],Sciuridae:['squirrel family','sincapgiller'],Hominidae:['great ape family','insansı maymungiller'],Balaenopteridae:['rorqual family','oluklu balinagiller'],Delphinidae:['dolphin family','yunusgiller'],Strigidae:['owl family','baykuşgiller'],Ciconiidae:['stork family','leylekgiller'],Passeridae:['sparrow family','serçegiller'],Corvidae:['crow family','kargagiller'],Anatidae:['duck family','ördekgiller'],Spheniscidae:['penguin family','penguengiller'],Struthionidae:['ostrich family','deve kuşugiller'],Ranidae:['true frog family','su kurbağasıgiller'],Salamandridae:['salamander family','semendergiller'],Ambystomatidae:['mole salamander family','köstebek semenderigiller'],Apidae:['bee family','arıgiller'],Nymphalidae:['brush-footed butterfly family','fırça ayaklı kelebekler ailesi'],Papilionidae:['swallowtail family','kırlangıçkuyruklugiller'],Coccinellidae:['ladybird family','uğur böceğigiller'],Octopodidae:['octopus family','ahtapotgiller'],Sepiidae:['cuttlefish family','mürekkep balığıgiller']};
+export const groupName=(key,l)=>GROUPS[key]?.[l==='tr'?1:0];
+// Whales sit inside the even-toed group in newer work, so never contrast the two.
+const disputed=(a,b)=>['Cetacea','Artiodactyla'].includes(a.order)&&['Cetacea','Artiodactyla'].includes(b.order)&&a.order!==b.order;
+const rank=(a,b)=>a.genus===b.genus?4:a.family===b.family?3:a.order===b.order?2:a.class===b.class?1:0;
+const deck=dailySample(species,'v2','safari',species.length);
+const kinTargets=deck.filter(a=>species.some(b=>b!==a&&rank(a,b)>=3));
+const ORDERS=[...new Set(species.map(a=>a.order))].filter(o=>species.filter(a=>a.order===o).length>=3);
+const mixed=(list,day,salt)=>dailySample(list,day,salt,list.length);
+export function makeSafari(day){
+  const ordinal=Math.floor(Date.parse(day)/86400000),used=new Set(),rounds=[];
+  const at=(list,n,ok)=>{for(let i=0;i<list.length;i++){const a=list[(ordinal*2+n+i)%list.length];if(!used.has(a.species)&&ok(a))return a}throw Error('Animal deck exhausted')};
+  const add=(type,answer,others,extra={})=>{const options=mixed([answer,...others],day,`safari-${rounds.length}`);options.forEach(a=>used.add(a.species));if(extra.subject)used.add(extra.subject.species);rounds.push({type,options,answer:options.indexOf(answer),...extra})};
+  for(let pair=0;pair<2;pair++){
+    const subject=at(deck,pair,()=>true),pool=mixed(species.filter(a=>rank(a,subject)<4),day,'near'+pair).sort((a,b)=>rank(b,subject)-rank(a,subject));
+    // Two close look-alikes and one stranger; same-genus animals can be impossible to tell apart.
+    const near=pool.slice(0,2),far=pool.find(a=>!near.includes(a)&&rank(a,subject)<=1);
+    used.add(subject.species);add('name',subject,[...near,far]);
+    const kin=at(kinTargets,pair+7,a=>species.some(b=>b!==a&&!used.has(b.species)&&rank(a,b)>=3));
+    const relatives=mixed(species.filter(b=>b!==kin&&!used.has(b.species)&&rank(kin,b)>=3),day,'kin'+pair).sort((a,b)=>rank(b,kin)-rank(a,kin)),relative=relatives[0];
+    const strangers=mixed(species.filter(b=>rank(kin,b)<3&&!disputed(kin,b)&&!used.has(b.species)),day,'other'+pair).sort((a,b)=>rank(b,kin)-rank(a,kin));
+    add('kin',relative,strangers.slice(0,3),{subject:kin});
+    const orders=mixed(ORDERS,day,'order'+pair).filter(o=>species.filter(a=>a.order===o&&!used.has(a.species)).length>=3),order=orders[0];
+    const trio=mixed(species.filter(a=>a.order===order&&!used.has(a.species)),day,'trio'+pair).slice(0,3);
+    const odd=mixed(species.filter(a=>a.order!==order&&!disputed(a,trio[0])&&!used.has(a.species)),day,'odd'+pair).sort((a,b)=>rank(b,trio[0])-rank(a,trio[0]))[0];
+    add('odd',odd,trio,{order});
+  }
+  return {rounds};
+}
+export const safariInitial=()=>({version:2,status:'playing',answers:[],seen:false});
+export function safariState(p,raw){
+  const fresh=safariInitial(),a=raw?.answers;
+  if(raw?.version!==2||!Array.isArray(a)||a.length>ROUNDS||a.some(n=>!Number.isInteger(n)||n<0||n>3))return fresh;
+  const done=a.length===ROUNDS&&raw.seen===false;
+  return {version:2,answers:a.slice(),seen:raw.seen===true&&a.length>0,status:done?'completed':'playing',...(done?{score:a.filter((n,i)=>n===p.rounds[i].answer).length}:{})};
+}
+export function safariAct(p,s,act){
+  if(s.status!=='playing')return false;
+  if(act==='next'){if(!s.seen)return false;s.seen=false;if(s.answers.length===ROUNDS){s.status='completed';s.score=s.answers.filter((n,i)=>n===p.rounds[i].answer).length}return true}
+  const m=/^pick-([0-3])$/.exec(act);if(!m||s.seen||s.answers.length>=ROUNDS)return false;
+  s.answers.push(Number(m[1]));s.seen=true;return true;
+}
+const T={
+ en:{round:'Round',score:'Correct',right:'Correct',wrong:'Not quite',answer:'Answer',next:'Next animal',end:'See results',name:'Which animal is this?',kin:a=>`Which is the closest relative of the ${a}?`,odd:g=>`Three of these are ${g}. Which one is not?`,done:'Animals you met today',photo:'Photo',tax:'Classification',source:'Sources',
+  why:{kinGenus:(a,b,g)=>`${a} and ${b} share the genus ${g}.`,kinFamily:(a,b,g)=>`${a} and ${b} both belong to the ${g}.`,odd:(a,g)=>`${a} belongs to another order: ${g}.`}},
+ tr:{round:'Tur',score:'Doğru',right:'Doğru',wrong:'Olmadı',answer:'Doğru cevap',next:'Sonraki hayvan',end:'Sonuçları gör',name:'Bu hangi hayvan?',kin:a=>`En yakın akrabası hangisi: ${a}?`,odd:g=>`Üçü aynı gruptan: ${g}. Hangisi değil?`,done:'Bugün tanıştığın hayvanlar',photo:'Fotoğraf',tax:'Sınıflandırma',source:'Kaynaklar',
+  why:{kinGenus:(a,b,g)=>`${a} ve ${b} aynı cinsten: ${g}.`,kinFamily:(a,b,g)=>`${a} ve ${b} aynı aileden: ${g}.`,odd:(a,g)=>`${a} başka bir takımdan: ${g}.`}}
+};
+const img=(a,alt,eager)=>`<img src="assets/daily-animals/${a.photo.file}" width="${a.photo.width}" height="${a.photo.height}" ${a.photo.height>a.photo.width?'class="is-tall"':''} alt="${esc(alt)}" ${eager?'':'loading="lazy"'} decoding="async">`;
+const credit=(a,l)=>`<li>${esc(a[l])} · <a href="${esc(a.photo.source)}" target="_blank" rel="noopener noreferrer">${esc(a.photo.creator)}, ${esc(a.photo.license)}</a> · <a href="https://www.gbif.org/species/${a.key}" target="_blank" rel="noopener noreferrer">GBIF</a></li>`;
+const lineage=(a,l)=>`${groupName(a.class,l)} › ${groupName(a.order,l)} › ${groupName(a.family,l)}`;
+export function safariView(p,s,l){
+  const t=T[l],right=s.answers.filter((n,i)=>n===p.rounds[i].answer).length;
+  if(s.status!=='playing'){
+    const met=p.rounds.map(r=>r.options[r.answer]);
+    return `<div class="daily-e-number">${s.score}/${ROUNDS}</div><h2>${t.done}</h2><ul class="safari-met">${met.map((a,i)=>`<li>${img(a,'')}<span><b>${s.answers[i]===p.rounds[i].answer?'✓':'×'} ${esc(a[l])}</b><small>${esc(lineage(a,l))}</small></span></li>`).join('')}</ul><details class="safari-credit"><summary>${t.source}</summary><ul>${met.map(a=>credit(a,l)).join('')}</ul><p>GBIF Backbone Taxonomy, <a href="https://doi.org/10.15468/39omei" target="_blank" rel="noopener noreferrer">10.15468/39omei</a>, CC BY 4.0</p></details>`;
+  }
+  const n=s.seen?s.answers.length-1:s.answers.length,r=p.rounds[n],picked=s.seen?s.answers[n]:null,good=r.options[r.answer],shown=r.type==='name'?good:r.subject;
+  const ask=r.type==='name'?t.name:r.type==='kin'?t.kin(l==='en'?r.subject.en.toLowerCase().replace(/\b(african|asian|american|european|eurasian|arctic|sumatran)\b/g,c=>c[0].toUpperCase()+c.slice(1)):r.subject.tr):t.odd(groupName(r.order,l));
+  const why=r.type==='kin'?(r.subject.genus===good.genus?t.why.kinGenus(r.subject[l],good[l],good.genus):t.why.kinFamily(r.subject[l],good[l],groupName(good.family,l))):r.type==='odd'?t.why.odd(good[l],groupName(good.order,l)):'';
+  const pics=r.type!=='name';
+  const option=(a,i)=>`<button type="button" class="safari-option ${picked===null?'':i===r.answer?'is-right':i===picked?'is-wrong':'is-rest'}" data-act="pick-${i}" ${picked===null?'':'disabled'}>${pics?img(a,'',true):''}<span>${picked===null?'':i===r.answer?'✓ ':i===picked?'× ':''}${esc(a[l])}</span></button>`;
+  const photos=[...new Set([...(shown?[shown]:[]),...(pics?r.options:[])])];
+  return `<div class="daily-e-row between"><span class="daily-e-stat">${t.round} <strong>${n+1}/${ROUNDS}</strong></span><span class="daily-e-stat">${t.score} <strong>${right}</strong></span></div>
+  ${shown?`<div class="safari-photo">${img(shown,r.type==='name'?t.name:r.subject[l],true)}</div>`:''}<h2>${esc(ask)}</h2>
+  <div class="safari-options${pics?' has-pics':''}">${r.options.map(option).join('')}</div>
+  ${picked===null?'':`<div class="safari-answer" role="status"><strong>${picked===r.answer?t.right:`${t.wrong}. ${t.answer}: ${esc(good[l])}`}</strong>${why?`<p>${esc(why)}</p>`:''}<p>${esc(good[l])} (<i>${esc(good.species)}</i>): ${esc(lineage(good,l))}</p></div>
+  <div class="daily-e-row">${btn('next',s.answers.length===ROUNDS?t.end:t.next,{primary:true}).replace('<button','<button data-focus')}</div><details class="safari-credit"><summary>${t.source}</summary><ul>${photos.map(a=>credit(a,l)).join('')}</ul></details>`}`;
+}
+export const mountAnimals2=element=>mountKit(element,{id:'animals',title:{en:'Animal Trivia',tr:'Hayvan Bilgisi'},
+  help:{en:'Six photo questions: name the animal, find its closest relative, spot the one that does not belong. Each answer shows where the animal sits in the family tree.',tr:'Fotoğraflı altı soru: hayvanı tanı, en yakın akrabasını bul, gruba ait olmayanı seç. Her cevap hayvanın akrabalık ağacındaki yerini gösterir.'},
+  key:day=>`collon-daily-e-v2:${day}:shared:animals`,make:makeSafari,load:safariState,view:safariView,act:safariAct,
+  keys:(p,s,e)=>/^[1-4]$/.test(e.key)&&!s.seen?'pick-'+(e.key-1):null});

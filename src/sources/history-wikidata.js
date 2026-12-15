@@ -42,6 +42,7 @@ const PROPERTY = { P585: 'olay yılı', P276: 'gerçekleştiği yer', P17: 'ger�
   P19: 'doğum yeri', P20: 'ölüm yeri', P569: 'doğum yılı', P570: 'ölüm yılı', P27: 'vatandaşı olduğu ülke' };
 const EVENT_PROPERTIES = ['P585', 'P276', 'P17'];
 const PERSON_PROPERTIES = ['P19', 'P20', 'P569', 'P570', 'P27'];
+const DATE_PROPERTIES = ['P585', 'P569', 'P570'];
 const idOf = value => String(value || '').split('/').pop();
 const qid = value => /^Q\d+$/.test(idOf(value));
 const values = (variable, ids) => `VALUES ?${variable} { ${ids.map(id => `wd:${id}`).join(' ')} }`;
@@ -60,20 +61,38 @@ export function historyQuery(plan, scopeKey, property, limit = 100, offset = 0, 
   } else if (scope.kind === 'battle') {
     source = `?item wdt:P31 wd:Q178561; wdt:P585 ?date. ${scope.country ? `${values('area', scope.country)} ?item wdt:P17 ?area.` : ''}`;
   } else throw new Error('Geçersiz Tarih kaynak türü.');
-  return `SELECT ?item ?itemLabel ?property ?object ?objectLabel ?sitelinks WHERE {
+  // Dates carry precision and calendar: without them a decade looks like a year and a Julian 3 January moves to the year before.
+  const dated = DATE_PROPERTIES.includes(property);
+  const object = dated
+    ? `?item p:${property} ?statement. ?statement a wikibase:BestRank; psv:${property} ?node. ?node wikibase:timeValue ?object; wikibase:timePrecision ?precision; wikibase:timeCalendarModel ?calendar. FILTER(?precision >= 9)`
+    : `?item wdt:${property} ?object.`;
+  return `SELECT ?item ?itemLabel ?property ?object ?objectLabel ?sitelinks${dated ? ' ?precision ?calendar' : ''} WHERE {
     ${source} ${yearFilter(scope)}
-    ?item wdt:${property} ?object; wikibase:sitelinks ?sitelinks.
+    ${object} ?item wikibase:sitelinks ?sitelinks.
     FILTER(?sitelinks >= ${minSitelinks})
     BIND(wdt:${property} AS ?property)
     SERVICE wikibase:label { bd:serviceParam wikibase:language "tr,en". }
   } LIMIT ${limit} OFFSET ${offset}`;
 }
 
-function yearOf(value) {
-  const match = String(value || '').match(/^([+-]?)(\d{4,})-/);
-  if (!match) return null;
-  const year = Number(match[2]);
-  return match[1] === '-' ? `MÖ ${year}` : String(year);
+// Proleptic Gregorian date (astronomical year) to the Julian calendar year.
+function julianYear(year, month, day) {
+  const a = Math.floor((14 - month) / 12), y = year + 4800 - a, m = month + 12 * a - 3;
+  const jdn = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  const c = jdn + 32082, d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), n = Math.floor((5 * e + 2) / 153);
+  return d - 4800 + Math.floor(n / 10);
+}
+
+/**
+ * Year label from a Wikidata SPARQL dateTime. SPARQL counts astronomically (0000 = 1 BC, -0489 = 490 BC)
+ * and converts exact Julian dates to Gregorian; both are undone here. Dates vaguer than a year give null.
+ */
+export function yearOf(value, { precision, calendar } = {}) {
+  const match = String(value || '').match(/^([+-]?)(\d{4,})(?:-(\d{2})-(\d{2}))?/);
+  if (!match || (precision != null && Number(precision) < 9)) return null;
+  let year = Number(match[2]) * (match[1] === '-' ? -1 : 1);
+  if (Number(precision) >= 11 && idOf(calendar) === 'Q1985786' && match[3]) year = julianYear(year, Number(match[3]), Number(match[4]));
+  return year <= 0 ? `MÖ ${1 - year}` : String(year);
 }
 
 function difficultyFor(sitelinks, property) {
@@ -91,7 +110,7 @@ export function historyCandidates(plan, scopeKey, bindings) {
     if (!qid(itemId) || !PROPERTY[property]) continue;
     const name = row.itemLabel?.value;
     if (!name || qid(name)) continue;
-    const answer = ['P585', 'P569', 'P570'].includes(property) ? yearOf(row.object?.value) : row.objectLabel?.value;
+    const answer = DATE_PROPERTIES.includes(property) ? yearOf(row.object?.value, { precision: row.precision?.value, calendar: row.calendar?.value }) : row.objectLabel?.value;
     if (!answer || qid(answer)) continue;
     const key = `${itemId}|${property}`;
     const group = groups.get(key) || { itemId, property, name, sitelinks: Number(row.sitelinks?.value || 0), answers: new Set() };

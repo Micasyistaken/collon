@@ -1,4 +1,5 @@
 import {dailyStorage} from './daily-storage.js';
+import {DECK_START,deal,seedDay} from './daily-deck.js?v=20261216';
 import {utcDayKey,dailyIndex,dailySample,distinctDaily} from './daily-core.js';
 
 const PALETTE=[
@@ -18,7 +19,13 @@ const randomizer=text=>{let seed=hash(text);return()=>{seed=(seed+0x6D2B79F5)|0;
 const shuffle=(items,random)=>{const out=items.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
 const edge=(a,b)=>a<b?`${a}:${b}`:`${b}:${a}`;
 
+const MIXES=[];
 export function generateMix(day){
+  if(day>=DECK_START){
+    // Every ordered trio with its own color, one a day.
+    if(!MIXES.length){const seen=new Set(),all=PALETTE.map((_,i)=>i);for(const a of all)for(const b of all)for(const c of all)if(a!==b&&b!==c&&a!==c){const hex=blendedHex(PALETTE,[a,b,c]);if(!seen.has(hex)){seen.add(hex);MIXES.push([a,b,c])}}}
+    const [sources]=deal(MIXES,day,'mix');return {sources,hex:blendedHex(PALETTE,sources),palette:PALETTE};
+  }
   return distinctDaily(day,mixCandidate,p=>p.hex);
 }
 function mixCandidate(day){
@@ -32,7 +39,8 @@ export function blendedHex(palette,sources){
 }
 export function mixScore(guess,sources){return guess.reduce((score,value,index)=>score+(value===sources[index]?1:0),0)}
 
-export function generateEnclosure(day){
+export const generateEnclosure=day=>enclosure(day>=DECK_START?seedDay('enclose',day):day);
+function enclosure(day){
   const size=7,horse=day<"2026-12-14"?24:dailySample([16,17,18,23,24,25,30,31,32],day,"pasture",1)[0],boundary=[];
   for(let index=0;index<size*size;index++){const r=Math.floor(index/size),c=index%size;if(r===0||c===0||r===size-1||c===size-1)boundary.push(index)}
   return {size,horse,water:dailySample(boundary,day,'collon-enclose-water',4).sort((a,b)=>a-b),budget:9};

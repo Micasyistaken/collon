@@ -1,0 +1,74 @@
+// Bütün aktif günlük oyunlar: çöz → kayıt → ikinci sekme → yeniden dene → UTC gece geçişi. ONLY="five,flag" ile daraltılır.
+require('./lib.cjs').run('all',async({ok,open})=>{
+  const ids=(process.env.ONLY||'five flag globe chain map food-duel gradient jar history food-atlas mines ladder mini-sudoku weave patches captures trivia-walk orbs rng moreless animals morse mix tango mystery revealed putt enclose perception wend one-up border magnitude merge').replace(/,/g,' ').split(' ');
+  const LAB='mix tango mystery revealed putt enclose perception wend one-up border magnitude merge'.split(' '),passes=process.env.FAST?[['en',1280]]:[['en',1280],['tr',320]];
+  for(const [lang,width] of passes)for(const id of ids){
+    const ready=id==='five'||id==='flag'?'#daily-guess, .daily-game-host h1':'.daily-game-host h1',tag=`${id} ${lang}-${width}`;let x;
+    try{x=await open({id,lang,width,ready,route:id==='merge'?'mini':'gunluk'})}catch(e){ok(tag+' açılış',false,e.message.split('\n')[0]);continue}
+    const {page,errors,ctx}=x,status=p=>(p||page).evaluate(()=>(document.querySelector('[data-daily-status]')||document.querySelector('.daily-game-host'))?.dataset.dailyStatus);
+    page.setDefaultTimeout(9000);
+    const click=s=>page.locator(s).first().click(),act=a=>click(`[data-act="${a}"]`),action=a=>click(`[data-action="${a}"]`),cell=i=>click(`[data-cell="${i}"]`),type=async(s,v)=>{await page.locator(s).fill(String(v));await page.locator(s).press('Enter')};
+    // Sayfanın kendi modülleriyle o günün çözümü
+    const solve=f=>page.evaluate(f,{lang,day:'2026-12-16'}),imp=`const imp=async k=>{const name=k.split('?')[0],hit=performance.getEntriesByType('resource').map(r=>r.name).find(n=>n.includes('/assets/'+name));return import(hit||'./assets/'+name)};`;
+    const js=body=>page.evaluate(`(async()=>{${imp}const lang='${lang}',day='2026-12-16';${body}})()`);
+    const play={
+      five:async()=>type('#daily-guess',await js("const x=(await imp('daily-lexicon-v1.js')).lexicon[lang],c=await imp('daily-core.js');return x.five[c.dailyIndex(day,'five-'+lang,x.five.length)]")),
+      flag:async()=>{const codes=await js("const c=await imp('daily-games.js'),w=(await (await fetch('./assets/daily-world.json')).json()).countries;return c.flagRound(w,day).map(x=>x.code)");for(const [i,c] of codes.entries()){await type('#daily-guess',c);if(i<2)await click('.daily-flag-side .daily-next, .daily-flag-side button.btn')}},
+      globe:async()=>type('#daily-guess',await js("const c=await imp('daily-games.js'),w=(await (await fetch('./assets/daily-world.json')).json()).countries;return c.globeRound(w,day).target.code")),
+      chain:async()=>{for(let i=0;i<5;i++){await type('#daily-guess','x');await click('.daily-next')}},
+      map:async()=>{for(let i=0;i<5;i++){await page.locator('.daily-world').focus();await page.keyboard.press('Enter');await click('.daily-next')}},
+      'food-duel':async()=>{for(let i=0;i<10;i++){await click('[data-side="0"]');await click('.a-next')}},
+      gradient:async()=>{for(let i=0;i<3&&await page.locator('.a-gradient-check').count();i++)await click('.a-gradient-check')},
+      jar:async()=>{for(let i=0;i<5;i++){await click('.a-start');await page.locator('#a-number').waitFor();await type('#a-number',40);await click('.a-next')}},
+      history:async()=>{const rank=await js("return (await imp('daily-history-v2.js')).makeHistory(day).rank");for(let i=0;i<6;i++){const order=await page.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/c-v2:.*:history$/.test(k));return k&&JSON.parse(localStorage[k]).order})||await js("return (await imp('daily-history-v2.js')).makeHistory(day).start");const at=order.indexOf(rank[i]);if(at!==i){await act('row-'+at);await act('row-'+i)}}await act('check')},
+      'food-atlas':async()=>{for(let i=0;i<9&&await status()==='playing';i++){await click('[data-food-choice]');await action('food-next')}},
+      mines:async()=>{await cell(0);await page.waitForTimeout(150);for(let n=0;n<40&&await status()==='playing';n++){const next=await js("const k=Object.keys(localStorage).find(k=>/^collon-daily-d-v2:.*:mines$/.test(k)),s=JSON.parse(localStorage[k]),m=(await imp('daily-extra-d-engine.js')).makeMines(day,s.first??0,{easy:4,medium:6,hard:8}[k.split(':')[2]]).mines;return [...Array(36).keys()].find(i=>!m.includes(i)&&!s.visible.includes(i))");if(next===undefined)break;await cell(next)}},
+      ladder:async()=>{const words=await js("const m=await imp('daily-extra-d.js'),x=(await imp('daily-lexicon-v1.js')).lexicon,d=Date.parse(day),long=Math.floor(d/864e5)%2===1,paths=long?m.longLadders(lang):x[lang].ladder;return paths[Math.floor(d/1728e5)%paths.length]");for(const w of words.slice(1))await type('#daily-d-word',w)},
+      'mini-sudoku':async()=>{const sol=await js("const lv=document.querySelector('[data-level]')?.dataset.level;return (await imp('daily-extra-d-engine.js')).makeSudoku(day,lv).solution");for(let i=0;i<36;i++){if((await page.locator(`[data-cell="${i}"]`).innerText()).trim())continue;await cell(i);await act('number-'+sol[i])}},
+      weave:async()=>{const moves=await js("const w=(await imp('daily-extra-d-engine.js')).makeWeave(day,lang),a=w.start.slice(),o=[];for(const i of w.active)if(a[i]!==w.solution[i]){const j=a.findIndex((v,k)=>k>i&&w.active.includes(k)&&v===w.solution[i]&&v!==w.solution[k]);o.push([i,j]);[a[i],a[j]]=[a[j],a[i]]}return o");for(const [a,b] of moves){if(await status()!=='playing')break;await cell(a);await cell(b)}},
+      patches:async()=>{const moves=await js("const m=await imp('daily-patchwork-v2.js'),s=a=>a.slice().sort((a,b)=>a-b).join();return m.makePatchwork(day).solution.map(x=>{for(const f of [0,1])for(let t=0;t<4;t++)for(const at of x.cells)if(s(m.footprint(x.kind,t,!!f,at))===s(x.cells))return {kind:x.kind,at,want:s(x.cells)}})");for(const m of moves){if(await page.getAttribute(`[data-piece="${m.kind}"]`,'aria-pressed')!=='true')await click(`[data-piece="${m.kind}"]`);await cell(m.at);for(let i=0;i<9;i++){if(await page.$$eval('.is-ghost,.is-clash',b=>b.map(x=>+x.dataset.cell).join())===m.want)break;await act(i===3?'mirror':'turn')}await act('place')}},
+      captures:async()=>{for(const [a,b] of await js("return (await imp('daily-extra-d-engine.js')).makeCaptures(day).solution")){await cell(a);await cell(b)}},
+      'trivia-walk':async()=>{for(let i=0;i<12&&await status()==='playing';i++){await click('[data-answer="0"]');if(await page.locator('[data-act=next]').count())await act('next')}},
+      orbs:async()=>{const p=await js("return (await imp('word-groups-v2.js')).board2(day,lang)");for(let g=0;g<4;g++){for(let j=0;j<4;j++)await click(`[data-left="${p.order.indexOf(g*4+j)}"]`);await action('check')}},
+      rng:async()=>{for(let i=0;i<17&&await page.locator('#daily-e-roll').count();i++)await type('#daily-e-roll',await page.locator('#daily-e-roll').evaluate(e=>Math.floor((+e.min + +e.max)/2)))},
+      moreless:async()=>{for(let i=0;i<10;i++){await click('[data-ml-choice]');await click('[data-ml-next]')}},
+      animals:async()=>{for(let i=0;i<6;i++){await act('pick-0');await act('next')}},
+      morse:async()=>type('#daily-e-word',await js("return (await imp('daily-extra-e-engine.js')).makeMorse(day,lang).word")),
+      mix:async()=>{await action('flash');await page.clock.runFor(4500);const hex=await js("return (await imp('daily-extra-b.js')).generateMix(day).hex");await page.locator('[data-action=shade]').first().waitFor();await click('[data-action=shade]')},
+      tango:async()=>{const p=await js("return (await imp('daily-extra-b.js')).generateTango(day)");for(let i=0;i<36;i++)if(p.givens[i]===null){await cell(i);if(p.solution[i])await cell(i)}},
+      mystery:async()=>{const m=await js("return (await imp('daily-extra-e-engine.js')).makeMystery(day,lang)");for(const [k,v] of Object.entries({person:m.suspects,room:m.rooms,weapon:m.weapons}))await page.locator('#daily-e-'+k).selectOption(v[m.culprit]);await action('solve')},
+      revealed:async()=>{for(let i=0;i<4&&await status()==='playing';i++)await page.locator('[data-answer]:enabled').first().click()},
+      putt:async()=>{const proof=await js("return (await imp('daily-putt-v2.js')).makeCourse(day).map(h=>h.proof)");let n=0;for(let h=0;h<3;h++){for(let i=0;i<proof[h].length;i+=2){await page.evaluate(([a,p])=>{for(const [k,v] of [['angle',a],['power',p]]){const e=document.querySelector(`[data-putt=${k}]`);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}},[proof[h][i],proof[h][i+1]]);await click('.putt-shoot');n++;await page.waitForFunction(n=>[...document.querySelectorAll('.putt-card tbody tr:last-child td')].slice(0,3).reduce((a,x)=>a+(+x.textContent||0),0)===n,n,{timeout:15000})}if(h<2)await act('next')}},
+      enclose:async()=>{await action('enclose-submit');if(await status()==='playing'&&await page.locator('[data-action=enclose-submit]').count())await action('enclose-submit')},
+      perception:async()=>{for(let i=0;i<5;i++){if(await page.locator('.a-start').count()){await click('.a-start');await page.clock.runFor(7000);await page.locator('.daily-puzzle form,.a-tap').first().waitFor()}if(await page.locator('.a-tap').count())for(let k=0;k<8&&await page.locator('.a-tap').count();k++)await click('.a-tap');else if(await page.locator('#a-number').count())await page.locator('#a-number').fill('50');if(await page.locator('.daily-puzzle form button[type=submit]').count())await click('.daily-puzzle form button[type=submit]');await click('.a-next')}},
+      wend:async()=>{for(const row of await js("return (await imp('daily-extra-e-engine.js')).makeWend(day,lang).routes")){for(const i of row)await cell(i);await action('word')}},
+      'one-up':async()=>{const p=await js("return (await imp('daily-extra-c.js')).makeOneUp(day)");for(const [i,v] of p.solution.entries())if(!p.givens[i])for(let j=0;j<v;j++)await click(`[data-one-cell="${i}"]`);await action('one-check')},
+      border:async()=>{for(let n=0;n<3&&await status()==='playing';n++){await page.locator('.daily-c-border-map').focus();await page.keyboard.press('Space');for(let k=0;k<6;k++)await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');await action('border-submit')}},
+      magnitude:async()=>{for(let i=0;i<5;i++){await act('lock');await act('next')}},
+      merge:async()=>{const date=await page.evaluate(()=>localStorage['collon-practice:merge']);for(const i of await page.evaluate(`(async()=>{${imp}return (await imp('daily-extra-d-engine.js')).makeMerge('${date}').solution.flat()})()`))await cell(i)},
+    };
+    try{
+      await play[id]();await page.waitForTimeout(250);
+      const end=await status();ok(tag+' bitti',['won','lost','completed'].includes(end),end);
+      if(!LAB.includes(id)){await page.locator('.dj button').first().waitFor();ok(tag+' sonuç paneli',true)}
+      await page.reload();await page.locator('.daily-game-host h1').first().waitFor();await page.waitForTimeout(400);ok(tag+' yenileyince sonuç duruyor',await status()===end,await status());
+      const two=await ctx.newPage();await two.clock.install({time:new Date('2026-12-16T10:05:00Z')});await two.goto(page.url());await two.locator('.daily-game-host h1').first().waitFor();await two.waitForTimeout(400);ok(tag+' ikinci sekme aynı sonuç',await status(two)===end,await status(two));await two.close();
+      await click('[data-daily-retry]');await page.locator('.daily-game-host h1').first().waitFor();await page.waitForTimeout(400);ok(tag+' yeniden dene temiz başlıyor',!['won','lost','completed'].includes(await status()),await status());
+      if(id!=='merge'){
+        await play[id]();await page.waitForTimeout(200);ok(tag+' tekrar bitti',['won','lost','completed'].includes(await status()));
+        await page.clock.setFixedTime(new Date('2026-12-17T00:00:06Z'));await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+        await page.clock.runFor(6500).catch(()=>{});await page.waitForTimeout(900);await page.locator('.daily-game-host h1').first().waitFor();
+        const text=await page.locator('.daily-game-host').innerText();ok(tag+' gece yarısı yeni oyun',!['won','lost','completed'].includes(await status())&&/2026-12-17/.test(text),await status()+' '+(text.match(/2026-\d\d-\d\d/)||''));
+        const kept=await page.evaluate(i=>Object.keys(localStorage).some(k=>k.includes(':2026-12-16:')&&k.endsWith(':'+i)),id);ok(tag+' dünkü kayıt duruyor',kept);
+      }
+    }catch(e){ok(tag+' akış',false,e.message.split('\n').slice(0,3).join(' '))}
+    ok(tag+' console temiz',!errors.length,errors.slice(0,2).join(' | '));await ctx.close();
+  }
+  const hub=await open({id:'',lang:'tr',width:1280,ready:'.daily-tile'}),h=hub.page;const all=await h.locator('.daily-tile').count();
+  for(const f of await h.locator('[data-daily-filter]:visible').all()){await f.click();const n=await h.locator('.daily-tile:visible').count(),text=await h.textContent('.daily-filter-status');ok('sekme '+await f.textContent(),n>0&&text.startsWith(n+' ')&&await f.getAttribute('aria-pressed')==='true',n+' '+text)}
+  await h.locator('[data-daily-filter=all]').click();await h.fill('.daily-find','gezegen');await h.fill('.daily-find','son tas');ok('arama',await h.locator('.daily-tile:visible').count()===1||all===0);await h.fill('.daily-find','');
+  // Yarım kalan oyun "Devam eden" sekmesinde görünür
+  await h.goto(h.url().replace(/gunluk.*/,'gunluk/rng'));await h.locator('#daily-e-roll').fill('50000');await h.locator('#daily-e-roll').press('Enter');await h.locator('.roll-log span').waitFor();
+  await h.goto(h.url().replace(/gunluk.*/,'gunluk'));await h.locator('[data-daily-filter=resume]:visible').click();ok('devam eden sekmesi',await h.locator('.daily-tile:visible').count()===1&&await h.locator('.daily-tile[data-game=rng]').isVisible());await h.locator('[data-daily-filter=all]').click();
+  await h.click('.game-lab summary');ok('geliştiriliyor sekmesi',await h.locator('.game-lab a:visible').count()===11);ok('hub console temiz',!hub.errors.length,hub.errors.join());await hub.ctx.close();
+});

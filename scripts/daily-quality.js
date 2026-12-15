@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 globalThis.window={};await import('../dist/assets/i18n-en.js');
-const q=JSON.parse(readFileSync('dist/question-pool.json')).questions;
+const q=JSON.parse(readFileSync('dist/question-pool.json')).questions.concat(JSON.parse(readFileSync('dist/assets/daily-retired-v1.json')).questions);
 const events=JSON.parse(readFileSync('dist/assets/daily-extra-c-history.json'));
 const dict=window.COLLON_TRANSLATIONS;
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/[\s\p{P}]/gu,'');
