@@ -35,13 +35,13 @@ Yemekler için plan: Wikidata'da menşe ülkesi (P495) ve fotoğrafı (P18) olan
 
 | Oyun | Dil | Kaynak | Seçim | İlk aynı gün | Tek içerik: ortanca ara, ≤7 günde dönen | Risk | Çözüm | İş | Lisans / köken |
 |---|---|---|---|---:|---|---|---|---|---|
-| Daily Pairs | TR | word-groups-v2.js, 96 grup | rastgele alan, sıralı grup | 46 | 16 gün, %2 | 🔴 | Grubu 96 → 250+; aynı grup en az 30 gün dinlensin | büyük (editoryal) | özgün editoryal |
-| Daily Pairs | EN | word-groups-v2.js, 96 grup | rastgele alan, sıralı grup | 46 | 16 gün, %2 | 🔴 | Grubu 96 → 250+; aynı grup en az 30 gün dinlensin | büyük (editoryal) | özgün editoryal |
+| Daily Pairs | TR | word-groups-v2.js, 252 grup | dinlenmeli | >1100 | ortanca 63 gün, en az 42 | 🟢 | – | – | özgün editoryal |
+| Daily Pairs | EN | word-groups-v2.js, 252 grup | dinlenmeli | >1100 | ortanca 63 gün, en az 42 | 🟢 | – | – | özgün editoryal |
 | Patchwork | TR+EN | üretici (bulmaca) | rastgele | 65 | – | 🔴 | Üreticinin ürettiği farklı tahtaları çevrimdışı sıraya diz | küçük | özgün |
 | Food Face Off | TR+EN | daily-recipes-data.js, 107 tarif | dinlenmeli (17.12.2026) | >1100 | ortanca 11 gün, en az 9 | 🟢 | Günde 5 çift; yeni tarif eklenebilir | küçük | Wikibooks CC BY-SA, foto Commons |
 | Morse | TR | daily-lexicon-v1.js | sıralı | 165 | – | 🔴 | Aynı sözlükten elenmiş kelime ekle (TR 207 → 800) | küçük | kelime listeleri |
-| Flag | TR+EN | daily-world.json, 175 ülke | sıralı | 175 | – | 🔴 | 175 ülke sabit üst sınır; ipucu türünü döndür (bayrak, başkent, para birimi). Veri havuzda: 243 başkent, 222 para birimi | orta | ATTRIBUTIONS.md |
-| Globe | TR+EN | daily-world.json, 175 ülke | sıralı | 175 | – | 🔴 | 175 ülke sabit üst sınır; ipucu türünü döndür (komşu, kıta, başkent) | orta | ATTRIBUTIONS.md |
+| Flag | TR+EN | daily-world.json, 175 ülke | dinlenmeli, günde 3 bayrak | 414 | ortanca 58 gün, en az 44 | 🟢 | – | – | ATTRIBUTIONS.md |
+| Globe | TR+EN | daily-world.json, 175 ülke + başlangıç ipucu | dinlenmeli | >1100 | ülke en az 120 gün | 🟢 | – | – | ATTRIBUTIONS.md |
 | Food Atlas | TR+EN | daily-dishes-data.js, 240 yemek, 56 ülke | dinlenmeli (17.12.2026) | >1100 | ortanca 48 gün, en az 42 | 🟢 | – | – | Wikidata P495 (CC0), foto Commons |
 | Daily Roll | TR+EN | üretici (bulmaca) | rastgele | 279 | – | 🔴 | Gizli sayı tekrarı oyuncuya görünmez; istenirse sıralı karışım | küçük | özgün |
 | Morse | EN | daily-lexicon-v1.js | sıralı | 452 | – | 🟡 | Aynı sözlükten elenmiş kelime ekle (TR 207 → 800) | küçük | kelime listeleri |

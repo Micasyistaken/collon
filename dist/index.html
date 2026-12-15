@@ -1613,7 +1613,7 @@ const TREE=[
 ['Diğer','burst','#64748B',['Magazin','Astroloji']]];
 const QZ=[
 ['10 Soruda Genel Kültür','Genel Kültür','Karma bilgi'],['İcatlar ve Mucitler','Genel Kültür','İcatlar ve mucitler'],
-['Osmanlı Padişahları','Tarih','Osmanlı tarihi'],['Antik Roma','Tarih','İlk Çağ'],
+['Osmanlı Tarihi','Tarih','Osmanlı tarihi'],['İlk Çağ Düşünürleri ve Savaşları','Tarih','İlk Çağ'],
 ['Dünya Başkentleri','Coğrafya','Ülkeler ve başkentler'],['Türkiye’nin Coğrafi Bölgeleri','Coğrafya','Türkiye coğrafyası'],
 ['Temel Kimya','Bilim','Kimya'],['Güneş Sistemi','Bilim','Astronomi'],
 ['İnternetin Temelleri','Teknoloji','İnternet'],['Yapay Zekâ Temelleri','Teknoloji','Yapay zekâ'],
@@ -1622,11 +1622,14 @@ const QZ=[
 ['League of Legends Şampiyonları','Oyunlar ve E-spor','League of Legends'],['Valorant Ajanları','Oyunlar ve E-spor','Diğer video oyunları'],
 ['Sitcom Karakterleri','Film ve Diziler','Sitcomlar'],['Film Türleri','Film ve Diziler','Film türleri'],
 ['Naruto Karakterleri','Anime, Manga ve Çizgi Roman','Naruto'],['One Piece Evreni','Anime, Manga ve Çizgi Roman','One Piece'],
-['Futbolcular','Spor','Futbol'],['Olimpiyat Sporları','Spor','Olimpiyatlar'],
+['Futbolcular','Spor','Futbol'],['2012 Olimpiyat Sporcuları','Spor','Olimpiyatlar'],
 ['Müzik Enstrümanları','Müzik','Enstrümanlar'],['Türkçe Pop','Müzik','Türkçe pop'],
 ['Ünlü Ressamlar','Kültür ve Sanat','Resim ve ressamlar'],['Mimari Akımlar','Kültür ve Sanat','Mimari'],
 ['Psikolojinin Temel Kavramları','İnsan ve Toplum','Psikoloji'],['Ekonominin Temelleri','İnsan ve Toplum','Ekonomi'],
 ['Dünya Mutfakları','Yeme ve İçme','Dünya mutfakları'],['Hayvanlar Alemi','Yaşam ve Hobiler','Hayvanlar alemi']];
+// What the sourced questions of these quizzes really ask, shown under the title.
+const QUIZ_ABOUT={q3:'Padişahlar, devlet insanları ve savaşlar: nerede, hangi yılda?',q4:'İlk Çağ düşünürlerinin yaşamı ile savaşların yeri ve yılı.',q21:'Futbolcuların doğum yılı, vatandaşlığı ve mevkisi.',q22:'2012 Yaz Olimpiyatları sporcularının doğumu, ülkesi, millî takımı ve mevkisi.'};
+const RENAMED={q3:['Osmanlı Padişahları','Osmanlı Tarihi'],q4:['Antik Roma','İlk Çağ Düşünürleri ve Savaşları'],q21:['Futbol Kuralları','Futbolcular'],q22:['Olimpiyat Sporları','2012 Olimpiyat Sporcuları']};
 function paletteCategoryColor(c){
   const name=typeof c==='string'?c:c?.n;
   const index=TREE.findIndex(([title])=>title===name);
@@ -1745,7 +1748,7 @@ function syncCatalog(){
 }
 function migrate(){
   let ch=syncCatalog();
-  {const q=DB.quizzes.find(x=>x.id==='q21');if(q&&q.t==='Futbol Kuralları'){q.t='Futbolcular';ch=true}}
+  for(const [id,[was,now]] of Object.entries(RENAMED)){const q=DB.quizzes.find(x=>x.id===id);if(q&&q.t===was){q.t=now;ch=true}}
   DB.cats.forEach(c=>{if(!ART[c.i]){let m=c;while(m.p){const n=DB.cats.find(x=>x.id===m.p);if(!n)break;m=n}c.i=KEYBYNAME[m.n]||'pin';ch=true}});
   {const fresh=buildStore(),old={};(DB.store||[]).forEach(i=>{old[i.id]=i});
    const merged=fresh.map(f=>{const o=old[f.id];return o?{...f,price:(o.price!=null?o.price:f.price),on:o.on!==false}:f});
@@ -2525,7 +2528,7 @@ V.quiz=id=>{
   const resume=u&&u.resume&&u.resume.quizId===id;
   let h=`<section class="scene-entry" aria-labelledby="quiz-intro-title"><img src="${sceneFor(c)}" alt="" fetchpriority="high"><div class="scene-entry-content">
    <nav class="scene-crumb" aria-label="Quiz yolu"><a href="#/kesfet">Keşfet</a><span aria-hidden="true">/</span><a href="#/kategori/${c.id}">${esc(c.n)}</a></nav>
-   <div class="scene-heading"><h1 id="quiz-intro-title">${esc(q.t)}</h1><p>${q.qs.length} soru seni bekliyor. Seçtiğin şık cevap olarak kaydedilir.</p></div>
+   <div class="scene-heading"><h1 id="quiz-intro-title">${esc(q.t)}</h1>${QUIZ_ABOUT[id]?`<p>${QUIZ_ABOUT[id]}</p>`:''}<p>${q.qs.length} soru seni bekliyor. Seçtiğin şık cevap olarak kaydedilir.</p></div>
    <div class="scene-info"><div class="scene-info-items"><span class="scene-info-item"><small>Kategori</small><strong>${esc(c.n)}</strong></span><span class="scene-info-item"><small>Uzunluk</small><strong>${q.qs.length} soru</strong></span></div><div class="scene-actions"><a class="btn pri scene-action-primary" href="#/oyna/${id}">${resume?'Kaldığın yerden devam et':(d?'Yeniden çöz':'Teste başla')}</a>${resume?`<button class="btn out scene-action-secondary" data-a="restart" data-id="${id}">Baştan başla</button>`:''}</div></div>
    </div></section><div class="scene-below scene-below-note"><span>İlk doğru cevaplar kredi kazandırır.</span>${!u?'<span>İlerlemeyi kaydetmek için giriş yap.</span>':''}</div>`;
   if(d&&d.runs.length){

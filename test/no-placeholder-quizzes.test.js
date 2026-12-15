@@ -63,9 +63,16 @@ test('a hidden quiz opens by itself when its topic gets ten questions',()=>{
   }
 });
 
-test('the football quiz is named after what it asks, also for returning players',()=>{
-  const s=site();
-  assert.equal(s.DB.quizzes.find(q=>q.id==='q21').t,'Futbolcular');
-  assert.doesNotMatch(part('const QZ=[','function paletteCategoryColor'),/Futbol Kuralları/);
-  assert.match(part('function migrate(){','function save(){'),/q\.t==='Futbol Kuralları'\)\{q\.t='Futbolcular'/);
+test('renamed quizzes match what they ask, also for returning players',()=>{
+  const s=site(),said=part('const QUIZ_ABOUT=','const RENAMED='),renamed=vm.runInNewContext(part('const RENAMED=','function paletteCategoryColor').replace('const RENAMED=','(').replace(/;\s*$/,')'));
+  assert.deepEqual(Object.keys(renamed),['q3','q4','q21','q22']);
+  const migrate=part('function migrate(){','function save(){');assert.match(migrate,/Object\.entries\(RENAMED\)/);
+  globalThis.window??={};vm.runInNewContext(readFileSync(new URL('../dist/assets/i18n-en.js',import.meta.url),'utf8'),{window:globalThis.window});
+  const ui=globalThis.window.COLLON_TRANSLATIONS.ui;
+  for(const [id,[was,now]] of Object.entries(renamed)){
+    const quiz=s.DB.quizzes.find(q=>q.id===id);assert.equal(quiz.t,now);assert.notEqual(was,now);assert.ok(ui[now]&&ui[now+' quizini aç'],now);
+    const about=said.match(new RegExp(id+":'([^']+)'"))[1];assert.ok(ui[about],about);
+  }
+  // "2012" in the title holds only while every Olympic question is about those Games.
+  for(const q of s.poolOf(s.DB.quizzes.find(q=>q.id==='q22').cat))assert.match(q.q,/^2012 Yaz Olimpiyatları/);
 });
