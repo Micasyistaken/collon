@@ -83,7 +83,7 @@
       categoryIds.size === data.cats.length &&
       data.quizzes.every(q => isRecord(q) && safeId(q.id) && plainText(q.t) &&
         categoryIds.has(q.cat) && ['yayin','taslak'].includes(q.st) &&
-        Array.isArray(q.qs) && q.qs.length > 0 && q.qs.every(x => validQuestion(x, categoryIds))) &&
+        Array.isArray(q.qs) && q.qs.every(x => validQuestion(x, categoryIds))) &&
       data.extra.every(q => validQuestion(q, categoryIds) && ['yayin','taslak'].includes(q.st)) &&
       data.seasons.every(s => isRecord(s) && Number.isInteger(s.id) && s.id > 0 &&
         plainText(s.n) && Number.isFinite(s.a) && s.a > 0 &&

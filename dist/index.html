@@ -1475,7 +1475,7 @@ body.hdark .tr-clock{color:#fff}
 @media(max-width:420px){.scene-entry,.scene-entry-content{min-height:570px}.scene-info-items{flex-wrap:wrap}.scene-info-item+.scene-info-item{padding-left:10px}.scene-actions .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/collon.css?v=topbar-20261216">
+<link rel="stylesheet" href="assets/collon.css?v=topbar-20261217">
 <link rel="stylesheet" href="assets/daily-games.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-a.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-b.css?v=20261214">
@@ -1696,9 +1696,9 @@ function seed(){
   const mains=cats.filter(c=>!c.p);
   const find=(m,s)=>{const M=mains.find(c=>c.n===m);return cats.find(c=>c.p===M.id&&c.n===s)};
   const quizzes=QZ.map(([t,m,s],k)=>{
-    const id='q'+(k+1),sub=find(m,s),mid=sub.p;
+    const id='q'+(k+1),sub=find(m,s);
     return {id,t,cat:sub.id,ver:1,feat:k<6,plays:0,at:k,st:'yayin',
-      qs:Array.from({length:10},(_,j)=>({id:id+'-'+(j+1),q:'Soru '+(j+1),o:['Cevap A','Cevap B','Cevap C','Cevap D'],a:(j*3+k)%4,e:'Açıklama',d:1+j%3,cat:mid,sub:sub.id}))};
+      qs:[]};
   });
   const store=buildStore();
   return {v:1,catalogVersion:CATALOG_VERSION,cats,quizzes,extra:[],users:{},me:null,theme:null,store,sugs:[],reports:[],
@@ -1768,22 +1768,40 @@ const mainOf=id=>{let c=cat(id);while(c&&c.p)c=cat(c.p);return c};
 const CATEGORY_SCENES={'Genel Kültür':'general-culture','Tarih':'history','Coğrafya':'geography','Bilim':'science','Teknoloji':'technology','Mantık':'logic','Diller ve Edebiyat':'literature','Oyunlar ve E-spor':'gaming','Film ve Diziler':'film','Anime, Manga ve Çizgi Roman':'anime','Spor':'sport','Müzik':'music','Kültür ve Sanat':'arts','İnsan ve Toplum':'society','Yaşam ve Hobiler':'life','Yeme ve İçme':'food','3N 1K':'who-when-where','Diğer':'other'};
 const sceneFor=c=>'assets/category-scenes/'+(CATEGORY_SCENES[(c&&c.p?mainOf(c.id):c)?.n]||'general-culture')+'.jpg';
 const desc=id=>{const r=[id];kids(id).forEach(k=>r.push(...desc(k.id)));return r};
-const quizzesIn=id=>{const s=new Set(desc(id));return DB.quizzes.filter(q=>q.st!=='taslak'&&s.has(q.cat)&&!(['q3','q4','q21','q22'].includes(q.id)&&isVerifiedCategory(q.cat)))};
+// Catalogue entries without sourced questions stay stored but hidden; each opens by itself once its pool has ten questions.
+const HIDE_UNREADY_QUIZZES=true;
+const isPlaceholder=q=>!q||/^(Soru|Question) \d+$/.test(q.q)||(q.o||[]).some(o=>/^(Cevap|Answer)( [A-D])?$/.test(o));
+const readyQuiz=q=>!!q&&(!HIDE_UNREADY_QUIZZES||(q.qs.length>0&&!q.qs.some(isPlaceholder)));
+const pubQuizzes=()=>DB.quizzes.filter(q=>q.st!=='taslak'&&readyQuiz(q));
+const quizzesIn=id=>{const s=new Set(desc(id));return pubQuizzes().filter(q=>s.has(q.cat)&&!(['q3','q4','q21','q22'].includes(q.id)&&isVerifiedCategory(q.cat)))};
 const quiz=id=>DB.quizzes.find(q=>q.id===id);
 const crumb=id=>{const a=[];let c=cat(id);while(c){a.unshift(c);c=c.p?cat(c.p):null}return a};
 let VERIFIED_POOL=[];
 let VERIFIED_POOL_READY=Promise.resolve();
 let drawVerifiedQuestions=null;
 let drawFreshQuestions=null;
+let quizPool=null;
+let VERIFIED_READY=false;
 const isVerifiedCategory=id=>['Spor','Tarih'].includes(mainOf(id)?.n);
-function poolFor(mid){
-  if(isVerifiedCategory(mid))return VERIFIED_POOL.filter(q=>q.cat===mid);
-  const out=[];
-  for(let n=1;n<=60;n++)out.push({id:mid+'-'+n,q:'Soru '+n,o:['Cevap A','Cevap B','Cevap C','Cevap D'],a:(n*7)%4,e:'Açıklama',d:1+n%3,cat:mid,sub:mid});
-  DB.extra.filter(x=>x.st==='yayin'&&mainOf(x.cat)&&mainOf(x.cat).id===mid).forEach(x=>out.push({...x,cat:mid,sub:x.cat}));
-  return out;
+let mixGeneral=null;
+// Only sourced questions and questions an admin published in full. There is no placeholder fallback.
+const extraPool=()=>DB.extra.filter(x=>x.st==='yayin'&&mainOf(x.cat)&&!isPlaceholder(x)).map(x=>({...x,cat:mainOf(x.cat).id,sub:x.cat}));
+const poolMix=()=>VERIFIED_POOL.concat(extraPool());
+function poolOf(v){
+  if(v==='mix')return poolMix();
+  const c=cat(v);if(!c)return [];
+  const own=poolMix().filter(q=>c.p?q.sub===v:q.cat===v);
+  return mainOf(v).n==='Genel Kültür'&&(!c.p||c.n==='Karma bilgi')&&mixGeneral?own.concat(mixGeneral(VERIFIED_POOL,DB.cats)):own;
 }
-const poolMix=()=>MAINS().flatMap(m=>poolFor(m.id));
+// Five different areas that really have questions; main areas first, then their subtopics.
+function liveAreas(ids,turn=0){
+  const has=id=>poolOf(id).length>=10,main=ids.filter((id,i)=>ids.indexOf(id)===i&&has(id));
+  const spare=MAINS().filter(m=>!main.includes(m.id)&&has(m.id)).map(m=>m.id),subs=MAINS().flatMap(m=>kids(m.id)).filter(c=>c.n!=='Karma bilgi'&&has(c.id)).map(c=>c.id);
+  const at=subs.length?turn*5%subs.length:0;
+  return [...main,...spare,...subs.slice(at),...subs.slice(0,at)].slice(0,5);
+}
+// One question from each area, never the same question twice.
+function areaQuestions(ids,pick){const used=new Set(),qs=[];for(const id of ids){const pool=poolOf(id).filter(q=>!used.has(q.id)),q=pool.length?pick(pool,id):null;if(!q)return null;used.add(q.id);qs.push(q)}return qs}
 function newUser(name,email,hash,admin){
   return {name,email,hash,admin:!!admin,bio:'',credits:0,skill:1000,placed:false,at:Date.now(),done:{},cat:{},sub:{},log:[],seen:{},credited:{},
     follows:[],friends:[],owned:['species1','finish1'],eq:{},j:{level:1,stone:1,cool:0,seen:{},active:false},badges:[],m:{},claimed:{},streak:0,last:'',duels:0,resume:null,
@@ -2249,7 +2267,7 @@ function heroHtml(){
     const [tone,ink]=dailyCardTone(mode),title=dailyModeTitle(mode);
     return `<div class="fc daily-fan-card" data-slot="${i-Math.floor(picked.length/2)}" data-daily="${mode.id}" style="--i:${i};--a:${tone};--b:${tone};--card-foreground:${ink}"><span class="fct"><b>${esc(title)}</b><span>${esc(dailyModeLead(mode))}</span></span><span class="fcp">${tr?'Günlük oyun':'Daily game'}</span><span class="fca daily-fan-art">${dailyArt(mode.art)}</span><button type="button" class="hero-card-hit" aria-label="${esc(title)} ${tr?'kartını aç':'open card'}" aria-expanded="false" aria-controls="hero-card-play-${i}"></button><a class="btn hero-card-play" id="hero-card-play-${i}" href="#/gunluk/${mode.id}" tabindex="-1">${tr?'Oyna':'Play'} ${gl('arrow',18)}</a></div>`;
   }).join('');
-  const pub=DB.quizzes.filter(q=>q.st!=='taslak');
+  const pub=pubQuizzes();
   const nQ=pub.length,nC=DB.cats.length,nS=pub.reduce((s,q)=>s+q.qs.length,0);
   return `<div class="hero2" id="hero2" data-i18n-ignore>
    <div class="hgrid" aria-hidden="true"></div><div class="hglow g1" aria-hidden="true"></div><div class="hglow g2" aria-hidden="true"></div>
@@ -2377,7 +2395,7 @@ function homeDailyFocus(mode){
   return `<div class="home-daily-art" style="--c:${tone};color:${ink}">${dailyArt(mode.art)}</div><div class="home-daily-info"><span class="home-daily-sub">${tr?'Bugünün oyunu':'Today’s game'} · ${tr?'Günlük':'Daily'}</span><h3>${esc(dailyModeTitle(mode))}</h3><p>${esc(dailyModeLead(mode))}</p><a class="btn sun" href="#/gunluk/${mode.id}">${tr?'Şimdi oyna':'Play now'} ${gl('arrow',18)}</a></div>`;
 }
 function homeFeedHtml(kind){
-  const pub=DB.quizzes.filter(q=>q.st!=='taslak');
+  const pub=pubQuizzes();
   const list=kind==='new'?[...pub].sort((a,b)=>b.at-a.at):[...pub].sort((a,b)=>b.plays-a.plays||a.at-b.at);
   return list.slice(0,6).map((q,i)=>rowCard(q,kind==='new'?`<em class="home-row-end">${gl('arrow',16)}</em>`:`<em class="rk">${i+1}</em>`)).join('')||'<p class="mut">Henüz yayınlanmış quiz yok.</p>';
 }
@@ -2393,9 +2411,9 @@ A.homefeed=t=>{
 V.home=()=>{
   const u=U();
   $('#hero').innerHTML=heroHtml();
-  const pub=DB.quizzes.filter(q=>q.st!=='taslak');
+  const pub=pubQuizzes();
   let h=`<div id="sr" aria-live="polite"></div><div class="sstrip"><div><b data-n="${pub.length}">0</b><span>Quiz</span></div><div><b data-n="${DB.cats.length}">0</b><span>Kategori</span></div><div><b data-n="${pub.reduce((s,q)=>s+q.qs.length,0)}">0</b><span>Soru</span></div></div><div class="hero-discover desktop"><a href="#/kesfet">Daha fazlasını keşfet ${gl('arrow',18)}</a></div>`;
-  if(u&&u.resume){const q=quiz(u.resume.quizId);if(q)h+=`<section class="hsec" style="margin-top:40px"><div class="card row between"><div><p class="eyebrow">Kaldığın yerden devam et</p><h3>${esc(q.t)}</h3><span class="mut sm">Soru ${u.resume.i+1} / ${q.qs.length}</span></div><a class="btn pri" href="#/oyna/${q.id}">Devam et</a></div></section>`}
+  if(u&&u.resume){const q=quiz(u.resume.quizId);if(readyQuiz(q))h+=`<section class="hsec" style="margin-top:40px"><div class="card row between"><div><p class="eyebrow">Kaldığın yerden devam et</p><h3>${esc(q.t)}</h3><span class="mut sm">Soru ${u.resume.i+1} / ${q.qs.length}</span></div><a class="btn pri" href="#/oyna/${q.id}">Devam et</a></div></section>`}
   const tr=window.collonI18n.current()==='tr';
   const utcDay=new Date().toISOString().slice(0,10);
   const dailyModes=DAILY_MODES.filter(mode=>mode.playable),daily=dailyModes[Math.floor(Date.parse(utcDay+'T00:00:00Z')/864e5)%dailyModes.length];HOME_PICK_ID=daily?.id||null;
@@ -2418,7 +2436,7 @@ V.home=()=>{
 function searchHtml(q){
   const k=norm(q);
   const matches=name=>norm(name).includes(k)||norm(window.collonI18n.english(name)).includes(k);
-  const cs=DB.cats.filter(c=>matches(c.n)),qs=DB.quizzes.filter(x=>x.st!=='taslak'&&matches(x.t));
+  const cs=DB.cats.filter(c=>matches(c.n)),qs=pubQuizzes().filter(x=>matches(x.t));
   if(!cs.length&&!qs.length)return `<div class="card" style="margin-top:14px"><p>“${esc(q)}” için sonuç yok.</p><p class="mut">Başka bir sözcük dene ya da <a href="#/kesfet">kategorilere göz at</a>.</p></div>`;
   return `<div class="grid g2" style="margin-top:14px">${cs.slice(0,6).map(c=>`<a class="catc" href="#/kategori/${c.id}">${ci(c,50)}<span>${esc(c.n)} ${premiumBadge(c)}<br><span class="mut sm" style="font-weight:600">${c.p?esc(mainOf(c.id).n):'Ana kategori'}</span></span></a>`).join('')}${qs.slice(0,6).map(qcard).join('')}</div>`;
 }
@@ -2432,7 +2450,7 @@ function kxPanel(id){
   const u=U(),subs=kids(id),nq=quizzesIn(id).length;
   return `<div class="kxp"><div class="kxph"><div class="row">${ci(c,56)}<div><h3 style="margin:0">${esc(c.n)}</h3><span class="mut sm">${subs.length} alt kategori · ${nq} quiz</span></div></div>
    <div class="row">${u?`<button class="btn sm ${u.follows.includes(id)?'':'out'}" data-a="follow" data-id="${id}">${u.follows.includes(id)?'Takipte':'Takip et'}</button>`:''}<a class="btn sm pri" href="#/kategori/${id}">Kategoriye git ${gl('arrow',16)}</a></div></div>
-   <div class="kxsg">${subs.map(s=>{const n=quizzesIn(s.id).length;return `<a class="kxsub" href="#/kategori/${s.id}">${ci(s,44)}<span class="kxsn"><b>${esc(s.n)}</b>${premiumBadge(s)}<small>${n?n+' quiz':'Süreli sınavla çöz'}</small></span><span class="kxa">${gl('arrow',16)}</span></a>`}).join('')||'<div class="mut">Bu kategoride henüz alt başlık yok.</div>'}</div></div>`;
+   <div class="kxsg">${subs.map(s=>{const n=quizzesIn(s.id).length;return `<a class="kxsub" href="#/kategori/${s.id}">${ci(s,44)}<span class="kxsn"><b>${esc(s.n)}</b>${premiumBadge(s)}<small>${n?n+' quiz':(poolOf(s.id).length?'Süreli sınavla çöz':'Sorular hazırlanıyor')}</small></span><span class="kxa">${gl('arrow',16)}</span></a>`}).join('')||'<div class="mut">Bu kategoride henüz alt başlık yok.</div>'}</div></div>`;
 }
 function kxPlace(){
   const g=$('#kxg'),p=$('#kxpanel');
@@ -2448,14 +2466,14 @@ A.kxsel=t=>{
   const p=$('#kxpanel');if(p)p.innerHTML=kxPanel(KSEL);
   kxPlace();if(p&&p.scrollIntoView)p.scrollIntoView({block:'nearest'});
 };
-A.krnd=()=>{const l=DB.quizzes.filter(q=>q.st!=='taslak');if(l.length)go('#/quiz/'+rnd(l).id)};
+A.krnd=()=>{const l=pubQuizzes();if(l.length)go('#/quiz/'+rnd(l).id)};
 function kxq(q,badge){
   const m=mainOf(q.cat),subject=cat(q.cat);
   return `<a class="kxq" href="#/quiz/${q.id}" style="--c:${paletteCategoryColor(m)}"><span class="kxqi">${badge?`<span class="kxbd">${badge}</span>`:''}${categoryVisual(subject,m,80)}</span><span class="kxqb"><b>${esc(q.t)}</b><small>${esc(subject.n)}</small><span class="kxrow"><span class="tag">${q.qs.length} soru</span><span class="kxplay">${gl('arrow',16)}</span></span></span></a>`;
 }
 V.kesfet=(arg)=>{
   if(!KSEL||!cat(KSEL))KSEL=MAINS()[0].id;
-  const pub=DB.quizzes.filter(q=>q.st!=='taslak');
+  const pub=pubQuizzes();
   const pop=[...pub].sort((a,b)=>b.plays-a.plays||a.at-b.at).slice(0,6);
   const nw=[...pub].sort((a,b)=>b.at-a.at).slice(0,6);
   const se=DB.seasons[DB.seasons.length-1],days=Math.max(1,Math.ceil((Date.now()-se.a)/864e5)),players=Object.keys(DB.users).length;
@@ -2488,19 +2506,20 @@ V.kesfet=(arg)=>{
 A.follow=t=>{const u=U();if(!u)return;const id=t.dataset.id,i=u.follows.indexOf(id);if(i>=0)u.follows.splice(i,1);else u.follows.push(id);save();const pn=$('#kxpanel');if(pn&&location.hash.indexOf('#/kesfet')===0&&KSEL===id){pn.innerHTML=kxPanel(id);return}route()};
 V.kategori=id=>{
   const c=cat(id);if(!c)return V.nf();
-  const u=U(),qs=quizzesIn(id),ch=kids(id);
+  const u=U(),qs=quizzesIn(id),ch=kids(id),hasPool=poolOf(id).length>0;
   const main=mainOf(id),trail=crumb(id),info=[['Alan',main.n],...(ch.length?[['Alt başlık',ch.length+' kategori']]:[]),...(qs.length?[['Hazır quiz',qs.length+' test']]:[])];
   setApp(`<section class="scene-entry" aria-labelledby="category-title"><img src="${sceneFor(c)}" alt="" fetchpriority="high"><div class="scene-entry-content">
    <nav class="scene-crumb" aria-label="Kategori yolu"><a href="#/kesfet">Keşfet</a>${trail.map(x=>`<span aria-hidden="true">/</span><a href="#/kategori/${x.id}" ${x.id===id?'aria-current="page"':''}>${esc(x.n)}</a>`).join('')}</nav>
    ${u?`<div class="scene-follow"><button class="btn out" data-a="follow" data-id="${id}">${u.follows.includes(id)?'Takipte':'Takip et'}</button></div>`:''}
-   <div class="scene-heading"><h1 id="category-title">${esc(c.n)}</h1><p>${ch.length?'Alt başlıkları keşfet veya bu alanda hemen soru çöz.':'Bu konuda soru çözmeye başla. İstersen zamana karşı yarış.'}</p></div>
-   <div class="scene-info"><div class="scene-info-items">${info.map(([label,value])=>`<span class="scene-info-item"><small>${label}</small><strong>${esc(value)}</strong></span>`).join('')}</div><div class="scene-actions"><a class="btn pri scene-action-primary" href="#/sinav/${id}">Süreli sınava başla</a>${qs.length?`<button class="btn out scene-action-secondary" data-a="mscroll" data-id="category-quizzes">Hazır quizleri gör</button>`:''}</div></div>
+   <div class="scene-heading"><h1 id="category-title">${esc(c.n)}</h1><p>${ch.length?'Alt başlıkları keşfet veya bu alanda hemen soru çöz.':(hasPool?'Bu konuda soru çözmeye başla. İstersen zamana karşı yarış.':'Bu konunun kaynaklı soruları hazırlanıyor.')}</p></div>
+   <div class="scene-info"><div class="scene-info-items">${info.map(([label,value])=>`<span class="scene-info-item"><small>${label}</small><strong>${esc(value)}</strong></span>`).join('')}</div><div class="scene-actions">${hasPool?`<a class="btn pri scene-action-primary" href="#/sinav/${id}">Süreli sınava başla</a>`:`<a class="btn pri scene-action-primary" href="#/kesfet">Hazır konulara göz at</a>`}${qs.length?`<button class="btn out scene-action-secondary" data-a="mscroll" data-id="category-quizzes">Hazır quizleri gör</button>`:''}</div></div>
    </div></section><div class="scene-below">
    ${ch.length?section('Alt kategoriler',`<div class="row">${ch.map(k=>`<a class="pill" href="#/kategori/${k.id}">${esc(k.n)} ${premiumBadge(k)}</a>`).join('')}</div>`):''}
-   ${qs.length?`<section class="sec" id="category-quizzes"><h2>Hazır quizler</h2><div class="grid g2">${qs.map(qcard).join('')}</div></section>`:`<section class="sec scene-empty"><h2>Bu konuda hazır quiz yok</h2><p>Bu konuyu <a href="#/sinav/${id}">süreli sınavda</a> çözebilirsin.</p></section>`}</div>`);
+   ${qs.length?`<section class="sec" id="category-quizzes"><h2>Hazır quizler</h2><div class="grid g2">${qs.map(qcard).join('')}</div></section>`:`<section class="sec scene-empty"><h2>Bu konuda hazır quiz yok</h2>${hasPool?`<p>Bu konuyu <a href="#/sinav/${id}">süreli sınavda</a> çözebilirsin.</p>`:'<p>Sorular kaynaklarıyla doğrulandıkça burada açılacak.</p>'}</section>`}</div>`);
 };
 V.quiz=id=>{
-  const q=quiz(id);if(!q)return V.nf();
+  const q=quiz(id);if(!q&&VERIFIED_READY)return V.nf();
+  if(!readyQuiz(q))return setApp(VERIFIED_READY?'<div class="card empty"><h2>Bu quiz henüz hazır değil</h2><p>Soruları kaynaklarıyla doğrulandığında açılacak.</p><a class="btn out" href="#/kesfet">Keşfet</a></div>':'<div class="card empty"><div class="spinner"></div></div>');
   const u=U(),d=u?u.done[id]:G.done[id],c=cat(q.cat),m=mainOf(q.cat);
   const resume=u&&u.resume&&u.resume.quizId===id;
   let h=`<section class="scene-entry" aria-labelledby="quiz-intro-title"><img src="${sceneFor(c)}" alt="" fetchpriority="high"><div class="scene-entry-content">
@@ -2518,12 +2537,13 @@ A.restart=t=>{const u=U();if(u){u.resume=null;save()}go('#/oyna/'+t.dataset.id)}
 V.oyna=async id=>{
   await VERIFIED_POOL_READY;
   const q=quiz(id);if(!q)return V.nf();
+  if(!readyQuiz(q))return setApp(VERIFIED_READY?'<div class="card empty"><h2>Bu quiz henüz hazır değil</h2><p>Soruları kaynaklarıyla doğrulandığında açılacak.</p><a class="btn out" href="#/kesfet">Keşfet</a></div>':'<div class="card empty"><div class="spinner"></div></div>');
   const u=U();
   let resume=null;
   if(u&&u.resume&&u.resume.quizId===id&&u.resume.ver===q.ver)resume={i:u.resume.i,ans:u.resume.ans};
   else if(u&&u.resume&&u.resume.quizId===id){u.resume=null;save()}
-  if(isVerifiedCategory(q.cat)&&!resume){
-    const available=poolOf(q.cat);
+  if(!resume&&quizPool){
+    const available=quizPool(q,poolOf(q.cat));
     if(!available.length)return setApp('<div class="card empty"><h2>Bu konuda doğrulanmış soru bulunamadı</h2><p>Kaynaklı sorular eklenene kadar bu quiz başlatılamaz.</p><a class="btn out" href="#/kesfet">Keşfet</a></div>');
     const seen=u?u.seen:(G.seen||(G.seen={}));
     q.qs=drawFreshQuestions(available,Math.min(10,available.length),seen);
@@ -2801,16 +2821,15 @@ window.addEventListener('collon:languagechange',()=>{if(location.hash.replace(/\
 
 /* --- yardımcı: konu seçici --- */
 function topicSelect(id,sel){
-  return `<select id="${id}" aria-label="Konu">${`<option value="mix">Genel Kültür karma (tüm alanlar)</option>`}${MAINS().map(m=>`<optgroup label="${esc(m.n)}"><option value="${m.id}" ${sel===m.id?'selected':''}>${esc(m.n)} (hepsi)</option>${kids(m.id).map(k=>`<option value="${k.id}" ${sel===k.id?'selected':''}>${esc(k.n)}</option>`).join('')}</optgroup>`).join('')}</select>`;
-}
-function poolOf(v){
-  if(v==='mix')return poolMix();
-  if(isVerifiedCategory(v))return VERIFIED_POOL.filter(q=>cat(v)?.p?q.sub===v:q.cat===v);
-  const m=mainOf(v);return m?poolFor(m.id):[];
+  const has=c=>poolOf(c.id).length>0;
+  return `<select id="${id}" aria-label="Konu">${`<option value="mix">Genel Kültür karma (tüm alanlar)</option>`}${MAINS().filter(has).map(m=>`<optgroup label="${esc(m.n)}"><option value="${m.id}" ${sel===m.id?'selected':''}>${esc(m.n)} (hepsi)</option>${kids(m.id).filter(has).map(k=>`<option value="${k.id}" ${sel===k.id?'selected':''}>${esc(k.n)}</option>`).join('')}</optgroup>`).join('')}</select>`;
 }
 
 /* --- süreli sınav --- */
 V.sinav=id=>{
+  if(!VERIFIED_READY){const here=location.hash;setApp('<div class="card empty"><div class="spinner"></div></div>');VERIFIED_POOL_READY.then(()=>{if(location.hash===here)V.sinav(id)});return}
+  if(!VERIFIED_POOL.length)return setApp('<div class="card empty"><h2>Sorular yüklenemedi</h2><p>Bağlantını kontrol edip sayfayı yenile.</p></div>');
+  if(id&&!poolOf(id).length)return V.kategori(id);
   setApp(`<section class="mode-entry" aria-labelledby="mode-title"><div class="mode-entry-intro"><img class="mode-entry-media" src="${sceneFor(cat(id))}" alt=""><h1 id="mode-title">Süreli sınav</h1><p>25 soruluk sınav için konunu ve zorluğu belirle. Soruları pas geçebilir, önceki cevaplarına dönebilirsin. Süre dolduğunda sınav biter.</p></div><div class="mode-entry-form">
    <label for="tp">Konu</label>${topicSelect('tp',id)}
    <label for="df">Zorluk</label><select id="df"><option value="1">Kolay (12 dakika)</option><option value="2" selected>Normal (10 dakika)</option><option value="3">Zor (8 dakika)</option></select>
@@ -2823,9 +2842,9 @@ V.sinav=id=>{
     if(!pool.length)return toast('Bu konuda soru bulunamadı.');
     const want=q=>df===1?q.d<=2:df===3?q.d>=2:true;
     const u=U(),seen=u?u.seen:(G.seen||(G.seen={}));
-    let qs=isVerifiedCategory(v)?drawFreshQuestions(pool.filter(want),25,seen):shuffle(pool.filter(want)).slice(0,25);
-    if(qs.length<25)qs=qs.concat(isVerifiedCategory(v)?drawFreshQuestions(pool.filter(q=>!qs.includes(q)),25-qs.length,seen):shuffle(pool.filter(q=>!qs.includes(q))).slice(0,25-qs.length));
-    if(isVerifiedCategory(v)){qs.forEach(item=>{seen[item.id]=Date.now()});if(u)save();else saveG()}
+    let qs=drawFreshQuestions(pool.filter(want),25,seen);
+    if(qs.length<25)qs=qs.concat(drawFreshQuestions(pool.filter(q=>!qs.includes(q)),25-qs.length,seen));
+    qs.forEach(item=>{seen[item.id]=Date.now()});if(u)save();else saveG();
     const mins=[0,12,10,8][df];
     play({qs,title:'Süreli sınav',back:true,typed,limit:mins*60,
       onEnd:res=>{
@@ -2841,7 +2860,7 @@ V.sinav=id=>{
 
 /* --- yolculuk --- */
 const stoneTime=L=>{const t=DB.s.stoneTimes[L];return t>0?t:Math.max(20,DB.s.stoneBase-(L-1)*DB.s.stoneStep)};
-const groupOf=L=>DB.s.groups[Math.floor((L-1)/5)%DB.s.groups.length];
+const groupOf=L=>liveAreas(DB.s.groups[Math.floor((L-1)/5)%DB.s.groups.length],Math.floor((L-1)/5));
 function journeyFail(u,msg){u.j.active=false;u.j.cool=Date.now()+DB.s.cool*60000;save()}
 V.yolculuk=()=>{
   const u=U();
@@ -2865,14 +2884,13 @@ V.yolculuk=()=>{
 A.jstart=()=>{
   const u=U();if(!u)return;const j=u.j,L=j.level;
   if(j.cool>Date.now())return toast('Bu taş için bekleme sürüyor.');
-  const grp=shuffle(groupOf(L)),qs=[],need=L<=3?1:L<=8?2:3;
-  for(const mid of grp){
-    const pool=poolFor(mid).filter(q=>!j.seen[q.id]);
-    if(!pool.length)return toast('“'+cat(mid).n+'” alanında yeni soru kalmadı. Yönetici soru ekleyince devam edebilirsin.');
-    const best=pool.sort((a,b)=>Math.abs(a.d-need)-Math.abs(b.d-need));
-    const top=best.filter(q=>Math.abs(q.d-need)===Math.abs(best[0].d-need));
-    qs.push(rnd(top));
-  }
+  const grp=shuffle(groupOf(L)),need=L<=3?1:L<=8?2:3;
+  if(grp.length<5)return toast('Sorular yükleniyor. Birazdan yeniden dene.');
+  const qs=areaQuestions(grp,pool=>{
+    const open=pool.filter(q=>!j.seen[q.id]),gap=Math.min(...open.map(q=>Math.abs(q.d-need)));
+    return open.length?rnd(open.filter(q=>Math.abs(q.d-need)===gap)):null;
+  });
+  if(!qs)return toast('Bu taş için yeni soru kalmadı. Yeni sorular eklenince devam edebilirsin.');
   j.active=true;save();
   const timed=j.stone===5,stoneNo=j.stone;
   play({qs,title:`Seviye ${L} · Taş ${stoneNo}`,instant:true,failFast:true,limit:timed?stoneTime(L):0,
@@ -2897,15 +2915,16 @@ A.jstart=()=>{
 V.duello=()=>{
   const u=U();
   setApp(`<div class="duel-entry"><p class="eyebrow">1’e 1 düello</p><h1>Rakibini bul</h1>
-   <div class="grid g2"><div class="card"><h3 class="row">${gl('swords',22)} Sıralamalı düello</h3><p class="mut">Beceri puanı yakın biriyle 5 tur: Bilim, Genel Kültür, Tarih, Spor, Coğrafya. Her doğru 10 puan. Eşitlikte toplam cevaplama süresi belirler.</p>${u?`<button class="btn pri" data-a="duel" data-m="ranked">Eşleşme ara</button>`:'<a class="btn pri" href="#/giris">Giriş yap</a>'}</div>
+   <div class="grid g2"><div class="card"><h3 class="row">${gl('swords',22)} Sıralamalı düello</h3><p class="mut">Beceri puanı yakın biriyle 5 tur, her turda farklı bir alan. Her doğru 10 puan. Eşitlikte toplam cevaplama süresi belirler.</p>${u?`<button class="btn pri" data-a="duel" data-m="ranked">Eşleşme ara</button>`:'<a class="btn pri" href="#/giris">Giriş yap</a>'}</div>
    <div class="card"><h3 class="row">${gl('users',22)} Arkadaşla özel düello</h3><p class="mut">Kredi kazandırmaz, beceri puanını değiştirmez. Arkadaşlar sekmesinden davet gönderebilirsin.</p>${u?'<a class="btn out" href="#/profil/arkadaslar">Arkadaşlara git</a>':'<a class="btn out" href="#/giris">Giriş yap</a>'}</div></div>
    <p class="demo-note">Bu sürümde demo rakiple oynanır. Demo maçlar kredi vermez ve beceri puanını değiştirmez.</p></div>`);
 };
 A.duel=t=>duelRun(t.dataset.m||'friend');
 function duelRun(mode){
   const u=U();if(!u)return go('#/giris');
-  const names=['Bilim','Genel Kültür','Tarih','Spor','Coğrafya'];
-  const qs=names.map(nm=>{const m=MAINS().find(c=>c.n===nm);return rnd(poolFor(m.id))});
+  const areas=liveAreas(['Bilim','Genel Kültür','Tarih','Spor','Coğrafya'].map(n=>MAINS().find(c=>c.n===n)?.id).filter(Boolean),Math.floor(Math.random()*9));
+  const names=areas.map(id=>cat(id).n),qs=areas.length===5&&areaQuestions(areas,pool=>rnd(pool));
+  if(!qs)return toast('Sorular yükleniyor. Birazdan yeniden dene.');
   const D={r:0,me:0,op:0,tm:0,to:0,ans:null,opA:null,phase:'wait',ms:0,start:0,opMs:0};
   const sec=DB.s.duelSec;
   const intro=eqItem(u,'intro');
@@ -3566,8 +3585,8 @@ V.seviye=()=>{
   setApp(`<div class="form card" style="text-align:center"><p class="eyebrow">Hoş geldin ${esc(u.name)}</p><h1>Seviyeni belirleyelim</h1><p class="mut">10 soruluk kısa bir test, başlangıç beceri puanını tahmin eder. Sonraki cevaplarınla puan güncellenir.</p><div class="row" style="justify-content:center"><button class="btn pri" id="ps">Testi başlat</button><button class="btn out" id="pk">Şimdi değil</button></div></div>`);
   $('#pk').onclick=()=>{u.placed=true;save();go('#/profil')};
   $('#ps').onclick=()=>{
-    const mains=shuffle(MAINS()).slice(0,5),qs=[];
-    mains.forEach(m=>{const p=poolFor(m.id);qs.push(rnd(p.filter(q=>q.d===1)),rnd(p.filter(q=>q.d===3)))});
+    const qs=[1,3].flatMap(d=>areaQuestions(liveAreas(shuffle(MAINS()).map(m=>m.id)),pool=>{const level=pool.filter(q=>q.d===d);return rnd(level.length?level:pool)})||[]);
+    if(qs.length<10||new Set(qs.map(q=>q.id)).size<10)return toast('Sorular yükleniyor. Birazdan yeniden dene.');
     play({qs:shuffle(qs),title:'Seviye belirleme',onEnd:res=>{
       const c=res.ok.filter(Boolean).length;u.skill=800+c*40;u.placed=true;act(u,'Seviye belirleme: '+c+'/10');save();chrome();
       setApp(`<div class="form card" style="text-align:center"><p class="eyebrow">İlk tahmin</p><h1>Beceri puanın ${u.skill}</h1>${scoreRing(c,10)}<p class="mut">Bu ilk tahmindir; çözdükçe güncellenir.</p><a class="btn pri" href="#/profil">Profilime git</a></div>`);
@@ -3855,7 +3874,7 @@ V.yonetim=tab=>{
      <div class="card sec">${MAINS().map(m=>`<div class="row between"><b class="row">${ci(m,30)} ${esc(m.n)}</b><span class="row"><button class="btn sm out" data-a="acrename" data-id="${m.id}">Adı değiştir</button><button class="btn sm out" data-a="acdel" data-id="${m.id}">Sil</button></span></div>${tree(m.id,1)}`).join('<hr style="border:0;border-top:1px solid var(--line)">')}</div>`;
   }else if(tab==='sorular'){
     b=`<div class="card"><h3>Soru ekle (ortak havuza)</h3><label for="qt">Soru</label><textarea id="qt" rows="2"></textarea><label for="qc">Kategori</label>${sel('qc','')}<div class="grid g2">${[0,1,2,3].map(k=>`<div><label for="qo${k}">Şık ${LET[k]}</label><input id="qo${k}" value="Cevap"></div>`).join('')}</div><label for="qa">Doğru şık</label><select id="qa">${[0,1,2,3].map(k=>`<option value="${k}">${LET[k]}</option>`).join('')}</select><label for="qe">Açıklama</label><input id="qe" value="Açıklama"><label for="qd">Zorluk</label><select id="qd"><option value="1">Kolay</option><option value="2">Orta</option><option value="3">Zor</option></select><div style="margin-top:12px"><button class="btn pri" data-a="aqadd">Yayımla</button></div></div>
-     <div class="card sec"><h3>Havuza eklenen sorular (${DB.extra.length})</h3>${DB.extra.length?DB.extra.map(x=>`<div class="row between rev"><span>${esc(x.q)} <span class="tag">${esc(cat(x.cat)?cat(x.cat).n:'')}</span></span><button class="btn sm out" data-a="aqdel" data-id="${x.id}">Sil</button></div>`).join(''):'<span class="mut">Henüz soru eklenmedi. Havuz şu an “Soru / Cevap” yer tutucularıyla çalışır.</span>'}</div>`;
+     <div class="card sec"><h3>Havuza eklenen sorular (${DB.extra.length})</h3>${DB.extra.length?DB.extra.map(x=>`<div class="row between rev"><span>${esc(x.q)} <span class="tag">${esc(cat(x.cat)?cat(x.cat).n:'')}</span></span><button class="btn sm out" data-a="aqdel" data-id="${x.id}">Sil</button></div>`).join(''):'<span class="mut">Henüz soru eklenmedi. Eklenen sorular doğrulanmış havuzla birlikte kullanılır.</span>'}</div>`;
   }else if(tab==='oneriler'){
     const l=DB.sugs.filter(s=>s.st==='bekliyor');
     b=l.length?l.map(s=>`<div class="card" style="margin-bottom:12px"><b>${esc(s.text)}</b><br><span class="mut sm">${esc(s.by)} · ${esc(cat(s.cat)?cat(s.cat).n:'')} · ${fmtD(s.at)}</span><div class="grid g2" style="margin-top:10px">${[0,1,2,3].map(k=>`<input id="so${s.id}-${k}" value="Cevap" aria-label="Şık ${LET[k]}">`).join('')}</div><div class="row" style="margin-top:10px"><select id="sa${s.id}" style="width:auto">${[0,1,2,3].map(k=>`<option value="${k}">Doğru: ${LET[k]}</option>`).join('')}</select><select id="sd${s.id}" style="width:auto"><option value="1">Kolay</option><option value="2" selected>Orta</option><option value="3">Zor</option></select><button class="btn sm mint" data-a="sugok" data-id="${s.id}">Onayla ve yayımla</button><button class="btn sm out" data-a="sugno" data-id="${s.id}">Reddet</button></div></div>`).join(''):'<div class="card empty">İncelenecek öneri yok. Onaylanmayan öneriler testlerde görünmez.</div>';
@@ -3890,17 +3909,18 @@ A.acrename=t=>{if(!adm())return;const c=cat(t.dataset.id);modal(`<h3>Adı deği�
 A.acdel=t=>{if(!adm())return;const id=t.dataset.id,ids=desc(id);if(DB.quizzes.some(q=>ids.includes(q.cat)))return toast('İçinde quiz olan kategori silinemez.');if(DB.extra.some(q=>ids.includes(q.cat)))return toast('İçinde soru olan kategori silinemez.');
   if(!cat(id).p&&MAINS().length<=5)return toast('En az 5 ana kategori kalmalı.');
   confirmBox('Kategoriyi sil',esc(cat(id).n)+' ve alt başlıkları silinecek.','Sil',()=>{DB.cats=DB.cats.filter(c=>!ids.includes(c.id));DB.s.groups=DB.s.groups.map(g=>g.map(x=>ids.includes(x)?MAINS()[0].id:x));save();route()})};
-A.aqadd=()=>{if(!adm())return;const q=$('#qt').value.trim();if(!q)return toast('Soru metni yaz.');DB.extra.push({id:'x'+Date.now(),q,o:[0,1,2,3].map(k=>$('#qo'+k).value.trim()||'Cevap'),a:+$('#qa').value,e:$('#qe').value.trim(),d:+$('#qd').value,cat:$('#qc').value,st:'yayin'});save();toast('Havuza eklendi.');route()};
+A.aqadd=()=>{if(!adm())return;const q=$('#qt').value.trim();if(!q)return toast('Soru metni yaz.');const o=[0,1,2,3].map(k=>$('#qo'+k).value.trim());if(o.some(x=>!x)||new Set(o).size<4||isPlaceholder({q,o}))return toast('Dört farklı cevap yaz.');DB.extra.push({id:'x'+Date.now(),q,o,a:+$('#qa').value,e:$('#qe').value.trim(),d:+$('#qd').value,cat:$('#qc').value,st:'yayin'});save();toast('Havuza eklendi.');route()};
 A.aqdel=t=>{if(!adm())return;DB.extra=DB.extra.filter(x=>x.id!==t.dataset.id);save();route()};
-A.sugok=t=>{if(!adm())return;const id=+t.dataset.id,s=DB.sugs.find(x=>x.id===id);if(!s)return;DB.extra.push({id:'x'+id,q:s.text,o:[0,1,2,3].map(k=>$(`#so${id}-${k}`).value.trim()||'Cevap'),a:+$('#sa'+id).value,e:'Açıklama',d:+$('#sd'+id).value,cat:s.cat,st:'yayin'});s.st='yayinda';save();toast('Yayımlandı.');route()};
+A.sugok=t=>{if(!adm())return;const id=+t.dataset.id,s=DB.sugs.find(x=>x.id===id);if(!s)return;const o=[0,1,2,3].map(k=>$(`#so${id}-${k}`).value.trim());if(new Set(o).size<4||isPlaceholder({q:s.text,o})||o.some(x=>!x))return toast('Dört farklı cevap yaz.');DB.extra.push({id:'x'+id,q:s.text,o,a:+$('#sa'+id).value,e:'Açıklama',d:+$('#sd'+id).value,cat:s.cat,st:'yayin'});s.st='yayinda';save();toast('Yayımlandı.');route()};
 A.sugno=t=>{if(!adm())return;const s=DB.sugs.find(x=>x.id===+t.dataset.id);if(s)s.st='reddedildi';save();route()};
 A.rpclose=t=>{if(!adm())return;const r=DB.reports.find(x=>x.id===+t.dataset.id);if(r)r.open=false;save();route()};
 A.qztitle=(id,v)=>{if(!adm())return;const q=quiz(id);if(q&&v.trim()){q.t=v.trim();save()}};
 A.qzfeat=(id,v)=>{if(!adm())return;quiz(id).feat=v;save()};
 A.qzver=t=>{if(!adm())return;const q=quiz(t.dataset.id);q.ver++;save();toast('Yeni sürüm: '+q.ver+'. Eski sonuçlar eski sürümle saklanır.');route()};
 A.qzst=t=>{if(!adm())return;const q=quiz(t.dataset.id);q.st=q.st==='taslak'?'yayin':'taslak';save();route()};
-A.aqz=()=>{if(!adm())return;const t=$('#nq').value.trim(),c=$('#nc').value,n=Math.max(1,Math.min(50,+$('#nn').value||10));if(!t)return toast('Başlık yaz.');const id='q'+Date.now(),m=mainOf(c);
-  DB.quizzes.push({id,t,cat:c,ver:1,feat:false,plays:0,at:DB.quizzes.length,st:'yayin',qs:Array.from({length:n},(_,j)=>({id:id+'-'+(j+1),q:'Soru '+(j+1),o:['Cevap A','Cevap B','Cevap C','Cevap D'],a:j%4,e:'Açıklama',d:1+j%3,cat:m.id,sub:c}))});save();toast('Quiz oluşturuldu.');route()};
+A.aqz=()=>{if(!adm())return;const t=$('#nq').value.trim(),c=$('#nc').value,n=Math.max(1,Math.min(50,+$('#nn').value||10));if(!t)return toast('Başlık yaz.');const id='q'+Date.now();
+  const pool=poolOf(c);if(pool.length<n)return toast('Bu konuda '+pool.length+' doğrulanmış soru var.');
+  DB.quizzes.push({id,t,cat:c,ver:1,feat:false,plays:0,at:DB.quizzes.length,st:'yayin',qs:shuffle(pool).slice(0,n)});save();toast('Quiz oluşturuldu.');route()};
 A.setgrp=(gi,k,v)=>{if(!adm())return;DB.s.groups[gi][k]=v};
 A.stt=(L,v)=>{if(!adm())return;if(+v>0)DB.s.stoneTimes[L]=+v;else delete DB.s.stoneTimes[L];save()};
 A.svj=()=>{if(!adm())return;for(const g of DB.s.groups){if(new Set(g).size!==g.length)return toast('Bir grupta aynı alan iki kez seçilemez.')}DB.s.stoneBase=+$('#sb').value||90;DB.s.stoneStep=+$('#ss').value||0;DB.s.cool=+$('#sc').value||120;save();toast('Kaydedildi.')};
@@ -3993,13 +4013,15 @@ window.addEventListener('resize',()=>{const tl=$('#tlogin');if(tl)tl.style.displ
 load();applyTheme();initMagneticButtons();
 if(DB.me&&!DB.users[DB.me])DB.me=null;
 route();
-VERIFIED_POOL_READY=import('./assets/question-pool.js?v=20261216').then(async module=>{
+VERIFIED_POOL_READY=import('./assets/question-pool.js?v=20261217').then(async module=>{
   const response=await fetch('./question-pool.json',{cache:'no-store'});
   if(!response.ok)throw new Error('Soru havuzu yüklenemedi: HTTP '+response.status);
   VERIFIED_POOL=module.hydrateVerifiedPool(await response.json(),DB.cats);
   drawVerifiedQuestions=module.drawQuestions;
   drawFreshQuestions=module.drawAvoidingSeen;
-  ['Spor','Tarih'].forEach(name=>{
+  mixGeneral=module.generalMix;quizPool=module.quizPool;
+  module.fillCatalogQuizzes(DB.quizzes,q=>poolOf(q.cat),isPlaceholder);
+  ['Spor','Tarih','Coğrafya'].forEach(name=>{
     const main=DB.cats.find(c=>c.n===name&&!c.p);
     if(!main)return;
     [main,...kids(main.id)].forEach(c=>{
@@ -4011,10 +4033,10 @@ VERIFIED_POOL_READY=import('./assets/question-pool.js?v=20261216').then(async mo
       if(generated)DB.quizzes.push(generated);
     });
   });
-  save();
+  save();VERIFIED_READY=true;
   // A late question-pool response must not remount an in-progress daily game.
   if(!CUR&&!location.hash.startsWith('#/oyna/')&&!location.hash.startsWith('#/gunluk/'))route();
-}).catch(error=>{console.error('Doğrulanmış soru havuzu:',error)});
+}).catch(error=>{VERIFIED_READY=true;console.error('Doğrulanmış soru havuzu:',error)});
 </script>
 </body>
 </html>

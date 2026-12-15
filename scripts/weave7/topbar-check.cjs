@@ -8,7 +8,7 @@ for(const lang of ['tr','en'])for(const width of [320,390,1280])for(const theme 
   const c=await b.newContext({viewport:{width,height:800},colorScheme:theme});const p=await c.newPage();const errs=[];
   p.on('pageerror',e=>errs.push(String(e)));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   await p.goto('http://localhost:3000/#/gunluk');await p.evaluate(l=>window.collonI18n.setLocale(l),lang);
-  if(await p.locator('html').getAttribute('data-theme')!==theme)await p.locator('#theme-switch').click();
+  if(await p.locator('html').getAttribute('data-theme')!==theme)await p.locator('#theme-switch').click();await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
   await p.reload();await p.waitForTimeout(800);
   const r=await p.evaluate(()=>{const W=document.documentElement.clientWidth;const top=document.querySelector('.top');
     const over=[...top.querySelectorAll('*')].filter(e=>{const x=e.getBoundingClientRect();return x.width&&(x.right>W+0.5||x.left<-0.5)}).map(e=>e.className||e.tagName);

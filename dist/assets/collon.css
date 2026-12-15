@@ -598,3 +598,6 @@ input:focus,select:focus,textarea:focus {border-color:var(--brand-action);outlin
   .tright .ibtn.mob-only svg{width:19px;height:19px}
 }
 @media(max-width:420px){.brand-word{width:60px;height:21px}}
+/* Signed in: the credit chip gives way where the bar has no room; credits stay on the profile and store pages. */
+@media(max-width:359px),(min-width:900px) and (max-width:1639px){.tright .chipc{display:none}}
+@media(min-width:900px) and (max-width:1639px){.dock-link[href="#/yonetim"] .dock-label{display:none}.tright:has(.chipc) .hs{min-width:72px}}

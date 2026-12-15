@@ -1,6 +1,8 @@
 export function hydrateVerifiedPool(payload, categories) {
   const byName = new Map(categories.map(category => [category.n, category]));
   const byId = new Map(categories.map(category => [category.id, category]));
+  // Capital and currency rows are filed under Geography itself; they belong to its countries topic.
+  const countries = byName.get('Ülkeler ve başkentler');
   const ids = new Set();
   const result = [];
   for (const row of payload?.questions || []) {
@@ -16,7 +18,7 @@ export function hydrateVerifiedPool(payload, categories) {
     result.push({ id: row.id, q: row.question, o: row.options, a: row.answer_index,
       e: row.explanation || `Kaynak: ${row.source_url}`,
       d: { easy: 1, medium: 2, hard: 3 }[row.difficulty] || 2,
-      cat: main.id, sub: category.id, source_url: row.source_url });
+      cat: main.id, sub: countries && category.n === 'Coğrafya' ? countries.id : category.id, source_url: row.source_url });
   }
   return result;
 }
@@ -60,4 +62,29 @@ export function drawAvoidingSeen(pool, count, seen = {}, random = Math.random) {
   const oldest = pool.filter(question => seen[question.id])
     .sort((a, b) => seen[a.id] - seen[b.id]);
   return first.concat(drawQuestions(oldest.slice(0, count - first.length), count - first.length, random));
+}
+
+// General knowledge borrows every geography question and the easy ones from topics that are not local to one league or country.
+const LOCAL = new Set(['Süper Lig', 'Osmanlı tarihi', 'Türkiye Cumhuriyeti tarihi', 'Tarihi şahsiyetler', 'Yakın dönem tarihi']);
+export function generalMix(pool, categories) {
+  const name = new Map(categories.map(category => [category.id, category.n]));
+  return pool.filter(question => name.get(question.cat) === 'Coğrafya' || (question.d === 1 && !LOCAL.has(name.get(question.sub))));
+}
+
+// A quiz whose title promises one kind of question only gets that kind.
+const TITLE_RULES = { q5: question => /başkent/.test(question.q) };
+export const quizPool = (quiz, available) => TITLE_RULES[quiz.id] ? available.filter(TITLE_RULES[quiz.id]) : available;
+
+// Catalogue quizzes get sourced questions as soon as their topic has ten; the rest stay hidden.
+export function fillCatalogQuizzes(quizzes, poolOfQuiz, isPlaceholder, random = Math.random) {
+  const filled = [];
+  for (const quiz of quizzes) {
+    if (quiz.qs.length && !quiz.qs.some(isPlaceholder)) continue;
+    const available = quizPool(quiz, poolOfQuiz(quiz));
+    if (available.length < 10) continue;
+    quiz.qs = drawQuestions(available, 10, random);
+    quiz.ver = (quiz.ver || 0) + 1;
+    filled.push(quiz.id);
+  }
+  return filled;
 }
