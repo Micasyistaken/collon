@@ -12,7 +12,7 @@ const fits=(a,b,[from,to],used)=>{
   if(a===b||a.kind!==from||b.kind!==to||used.has(a.id)||used.has(b.id)||a.measure!==b.measure||a.unit!==b.unit)return false;
   const r=b.size/a.size;return Math.max(r,1/r)>=MIN_RATIO&&Math.max(r,1/r)<=MAX_RATIO;
 };
-// With 44 objects each one returns within days, so the same pairing also has to stay away.
+// The same pairing has to stay away longer than its objects.
 const PAIR_REST=25,met=new Map(),pairKey=(a,b)=>[a.id,b.id].sort().join('~');
 const restedPairs=(order,day)=>{
   const recent=new Set(Array.from({length:PAIR_REST},(_,i)=>met.get(new Date(Date.parse(day)-(i+1)*86400000).toISOString().slice(0,10))||[]).flat());
@@ -24,6 +24,8 @@ const restedPairs=(order,day)=>{
   });
   met.set(day,PLAN.map((_,n)=>pairKey(items[n*2],items[n*2+1])));return items;
 };
+// Boards before the resting deck were drawn from the first 44 objects.
+const first=scaleItems.slice(0,44);
 export function makeScale(day){
   if(day>=SCALE_REST){
     const items=rested(scaleItems,day,'scale',PLAN.length*2,restedPairs,SCALE_REST);
@@ -32,7 +34,7 @@ export function makeScale(day){
   const used=new Set();
   const rounds=PLAN.map(([from,to],n)=>{
     const pairs=[];
-    for(const a of scaleItems)for(const b of scaleItems){
+    for(const a of first)for(const b of first){
       if(a===b||a.kind!==from||b.kind!==to||used.has(a.id)||used.has(b.id)||a.measure!==b.measure||a.unit!==b.unit)continue;
       const r=b.size/a.size;if(Math.max(r,1/r)<MIN_RATIO||Math.max(r,1/r)>MAX_RATIO)continue;
       pairs.push([a,b]);

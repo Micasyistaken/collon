@@ -438,5 +438,665 @@
   "creator": "NASA/Apollo 17 crew; taken by either Harrison Schmitt or Ron Evans",
   "license": "Public domain",
   "licenseUrl": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg"
+ },
+ "bowhead": {
+  "file": "bowhead.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Bowhead Whale NOAA.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bowhead_Whale_NOAA.jpg",
+  "creator": "Vicki Beaver, Alaska Fisheries Science Center, NOAA FIsheries, Marine Mammal Permit#14245",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bowhead_Whale_NOAA.jpg"
+ },
+ "rightwhale": {
+  "file": "rightwhale.webp",
+  "width": 452,
+  "height": 480,
+  "title": "File:GRNMS - Right Whales (31361234602).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:GRNMS_-_Right_Whales_(31361234602).jpg",
+  "creator": "National Marine Sanctuaries",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:GRNMS_-_Right_Whales_(31361234602).jpg"
+ },
+ "whitetip": {
+  "file": "whitetip.webp",
+  "width": 480,
+  "height": 293,
+  "title": "File:Oceanic Whitetip Shark (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Oceanic_Whitetip_Shark_(cropped).jpg",
+  "creator": "Johan Lantz, Malmö SWEDEN",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "hammerhead": {
+  "file": "hammerhead.webp",
+  "width": 480,
+  "height": 295,
+  "title": "File:Scalloped hammerhead shark (Sphyrna lewini) Costa Rica (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Scalloped_hammerhead_shark_(Sphyrna_lewini)_Costa_Rica_(cropped).jpg",
+  "creator": "Kris-Mikael Krister",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mako": {
+  "file": "mako.webp",
+  "width": 480,
+  "height": 360,
+  "title": "File:Shortfin mako (Isurus oxyrinchus).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Shortfin_mako_(Isurus_oxyrinchus).jpg",
+  "creator": "Fábio Olmos",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "sturgeon": {
+  "file": "sturgeon.webp",
+  "width": 480,
+  "height": 285,
+  "title": "File:Huge sturgeon in the Gulf of St. Lawrence ecosystem - panoramio.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Huge_sturgeon_in_the_Gulf_of_St._Lawrence_ecosystem_-_panoramio.jpg",
+  "creator": "Jiaqian AirplaneFan",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "steller": {
+  "file": "steller.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Steller sea lions (Eumetopias jubatus monteriensis) females Tofino.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Steller_sea_lions_(Eumetopias_jubatus_monteriensis)_females_Tofino.jpg",
+  "creator": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "grayseal": {
+  "file": "grayseal.webp",
+  "width": 480,
+  "height": 240,
+  "title": "File:Focas grises (Halichoerus grypus), playa de Horsey, Norfolk, Inglaterra, 2022-11-20, DD 11.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Focas_grises_(Halichoerus_grypus),_playa_de_Horsey,_Norfolk,_Inglaterra,_2022-11-20,_DD_11.jpg",
+  "creator": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "rices": {
+  "file": "rices.webp",
+  "width": 480,
+  "height": 195,
+  "title": "File:Rices-whale-Aug2024-NOAA-SEFSC-Ocean-Alliance-Permit-21938.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Rices-whale-Aug2024-NOAA-SEFSC-Ocean-Alliance-Permit-21938.png",
+  "creator": "NOAA Fisheries/Ocean Alliance (Permit #21938)",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rices-whale-Aug2024-NOAA-SEFSC-Ocean-Alliance-Permit-21938.png"
+ },
+ "blacktip": {
+  "file": "blacktip.webp",
+  "width": 480,
+  "height": 282,
+  "title": "File:Carcharhinus limbatus (2).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcharhinus_limbatus_(2).jpg",
+  "creator": "Albert kok",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "shuttle": {
+  "file": "shuttle.webp",
+  "width": 480,
+  "height": 318,
+  "title": "File:STS-121-DiscoveryEnhanced.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:STS-121-DiscoveryEnhanced.jpg",
+  "creator": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:STS-121-DiscoveryEnhanced.jpg"
+ },
+ "sr71": {
+  "file": "sr71.webp",
+  "width": 480,
+  "height": 376,
+  "title": "File:Lockheed SR-71 Blackbird.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg",
+  "creator": "USAF / Judson Brohmer",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg"
+ },
+ "an124": {
+  "file": "an124.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Антонов Ан-124 9773054055093, Москва - Домодедово RP2297.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D1%82%D0%BE%D0%BD%D0%BE%D0%B2_%D0%90%D0%BD-124_9773054055093,_%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0_-_%D0%94%D0%BE%D0%BC%D0%BE%D0%B4%D0%B5%D0%B4%D0%BE%D0%B2%D0%BE_RP2297.jpg",
+  "creator": "Alex Beltyukov",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "c5": {
+  "file": "c5.webp",
+  "width": 480,
+  "height": 317,
+  "title": "File:USAF C-5 Galaxy in flight.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:USAF_C-5_Galaxy_in_flight.jpg",
+  "creator": "U.S. Air Force photo by Brett Snow",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:USAF_C-5_Galaxy_in_flight.jpg"
+ },
+ "h4": {
+  "file": "h4.webp",
+  "width": 480,
+  "height": 383,
+  "title": "File:H-4 Hercules 2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:H-4_Hercules_2.jpg",
+  "creator": "SDASM Archives",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:H-4_Hercules_2.jpg"
+ },
+ "hindenburg": {
+  "file": "hindenburg.webp",
+  "width": 480,
+  "height": 376,
+  "title": "File:Hindenburg at lakehurst.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hindenburg_at_lakehurst.jpg",
+  "creator": "U.S. Department of the Navy. Bureau of Aeronautics. Naval Aircraft Factory, Philadelphia, ",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hindenburg_at_lakehurst.jpg"
+ },
+ "nimitz": {
+  "file": "nimitz.webp",
+  "width": 480,
+  "height": 319,
+  "title": "File:USS Nimitz (CVN-68).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_Nimitz_(CVN-68).jpg",
+  "creator": "United States Navy",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:USS_Nimitz_(CVN-68).jpg"
+ },
+ "bismarck": {
+  "file": "bismarck.webp",
+  "width": 480,
+  "height": 235,
+  "title": "File:Bundesarchiv Bild 193-04-1-26, Schlachtschiff Bismarck.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_193-04-1-26,_Schlachtschiff_Bismarck.jpg",
+  "creator": "Unknown author Unknown author",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "cuttysark": {
+  "file": "cuttysark.webp",
+  "width": 480,
+  "height": 360,
+  "title": "File:Northeast View of the Cutty Sark in Greenwich.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Northeast_View_of_the_Cutty_Sark_in_Greenwich.jpg",
+  "creator": "Ethan Doyle White",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "victory": {
+  "file": "victory.webp",
+  "width": 480,
+  "height": 335,
+  "title": "File:HMSVictoryPortsmouthEngland (version 2).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:HMSVictoryPortsmouthEngland_(version_2).jpg",
+  "creator": "User:Cimosteve (modified by MARC912374 )",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "yamato": {
+  "file": "yamato.webp",
+  "width": 480,
+  "height": 246,
+  "title": "File:Japanese battleship Yamato running trials off Bungo Strait, 20 October 1941.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Japanese_battleship_Yamato_running_trials_off_Bungo_Strait,_20_October_1941.jpg",
+  "creator": "Hasuya Hirohata",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Japanese_battleship_Yamato_running_trials_off_Bungo_Strait,_20_October_1941.jpg"
+ },
+ "b52": {
+  "file": "b52.webp",
+  "width": 480,
+  "height": 326,
+  "title": "File:B-52 Stratofortress assigned to the 307th Bomb Wing (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:B-52_Stratofortress_assigned_to_the_307th_Bomb_Wing_(cropped).jpg",
+  "creator": "Airman 1st Class Victor J. Caputo",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:B-52_Stratofortress_assigned_to_the_307th_Bomb_Wing_(cropped).jpg"
+ },
+ "enterprise": {
+  "file": "enterprise.webp",
+  "width": 480,
+  "height": 343,
+  "title": "File:USS Enterprise (CVN-65) underway in the Atlantic Ocean on 14 June 2004 (040614-N-0119G-020).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_Enterprise_(CVN-65)_underway_in_the_Atlantic_Ocean_on_14_June_2004_(040614-N-0119G-020).jpg",
+  "creator": "U.S. Navy photo by Photographer's Mate Airman Rob Gaston",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:USS_Enterprise_(CVN-65)_underway_in_the_Atlantic_Ocean_on_14_June_2004_(040614-N-0119G-020).jpg"
+ },
+ "bluenose": {
+  "file": "bluenose.webp",
+  "width": 480,
+  "height": 333,
+  "title": "File:Bluenose sailing 1921.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bluenose_sailing_1921.jpg",
+  "creator": "MacAskill, Wallace R., 1893-1956",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bluenose_sailing_1921.jpg"
+ },
+ "lusitania": {
+  "file": "lusitania.webp",
+  "width": 480,
+  "height": 308,
+  "title": "File:RMS Lusitania coming into port, possibly in New York, 1907-13-crop.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:RMS_Lusitania_coming_into_port,_possibly_in_New_York,_1907-13-crop.jpg",
+  "creator": "George Grantham Bain",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:RMS_Lusitania_coming_into_port,_possibly_in_New_York,_1907-13-crop.jpg"
+ },
+ "constitution": {
+  "file": "constitution.webp",
+  "width": 480,
+  "height": 343,
+  "title": "File:USS Constitution fires a 17-gun salute.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:USS_Constitution_fires_a_17-gun_salute.jpg",
+  "creator": "(U.S. Navy photo by Seaman Matthew R. Fairchild/Released) 140704-N-OG138-866",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:USS_Constitution_fires_a_17-gun_salute.jpg"
+ },
+ "vasa": {
+  "file": "vasa.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:The Vasa from the Bow.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Vasa_from_the_Bow.jpg",
+  "creator": "JavierKohen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "beluga300": {
+  "file": "beluga300.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Hamburg-Finkenwerder Airport Airbus Transport International Airbus A300B4-608ST F-GSTD (DSC09656).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A300B4-608ST_F-GSTD_(DSC09656).jpg",
+  "creator": "MarcelX42",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "flyer": {
+  "file": "flyer.webp",
+  "width": 480,
+  "height": 311,
+  "title": "File:First flight2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+  "creator": "John T. Daniels",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg"
+ },
+ "spirit": {
+  "file": "spirit.webp",
+  "width": 480,
+  "height": 238,
+  "title": "File:Spirit Of St Louis2.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Spirit_Of_St_Louis2.jpg",
+  "creator": "Ad Meskens , zie ook: vliegtuigen",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "dc3": {
+  "file": "dc3.webp",
+  "width": 480,
+  "height": 336,
+  "title": "File:Douglas DC-3, SE-CFP.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-3,_SE-CFP.jpg",
+  "creator": "Towpilot",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "f16": {
+  "file": "f16.webp",
+  "width": 480,
+  "height": 332,
+  "title": "File:F-16 June 2008.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:F-16_June_2008.jpg",
+  "creator": "Master Sgt. Andy Dunaway",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:F-16_June_2008.jpg"
+ },
+ "f104": {
+  "file": "f104.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Lockheed F-104G Starfighter D-8114 (9179542542).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lockheed_F-104G_Starfighter_D-8114_(9179542542).jpg",
+  "creator": "Alan Wilson",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "b787": {
+  "file": "b787.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Japan Airlines Boeing 787-9 JA867J after departing Runway 33L Boston Feb 2025 3.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg",
+  "creator": "4300streetcar",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "icon": {
+  "file": "icon.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Icon of the Seas Puerto Rico 2025 (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Icon_of_the_Seas_Puerto_Rico_2025_(cropped).jpg",
+  "creator": "Corey Seeman",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "bigben": {
+  "file": "bigben.webp",
+  "width": 270,
+  "height": 480,
+  "title": "File:Elizabeth Tower and the north front of the Palace of Westminster, London.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg",
+  "creator": "Christian David",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "spaceneedle": {
+  "file": "spaceneedle.webp",
+  "width": 243,
+  "height": 480,
+  "title": "File:Space Needle 2011-07-04.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg",
+  "creator": "Jordon Kalilich",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg"
+ },
+ "gatewayarch": {
+  "file": "gatewayarch.webp",
+  "width": 480,
+  "height": 467,
+  "title": "File:St Louis night expblend cropped.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:St_Louis_night_expblend_cropped.jpg",
+  "creator": "St_Louis_night_expblend.jpg : Daniel Schwen derivative work: ← fetch comms",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "londoneye": {
+  "file": "londoneye.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:London-Eye-2009.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:London-Eye-2009.JPG",
+  "creator": "Khamtran",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "greatpyramid": {
+  "file": "greatpyramid.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Great Pyramid of Giza - Pyramid of Khufu.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg",
+  "creator": "Douwe C. van der Zee",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "brandenburg": {
+  "file": "brandenburg.webp",
+  "width": 480,
+  "height": 320,
+  "title": "File:Brandenburger Tor abends.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg",
+  "creator": "Thomas Wolf , www.foto-tw.de",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "arctriomphe": {
+  "file": "arctriomphe.webp",
+  "width": 480,
+  "height": 321,
+  "title": "File:Arc de Triomphe - Août 2026.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg",
+  "creator": "ZeusUpsistos",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "stpauls": {
+  "file": "stpauls.webp",
+  "width": 480,
+  "height": 329,
+  "title": "File:St Pauls aerial (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:St_Pauls_aerial_(cropped).jpg",
+  "creator": "Mark Fosh",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "tajmahal": {
+  "file": "tajmahal.webp",
+  "width": 480,
+  "height": 316,
+  "title": "File:Taj Mahal (Edited).jpeg",
+  "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+  "creator": "Yann ; edited by Jim Carter",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "ostankino": {
+  "file": "ostankino.webp",
+  "width": 235,
+  "height": 480,
+  "title": "File:Останкинская башня вечером.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B1%D0%B0%D1%88%D0%BD%D1%8F_%D0%B2%D0%B5%D1%87%D0%B5%D1%80%D0%BE%D0%BC.jpg",
+  "creator": "Klodklodklod77",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "berlintv": {
+  "file": "berlintv.webp",
+  "width": 212,
+  "height": 480,
+  "title": "File:Berliner Fernsehturm, Sicht vom Neptunbrunnen - Berlin Mitte.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Berliner_Fernsehturm,_Sicht_vom_Neptunbrunnen_-_Berlin_Mitte.jpg",
+  "creator": "Christian Wolf ( www.c-w-design.de )",
+  "license": "CC BY-SA 3.0 de",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "orientalpearl": {
+  "file": "orientalpearl.webp",
+  "width": 230,
+  "height": 480,
+  "title": "File:Oriental Pearl Tower 20251126.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg",
+  "creator": "This Photo was taken by Supanut Arunoprayote . Feel free to use any of my images, but plea",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "camlica": {
+  "file": "camlica.webp",
+  "width": 361,
+  "height": 480,
+  "title": "File:ÇamlıcaTower.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%87aml%C4%B1caTower.jpg",
+  "creator": "Metuboy",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "canton": {
+  "file": "canton.webp",
+  "width": 254,
+  "height": 480,
+  "title": "File:Canton Tower 20241027 (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027_(cropped).jpg",
+  "creator": "Tim Wu",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "lakhta": {
+  "file": "lakhta.webp",
+  "width": 480,
+  "height": 270,
+  "title": "File:Лахта центр 2021.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B0%D1%85%D1%82%D0%B0_%D1%86%D0%B5%D0%BD%D1%82%D1%80_2021.jpg",
+  "creator": "Anton Galakhov",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "atomium": {
+  "file": "atomium.webp",
+  "width": 381,
+  "height": 480,
+  "title": "File:The Atomium during civil twilight (DSCF1135).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Atomium_during_civil_twilight_(DSCF1135).jpg",
+  "creator": "Trougnouf (Benoit Brummer)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "colosseum": {
+  "file": "colosseum.webp",
+  "width": 480,
+  "height": 336,
+  "title": "File:Colosseo 2020.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+  "creator": "FeaturedPics",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "goldengate": {
+  "file": "goldengate.webp",
+  "width": 480,
+  "height": 300,
+  "title": "File:Golden Gate Bridge as seen from Battery East.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+  "creator": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "ulm": {
+  "file": "ulm.webp",
+  "width": 359,
+  "height": 480,
+  "title": "File:Landappbw 526530 1820 Ulmer Münster Luftaufnahme Ulmer Münster (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Landappbw_526530_1820_Ulmer_M%C3%BCnster_Luftaufnahme_Ulmer_M%C3%BCnster_(cropped).jpg",
+  "creator": "Armin Appel",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "tokyotower": {
+  "file": "tokyotower.webp",
+  "width": 360,
+  "height": 480,
+  "title": "File:Tokyo Tower 2023.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg",
+  "creator": "Akonnchiroll",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "qutb": {
+  "file": "qutb.webp",
+  "width": 317,
+  "height": 480,
+  "title": "File:Qutb Minar 2022.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Qutb_Minar_2022.jpg",
+  "creator": "Wasir kasab",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "euromast": {
+  "file": "euromast.webp",
+  "width": 292,
+  "height": 480,
+  "title": "File:Rotterdam euromast.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rotterdam_euromast.jpg",
+  "creator": "F.Eveleens",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "stpeters": {
+  "file": "stpeters.webp",
+  "width": 480,
+  "height": 251,
+  "title": "File:Basilica di San Pietro in Vaticano September 2015-1a.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg",
+  "creator": "Alvesgaspar",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "io": {
+  "file": "io.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Io highest resolution natural color.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_natural_color.png",
+  "creator": "NASA",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Io_highest_resolution_natural_color.png"
+ },
+ "europa": {
+  "file": "europa.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Europa - Perijove 45 (cropped).png",
+  "source": "https://commons.wikimedia.org/wiki/File:Europa_-_Perijove_45_(cropped).png",
+  "creator": "NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "ganymede": {
+  "file": "ganymede.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Ganymede - Perijove 34 Composite.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Ganymede_-_Perijove_34_Composite.png",
+  "creator": "NASA/JPL-Caltech/SwRI/MSSS/ Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "callisto": {
+  "file": "callisto.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Callisto VGR2 C2060635 OGB.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Callisto_VGR2_C2060635_OGB.png",
+  "creator": "zelario12",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "titan": {
+  "file": "titan.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Titan in true color by Kevin M. Gill.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Titan_in_true_color_by_Kevin_M._Gill.jpg",
+  "creator": "NASA/JPL-Caltech/SSI/Kevin M. Gill",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "triton": {
+  "file": "triton.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Triton-usgs23-with-frame.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Triton-usgs23-with-frame.jpg",
+  "creator": "Michael T. Bland, U.S. Geological Survey (USGS)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "titania": {
+  "file": "titania.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Titania VGR2 C2684315.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Titania_VGR2_C2684315.png",
+  "creator": "zelario12",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "charon": {
+  "file": "charon.webp",
+  "width": 480,
+  "height": 480,
+  "title": "File:Charon in True Color - High-Res.png",
+  "source": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.png",
+  "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Alex",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Charon_in_True_Color_-_High-Res.png"
  }
 }

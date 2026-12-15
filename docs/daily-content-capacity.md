@@ -23,7 +23,7 @@ Aşağıdaki tablolar değişiklikten ÖNCEKİ ölçümdür. O tarihten beri yap
 
 Düzeltme: eski tabloda Flag günde tek bayrak gibi ölçülmüştü; oyun günde üç bayrak sorar. Chain zaten sıralı desteden seçiyor, sorunu havuzun küçüklüğü.
 
-**Kalan (16.12.2026):** Planet Scale (44 nesne, havuz küçük), Animal Trivia (67 tür), Chain (94 farklı cevap), More or Less (sıralı deste), Word Weave (TR 454, EN 616 gün).
+**Kalan (16.12.2026):** Chain (94 farklı cevap), More or Less (veri kaynağı kararı bekliyor), Word Weave (Türkçe tahta bankası).
 Yemekler için plan: Wikidata'da menşe ülkesi (P495) ve fotoğrafı (P18) olan yemekler; malzeme listesi için Wikibooks Cookbook; fotoğraf lisansı Commons'tan kayıt bazında. Wikidata sorgusu tek parça zaman aşımına uğruyor, sınıfları 350'lik gruplara böl.
 
 - **İlk aynı gün:** tahtanın ya da soru setinin tamamı (sıra önemsiz) yeniden gelene kadar geçen gün. 🔴 <365, 🟡 365–730, 🟢 >730.
@@ -51,7 +51,7 @@ Yemekler için plan: Wikidata'da menşe ülkesi (P495) ve fotoğrafı (P18) olan
 | Chain | EN | daily-chain.js, 102 ipucu | dinlenmeli (17.12.2026) | >1100 | aynı cevap ortanca 18 gün, en az 13 | 🟢 | İpucu 102 → 300 | orta | özgün editoryal |
 | Map | TR+EN | daily-world.json, 175 ülke | rastgele | >1100 | 24 gün, %19 | 🟢 ⚠ | Sıralı deste (aynı ülke 35 gün dinlenir) | küçük | ATTRIBUTIONS.md |
 | History Order | TR+EN | daily-history-data.js, 201 olay | rastgele | >1100 | 21 gün, %22 | 🟢 ⚠ | Sıralı deste (aynı olay ~33 gün dinlenir); sonra botun 450 olay kaydından genişlet | küçük + orta | Wikidata CC0 |
-| Animal Trivia | TR+EN | daily-animals-data.js, 67 tür | dinlenmeli (17.12.2026) | >1100 | ortanca 11 gün, en az 6 | 🟢 ⚠ | Tür 67 → 150+ (GBIF) | orta | GBIF / Commons |
+| Animal Trivia | TR+EN | daily-animals-data.js, 220 tür | dinlenmeli (17.12.2026) | >1100 | sorulan hayvan ortanca 37 gün, en az 10 | 🟢 | – | – | GBIF / Commons |
 | More or Less | TR+EN | resmî ülke ölçümleri | rastgele | >1100 | 24 gün, %14 | 🟢 ⚠ | Sıralı deste, yeni resmî gösterge | orta | ATTRIBUTIONS.md |
 | Five | EN | daily-lexicon-v1.js | sıralı | 736 | – | 🟢 | Gerek yok |  | kelime listeleri, ATTRIBUTIONS.md |
 | Last Piece | TR+EN | üretici (bulmaca) | rastgele | 743 | – | 🟢 | Gerek yok |  | özgün |
@@ -72,7 +72,7 @@ Yemekler için plan: Wikidata'da menşe ülkesi (P495) ve fotoğrafı (P18) olan
 | Border | TR+EN | 51 sınır | sıralı | 51 | – | 🔴 | Sınır verisinden uygun tüm çiftleri tara (51 → ölçülecek), sonra yön değiştir | orta | ATTRIBUTIONS.md |
 | One Up | TR+EN | üretici (bulmaca) | rastgele | 186 | – | 🔴 | Farklı tahtaları çevrimdışı sıraya diz | küçük | özgün |
 | Enclose | TR+EN | üretici (bulmaca) | rastgele | 435 | – | 🟡 | Farklı tahtaları çevrimdışı sıraya diz | küçük | özgün |
-| Planet Scale | TR+EN | daily-scale-data.js, 44 nesne | dinlenmeli (17.12.2026) | >1100 | aynı ikili en az 26 gün; tek nesne ortanca 4 gün | 🟢 ⚠ | Nesne 44 → 120 (Wikidata ölçüsü + Commons) | orta | NOAA, NASA, Wikidata; foto Commons |
+| Planet Scale | TR+EN | daily-scale-data.js, 105 nesne | dinlenmeli (17.12.2026) | >1100 | aynı ikili ortanca 92 gün, en az 26; tek nesne ortanca 9, en az 4 | 🟢 | Deniz canlısı (19) ve araç (31) eklenebilir | küçük | NOAA, NASA, Wikidata; foto Commons |
 | Wend | TR | üretici + sözlük | rastgele | >1100 | – | 🟢 | Gerek yok |  | kelime listeleri |
 | Wend | EN | üretici + sözlük | rastgele | >1100 | – | 🟢 | Gerek yok |  | kelime listeleri |
 | Mystery | TR | üretici | rastgele | >1100 | – | 🟢 | Gerek yok |  | özgün |

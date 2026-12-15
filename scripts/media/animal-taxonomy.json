@@ -1,0 +1,1282 @@
+{
+ "Puma concolor": {
+  "key": 2435099,
+  "accepted": "Puma concolor",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Puma"
+ },
+ "Leopardus pardalis": {
+  "key": 2434982,
+  "accepted": "Leopardus pardalis",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Leopardus"
+ },
+ "Caracal caracal": {
+  "key": 2435010,
+  "accepted": "Caracal caracal",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Caracal"
+ },
+ "Leptailurus serval": {
+  "key": 2435172,
+  "accepted": "Leptailurus serval",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Leptailurus"
+ },
+ "Panthera uncia": {
+  "key": 2435238,
+  "accepted": "Uncia uncia",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Uncia"
+ },
+ "Felis margarita": {
+  "key": 2435028,
+  "accepted": "Felis margarita",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Felis"
+ },
+ "Neofelis nebulosa": {
+  "key": 2435079,
+  "accepted": "Neofelis nebulosa",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Neofelis"
+ },
+ "Lynx rufus": {
+  "key": 2435246,
+  "accepted": "Lynx rufus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Lynx"
+ },
+ "Otocolobus manul": {
+  "key": 2435023,
+  "accepted": "Felis manul",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Felidae",
+  "genus": "Felis"
+ },
+ "Lycaon pictus": {
+  "key": 5219317,
+  "accepted": "Lycaon pictus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Canidae",
+  "genus": "Lycaon"
+ },
+ "Canis aureus": {
+  "key": 5219219,
+  "accepted": "Canis aureus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Canidae",
+  "genus": "Canis"
+ },
+ "Vulpes zerda": {
+  "key": 5219310,
+  "accepted": "Vulpes zerda",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Canidae",
+  "genus": "Vulpes"
+ },
+ "Chrysocyon brachyurus": {
+  "key": 2434450,
+  "accepted": "Chrysocyon brachyurus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Canidae",
+  "genus": "Chrysocyon"
+ },
+ "Cuon alpinus": {
+  "key": 2434317,
+  "accepted": "Cuon alpinus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Canidae",
+  "genus": "Cuon"
+ },
+ "Helarctos malayanus": {
+  "key": 2433403,
+  "accepted": "Helarctos malayanus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Ursidae",
+  "genus": "Helarctos"
+ },
+ "Melursus ursinus": {
+  "key": 2433395,
+  "accepted": "Melursus ursinus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Ursidae",
+  "genus": "Melursus"
+ },
+ "Tremarctos ornatus": {
+  "key": 2433401,
+  "accepted": "Tremarctos ornatus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Ursidae",
+  "genus": "Tremarctos"
+ },
+ "Lutra lutra": {
+  "key": 2433753,
+  "accepted": "Lutra lutra",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Lutra"
+ },
+ "Enhydra lutris": {
+  "key": 2433670,
+  "accepted": "Enhydra lutris",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Enhydra"
+ },
+ "Meles meles": {
+  "key": 2433875,
+  "accepted": "Meles meles",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Meles"
+ },
+ "Gulo gulo": {
+  "key": 5219073,
+  "accepted": "Gulo gulo",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Gulo"
+ },
+ "Mustela erminea": {
+  "key": 5219019,
+  "accepted": "Mustela erminea",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Mustela"
+ },
+ "Martes martes": {
+  "key": 5218878,
+  "accepted": "Martes martes",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Martes"
+ },
+ "Mellivora capensis": {
+  "key": 2433695,
+  "accepted": "Mellivora capensis",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Mustelidae",
+  "genus": "Mellivora"
+ },
+ "Crocuta crocuta": {
+  "key": 5218781,
+  "accepted": "Crocuta crocuta",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Hyaenidae",
+  "genus": "Crocuta"
+ },
+ "Hyaena hyaena": {
+  "key": 5218777,
+  "accepted": "Hyaena hyaena",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Hyaenidae",
+  "genus": "Hyaena"
+ },
+ "Procyon lotor": {
+  "key": 5218786,
+  "accepted": "Procyon lotor",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Procyonidae",
+  "genus": "Procyon"
+ },
+ "Nasua nasua": {
+  "key": 2433536,
+  "accepted": "Nasua nasua",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Procyonidae",
+  "genus": "Nasua"
+ },
+ "Phoca vitulina": {
+  "key": 2434793,
+  "accepted": "Phoca vitulina",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Phocidae",
+  "genus": "Phoca"
+ },
+ "Monachus monachus": {
+  "key": 2434779,
+  "accepted": "Monachus monachus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Phocidae",
+  "genus": "Monachus"
+ },
+ "Halichoerus grypus": {
+  "key": 2434806,
+  "accepted": "Halichoerus grypus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Phocidae",
+  "genus": "Halichoerus"
+ },
+ "Zalophus californianus": {
+  "key": 2433458,
+  "accepted": "Zalophus californianus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Otariidae",
+  "genus": "Zalophus"
+ },
+ "Eumetopias jubatus": {
+  "key": 2433462,
+  "accepted": "Eumetopias jubatus",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Otariidae",
+  "genus": "Eumetopias"
+ },
+ "Suricata suricatta": {
+  "key": 2434126,
+  "accepted": "Suricata suricatta",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Herpestidae",
+  "genus": "Suricata"
+ },
+ "Mungos mungo": {
+  "key": 5219080,
+  "accepted": "Mungos mungo",
+  "class": "Mammalia",
+  "order": "Carnivora",
+  "family": "Herpestidae",
+  "genus": "Mungos"
+ },
+ "Syncerus caffer": {
+  "key": 2441034,
+  "accepted": "Syncerus caffer",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Syncerus"
+ },
+ "Connochaetes taurinus": {
+  "key": 2441105,
+  "accepted": "Connochaetes taurinus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Connochaetes"
+ },
+ "Oryx gazella": {
+  "key": 5220166,
+  "accepted": "Oryx gazella",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Oryx"
+ },
+ "Capra ibex": {
+  "key": 2441055,
+  "accepted": "Capra ibex",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Capra"
+ },
+ "Rupicapra rupicapra": {
+  "key": 5220170,
+  "accepted": "Rupicapra rupicapra",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Rupicapra"
+ },
+ "Ovibos moschatus": {
+  "key": 2441108,
+  "accepted": "Ovibos moschatus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Ovibos"
+ },
+ "Aepyceros melampus": {
+  "key": 2441144,
+  "accepted": "Aepyceros melampus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Bovidae",
+  "genus": "Aepyceros"
+ },
+ "Alces alces": {
+  "key": 2440940,
+  "accepted": "Alces alces",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Cervidae",
+  "genus": "Alces"
+ },
+ "Rangifer tarandus": {
+  "key": 5220114,
+  "accepted": "Rangifer tarandus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Cervidae",
+  "genus": "Rangifer"
+ },
+ "Dama dama": {
+  "key": 5220136,
+  "accepted": "Dama dama",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Cervidae",
+  "genus": "Dama"
+ },
+ "Odocoileus virginianus": {
+  "key": 2440965,
+  "accepted": "Odocoileus virginianus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Cervidae",
+  "genus": "Odocoileus"
+ },
+ "Giraffa camelopardalis": {
+  "key": 2441205,
+  "accepted": "Giraffa camelopardalis",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Giraffidae",
+  "genus": "Giraffa"
+ },
+ "Okapia johnstoni": {
+  "key": 2441207,
+  "accepted": "Okapia johnstoni",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Giraffidae",
+  "genus": "Okapia"
+ },
+ "Camelus dromedarius": {
+  "key": 9055455,
+  "accepted": "Camelus dromedarius",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Camelidae",
+  "genus": "Camelus"
+ },
+ "Camelus bactrianus": {
+  "key": 2441238,
+  "accepted": "Camelus bactrianus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Camelidae",
+  "genus": "Camelus"
+ },
+ "Lama glama": {
+  "key": 5220190,
+  "accepted": "Lama glama",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Camelidae",
+  "genus": "Lama"
+ },
+ "Vicugna vicugna": {
+  "key": 5220192,
+  "accepted": "Vicugna vicugna",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Camelidae",
+  "genus": "Vicugna"
+ },
+ "Sus scrofa": {
+  "key": 7705930,
+  "accepted": "Sus scrofa",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Suidae",
+  "genus": "Sus"
+ },
+ "Phacochoerus africanus": {
+  "key": 2441212,
+  "accepted": "Phacochoerus africanus",
+  "class": "Mammalia",
+  "order": "Artiodactyla",
+  "family": "Suidae",
+  "genus": "Phacochoerus"
+ },
+ "Ceratotherium simum": {
+  "key": 2440880,
+  "accepted": "Ceratotherium simum",
+  "class": "Mammalia",
+  "order": "Perissodactyla",
+  "family": "Rhinocerotidae",
+  "genus": "Ceratotherium"
+ },
+ "Diceros bicornis": {
+  "key": 5220111,
+  "accepted": "Diceros bicornis",
+  "class": "Mammalia",
+  "order": "Perissodactyla",
+  "family": "Rhinocerotidae",
+  "genus": "Diceros"
+ },
+ "Rhinoceros unicornis": {
+  "key": 5220113,
+  "accepted": "Rhinoceros unicornis",
+  "class": "Mammalia",
+  "order": "Perissodactyla",
+  "family": "Rhinocerotidae",
+  "genus": "Rhinoceros"
+ },
+ "Equus grevyi": {
+  "key": 2440894,
+  "accepted": "Equus grevyi",
+  "class": "Mammalia",
+  "order": "Perissodactyla",
+  "family": "Equidae",
+  "genus": "Equus"
+ },
+ "Tapirus terrestris": {
+  "key": 2440898,
+  "accepted": "Tapirus terrestris",
+  "class": "Mammalia",
+  "order": "Perissodactyla",
+  "family": "Tapiridae",
+  "genus": "Tapirus"
+ },
+ "Tapirus indicus": {
+  "key": 7818962,
+  "accepted": "Acrocodia indica",
+  "class": "Mammalia",
+  "order": "Perissodactyla",
+  "family": "Tapiridae",
+  "genus": "Acrocodia"
+ },
+ "Marmota marmota": {
+  "key": 2437377,
+  "accepted": "Marmota marmota",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Sciuridae",
+  "genus": "Marmota"
+ },
+ "Tamias striatus": {
+  "key": 2437438,
+  "accepted": "Tamias striatus",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Sciuridae",
+  "genus": "Tamias"
+ },
+ "Sciurus carolinensis": {
+  "key": 5219681,
+  "accepted": "Sciurus carolinensis",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Sciuridae",
+  "genus": "Sciurus"
+ },
+ "Cynomys ludovicianus": {
+  "key": 2437232,
+  "accepted": "Cynomys ludovicianus",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Sciuridae",
+  "genus": "Cynomys"
+ },
+ "Rattus norvegicus": {
+  "key": 2439261,
+  "accepted": "Rattus norvegicus",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Muridae",
+  "genus": "Rattus"
+ },
+ "Hystrix cristata": {
+  "key": 5219888,
+  "accepted": "Hystrix cristata",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Hystricidae",
+  "genus": "Hystrix"
+ },
+ "Hydrochoerus hydrochaeris": {
+  "key": 5786666,
+  "accepted": "Hydrochoerus hydrochaeris",
+  "class": "Mammalia",
+  "order": "Rodentia",
+  "family": "Caviidae",
+  "genus": "Hydrochoerus"
+ },
+ "Macaca fuscata": {
+  "key": 2436608,
+  "accepted": "Macaca fuscata",
+  "class": "Mammalia",
+  "order": "Primates",
+  "family": "Cercopithecidae",
+  "genus": "Macaca"
+ },
+ "Papio hamadryas": {
+  "key": 5219586,
+  "accepted": "Papio hamadryas",
+  "class": "Mammalia",
+  "order": "Primates",
+  "family": "Cercopithecidae",
+  "genus": "Papio"
+ },
+ "Mandrillus sphinx": {
+  "key": 5219556,
+  "accepted": "Mandrillus sphinx",
+  "class": "Mammalia",
+  "order": "Primates",
+  "family": "Cercopithecidae",
+  "genus": "Mandrillus"
+ },
+ "Lemur catta": {
+  "key": 2436412,
+  "accepted": "Lemur catta",
+  "class": "Mammalia",
+  "order": "Primates",
+  "family": "Lemuridae",
+  "genus": "Lemur"
+ },
+ "Varecia variegata": {
+  "key": 2436424,
+  "accepted": "Varecia variegata",
+  "class": "Mammalia",
+  "order": "Primates",
+  "family": "Lemuridae",
+  "genus": "Varecia"
+ },
+ "Hylobates lar": {
+  "key": 5219553,
+  "accepted": "Hylobates lar",
+  "class": "Mammalia",
+  "order": "Primates",
+  "family": "Hylobatidae",
+  "genus": "Hylobates"
+ },
+ "Macropus rufus": {
+  "key": 5219963,
+  "accepted": "Macropus rufus",
+  "class": "Mammalia",
+  "order": "Diprotodontia",
+  "family": "Macropodidae",
+  "genus": "Macropus"
+ },
+ "Macropus giganteus": {
+  "key": 5219981,
+  "accepted": "Macropus giganteus",
+  "class": "Mammalia",
+  "order": "Diprotodontia",
+  "family": "Macropodidae",
+  "genus": "Macropus"
+ },
+ "Phascolarctos cinereus": {
+  "key": 2440012,
+  "accepted": "Phascolarctos cinereus",
+  "class": "Mammalia",
+  "order": "Diprotodontia",
+  "family": "Phascolarctidae",
+  "genus": "Phascolarctos"
+ },
+ "Vombatus ursinus": {
+  "key": 2440301,
+  "accepted": "Vombatus ursinus",
+  "class": "Mammalia",
+  "order": "Diprotodontia",
+  "family": "Vombatidae",
+  "genus": "Vombatus"
+ },
+ "Ornithorhynchus anatinus": {
+  "key": 2433376,
+  "accepted": "Ornithorhynchus anatinus",
+  "class": "Mammalia",
+  "order": "Monotremata",
+  "family": "Ornithorhynchidae",
+  "genus": "Ornithorhynchus"
+ },
+ "Tachyglossus aculeatus": {
+  "key": 2433378,
+  "accepted": "Tachyglossus aculeatus",
+  "class": "Mammalia",
+  "order": "Monotremata",
+  "family": "Tachyglossidae",
+  "genus": "Tachyglossus"
+ },
+ "Megaptera novaeangliae": {
+  "key": 5220086,
+  "accepted": "Megaptera novaeangliae",
+  "class": "Mammalia",
+  "order": "Cetacea",
+  "family": "Balaenopteridae",
+  "genus": "Megaptera"
+ },
+ "Balaenoptera physalus": {
+  "key": 2440718,
+  "accepted": "Balaenoptera physalus",
+  "class": "Mammalia",
+  "order": "Cetacea",
+  "family": "Balaenopteridae",
+  "genus": "Balaenoptera"
+ },
+ "Delphinapterus leucas": {
+  "key": 5220003,
+  "accepted": "Delphinapterus leucas",
+  "class": "Mammalia",
+  "order": "Cetacea",
+  "family": "Monodontidae",
+  "genus": "Delphinapterus"
+ },
+ "Monodon monoceros": {
+  "key": 5220008,
+  "accepted": "Monodon monoceros",
+  "class": "Mammalia",
+  "order": "Cetacea",
+  "family": "Monodontidae",
+  "genus": "Monodon"
+ },
+ "Myrmecophaga tridactyla": {
+  "key": 2436346,
+  "accepted": "Myrmecophaga tridactyla",
+  "class": "Mammalia",
+  "order": "Pilosa",
+  "family": "Myrmecophagidae",
+  "genus": "Myrmecophaga"
+ },
+ "Bubo scandiacus": {
+  "key": 5959143,
+  "accepted": "Bubo scandiacus",
+  "class": "Aves",
+  "order": "Strigiformes",
+  "family": "Strigidae",
+  "genus": "Bubo"
+ },
+ "Athene noctua": {
+  "key": 2497266,
+  "accepted": "Athene noctua",
+  "class": "Aves",
+  "order": "Strigiformes",
+  "family": "Strigidae",
+  "genus": "Athene"
+ },
+ "Tyto alba": {
+  "key": 2497921,
+  "accepted": "Tyto alba",
+  "class": "Aves",
+  "order": "Strigiformes",
+  "family": "Tytonidae",
+  "genus": "Tyto"
+ },
+ "Gyps fulvus": {
+  "key": 2480389,
+  "accepted": "Gyps fulvus",
+  "class": "Aves",
+  "order": "Accipitriformes",
+  "family": "Accipitridae",
+  "genus": "Gyps"
+ },
+ "Gypaetus barbatus": {
+  "key": 2480649,
+  "accepted": "Gypaetus barbatus",
+  "class": "Aves",
+  "order": "Accipitriformes",
+  "family": "Accipitridae",
+  "genus": "Gypaetus"
+ },
+ "Milvus milvus": {
+  "key": 5229168,
+  "accepted": "Milvus milvus",
+  "class": "Aves",
+  "order": "Accipitriformes",
+  "family": "Accipitridae",
+  "genus": "Milvus"
+ },
+ "Harpia harpyja": {
+  "key": 2480516,
+  "accepted": "Harpia harpyja",
+  "class": "Aves",
+  "order": "Accipitriformes",
+  "family": "Accipitridae",
+  "genus": "Harpia"
+ },
+ "Buteo buteo": {
+  "key": 2480537,
+  "accepted": "Buteo buteo",
+  "class": "Aves",
+  "order": "Accipitriformes",
+  "family": "Accipitridae",
+  "genus": "Buteo"
+ },
+ "Pandion haliaetus": {
+  "key": 2480726,
+  "accepted": "Pandion haliaetus",
+  "class": "Aves",
+  "order": "Accipitriformes",
+  "family": "Pandionidae",
+  "genus": "Pandion"
+ },
+ "Anas platyrhynchos": {
+  "key": 9761484,
+  "accepted": "Anas platyrhynchos",
+  "class": "Aves",
+  "order": "Anseriformes",
+  "family": "Anatidae",
+  "genus": "Anas"
+ },
+ "Aix galericulata": {
+  "key": 2498388,
+  "accepted": "Aix galericulata",
+  "class": "Aves",
+  "order": "Anseriformes",
+  "family": "Anatidae",
+  "genus": "Aix"
+ },
+ "Branta canadensis": {
+  "key": 5232437,
+  "accepted": "Branta canadensis",
+  "class": "Aves",
+  "order": "Anseriformes",
+  "family": "Anatidae",
+  "genus": "Branta"
+ },
+ "Anser anser": {
+  "key": 2498036,
+  "accepted": "Anser anser",
+  "class": "Aves",
+  "order": "Anseriformes",
+  "family": "Anatidae",
+  "genus": "Anser"
+ },
+ "Tadorna ferruginea": {
+  "key": 2498015,
+  "accepted": "Tadorna ferruginea",
+  "class": "Aves",
+  "order": "Anseriformes",
+  "family": "Anatidae",
+  "genus": "Tadorna"
+ },
+ "Pygoscelis adeliae": {
+  "key": 2481663,
+  "accepted": "Pygoscelis adeliae",
+  "class": "Aves",
+  "order": "Sphenisciformes",
+  "family": "Spheniscidae",
+  "genus": "Pygoscelis"
+ },
+ "Pygoscelis papua": {
+  "key": 2481666,
+  "accepted": "Pygoscelis papua",
+  "class": "Aves",
+  "order": "Sphenisciformes",
+  "family": "Spheniscidae",
+  "genus": "Pygoscelis"
+ },
+ "Spheniscus demersus": {
+  "key": 5229384,
+  "accepted": "Spheniscus demersus",
+  "class": "Aves",
+  "order": "Sphenisciformes",
+  "family": "Spheniscidae",
+  "genus": "Spheniscus"
+ },
+ "Pica pica": {
+  "key": 5229490,
+  "accepted": "Pica pica",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Corvidae",
+  "genus": "Pica"
+ },
+ "Garrulus glandarius": {
+  "key": 5229493,
+  "accepted": "Garrulus glandarius",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Corvidae",
+  "genus": "Garrulus"
+ },
+ "Erithacus rubecula": {
+  "key": 2492462,
+  "accepted": "Erithacus rubecula",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Muscicapidae",
+  "genus": "Erithacus"
+ },
+ "Carduelis carduelis": {
+  "key": 2494686,
+  "accepted": "Carduelis carduelis",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Fringillidae",
+  "genus": "Carduelis"
+ },
+ "Fringilla coelebs": {
+  "key": 2494422,
+  "accepted": "Fringilla coelebs",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Fringillidae",
+  "genus": "Fringilla"
+ },
+ "Pyrrhula pyrrhula": {
+  "key": 2494543,
+  "accepted": "Pyrrhula pyrrhula",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Fringillidae",
+  "genus": "Pyrrhula"
+ },
+ "Cyanistes caeruleus": {
+  "key": 2487879,
+  "accepted": "Cyanistes caeruleus",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Paridae",
+  "genus": "Cyanistes"
+ },
+ "Parus major": {
+  "key": 9705453,
+  "accepted": "Parus major",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Paridae",
+  "genus": "Parus"
+ },
+ "Hirundo rustica": {
+  "key": 9515886,
+  "accepted": "Hirundo rustica",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Hirundinidae",
+  "genus": "Hirundo"
+ },
+ "Turdus merula": {
+  "key": 2490719,
+  "accepted": "Turdus merula",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Turdidae",
+  "genus": "Turdus"
+ },
+ "Sturnus vulgaris": {
+  "key": 9809229,
+  "accepted": "Sturnus vulgaris",
+  "class": "Aves",
+  "order": "Passeriformes",
+  "family": "Sturnidae",
+  "genus": "Sturnus"
+ },
+ "Ara macao": {
+  "key": 5959227,
+  "accepted": "Ara macao",
+  "class": "Aves",
+  "order": "Psittaciformes",
+  "family": "Psittacidae",
+  "genus": "Ara"
+ },
+ "Ara ararauna": {
+  "key": 5959231,
+  "accepted": "Ara ararauna",
+  "class": "Aves",
+  "order": "Psittaciformes",
+  "family": "Psittacidae",
+  "genus": "Ara"
+ },
+ "Psittacus erithacus": {
+  "key": 2480181,
+  "accepted": "Psittacus erithacus",
+  "class": "Aves",
+  "order": "Psittaciformes",
+  "family": "Psittacidae",
+  "genus": "Psittacus"
+ },
+ "Melopsittacus undulatus": {
+  "key": 2479798,
+  "accepted": "Melopsittacus undulatus",
+  "class": "Aves",
+  "order": "Psittaciformes",
+  "family": "Psittacidae",
+  "genus": "Melopsittacus"
+ },
+ "Cacatua galerita": {
+  "key": 2479888,
+  "accepted": "Cacatua galerita",
+  "class": "Aves",
+  "order": "Psittaciformes",
+  "family": "Psittacidae",
+  "genus": "Cacatua"
+ },
+ "Nymphicus hollandicus": {
+  "key": 2479977,
+  "accepted": "Nymphicus hollandicus",
+  "class": "Aves",
+  "order": "Psittaciformes",
+  "family": "Psittacidae",
+  "genus": "Nymphicus"
+ },
+ "Ardea cinerea": {
+  "key": 9797180,
+  "accepted": "Ardea cinerea",
+  "class": "Aves",
+  "order": "Pelecaniformes",
+  "family": "Ardeidae",
+  "genus": "Ardea"
+ },
+ "Egretta garzetta": {
+  "key": 2480876,
+  "accepted": "Egretta garzetta",
+  "class": "Aves",
+  "order": "Pelecaniformes",
+  "family": "Ardeidae",
+  "genus": "Egretta"
+ },
+ "Pelecanus onocrotalus": {
+  "key": 2480350,
+  "accepted": "Pelecanus onocrotalus",
+  "class": "Aves",
+  "order": "Pelecaniformes",
+  "family": "Pelecanidae",
+  "genus": "Pelecanus"
+ },
+ "Pelecanus crispus": {
+  "key": 2480353,
+  "accepted": "Pelecanus crispus",
+  "class": "Aves",
+  "order": "Pelecaniformes",
+  "family": "Pelecanidae",
+  "genus": "Pelecanus"
+ },
+ "Balaeniceps rex": {
+  "key": 2480347,
+  "accepted": "Balaeniceps rex",
+  "class": "Aves",
+  "order": "Pelecaniformes",
+  "family": "Balaenicipitidae",
+  "genus": "Balaeniceps"
+ },
+ "Phoenicopterus roseus": {
+  "key": 4352332,
+  "accepted": "Phoenicopterus roseus",
+  "class": "Aves",
+  "order": "Phoenicopteriformes",
+  "family": "Phoenicopteridae",
+  "genus": "Phoenicopterus"
+ },
+ "Phoenicopterus ruber": {
+  "key": 9691034,
+  "accepted": "Phoenicopterus ruber",
+  "class": "Aves",
+  "order": "Phoenicopteriformes",
+  "family": "Phoenicopteridae",
+  "genus": "Phoenicopterus"
+ },
+ "Ramphastos toco": {
+  "key": 2478765,
+  "accepted": "Ramphastos toco",
+  "class": "Aves",
+  "order": "Piciformes",
+  "family": "Ramphastidae",
+  "genus": "Ramphastos"
+ },
+ "Dendrocopos major": {
+  "key": 2477968,
+  "accepted": "Dendrocopos major",
+  "class": "Aves",
+  "order": "Piciformes",
+  "family": "Picidae",
+  "genus": "Dendrocopos"
+ },
+ "Picus viridis": {
+  "key": 2478523,
+  "accepted": "Picus viridis",
+  "class": "Aves",
+  "order": "Piciformes",
+  "family": "Picidae",
+  "genus": "Picus"
+ },
+ "Alcedo atthis": {
+  "key": 2475532,
+  "accepted": "Alcedo atthis",
+  "class": "Aves",
+  "order": "Coraciiformes",
+  "family": "Alcedinidae",
+  "genus": "Alcedo"
+ },
+ "Dacelo novaeguineae": {
+  "key": 2475648,
+  "accepted": "Dacelo novaeguineae",
+  "class": "Aves",
+  "order": "Coraciiformes",
+  "family": "Alcedinidae",
+  "genus": "Dacelo"
+ },
+ "Merops apiaster": {
+  "key": 2475443,
+  "accepted": "Merops apiaster",
+  "class": "Aves",
+  "order": "Coraciiformes",
+  "family": "Meropidae",
+  "genus": "Merops"
+ },
+ "Pavo cristatus": {
+  "key": 9451184,
+  "accepted": "Pavo cristatus",
+  "class": "Aves",
+  "order": "Galliformes",
+  "family": "Phasianidae",
+  "genus": "Pavo"
+ },
+ "Phasianus colchicus": {
+  "key": 9752149,
+  "accepted": "Phasianus colchicus",
+  "class": "Aves",
+  "order": "Galliformes",
+  "family": "Phasianidae",
+  "genus": "Phasianus"
+ },
+ "Alectoris chukar": {
+  "key": 2474029,
+  "accepted": "Alectoris chukar",
+  "class": "Aves",
+  "order": "Galliformes",
+  "family": "Phasianidae",
+  "genus": "Alectoris"
+ },
+ "Fratercula arctica": {
+  "key": 2481353,
+  "accepted": "Fratercula arctica",
+  "class": "Aves",
+  "order": "Charadriiformes",
+  "family": "Alcidae",
+  "genus": "Fratercula"
+ },
+ "Larus argentatus": {
+  "key": 2481139,
+  "accepted": "Larus argentatus",
+  "class": "Aves",
+  "order": "Charadriiformes",
+  "family": "Laridae",
+  "genus": "Larus"
+ },
+ "Vanellus vanellus": {
+  "key": 2480242,
+  "accepted": "Vanellus vanellus",
+  "class": "Aves",
+  "order": "Charadriiformes",
+  "family": "Charadriidae",
+  "genus": "Vanellus"
+ },
+ "Recurvirostra avosetta": {
+  "key": 2480259,
+  "accepted": "Recurvirostra avosetta",
+  "class": "Aves",
+  "order": "Charadriiformes",
+  "family": "Recurvirostridae",
+  "genus": "Recurvirostra"
+ },
+ "Grus grus": {
+  "key": 2474950,
+  "accepted": "Grus grus",
+  "class": "Aves",
+  "order": "Gruiformes",
+  "family": "Gruidae",
+  "genus": "Grus"
+ },
+ "Balearica regulorum": {
+  "key": 5228229,
+  "accepted": "Balearica regulorum",
+  "class": "Aves",
+  "order": "Gruiformes",
+  "family": "Gruidae",
+  "genus": "Balearica"
+ },
+ "Fulica atra": {
+  "key": 2474377,
+  "accepted": "Fulica atra",
+  "class": "Aves",
+  "order": "Gruiformes",
+  "family": "Rallidae",
+  "genus": "Fulica"
+ },
+ "Gallinula chloropus": {
+  "key": 5228199,
+  "accepted": "Gallinula chloropus",
+  "class": "Aves",
+  "order": "Gruiformes",
+  "family": "Rallidae",
+  "genus": "Gallinula"
+ },
+ "Columba livia": {
+  "key": 2495414,
+  "accepted": "Columba livia",
+  "class": "Aves",
+  "order": "Columbiformes",
+  "family": "Columbidae",
+  "genus": "Columba"
+ },
+ "Streptopelia decaocto": {
+  "key": 2495696,
+  "accepted": "Streptopelia decaocto",
+  "class": "Aves",
+  "order": "Columbiformes",
+  "family": "Columbidae",
+  "genus": "Streptopelia"
+ },
+ "Upupa epops": {
+  "key": 2498415,
+  "accepted": "Upupa epops",
+  "class": "Aves",
+  "order": "Bucerotiformes",
+  "family": "Upupidae",
+  "genus": "Upupa"
+ },
+ "Casuarius casuarius": {
+  "key": 5231783,
+  "accepted": "Casuarius casuarius",
+  "class": "Aves",
+  "order": "Casuariiformes",
+  "family": "Casuariidae",
+  "genus": "Casuarius"
+ },
+ "Dromaius novaehollandiae": {
+  "key": 2495134,
+  "accepted": "Dromaius novaehollandiae",
+  "class": "Aves",
+  "order": "Casuariiformes",
+  "family": "Dromaiidae",
+  "genus": "Dromaius"
+ },
+ "Bufo bufo": {
+  "key": 5217160,
+  "accepted": "Bufo bufo",
+  "class": "Amphibia",
+  "order": "Anura",
+  "family": "Bufonidae",
+  "genus": "Bufo"
+ },
+ "Hyla arborea": {
+  "key": 2427573,
+  "accepted": "Hyla arborea",
+  "class": "Amphibia",
+  "order": "Anura",
+  "family": "Hylidae",
+  "genus": "Hyla"
+ },
+ "Agalychnis callidryas": {
+  "key": 2428197,
+  "accepted": "Agalychnis callidryas",
+  "class": "Amphibia",
+  "order": "Anura",
+  "family": "Phyllomedusidae",
+  "genus": "Agalychnis"
+ },
+ "Vanessa atalanta": {
+  "key": 1898286,
+  "accepted": "Vanessa atalanta",
+  "class": "Insecta",
+  "order": "Lepidoptera",
+  "family": "Nymphalidae",
+  "genus": "Vanessa"
+ },
+ "Aglais io": {
+  "key": 4535827,
+  "accepted": "Aglais io",
+  "class": "Insecta",
+  "order": "Lepidoptera",
+  "family": "Nymphalidae",
+  "genus": "Aglais"
+ },
+ "Vanessa cardui": {
+  "key": 4299368,
+  "accepted": "Vanessa cardui",
+  "class": "Insecta",
+  "order": "Lepidoptera",
+  "family": "Nymphalidae",
+  "genus": "Vanessa"
+ },
+ "Vespa crabro": {
+  "key": 1311527,
+  "accepted": "Vespa crabro",
+  "class": "Insecta",
+  "order": "Hymenoptera",
+  "family": "Vespidae",
+  "genus": "Vespa"
+ },
+ "Lucanus cervus": {
+  "key": 5743122,
+  "accepted": "Lucanus cervus",
+  "class": "Insecta",
+  "order": "Coleoptera",
+  "family": "Lucanidae",
+  "genus": "Lucanus"
+ },
+ "Carcharodon carcharias": {
+  "key": 2420694,
+  "accepted": "Carcharodon carcharias",
+  "class": "Elasmobranchii",
+  "order": "Lamniformes",
+  "family": "Lamnidae",
+  "genus": "Carcharodon"
+ },
+ "Galeocerdo cuvier": {
+  "key": 2418234,
+  "accepted": "Galeocerdo cuvier",
+  "class": "Elasmobranchii",
+  "order": "Carcharhiniformes",
+  "family": "Carcharhinidae",
+  "genus": "Galeocerdo"
+ },
+ "Prionace glauca": {
+  "key": 2417940,
+  "accepted": "Prionace glauca",
+  "class": "Elasmobranchii",
+  "order": "Carcharhiniformes",
+  "family": "Carcharhinidae",
+  "genus": "Prionace"
+ },
+ "Rhincodon typus": {
+  "key": 2417522,
+  "accepted": "Rhincodon typus",
+  "class": "Elasmobranchii",
+  "order": "Orectolobiformes",
+  "family": "Rhincodontidae",
+  "genus": "Rhincodon"
+ },
+ "Sphyrna mokarran": {
+  "key": 2418792,
+  "accepted": "Sphyrna mokarran",
+  "class": "Elasmobranchii",
+  "order": "Carcharhiniformes",
+  "family": "Sphyrnidae",
+  "genus": "Sphyrna"
+ }
+}

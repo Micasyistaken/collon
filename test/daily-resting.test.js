@@ -7,7 +7,7 @@ const {CHAIN_REST,chainRounds}=await import('../dist/assets/daily-chain.js');
 const addDays=(day,n)=>new Date(Date.parse(day)+n*86400000).toISOString().slice(0,10);
 const games={
   scale:{from:SCALE_REST,rest:20,items:d=>makeScale(d).rounds.map(r=>[r.reference.id,r.target.id].sort().join('~'))},
-  animals:{from:ANIMALS_REST,rest:6,items:d=>makeSafari(d).rounds.map(r=>(r.subject||r.options[r.answer]).species)},
+  animals:{from:ANIMALS_REST,rest:10,items:d=>makeSafari(d).rounds.map(r=>(r.subject||r.options[r.answer]).species)},
   'chain en':{from:CHAIN_REST,rest:12,items:d=>chainRounds(d,'en').map(r=>r.row[0])},
   'chain tr':{from:CHAIN_REST,rest:12,items:d=>chainRounds(d,'tr').map(r=>r.row[0])}
 };

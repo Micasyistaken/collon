@@ -41,3 +41,4 @@ Collon deposunda AGENTS.md, PRODUCT.md, DESIGN.md ve git durumunu oku. Önce git
 - "Futbol Kuralları" quizinin adı içeriğine uyacak şekilde "Futbolcular" oldu.
 - SIRADAKİ: Planet Scale nesne ve Animal Trivia tür sayısını artırma, More or Less sıralı deste, Word Weave bankası.
 - Quiz adları içeriğe uyduruldu (16.12.2026): Osmanlı Padişahları → Osmanlı Tarihi, Antik Roma → İlk Çağ Düşünürleri ve Savaşları, Olimpiyat Sporları → 2012 Olimpiyat Sporcuları. Dört quizde başlığın altında ne sorduğu yazar (`QUIZ_ABOUT`). Kayıtlı kopyalar `RENAMED` ile güncellenir; kimlikler ve geçmiş sonuçlar aynı kalır.
+- Havuz büyütme (2026-12-17 UTC): Animal Trivia 220 tür (`animal-picks.mjs`, `animal-taxonomy.json`), Planet Scale 105 nesne (`scale-more.json`). Önceki günler ilk 67 tür ve ilk 44 nesneyle kurulur; bu yüzden yeni kayıtlar hep sona eklenir. Word Weave bankası `scripts/weave7/extend.mjs` ile yalnız incelenmiş kelimelerden büyür, var olan tahtaların sırası değişmez.
