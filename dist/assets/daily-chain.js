@@ -1,5 +1,9 @@
 import {chainBank} from './daily-words.js';
 import {dailySample,dailyIndex,normalizeWord} from './daily-core.js';
+import {rested} from './daily-deck.js?v=20261216';
+
+// From this day the clues that rested longest come first. Earlier boards keep the original draw.
+export const CHAIN_REST='2026-12-17';
 
 // Parallel editorial clues. The canonical answer comes first in each language.
 const extra={
@@ -67,7 +71,22 @@ for(const [j,l] of ['en','tr'].entries()){
   decks[l][k]=dailySample(rows,'chain-v1',k,rows.length);
  }
 }
+const need={pair:3,triple:1,closest:1};
+// A word can be the answer of more than one clue, so the word has to rest as well.
+const WORD_REST=12;
+const restedClues=lang=>{const played=new Map();return (order,day)=>{
+ const used=new Set(),recent=new Set(Array.from({length:WORD_REST},(_,i)=>played.get(new Date(Date.parse(day)-(i+1)*86400000).toISOString().slice(0,10))||[]).flat());
+ const clues=types.flatMap(k=>{
+  const rows=new Set(decks[lang][k]),picks=[];
+  for(const row of order.filter(row=>!recent.has(row[0])).concat(order,decks[lang][k]))if(picks.length<need[k]&&rows.has(row)&&!used.has(row[0])){used.add(row[0]);picks.push(row)}
+  return dailySample(picks,day,'clue-order',picks.length);
+ });
+ played.set(day,clues.map(row=>row[0]));return clues;
+}};
+const all={en:types.flatMap(k=>decks.en[k]),tr:types.flatMap(k=>decks.tr[k])};
+const chooseClues={en:restedClues('en'),tr:restedClues('tr')};
 export function chainRounds(day,lang){
+ if(day>=CHAIN_REST)return rested(all[lang],day,'chain-'+lang,5,chooseClues[lang],CHAIN_REST).map((row,i)=>({kind:['two','two','two','three','closest'][i],row}));
  const used=new Set(),rounds=[];
  for(const [i,k] of types.entries()){
   const n=i===0?3:1,deck=decks[lang][k];

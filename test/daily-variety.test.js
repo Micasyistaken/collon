@@ -4,7 +4,7 @@ import {measure} from '../scripts/daily-content-capacity.mjs';
 import {deal,rested,seedDay,DECK_START} from '../dist/assets/daily-deck.js';
 
 // Games whose content has a real ceiling below a year. Remove a line when the game gets more content.
-const CEILING={border:200,'food-duel':90,'food-atlas':180};
+const CEILING={border:200};
 // Shortest rest, in days, of a single event, country or card.
 const REST={map:24,history:18,flag:40,orbs:40};
 // Retired games, and the practice game that has no daily board.

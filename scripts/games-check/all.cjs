@@ -1,5 +1,6 @@
 // Bütün aktif günlük oyunlar: çöz → kayıt → ikinci sekme → yeniden dene → UTC gece geçişi. ONLY="five,flag" ile daraltılır.
-require('./lib.cjs').run('all',async({ok,open})=>{
+const {DAY,run}=require('./lib.cjs'),NEXT=new Date(Date.parse(DAY)+864e5).toISOString().slice(0,10);
+run('all',async({ok,open})=>{
   const ids=(process.env.ONLY||'five flag globe chain map food-duel gradient jar history food-atlas mines ladder mini-sudoku weave patches captures trivia-walk orbs rng moreless animals morse mix tango mystery revealed putt enclose perception wend one-up border magnitude merge').replace(/,/g,' ').split(' ');
   const LAB='mix tango mystery revealed putt enclose perception wend one-up border magnitude merge'.split(' '),passes=process.env.FAST?[['en',1280]]:[['en',1280],['tr',320]];
   for(const [lang,width] of passes)for(const id of ids){
@@ -9,15 +10,15 @@ require('./lib.cjs').run('all',async({ok,open})=>{
     page.setDefaultTimeout(9000);
     const click=s=>page.locator(s).first().click(),act=a=>click(`[data-act="${a}"]`),action=a=>click(`[data-action="${a}"]`),cell=i=>click(`[data-cell="${i}"]`),type=async(s,v)=>{await page.locator(s).fill(String(v));await page.locator(s).press('Enter')};
     // Sayfanın kendi modülleriyle o günün çözümü
-    const solve=f=>page.evaluate(f,{lang,day:'2026-12-16'}),imp=`const imp=async k=>{const name=k.split('?')[0],hit=performance.getEntriesByType('resource').map(r=>r.name).find(n=>n.includes('/assets/'+name));return import(hit||'./assets/'+name)};`;
-    const js=body=>page.evaluate(`(async()=>{${imp}const lang='${lang}',day='2026-12-16';${body}})()`);
+    const solve=f=>page.evaluate(f,{lang,day:DAY}),imp=`const imp=async k=>{const name=k.split('?')[0],hit=performance.getEntriesByType('resource').map(r=>r.name).find(n=>n.includes('/assets/'+name));return import(hit||'./assets/'+name)};`;
+    const js=body=>page.evaluate(`(async()=>{${imp}const lang='${lang}',day='${DAY}';${body}})()`);
     const play={
       five:async()=>type('#daily-guess',await js("const x=(await imp('daily-lexicon-v1.js')).lexicon[lang],c=await imp('daily-core.js');return x.five[c.dailyIndex(day,'five-'+lang,x.five.length)]")),
       flag:async()=>{const codes=await js("const c=await imp('daily-games.js'),w=(await (await fetch('./assets/daily-world.json')).json()).countries;return c.flagRound(w,day).map(x=>x.code)");for(const [i,c] of codes.entries()){await type('#daily-guess',c);if(i<2)await click('.daily-flag-side .daily-next, .daily-flag-side button.btn')}},
       globe:async()=>type('#daily-guess',await js("const c=await imp('daily-games.js'),w=(await (await fetch('./assets/daily-world.json')).json()).countries;return c.globeRound(w,day).target.code")),
       chain:async()=>{for(let i=0;i<5;i++){await type('#daily-guess','x');await click('.daily-next')}},
       map:async()=>{for(let i=0;i<5;i++){await page.locator('.daily-world').focus();await page.keyboard.press('Enter');await click('.daily-next')}},
-      'food-duel':async()=>{for(let i=0;i<10;i++){await click('[data-side="0"]');await click('.a-next')}},
+      'food-duel':async()=>{for(let i=0;i<10&&await status()!=='completed';i++){await click('[data-side="0"]');await click('.a-next')}},
       gradient:async()=>{for(let i=0;i<3&&await page.locator('.a-gradient-check').count();i++)await click('.a-gradient-check')},
       jar:async()=>{for(let i=0;i<5;i++){await click('.a-start');await page.locator('#a-number').waitFor();await type('#a-number',40);await click('.a-next')}},
       history:async()=>{const rank=await js("return (await imp('daily-history-v2.js')).makeHistory(day).rank");for(let i=0;i<6;i++){const order=await page.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/c-v2:.*:history$/.test(k));return k&&JSON.parse(localStorage[k]).order})||await js("return (await imp('daily-history-v2.js')).makeHistory(day).start");const at=order.indexOf(rank[i]);if(at!==i){await act('row-'+at);await act('row-'+i)}}await act('check')},
@@ -52,14 +53,14 @@ require('./lib.cjs').run('all',async({ok,open})=>{
       const end=await status();ok(tag+' bitti',['won','lost','completed'].includes(end),end);
       if(!LAB.includes(id)){await page.locator('.dj button').first().waitFor();ok(tag+' sonuç paneli',true)}
       await page.reload();await page.locator('.daily-game-host h1').first().waitFor();await page.waitForTimeout(400);ok(tag+' yenileyince sonuç duruyor',await status()===end,await status());
-      const two=await ctx.newPage();await two.clock.install({time:new Date('2026-12-16T10:05:00Z')});await two.goto(page.url());await two.locator('.daily-game-host h1').first().waitFor();await two.waitForTimeout(400);ok(tag+' ikinci sekme aynı sonuç',await status(two)===end,await status(two));await two.close();
+      const two=await ctx.newPage();await two.clock.install({time:new Date(DAY+'T10:05:00Z')});await two.goto(page.url());await two.locator('.daily-game-host h1').first().waitFor();await two.waitForTimeout(400);ok(tag+' ikinci sekme aynı sonuç',await status(two)===end,await status(two));await two.close();
       await click('[data-daily-retry]');await page.locator('.daily-game-host h1').first().waitFor();await page.waitForTimeout(400);ok(tag+' yeniden dene temiz başlıyor',!['won','lost','completed'].includes(await status()),await status());
       if(id!=='merge'){
         await play[id]();await page.waitForTimeout(200);ok(tag+' tekrar bitti',['won','lost','completed'].includes(await status()));
-        await page.clock.setFixedTime(new Date('2026-12-17T00:00:06Z'));await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
+        await page.clock.setFixedTime(new Date(NEXT+'T00:00:06Z'));await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
         await page.clock.runFor(6500).catch(()=>{});await page.waitForTimeout(900);await page.locator('.daily-game-host h1').first().waitFor();
-        const text=await page.locator('.daily-game-host').innerText();ok(tag+' gece yarısı yeni oyun',!['won','lost','completed'].includes(await status())&&/2026-12-17/.test(text),await status()+' '+(text.match(/2026-\d\d-\d\d/)||''));
-        const kept=await page.evaluate(i=>Object.keys(localStorage).some(k=>k.includes(':2026-12-16:')&&k.endsWith(':'+i)),id);ok(tag+' dünkü kayıt duruyor',kept);
+        const text=await page.locator('.daily-game-host').innerText();ok(tag+' gece yarısı yeni oyun',!['won','lost','completed'].includes(await status())&&text.includes(NEXT),await status()+' '+(text.match(/2026-\d\d-\d\d/)||''));
+        const kept=await page.evaluate(([i,d])=>Object.keys(localStorage).some(k=>k.includes(':'+d+':')&&k.endsWith(':'+i)),[id,DAY]);ok(tag+' dünkü kayıt duruyor',kept);
       }
     }catch(e){ok(tag+' akış',false,e.message.split('\n').slice(0,3).join(' '))}
     ok(tag+' console temiz',!errors.length,errors.slice(0,2).join(' | '));await ctx.close();

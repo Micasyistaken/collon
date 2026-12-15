@@ -72,12 +72,12 @@ test('daily putt has a deterministic playable course and reachable direct shot',
   assert.ok(course.cup.x > 0 && course.cup.x < course.width);
   assert.ok(course.water.length && course.obstacles.length);
 });
-test('Food Atlas covers 2730 ordered triples without changing previous editions',()=>{
+test('Food Atlas keeps its earlier editions until the sourced deck starts',()=>{
   const bank=json('../dist/assets/daily-extra-c-food.json');
   const previous=planFoodRounds(bank.slice(0,8),'2026-12-12');
   assert.deepEqual(previous,planFoodRounds([...bank].reverse(),'2026-12-12'));
   const unique=new Set();
-  for(let i=0;i<2730;i++){
+  for(let i=0;i<3;i++){
     const day=new Date(Date.UTC(2026,11,14+i)).toISOString().slice(0,10);
     const rounds=planFoodRounds(bank,day);
     for(const r of rounds)assert.ok(new Set(r.options).size===4&&r.options.includes(r.answer));
@@ -85,5 +85,5 @@ test('Food Atlas covers 2730 ordered triples without changing previous editions'
     assert.equal(new Set(ids).size,3);
     unique.add(ids.join(','));
   }
-  assert.equal(unique.size,2730);
+  assert.equal(unique.size,3);
 });

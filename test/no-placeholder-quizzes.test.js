@@ -62,3 +62,10 @@ test('a hidden quiz opens by itself when its topic gets ten questions',()=>{
     assert.equal(s.readyQuiz(s.DB.quizzes.find(q=>q.t==='Temel Kimya')),open);
   }
 });
+
+test('the football quiz is named after what it asks, also for returning players',()=>{
+  const s=site();
+  assert.equal(s.DB.quizzes.find(q=>q.id==='q21').t,'Futbolcular');
+  assert.doesNotMatch(part('const QZ=[','function paletteCategoryColor'),/Futbol Kuralları/);
+  assert.match(part('function migrate(){','function save(){'),/q\.t==='Futbol Kuralları'\)\{q\.t='Futbolcular'/);
+});

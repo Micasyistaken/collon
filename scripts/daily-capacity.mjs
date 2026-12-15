@@ -53,7 +53,7 @@ for(let i=0;i<cycles;i++){
  for(const id of ['flag','globe'])record(id,dailyRegion(day,id,countries).code);
  assert.notEqual(last.get('flag'),last.get('globe'));
  record('map',dailySample(countries,day,'map',5).map(v=>v.code));
- const duel=a.foodPairs(day);assert.equal(duel.length,10,day);
+ const duel=a.foodPairs(day);assert.equal(duel.length,day<'2026-12-17'?10:5,day);
  assert.ok(duel.every(([x,y])=>x.ingredients.length!==y.ingredients.length));
  record('food-duel',duel);
  record('estimate',a.estimateSet(day));record('perception',a.perceptionTargets(day));record('jar',a.jarTargets(day));record('gradient',a.gradientPuzzle(day));

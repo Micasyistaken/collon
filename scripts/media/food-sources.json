@@ -1,0 +1,3916 @@
+{
+ "checked": "2026-12-15",
+ "dishes": [
+  {
+   "id": "Q20034",
+   "en": "Lasagna",
+   "tr": "Lazanya",
+   "country": "Q38",
+   "file": "File:Meaty Lasagna 8of8 (8736299782).jpg"
+  },
+  {
+   "id": "Q208105",
+   "en": "Risotto",
+   "tr": "Risotto",
+   "country": "Q38",
+   "file": "File:Risotto Weihnachten 2020 13.jpg"
+  },
+  {
+   "id": "Q504941",
+   "en": "Panna cotta",
+   "tr": "Panna cotta",
+   "country": "Q38",
+   "file": "File:Panna Cotta with cream and garnish.jpg"
+  },
+  {
+   "id": "Q854342",
+   "en": "Panettone",
+   "tr": "Panettone",
+   "country": "Q38",
+   "file": "File:Panettone - Nicolettone 2017 - IMG 7085 (31752542285).jpg"
+  },
+  {
+   "id": "Q20057",
+   "en": "Tortellini",
+   "tr": "Tortellini",
+   "country": "Q38",
+   "file": "File:Tortellini Bolognesi.jpg"
+  },
+  {
+   "id": "Q836151",
+   "en": "Cannoli",
+   "tr": "Cannoli",
+   "country": "Q38",
+   "file": "File:Cannolo siciliano with chocolate squares.jpg"
+  },
+  {
+   "id": "Q568364",
+   "en": "Caprese salad",
+   "tr": "Kapreze salatası",
+   "country": "Q38",
+   "file": "File:Caprese-1.jpg"
+  },
+  {
+   "id": "Q1057256",
+   "en": "Ossobuco",
+   "tr": "Ossobuco",
+   "country": "Q38",
+   "file": "File:Ossobuco.jpg"
+  },
+  {
+   "id": "Q543512",
+   "en": "Burrata",
+   "tr": "Burrata",
+   "country": "Q38",
+   "file": "File:Burrata2.jpg"
+  },
+  {
+   "id": "Q1815560",
+   "en": "Calzone",
+   "tr": "Calzone",
+   "country": "Q38",
+   "file": "File:Wikimania 2016 Deryck day 0 - 07 calzone.jpg"
+  },
+  {
+   "id": "Q1419233",
+   "en": "Spaghetti aglio e olio",
+   "tr": "Spaghetti aglio e olio",
+   "country": "Q38",
+   "file": "File:Spaghetti aglio olio e peperoncino by matsuyuki retouched.jpg"
+  },
+  {
+   "id": "Q1060834",
+   "en": "Saltimbocca",
+   "tr": "Saltimbocca",
+   "country": "Q38",
+   "file": "File:Saltimbocca alla Romana.jpg"
+  },
+  {
+   "id": "Q1262980",
+   "en": "Spaghetti alla puttanesca",
+   "tr": "Spaghetti alla puttanesca",
+   "country": "Q38",
+   "file": "File:Pasta Puttanesca.jpg"
+  },
+  {
+   "id": "Q614448",
+   "en": "Bruschetta",
+   "tr": "Bruschetta",
+   "country": "Q38",
+   "file": "File:Bruschetta 2025.jpg"
+  },
+  {
+   "id": "Q190715",
+   "en": "Sashimi",
+   "tr": "Saşimi",
+   "country": "Q17",
+   "file": "File:Sushi 1.JPG"
+  },
+  {
+   "id": "Q471866",
+   "en": "Miso soup",
+   "tr": "Miso çorbası",
+   "country": "Q17",
+   "file": "File:Miso Soup 001.jpg"
+  },
+  {
+   "id": "Q701075",
+   "en": "Okonomiyaki",
+   "tr": "Okonomiyaki",
+   "country": "Q17",
+   "file": "File:Okonomiyaki 001.jpg"
+  },
+  {
+   "id": "Q905527",
+   "en": "Takoyaki",
+   "tr": "Takoyaki",
+   "country": "Q17",
+   "file": "File:Takoyaki by yomi955.jpg"
+  },
+  {
+   "id": "Q877913",
+   "en": "Dango",
+   "tr": "Dango",
+   "country": "Q17",
+   "file": "File:Hanami Dango.jpg"
+  },
+  {
+   "id": "Q483163",
+   "en": "Yakitori",
+   "tr": "Yakitori",
+   "country": "Q17",
+   "file": "File:Cooking yakitori.jpg"
+  },
+  {
+   "id": "Q505711",
+   "en": "Natto",
+   "tr": "Natto",
+   "country": "Q17",
+   "file": "File:Natto mixed.jpg"
+  },
+  {
+   "id": "Q862569",
+   "en": "Sukiyaki",
+   "tr": "Sukiyaki",
+   "country": "Q17",
+   "file": "File:Sukiyaki 01.jpg"
+  },
+  {
+   "id": "Q1142841",
+   "en": "Tonkatsu",
+   "tr": "Tonkatsu",
+   "country": "Q17",
+   "file": "File:Tonkatsu of Kimukatsu.jpg"
+  },
+  {
+   "id": "Q1061856",
+   "en": "Shabu-shabu",
+   "tr": "Şabu-şabu",
+   "country": "Q17",
+   "file": "File:Shabu Shabu photo Don Ramey Logan.jpg"
+  },
+  {
+   "id": "Q181195",
+   "en": "Taiyaki",
+   "tr": "Taiyaki",
+   "country": "Q17",
+   "file": "File:Taiyaki.jpg"
+  },
+  {
+   "id": "Q655040",
+   "en": "Oden",
+   "tr": "Oden",
+   "country": "Q17",
+   "file": "File:Oden by Mori Chan.jpg"
+  },
+  {
+   "id": "Q1067842",
+   "en": "Daifuku",
+   "tr": "Daifuku",
+   "country": "Q17",
+   "file": "File:Daifuku 1.jpg"
+  },
+  {
+   "id": "Q427226",
+   "en": "Omurice",
+   "tr": "Omurice",
+   "country": "Q17",
+   "file": "File:Omurice by Taimeiken.jpg"
+  },
+  {
+   "id": "Q747302",
+   "en": "Tamagoyaki",
+   "tr": "Tamagoyaki",
+   "country": "Q17",
+   "file": "File:鳥焼き居酒屋 (39394233682).jpg"
+  },
+  {
+   "id": "Q1144102",
+   "en": "Yakisoba",
+   "tr": "Yakisoba",
+   "country": "Q17",
+   "file": "File:Kuroishi Yakisoba01.JPG"
+  },
+  {
+   "id": "Q702028",
+   "en": "Katsudon",
+   "tr": "Katsudon",
+   "country": "Q17",
+   "file": "File:Katsudon 001.jpg"
+  },
+  {
+   "id": "Q1104399",
+   "en": "Karaage",
+   "tr": "Karaage",
+   "country": "Q17",
+   "file": "File:Anglerfish karaage by hirotomo in Kitaibaraki, Ibaraki.jpg"
+  },
+  {
+   "id": "Q203176",
+   "en": "Gyudon",
+   "tr": "Gyudon",
+   "country": "Q17",
+   "file": "File:Gyuu-don 001.jpg"
+  },
+  {
+   "id": "Q1304390",
+   "en": "Oyakodon",
+   "tr": "Oyakodon",
+   "country": "Q17",
+   "file": "File:Oyakodon 003.jpg"
+  },
+  {
+   "id": "Q245752",
+   "en": "Banana split",
+   "tr": "Banana split",
+   "country": "Q30",
+   "file": "File:Banana split; banana ice cream.jpg"
+  },
+  {
+   "id": "Q1160522",
+   "en": "Gumbo",
+   "tr": "Gumbo",
+   "country": "Q30",
+   "file": "File:Shrimp gumbo.jpg"
+  },
+  {
+   "id": "Q209464",
+   "en": "Waldorf salad",
+   "tr": "Waldorf salatası",
+   "country": "Q30",
+   "file": "File:Waldorfsalat.jpg"
+  },
+  {
+   "id": "Q1072203",
+   "en": "Buffalo wings",
+   "tr": "Buffalo kanatları",
+   "country": "Q30",
+   "file": "File:Homemade buffalo wings.jpg"
+  },
+  {
+   "id": "Q1133127",
+   "en": "Corn dog",
+   "tr": "Corn dog",
+   "country": "Q30",
+   "file": "File:Corn dog 001.jpg"
+  },
+  {
+   "id": "Q2339814",
+   "en": "S’more",
+   "tr": "S’more",
+   "country": "Q30",
+   "file": "File:HersheySmore.jpg"
+  },
+  {
+   "id": "Q1284887",
+   "en": "Red velvet cake",
+   "tr": "Kırmızı kadife kek",
+   "country": "Q30",
+   "file": "File:Red Velvet Cake Waldorf Astoria.jpg"
+  },
+  {
+   "id": "Q2118270",
+   "en": "Pumpkin pie",
+   "tr": "Balkabaklı turta",
+   "country": "Q30",
+   "file": "File:Pumpkin Pie.jpg"
+  },
+  {
+   "id": "Q1202255",
+   "en": "Loco moco",
+   "tr": "Loco moco",
+   "country": "Q30",
+   "file": "File:Loco moco (32605169782).jpg"
+  },
+  {
+   "id": "Q1518169",
+   "en": "Key lime pie",
+   "tr": "Key lime turtası",
+   "country": "Q30",
+   "file": "File:Key limepie.jpg"
+  },
+  {
+   "id": "Q1094882",
+   "en": "Clam chowder",
+   "tr": "Deniz taraklı chowder",
+   "country": "Q30",
+   "file": "File:Quail 07 bg 041506.jpg"
+  },
+  {
+   "id": "Q1071808",
+   "en": "Chicago-style pizza",
+   "tr": "Chicago usulü pizza",
+   "country": "Q30",
+   "file": "File:Giordano's Deep Dish Pizza.jpg"
+  },
+  {
+   "id": "Q183095",
+   "en": "Ratatouille",
+   "tr": "Ratatuy",
+   "country": "Q142",
+   "file": "File:Ratatouille.jpg"
+  },
+  {
+   "id": "Q312839",
+   "en": "Crème brûlée",
+   "tr": "Krem brüle",
+   "country": "Q142",
+   "file": "File:2014 0531 Crème brûlée Doi Mae Salong (cropped).jpg"
+  },
+  {
+   "id": "Q722595",
+   "en": "Quiche",
+   "tr": "Kiş",
+   "country": "Q142",
+   "file": "File:Coronation Quiche, May 2023 03.jpg"
+  },
+  {
+   "id": "Q828043",
+   "en": "Bouillabaisse",
+   "tr": "Bouillabaisse",
+   "country": "Q142",
+   "file": "File:Bullabessa.jpg"
+  },
+  {
+   "id": "Q12491",
+   "en": "Mille-feuille",
+   "tr": "Milföy",
+   "country": "Q142",
+   "file": "File:Mille-feuille 20100916.jpg"
+  },
+  {
+   "id": "Q244617",
+   "en": "French onion soup",
+   "tr": "Fransız soğan çorbası",
+   "country": "Q142",
+   "file": "File:Soupe à l'oignon 01.JPG"
+  },
+  {
+   "id": "Q1022124",
+   "en": "Beef bourguignon",
+   "tr": "Burgonya usulü dana yahni",
+   "country": "Q142",
+   "file": "File:Boeuf Bourguignon 2022.jpg"
+  },
+  {
+   "id": "Q1152821",
+   "en": "Profiterole",
+   "tr": "Profiterol",
+   "country": "Q142",
+   "file": "File:Choux à la crème (19387655069).jpg"
+  },
+  {
+   "id": "Q890193",
+   "en": "Yule log cake",
+   "tr": "Noel kütüğü pastası",
+   "country": "Q142",
+   "file": "File:Bûche de Noël chocolat framboise maison.jpg"
+  },
+  {
+   "id": "Q527323",
+   "en": "Coq au vin",
+   "tr": "Coq au vin",
+   "country": "Q142",
+   "file": "File:Coq au Vin 6of7 (8735164745).jpg"
+  },
+  {
+   "id": "Q738",
+   "en": "Croque-monsieur",
+   "tr": "Croque-monsieur",
+   "country": "Q142",
+   "file": "File:Grilled ham and cheese 014.JPG"
+  },
+  {
+   "id": "Q3039",
+   "en": "Cassoulet",
+   "tr": "Cassoulet",
+   "country": "Q142",
+   "file": "File:Bowl of cassoulet.JPG"
+  },
+  {
+   "id": "Q1147946",
+   "en": "Tarte Tatin",
+   "tr": "Tarte Tatin",
+   "country": "Q142",
+   "file": "File:Closeup of tarte tatin (13513714244).jpg"
+  },
+  {
+   "id": "Q10398",
+   "en": "Pot-au-feu",
+   "tr": "Pot-au-feu",
+   "country": "Q142",
+   "file": "File:Pot-au-feu SAM 2723.JPG"
+  },
+  {
+   "id": "Q1094707",
+   "en": "Clafoutis",
+   "tr": "Clafoutis",
+   "country": "Q142",
+   "file": "File:Clafoutis cerises.jpg"
+  },
+  {
+   "id": "Q304868",
+   "en": "Vol-au-vent",
+   "tr": "Volovan",
+   "country": "Q142",
+   "file": "File:Gouffé Le livre de pâtisserie - Croustades.jpg"
+  },
+  {
+   "id": "Q548319",
+   "en": "Kouign-amann",
+   "tr": "Kouign-amann",
+   "country": "Q142",
+   "file": "File:Kouignamann.JPG"
+  },
+  {
+   "id": "Q12478",
+   "en": "Macaron",
+   "tr": "Makaron",
+   "country": "Q142",
+   "file": "File:French macaroons.jpg"
+  },
+  {
+   "id": "Q2724885",
+   "en": "Aligot",
+   "tr": "Aligot",
+   "country": "Q142",
+   "file": "File:Bol d'aligot.jpg"
+  },
+  {
+   "id": "Q1142539",
+   "en": "Crêpe Suzette",
+   "tr": "Krep Suzette",
+   "country": "Q142",
+   "file": "File:Crêpe Suzette au Citron.jpg"
+  },
+  {
+   "id": "Q846376",
+   "en": "Soufflé",
+   "tr": "Sufle",
+   "country": "Q142",
+   "file": "File:4 ingredient berry souffle.jpg"
+  },
+  {
+   "id": "Q956595",
+   "en": "Idli",
+   "tr": "İdli",
+   "country": "Q668",
+   "file": "File:Idli Sambar.JPG"
+  },
+  {
+   "id": "Q1339633",
+   "en": "Vindaloo",
+   "tr": "Vindaloo",
+   "country": "Q668",
+   "file": "File:Vindalho.jpg"
+  },
+  {
+   "id": "Q2722122",
+   "en": "Panipuri",
+   "tr": "Panipuri",
+   "country": "Q668",
+   "file": "File:Crispy Pani Puri.jpg"
+  },
+  {
+   "id": "Q1322549",
+   "en": "Butter chicken",
+   "tr": "Tereyağlı tavuk (murgh makhani)",
+   "country": "Q668",
+   "file": "File:Chicken makhani.jpg"
+  },
+  {
+   "id": "Q1057649",
+   "en": "Tandoori chicken",
+   "tr": "Tandır tavuğu (tandoori)",
+   "country": "Q668",
+   "file": "File:Tandoori chicken laccha piyaz1 (36886283595).jpg"
+  },
+  {
+   "id": "Q188420",
+   "en": "Sambar",
+   "tr": "Sambar",
+   "country": "Q668",
+   "file": "File:Sambaar kadamba.jpg"
+  },
+  {
+   "id": "Q3349224",
+   "en": "Rasgulla",
+   "tr": "Rasgulla",
+   "country": "Q668",
+   "file": "File:Rasgullas from Odisha and Bengal.jpg"
+  },
+  {
+   "id": "Q1061604",
+   "en": "Chana masala",
+   "tr": "Chana masala",
+   "country": "Q668",
+   "file": "File:Choleindia.jpg"
+  },
+  {
+   "id": "Q2985347",
+   "en": "Vada pav",
+   "tr": "Vada pav",
+   "country": "Q668",
+   "file": "File:Vada Paav-The Mumbai Burger.jpg"
+  },
+  {
+   "id": "Q171983",
+   "en": "Dhokla",
+   "tr": "Dhokla",
+   "country": "Q668",
+   "file": "File:Dhokla prepared at home, Gurgaon, India.jpg"
+  },
+  {
+   "id": "Q5317729",
+   "en": "Gajar ka halwa",
+   "tr": "Havuç helvası (gajar ka halwa)",
+   "country": "Q668",
+   "file": "File:Gajjar ka halwa (carrot halwa).JPG"
+  },
+  {
+   "id": "Q58610",
+   "en": "Dal makhani",
+   "tr": "Dal makhani",
+   "country": "Q668",
+   "file": "File:Dal Makhani.jpg"
+  },
+  {
+   "id": "Q2451463",
+   "en": "Chole bhature",
+   "tr": "Chole bhature",
+   "country": "Q668",
+   "file": "File:Chola bhatura.jpg"
+  },
+  {
+   "id": "Q25302803",
+   "en": "Medu vada",
+   "tr": "Medu vada",
+   "country": "Q668",
+   "file": "File:Aesthetic Medu Vadai.jpg"
+  },
+  {
+   "id": "Q1759289",
+   "en": "Laddu",
+   "tr": "Laddu",
+   "country": "Q668",
+   "file": "File:Coconut and Jaggery Balls ...... Bengali Narkel Naru.jpg"
+  },
+  {
+   "id": "Q3270102",
+   "en": "Bebinca",
+   "tr": "Bebinca",
+   "country": "Q668",
+   "file": "File:Bebinca com gelado.jpg"
+  },
+  {
+   "id": "Q404973",
+   "en": "Peking duck",
+   "tr": "Pekin ördeği",
+   "country": "Q148",
+   "file": "File:Peking duck by Mr Wabu in Beijing.jpg"
+  },
+  {
+   "id": "Q713466",
+   "en": "Zongzi",
+   "tr": "Zongzi",
+   "country": "Q148",
+   "file": "File:Yellowzongzi.jpg"
+  },
+  {
+   "id": "Q640769",
+   "en": "Jiaozi",
+   "tr": "Jiaozi",
+   "country": "Q148",
+   "file": "File:BoiledDumplings.jpg"
+  },
+  {
+   "id": "Q549713",
+   "en": "Kung Pao chicken",
+   "tr": "Kung Pao tavuğu",
+   "country": "Q148",
+   "file": "File:Kung Pao Chicken at Yujiayan Restaurant (20230510123120).jpg"
+  },
+  {
+   "id": "Q115474",
+   "en": "Tangyuan",
+   "tr": "Tangyuan",
+   "country": "Q148",
+   "file": "File:Pumpkin tangyuan (汤圆) with red bean baste and black sesame fillings.jpg"
+  },
+  {
+   "id": "Q715544",
+   "en": "Nian gao",
+   "tr": "Nian gao",
+   "country": "Q148",
+   "file": "File:HK food product 年糕 Nian gao Chinese year cakes February 2021 SS2 02.jpg"
+  },
+  {
+   "id": "Q213105",
+   "en": "Biangbiang noodles",
+   "tr": "Biangbiang eriştesi",
+   "country": "Q148",
+   "file": "File:Biang Biang Mian.jpg"
+  },
+  {
+   "id": "Q713879",
+   "en": "Youtiao",
+   "tr": "Youtiao",
+   "country": "Q148",
+   "file": "File:Youtiao.jpg"
+  },
+  {
+   "id": "Q1204605",
+   "en": "Char siu",
+   "tr": "Char siu",
+   "country": "Q148",
+   "file": "File:Charsiu.jpg"
+  },
+  {
+   "id": "Q702662",
+   "en": "Xiaolongbao",
+   "tr": "Xiaolongbao",
+   "country": "Q148",
+   "file": "File:Xiao Long Bao at Nanxiang Mantou Dian 1.jpg"
+  },
+  {
+   "id": "Q2476688",
+   "en": "Tanghulu",
+   "tr": "Tanghulu",
+   "country": "Q148",
+   "file": "File:TangHuLu.JPG"
+  },
+  {
+   "id": "Q2901547",
+   "en": "Shumai",
+   "tr": "Shumai",
+   "country": "Q148",
+   "file": "File:Shaomai by Kent Wang in Seattle, Vancouver.jpg"
+  },
+  {
+   "id": "Q5690018",
+   "en": "Roujiamo",
+   "tr": "Roujiamo",
+   "country": "Q148",
+   "file": "File:古城樊氏腊汁肉夹馍1.JPG"
+  },
+  {
+   "id": "Q553905",
+   "en": "Wonton",
+   "tr": "Wonton",
+   "country": "Q148",
+   "file": "File:Wonton 1.JPG"
+  },
+  {
+   "id": "Q951669",
+   "en": "Yorkshire pudding",
+   "tr": "Yorkshire pudingi",
+   "country": "Q145",
+   "file": "File:Johns Yorkshire Puddings.jpg"
+  },
+  {
+   "id": "Q126777",
+   "en": "Pasty",
+   "tr": "Pasty",
+   "country": "Q145",
+   "file": "File:Cornish pasty.jpeg"
+  },
+  {
+   "id": "Q1568296",
+   "en": "Scotch egg",
+   "tr": "İskoç yumurtası",
+   "country": "Q145",
+   "file": "File:Scotch Eggs.jpg"
+  },
+  {
+   "id": "Q167309",
+   "en": "Battenberg cake",
+   "tr": "Battenberg keki",
+   "country": "Q145",
+   "file": "File:Battenbergcake.jpg"
+  },
+  {
+   "id": "Q14552548",
+   "en": "Mince pie",
+   "tr": "Mince pie",
+   "country": "Q145",
+   "file": "File:Mince pies on a plate.jpg"
+  },
+  {
+   "id": "Q2748774",
+   "en": "Banoffee pie",
+   "tr": "Banoffee turtası",
+   "country": "Q145",
+   "file": "File:Banoffeepie.jpg"
+  },
+  {
+   "id": "Q584564",
+   "en": "Spotted dick",
+   "tr": "Spotted dick",
+   "country": "Q145",
+   "file": "File:Spotted Dick Wikimeet London 2005.jpg"
+  },
+  {
+   "id": "Q573516",
+   "en": "Bubble and squeak",
+   "tr": "Bubble and squeak",
+   "country": "Q145",
+   "file": "File:-2021-12-03 Pan fried Bubble and squeak, Trimingham, Norfolk (4).JPG"
+  },
+  {
+   "id": "Q869660",
+   "en": "Scone",
+   "tr": "Scone",
+   "country": "Q145",
+   "file": "File:Lemon Scones (6849625315).jpg"
+  },
+  {
+   "id": "Q616601",
+   "en": "Trifle",
+   "tr": "Trifle",
+   "country": "Q21",
+   "file": "File:Trifle.jpg"
+  },
+  {
+   "id": "Q1412680",
+   "en": "Beef Wellington",
+   "tr": "Beef Wellington",
+   "country": "Q21",
+   "file": "File:Beef Wellington - Crosscut.jpg"
+  },
+  {
+   "id": "Q209500",
+   "en": "Haggis",
+   "tr": "Haggis",
+   "country": "Q22",
+   "file": "File:Haggis Mo.jpg"
+  },
+  {
+   "id": "Q2628185",
+   "en": "Cranachan",
+   "tr": "Cranachan",
+   "country": "Q22",
+   "file": "File:Cranachan (4332953688).jpg"
+  },
+  {
+   "id": "Q1920415",
+   "en": "Menemen",
+   "tr": "Menemen",
+   "country": "Q43",
+   "file": "File:Menemen (49657982813).jpg"
+  },
+  {
+   "id": "Q1031787",
+   "en": "Gözleme",
+   "tr": "Gözleme",
+   "country": "Q43",
+   "file": "File:Gözleme.JPG"
+  },
+  {
+   "id": "Q3668429",
+   "en": "Keşkek",
+   "tr": "Keşkek",
+   "country": "Q43",
+   "file": "File:Tokat keshkek.jpg"
+  },
+  {
+   "id": "Q344066",
+   "en": "İskender kebab",
+   "tr": "İskender kebap",
+   "country": "Q43",
+   "file": "File:İskender kebap.JPG"
+  },
+  {
+   "id": "Q1049425",
+   "en": "Kısır",
+   "tr": "Kısır",
+   "country": "Q43",
+   "file": "File:Kisir.jpg"
+  },
+  {
+   "id": "Q2444993",
+   "en": "Çiğ köfte",
+   "tr": "Çiğ köfte",
+   "country": "Q43",
+   "file": "File:Şanlıurfa Çiğ Köftesi.jpg"
+  },
+  {
+   "id": "Q8077757",
+   "en": "Shepherd’s salad",
+   "tr": "Çoban salatası",
+   "country": "Q43",
+   "file": "File:Bira ve çoban salata.jpg"
+  },
+  {
+   "id": "Q839910",
+   "en": "Pişmaniye",
+   "tr": "Pişmaniye",
+   "country": "Q43",
+   "file": "File:Pismaniye 1 (Piotr Kuczynski).jpg"
+  },
+  {
+   "id": "Q176063",
+   "en": "Currywurst",
+   "tr": "Currywurst",
+   "country": "Q183",
+   "file": "File:Currywurst-1.jpg"
+  },
+  {
+   "id": "Q19028",
+   "en": "Black Forest cake",
+   "tr": "Kara Orman pastası",
+   "country": "Q183",
+   "file": "File:Black Forest gateau.jpg"
+  },
+  {
+   "id": "Q57223",
+   "en": "Stollen",
+   "tr": "Stollen",
+   "country": "Q183",
+   "file": "File:Stollen-Dresdner Christstollen.jpg"
+  },
+  {
+   "id": "Q3665589",
+   "en": "Baumkuchen",
+   "tr": "Baumkuchen",
+   "country": "Q183",
+   "file": "File:Baumkuchen,dresden,Deutschland.JPG"
+  },
+  {
+   "id": "Q1424531",
+   "en": "Rollmops",
+   "tr": "Rollmops",
+   "country": "Q183",
+   "file": "File:Rollmops 01 retouched.jpg"
+  },
+  {
+   "id": "Q2740122",
+   "en": "Lebkuchen",
+   "tr": "Lebkuchen",
+   "country": "Q183",
+   "file": "File:Lebkuchenscan.jpg"
+  },
+  {
+   "id": "Q20055",
+   "en": "Maultaschen",
+   "tr": "Maultaschen",
+   "country": "Q183",
+   "file": "File:Maultaschensuppe.jpg"
+  },
+  {
+   "id": "Q1124851",
+   "en": "Käsespätzle",
+   "tr": "Käsespätzle",
+   "country": "Q183",
+   "file": "File:2015 0718 Käsespätzle Sölden.jpg"
+  },
+  {
+   "id": "Q22980",
+   "en": "Zwiebelkuchen",
+   "tr": "Zwiebelkuchen",
+   "country": "Q183",
+   "file": "File:Zwiebelkuchen 1.JPG"
+  },
+  {
+   "id": "Q202677",
+   "en": "Gazpacho",
+   "tr": "Gazpacho",
+   "country": "Q29",
+   "file": "File:Sopa fría española. Gazpacho andaluz con su guarnición.jpg"
+  },
+  {
+   "id": "Q159304",
+   "en": "Turrón",
+   "tr": "Turrón",
+   "country": "Q29",
+   "file": "File:Turrón de Alicante (Casa Mira).jpg"
+  },
+  {
+   "id": "Q995376",
+   "en": "Fabada asturiana",
+   "tr": "Fabada asturiana",
+   "country": "Q29",
+   "file": "File:Fabada con compangu.jpg"
+  },
+  {
+   "id": "Q842566",
+   "en": "Crema catalana",
+   "tr": "Crema catalana",
+   "country": "Q29",
+   "file": "File:Food in Catalonia 06.jpg"
+  },
+  {
+   "id": "Q3543394",
+   "en": "Arròs negre",
+   "tr": "Arròs negre",
+   "country": "Q29",
+   "file": "File:14-08-04-barcelona-RalfR-41.jpg"
+  },
+  {
+   "id": "Q2457586",
+   "en": "Patatas bravas",
+   "tr": "Patatas bravas",
+   "country": "Q29",
+   "file": "File:Taberna Che - Braves.jpg"
+  },
+  {
+   "id": "Q1635129",
+   "en": "Salmorejo",
+   "tr": "Salmorejo",
+   "country": "Q29",
+   "file": "File:Salmorejo cordouan.JPG"
+  },
+  {
+   "id": "Q413126",
+   "en": "Ajoblanco",
+   "tr": "Ajoblanco",
+   "country": "Q29",
+   "file": "File:Ajo blanco.jpg"
+  },
+  {
+   "id": "Q120096",
+   "en": "Tempeh",
+   "tr": "Tempeh",
+   "country": "Q252",
+   "file": "File:Tempeh tempe.jpg"
+  },
+  {
+   "id": "Q1520293",
+   "en": "Rendang",
+   "tr": "Rendang",
+   "country": "Q252",
+   "file": "File:Lamb rendang.jpg"
+  },
+  {
+   "id": "Q209304",
+   "en": "Gado-gado",
+   "tr": "Gado-gado",
+   "country": "Q252",
+   "file": "File:Gado-gado in Jakarta.JPG"
+  },
+  {
+   "id": "Q4200763",
+   "en": "Rawon",
+   "tr": "Rawon",
+   "country": "Q252",
+   "file": "File:Rawon Setan.jpg"
+  },
+  {
+   "id": "Q843795",
+   "en": "Bakso",
+   "tr": "Bakso",
+   "country": "Q252",
+   "file": "File:Mi Bakso Bali.jpg"
+  },
+  {
+   "id": "Q2746599",
+   "en": "Tumpeng",
+   "tr": "Tumpeng",
+   "country": "Q252",
+   "file": "File:Nasi Tumpeng.jpg"
+  },
+  {
+   "id": "Q5117388",
+   "en": "Soto",
+   "tr": "Soto",
+   "country": "Q252",
+   "file": "File:Soto ayam.JPG"
+  },
+  {
+   "id": "Q141898",
+   "en": "Kimchi",
+   "tr": "Kimçi",
+   "country": "Q18097",
+   "file": "File:Gimchi.jpg"
+  },
+  {
+   "id": "Q1190475",
+   "en": "Tteokbokki",
+   "tr": "Tteokbokki",
+   "country": "Q18097",
+   "file": "File:Korean.snacks-Tteokbokki-08.jpg"
+  },
+  {
+   "id": "Q715040",
+   "en": "Japchae",
+   "tr": "Japchae",
+   "country": "Q18097",
+   "file": "File:Korean.food-Chapchae-01.jpg"
+  },
+  {
+   "id": "Q682384",
+   "en": "Galbi",
+   "tr": "Galbi",
+   "country": "Q18097",
+   "file": "File:Korean.food-Galbi-03.jpg"
+  },
+  {
+   "id": "Q493784",
+   "en": "Bingsu",
+   "tr": "Bingsu",
+   "country": "Q18097",
+   "file": "File:Bingsu 2.jpg"
+  },
+  {
+   "id": "Q685352",
+   "en": "Tteokguk",
+   "tr": "Tteokguk",
+   "country": "Q18097",
+   "file": "File:Tteokguk 1.jpg"
+  },
+  {
+   "id": "Q701756",
+   "en": "Kimchi-jjigae",
+   "tr": "Kimchi-jjigae",
+   "country": "Q18097",
+   "file": "File:Korean.cuisine-Kimchi jjigae-01.jpg"
+  },
+  {
+   "id": "Q1335219",
+   "en": "Samgyetang",
+   "tr": "Samgyetang",
+   "country": "Q18097",
+   "file": "File:Samgye-tang 2.jpg"
+  },
+  {
+   "id": "Q716842",
+   "en": "Miyeok-guk",
+   "tr": "Miyeok-guk",
+   "country": "Q18097",
+   "file": "File:Korea.food-Miyeok.guk-01.jpg"
+  },
+  {
+   "id": "Q681596",
+   "en": "Gyros",
+   "tr": "Gyros",
+   "country": "Q41",
+   "file": "File:Pita giros.JPG"
+  },
+  {
+   "id": "Q1863568",
+   "en": "Avgolemono",
+   "tr": "Avgolemono",
+   "country": "Q41",
+   "file": "File:Avgolemono Soup and Grilled Chicken and Mango Salad.jpg"
+  },
+  {
+   "id": "Q1190165",
+   "en": "Spanakopita",
+   "tr": "Spanakopita",
+   "country": "Q41",
+   "file": "File:Spanakopita.jpg"
+  },
+  {
+   "id": "Q1542215",
+   "en": "Pastitsio",
+   "tr": "Pastitsio",
+   "country": "Q41",
+   "file": "File:Pastitsio homemade.jpg"
+  },
+  {
+   "id": "Q895009",
+   "en": "Bougatsa",
+   "tr": "Bougatsa",
+   "country": "Q41",
+   "file": "File:Bougatsa.jpg"
+  },
+  {
+   "id": "Q240801",
+   "en": "Greek salad",
+   "tr": "Yunan salatası",
+   "country": "Q41",
+   "file": "File:Flickr - cyclonebill - Græsk salat.jpg"
+  },
+  {
+   "id": "Q598222",
+   "en": "Bigos",
+   "tr": "Bigos",
+   "country": "Q36",
+   "file": "File:Bigos in Kraków (Rynek Główny).jpg"
+  },
+  {
+   "id": "Q147372",
+   "en": "Zapiekanka",
+   "tr": "Zapiekanka",
+   "country": "Q36",
+   "file": "File:Zapiekanka 3.jpg"
+  },
+  {
+   "id": "Q2186681",
+   "en": "Pączki",
+   "tr": "Pączki",
+   "country": "Q36",
+   "file": "File:Polskie pączki.jpg"
+  },
+  {
+   "id": "Q72447",
+   "en": "Oscypek",
+   "tr": "Oscypek",
+   "country": "Q36",
+   "file": "File:Oscypki.jpg"
+  },
+  {
+   "id": "Q16247075",
+   "en": "Polish cucumber soup",
+   "tr": "Polonya salatalık çorbası",
+   "country": "Q36",
+   "file": "File:Cucumber soup.jpg"
+  },
+  {
+   "id": "Q466430",
+   "en": "Nachos",
+   "tr": "Nachos",
+   "country": "Q96",
+   "file": "File:The Beanery Nachos.jpg"
+  },
+  {
+   "id": "Q865325",
+   "en": "Quesadilla",
+   "tr": "Quesadilla",
+   "country": "Q96",
+   "file": "File:Quesadilles de Blanes amb salses.jpg"
+  },
+  {
+   "id": "Q876096",
+   "en": "Enchilada",
+   "tr": "Enchilada",
+   "country": "Q96",
+   "file": "File:Festival de la Enchilada 59.jpg"
+  },
+  {
+   "id": "Q515692",
+   "en": "Pozole",
+   "tr": "Pozole",
+   "country": "Q96",
+   "file": "File:Pozole.jpg"
+  },
+  {
+   "id": "Q1305079",
+   "en": "Ghormeh sabzi",
+   "tr": "Gorme sebzi",
+   "country": "Q794",
+   "file": "File:Ghormeh Sabzi.JPG"
+  },
+  {
+   "id": "Q7417786",
+   "en": "Sangak bread",
+   "tr": "Sengek ekmeği",
+   "country": "Q794",
+   "file": "File:Naan Sangak.jpg"
+  },
+  {
+   "id": "Q131442",
+   "en": "Sachertorte",
+   "tr": "Sachertorte",
+   "country": "Q40",
+   "file": "File:Café Sabarsky Sachertorte.jpg"
+  },
+  {
+   "id": "Q266540",
+   "en": "Kaiserschmarrn",
+   "tr": "Kaiserschmarrn",
+   "country": "Q40",
+   "file": "File:Kaiserschmarrn at Weihenstephan 2005-08-03.jpg"
+  },
+  {
+   "id": "Q263223",
+   "en": "Mozartkugel",
+   "tr": "Mozartkugel",
+   "country": "Q40",
+   "file": "File:Box of Original Mozart Kugeln Fürst.jpg"
+  },
+  {
+   "id": "Q552287",
+   "en": "Linzertorte",
+   "tr": "Linzertorte",
+   "country": "Q40",
+   "file": "File:Linzer Torte, 2023.jpg"
+  },
+  {
+   "id": "Q250875",
+   "en": "Tafelspitz",
+   "tr": "Tafelspitz",
+   "country": "Q40",
+   "file": "File:Tafelspitz.jpg"
+  },
+  {
+   "id": "Q376845",
+   "en": "Vanillekipferl",
+   "tr": "Vanillekipferl",
+   "country": "Q40",
+   "file": "File:Vanillekipferl WMAT2017 02.jpg"
+  },
+  {
+   "id": "Q279575",
+   "en": "Khachapuri",
+   "tr": "Haçapuri",
+   "country": "Q230",
+   "file": "File:Вкусный грузинский хачапури.jpg"
+  },
+  {
+   "id": "Q1477592",
+   "en": "Churchkhela",
+   "tr": "Çurçhela",
+   "country": "Q230",
+   "file": "File:Churchkhela.jpg"
+  },
+  {
+   "id": "Q2622030",
+   "en": "Kharcho",
+   "tr": "Harço",
+   "country": "Q230",
+   "file": "File:Kharcho meat soup.jpg"
+  },
+  {
+   "id": "Q1858518",
+   "en": "Lobio",
+   "tr": "Lobio",
+   "country": "Q230",
+   "file": "File:Lobio with summer savory and ajika.jpg"
+  },
+  {
+   "id": "Q1102230",
+   "en": "Ukha",
+   "tr": "Uha",
+   "country": "Q159",
+   "file": "File:Уха из осетра 01.jpg"
+  },
+  {
+   "id": "Q15220576",
+   "en": "Vinegret",
+   "tr": "Vinegret",
+   "country": "Q159",
+   "file": "File:Vinegret cleaned.jpg"
+  },
+  {
+   "id": "Q1069603",
+   "en": "Rassolnik",
+   "tr": "Rassolnik",
+   "country": "Q159",
+   "file": "File:Рассольник по-ленинградски.JPG"
+  },
+  {
+   "id": "Q3848253",
+   "en": "Stroganina",
+   "tr": "Stroganina",
+   "country": "Q159",
+   "file": "File:Dish Stroganina .jpg"
+  },
+  {
+   "id": "Q951361",
+   "en": "Vatrushka",
+   "tr": "Vatruşka",
+   "country": "Q159",
+   "file": "File:Vatrushka cropped.jpeg"
+  },
+  {
+   "id": "Q1791462",
+   "en": "Coulibiac",
+   "tr": "Kulebyaka",
+   "country": "Q159",
+   "file": "File:Russian Coulibiac with Cabbage.jpg"
+  },
+  {
+   "id": "Q267877",
+   "en": "Stroopwafel",
+   "tr": "Stroopwafel",
+   "country": "Q55",
+   "file": "File:Stroopwafels 01.jpg"
+  },
+  {
+   "id": "Q152536",
+   "en": "Oliebol",
+   "tr": "Oliebol",
+   "country": "Q55",
+   "file": "File:Oliebollen.jpg"
+  },
+  {
+   "id": "Q283740",
+   "en": "Poffertjes",
+   "tr": "Poffertjes",
+   "country": "Q55",
+   "file": "File:Poffertjes-Melkhuis (cropped).jpg"
+  },
+  {
+   "id": "Q1701367",
+   "en": "Hutspot",
+   "tr": "Hutspot",
+   "country": "Q55",
+   "file": "File:Hutspot in pan.JPG"
+  },
+  {
+   "id": "Q17137076",
+   "en": "Tompouce",
+   "tr": "Tompouce",
+   "country": "Q55",
+   "file": "File:Tom Pouce Dutch pastry.JPG"
+  },
+  {
+   "id": "Q1052469",
+   "en": "Tom yum",
+   "tr": "Tom yum",
+   "country": "Q869",
+   "file": "File:Tom yam kung maenam.jpg"
+  },
+  {
+   "id": "Q2268672",
+   "en": "Tom kha kai",
+   "tr": "Tom kha kai",
+   "country": "Q869",
+   "file": "File:Flickr preppybyday 4711943668--Tom kha gai.jpg"
+  },
+  {
+   "id": "Q629345",
+   "en": "Green curry",
+   "tr": "Yeşil köri",
+   "country": "Q869",
+   "file": "File:Thai green chicken curry and roti.jpg"
+  },
+  {
+   "id": "Q301587",
+   "en": "Massaman curry",
+   "tr": "Massaman köri",
+   "country": "Q869",
+   "file": "File:Kaeng matsaman kai.JPG"
+  },
+  {
+   "id": "Q55629806",
+   "en": "Phat kaphrao",
+   "tr": "Phat kaphrao",
+   "country": "Q869",
+   "file": "File:Basil fried crispy pork with rice - Chiang Mai - 2017-07-11 (002).jpg"
+  },
+  {
+   "id": "Q627331",
+   "en": "Rösti",
+   "tr": "Rösti",
+   "country": "Q39",
+   "file": "File:Roesti.jpg"
+  },
+  {
+   "id": "Q575790",
+   "en": "Lángos",
+   "tr": "Lángos",
+   "country": "Q28",
+   "file": "File:Langos Eger Hungary.jpg"
+  },
+  {
+   "id": "Q295568",
+   "en": "Dobos torte",
+   "tr": "Dobos pastası",
+   "country": "Q28",
+   "file": "File:Dobos cake (Gerbeaud Confectionery Budapest Hungary).jpg"
+  },
+  {
+   "id": "Q370637",
+   "en": "Lecsó",
+   "tr": "Lecsó",
+   "country": "Q28",
+   "file": "File:Hungarian Lecsó (7837303170).jpg"
+  },
+  {
+   "id": "Q1058306",
+   "en": "Pörkölt",
+   "tr": "Pörkölt",
+   "country": "Q28",
+   "file": "File:2009-09-gulasch-pörkölt-paprikas-1.jpg"
+  },
+  {
+   "id": "Q253209",
+   "en": "Esterházy torte",
+   "tr": "Esterházy pastası",
+   "country": "Q28",
+   "file": "File:Eszterházy Torte.JPG"
+  },
+  {
+   "id": "Q268114",
+   "en": "Fisherman’s soup",
+   "tr": "Macar balık çorbası",
+   "country": "Q28",
+   "file": "File:Halászlé.jpg"
+  },
+  {
+   "id": "Q1197104",
+   "en": "Koshari",
+   "tr": "Koşari",
+   "country": "Q79",
+   "file": "File:Egyptian food Koshary.jpg"
+  },
+  {
+   "id": "Q1473422",
+   "en": "Ful medames",
+   "tr": "Ful medames",
+   "country": "Q79",
+   "file": "File:Foul Mdammis, Tunisie.jpg"
+  },
+  {
+   "id": "Q635675",
+   "en": "Waterzooi",
+   "tr": "Waterzooi",
+   "country": "Q31",
+   "file": "File:(waterzooi) (79743868).jpg"
+  },
+  {
+   "id": "Q138553",
+   "en": "Carbonade flamande",
+   "tr": "Carbonade flamande",
+   "country": "Q31",
+   "file": "File:Carbonade flamande 1.jpg"
+  },
+  {
+   "id": "Q1200514",
+   "en": "Moules-frites",
+   "tr": "Moules-frites",
+   "country": "Q31",
+   "file": "File:Moules Frites.jpg"
+  },
+  {
+   "id": "Q2485491",
+   "en": "Mitraillette",
+   "tr": "Mitraillette",
+   "country": "Q31",
+   "file": "File:Mitraillette (fast food).jpg"
+  },
+  {
+   "id": "Q1929676",
+   "en": "Moqueca",
+   "tr": "Moqueca",
+   "country": "Q155",
+   "file": "File:Moqueca.jpg"
+  },
+  {
+   "id": "Q2914862",
+   "en": "Brigadeiro",
+   "tr": "Brigadeiro",
+   "country": "Q155",
+   "file": "File:Brigadeiro.jpg"
+  },
+  {
+   "id": "Q2634653",
+   "en": "Coxinha",
+   "tr": "Coxinha",
+   "country": "Q155",
+   "file": "File:Coxinhas made in Puerto Iguazú, Argentina.jpg"
+  },
+  {
+   "id": "Q1397036",
+   "en": "Farofa",
+   "tr": "Farofa",
+   "country": "Q155",
+   "file": "File:Farofa brazil.jpg"
+  },
+  {
+   "id": "Q2065278",
+   "en": "Pão de queijo",
+   "tr": "Pão de queijo",
+   "country": "Q155",
+   "file": "File:Cheesebread.jpg"
+  },
+  {
+   "id": "Q1197873",
+   "en": "Jansson’s temptation",
+   "tr": "Janssons frestelse",
+   "country": "Q34",
+   "file": "File:Janssons frestelse.jpg"
+  },
+  {
+   "id": "Q1853883",
+   "en": "Ostkaka",
+   "tr": "Ostkaka",
+   "country": "Q34",
+   "file": "File:Ostkaka.jpg"
+  },
+  {
+   "id": "Q1252111",
+   "en": "Princess cake",
+   "tr": "Prenses pastası",
+   "country": "Q34",
+   "file": "File:Prinsesstårta.JPG"
+  },
+  {
+   "id": "Q629718",
+   "en": "Brunost",
+   "tr": "Brunost",
+   "country": "Q20",
+   "file": "File:Brunost.jpg"
+  },
+  {
+   "id": "Q890360",
+   "en": "Fårikål",
+   "tr": "Fårikål",
+   "country": "Q20",
+   "file": "File:Får i kål.jpg"
+  },
+  {
+   "id": "Q1572040",
+   "en": "Halo-halo",
+   "tr": "Halo-halo",
+   "country": "Q928",
+   "file": "File:Halo halo1.jpg"
+  },
+  {
+   "id": "Q11284032",
+   "en": "Adobo",
+   "tr": "Adobo",
+   "country": "Q928",
+   "file": "File:Chicken adobo.jpg"
+  },
+  {
+   "id": "Q732",
+   "en": "Francesinha",
+   "tr": "Francesinha",
+   "country": "Q45",
+   "file": "File:Francesinha especial 41.jpg"
+  },
+  {
+   "id": "Q50633",
+   "en": "Bánh xèo",
+   "tr": "Bánh xèo",
+   "country": "Q881",
+   "file": "File:Bánh xèo 1.jpg"
+  },
+  {
+   "id": "Q50634",
+   "en": "Bún chả",
+   "tr": "Bún chả",
+   "country": "Q881",
+   "file": "File:Bún chả Hàng Mành.jpg"
+  },
+  {
+   "id": "Q612661",
+   "en": "Kalakukko",
+   "tr": "Kalakukko",
+   "country": "Q33",
+   "file": "File:Kalakukko (opened).jpg"
+  },
+  {
+   "id": "Q1630666",
+   "en": "Mämmi",
+   "tr": "Mämmi",
+   "country": "Q33",
+   "file": "File:Mämmi-2.jpg"
+  },
+  {
+   "id": "Q1817903",
+   "en": "Runeberg torte",
+   "tr": "Runeberg pastası",
+   "country": "Q33",
+   "file": "File:Runeberg's torte.jpg"
+  },
+  {
+   "id": "Q275621",
+   "en": "Smørrebrød",
+   "tr": "Smørrebrød",
+   "country": "Q35",
+   "file": "File:Smørrebrød med tatar og hønsesalat (5485563164).jpg"
+  },
+  {
+   "id": "Q493749",
+   "en": "Rødgrød",
+   "tr": "Rødgrød",
+   "country": "Q35",
+   "file": "File:Rote Grütze mit Vanillesoße.JPG"
+  },
+  {
+   "id": "Q888832",
+   "en": "Bobotie",
+   "tr": "Bobotie",
+   "country": "Q258",
+   "file": "File:Bobotie-01.jpg"
+  },
+  {
+   "id": "Q4997887",
+   "en": "Bunny chow",
+   "tr": "Bunny chow",
+   "country": "Q258",
+   "file": "File:Quarter Mutton Bunny Chow.jpg"
+  },
+  {
+   "id": "Q282620",
+   "en": "Vetkoek",
+   "tr": "Vetkoek",
+   "country": "Q258",
+   "file": "File:Vetkoek with mince-001.jpg"
+  },
+  {
+   "id": "Q600438",
+   "en": "Mititei",
+   "tr": "Mititei",
+   "country": "Q218",
+   "file": "File:Mititei la gratar.jpg"
+  },
+  {
+   "id": "Q3104777",
+   "en": "Ghapama",
+   "tr": "Ğapama",
+   "country": "Q399",
+   "file": "File:Ghapama.jpg"
+  },
+  {
+   "id": "Q2009256",
+   "en": "Banitsa",
+   "tr": "Banitsa",
+   "country": "Q219",
+   "file": "File:Вкусна домашна баница.JPG"
+  },
+  {
+   "id": "Q995299",
+   "en": "Bryndzové halušky",
+   "tr": "Bryndzové halušky",
+   "country": "Q214",
+   "file": "File:Bryndzové halušky.jpg"
+  },
+  {
+   "id": "Q1810575",
+   "en": "Thieboudienne",
+   "tr": "Thieboudienne",
+   "country": "Q1041",
+   "file": "File:Thieboudienne.JPG"
+  },
+  {
+   "id": "Q742186",
+   "en": "Yassa",
+   "tr": "Yassa",
+   "country": "Q1041",
+   "file": "File:Yassapoulet.JPG"
+  },
+  {
+   "id": "Q590739",
+   "en": "Smažený sýr",
+   "tr": "Smažený sýr",
+   "country": "Q213",
+   "file": "File:Smažený sýr s dvojitou porcí tatarky v restauraci Metuje.jpg"
+  },
+  {
+   "id": "Q1703796",
+   "en": "Hákarl",
+   "tr": "Hákarl",
+   "country": "Q189",
+   "file": "File:Brazils cape 20260524 105118 899.png"
+  },
+  {
+   "id": "Q431570",
+   "en": "Cepelinai",
+   "tr": "Cepelinai",
+   "country": "Q37",
+   "file": "File:Cepelinai 2, Vilnius, Lithuania - Diliff.jpg"
+  },
+  {
+   "id": "Q3273642",
+   "en": "Mansaf",
+   "tr": "Mansaf",
+   "country": "Q810",
+   "file": "File:Mansaf 1.jpg"
+  },
+  {
+   "id": "Q983160",
+   "en": "Bak kut teh",
+   "tr": "Bak kut teh",
+   "country": "Q833",
+   "file": "File:Bakutteh.jpg"
+  },
+  {
+   "id": "Q1188066",
+   "en": "Mohinga",
+   "tr": "Mohinga",
+   "country": "Q836",
+   "file": "File:Mohinga in Myanmar.jpg"
+  },
+  {
+   "id": "Q341707",
+   "en": "Lamington",
+   "tr": "Lamington",
+   "country": "Q408",
+   "file": "File:Mocha Flake amingtons.jpg"
+  },
+  {
+   "id": "Q1233453",
+   "en": "Tavë kosi",
+   "tr": "Tavë kosi",
+   "country": "Q222",
+   "file": "File:TAVE KOSI- agnello allo yogurt albanese.jpg"
+  },
+  {
+   "id": "Q7565043",
+   "en": "Soup joumou",
+   "tr": "Soup joumou",
+   "country": "Q790",
+   "file": "File:Soup joumou.jpg"
+  },
+  {
+   "id": "Q412754",
+   "en": "Ajiaco",
+   "tr": "Ajiaco",
+   "country": "Q739",
+   "file": "File:Ajiaco.jpg"
+  },
+  {
+   "id": "Q2565922",
+   "en": "Ema datshi",
+   "tr": "Ema datshi",
+   "country": "Q917",
+   "file": "File:Bhutanese hemadatsi.jpg"
+  },
+  {
+   "id": "Q2060858",
+   "en": "Cachupa",
+   "tr": "Cachupa",
+   "country": "Q1011",
+   "file": "File:Cachupa 2.jpg"
+  },
+  {
+   "id": "Q841908",
+   "en": "Chilli crab",
+   "tr": "Acılı yengeç (chilli crab)",
+   "country": "Q334",
+   "file": "File:Chilli crab-02.jpg"
+  },
+  {
+   "id": "Q9748820",
+   "en": "Chipa",
+   "tr": "Chipa",
+   "country": "Q733",
+   "file": "File:Chipa paraguaya en el Circuito Comercial de Encarnación (Paraguay).jpg"
+  },
+  {
+   "id": "Q3358516",
+   "en": "Kiribath",
+   "tr": "Kiribath",
+   "country": "Q854",
+   "file": "File:Kiribath.jpg"
+  },
+  {
+   "id": "Q1107669",
+   "en": "Colcannon",
+   "tr": "Colcannon",
+   "country": "Q27",
+   "file": "File:Colcannon.JPG"
+  },
+  {
+   "id": "Q7198960",
+   "en": "Piti",
+   "tr": "Piti",
+   "country": "Q227",
+   "file": "File:Piti 24.11.2013-01.jpg"
+  },
+  {
+   "id": "Q2500197",
+   "en": "Dovga",
+   "tr": "Dovğa",
+   "country": "Q227",
+   "file": "File:Dovga e-citizen.JPG"
+  },
+  {
+   "id": "Q18917789",
+   "en": "Pampushka",
+   "tr": "Pampuşka",
+   "country": "Q212",
+   "file": "File:Pampuchy Donetsk.JPG"
+  }
+ ],
+ "recipes": [
+  {
+   "en": "1-2-3-4 cake",
+   "tr": "1-2-3-4 keki",
+   "page": "Cookbook:1-2-3-4 Cake",
+   "rev": 4608393,
+   "ingredients": [
+    1,
+    8,
+    13,
+    3,
+    6,
+    12,
+    0,
+    2
+   ],
+   "file": "File:1-2-3-4 cake slice with chocolate sour cream icing.JPG"
+  },
+  {
+   "en": "Chicken adobo",
+   "tr": "Tavuk adobo",
+   "page": "Cookbook:Adobo Chicken (Philippine)",
+   "rev": 4630209,
+   "ingredients": [
+    30,
+    31,
+    103,
+    7,
+    24,
+    4
+   ],
+   "file": "File:Chicken Adobo.jpg"
+  },
+  {
+   "en": "Apple crisp",
+   "tr": "Çıtır elmalı tatlı",
+   "page": "Cookbook:Apple Crisp I",
+   "rev": 4587326,
+   "ingredients": [
+    70,
+    6,
+    104,
+    16,
+    1,
+    25
+   ],
+   "file": "File:Apple-crisp.jpg"
+  },
+  {
+   "en": "Apple cake",
+   "tr": "Elmalı kek",
+   "page": "Cookbook:Apple Cake",
+   "rev": 4640321,
+   "ingredients": [
+    1,
+    3,
+    2,
+    6,
+    34,
+    16,
+    39,
+    70,
+    60
+   ],
+   "file": "File:Apple Cake.jpg"
+  },
+  {
+   "en": "Barbecue sauce",
+   "tr": "Barbekü sosu",
+   "page": "Cookbook:Barbecue Sauce I",
+   "rev": 4663591,
+   "ingredients": [
+    3,
+    146,
+    17,
+    0,
+    71,
+    72,
+    9,
+    31,
+    152,
+    37
+   ],
+   "file": "File:BBQ Sauce Cookbook.png"
+  },
+  {
+   "en": "BLT sandwich",
+   "tr": "BLT sandviç",
+   "page": "Cookbook:BLT Sandwich",
+   "rev": 4518232,
+   "ingredients": [
+    63,
+    73,
+    15,
+    40,
+    1,
+    4
+   ],
+   "file": "File:BLT sandwich (1).jpg"
+  },
+  {
+   "en": "Blueberry muffins",
+   "tr": "Yaban mersinli muffin",
+   "page": "Cookbook:Blueberry Muffin",
+   "rev": 4523335,
+   "ingredients": [
+    6,
+    3,
+    12,
+    0,
+    2,
+    8,
+    14,
+    153
+   ],
+   "file": "File:Blueberry muffins.jpg"
+  },
+  {
+   "en": "Banana chocolate chip muffins",
+   "tr": "Muzlu çikolatalı muffin",
+   "page": "Cookbook:Banana Chip Muffins",
+   "rev": 4535489,
+   "ingredients": [
+    6,
+    3,
+    12,
+    78,
+    2,
+    14,
+    8,
+    74
+   ],
+   "file": "File:Banana-Nut-Muffins-2005-Aug-24.jpg"
+  },
+  {
+   "en": "Banoffee pie",
+   "tr": "Banoffee turtası",
+   "page": "Cookbook:Banoffee Pie",
+   "rev": 4587318,
+   "ingredients": [
+    154,
+    1,
+    155,
+    56,
+    157,
+    74
+   ],
+   "file": "File:Banoffeepie.jpg"
+  },
+  {
+   "en": "Bangers and mash",
+   "tr": "Sosisli patates püresi",
+   "page": "Cookbook:Bangers and Mash",
+   "rev": 4503314,
+   "ingredients": [
+    76,
+    11,
+    14,
+    1,
+    8
+   ],
+   "file": "File:Bangers and mash 1.jpg"
+  },
+  {
+   "en": "Bihari kebab",
+   "tr": "Bihari kebabı",
+   "page": "Cookbook:Behari Kabab",
+   "rev": 4615158,
+   "ingredients": [
+    21,
+    32,
+    159,
+    36,
+    27,
+    7,
+    106,
+    17,
+    160,
+    28,
+    0,
+    77,
+    37,
+    41,
+    35
+   ],
+   "file": "File:Bihari Kabab in Serving plate.JPG"
+  },
+  {
+   "en": "Butter tea",
+   "tr": "Tereyağlı çay",
+   "page": "Cookbook:Butter Tea",
+   "rev": 4522466,
+   "ingredients": [
+    101,
+    8,
+    1,
+    0
+   ],
+   "file": "File:Tibetan butter tea.jpg"
+  },
+  {
+   "en": "Chicken sopas",
+   "tr": "Tavuklu sopas çorbası",
+   "page": "Cookbook:Chicken Sopas",
+   "rev": 4518369,
+   "ingredients": [
+    1,
+    7,
+    5,
+    30,
+    0,
+    4,
+    9,
+    108,
+    22,
+    79,
+    156
+   ],
+   "file": "File:8475Photos taken 2020 coronavirus pandemic Baliuag, Bulacan 17.jpg"
+  },
+  {
+   "en": "Cazuela gallega",
+   "tr": "Cazuela gallega",
+   "page": "Cookbook:Cazuela Gallega (Egg, Ham, and Cheese Casserole)",
+   "rev": 4517394,
+   "ingredients": [
+    2,
+    65,
+    80,
+    72,
+    1,
+    38,
+    0
+   ],
+   "file": "File:Cazuela Gallega.jpg"
+  },
+  {
+   "en": "Butternut squash soup",
+   "tr": "Bal kabağı çorbası",
+   "page": "Cookbook:Butternut Squash Soup",
+   "rev": 4520338,
+   "ingredients": [
+    163,
+    5,
+    10,
+    7,
+    18,
+    81,
+    39
+   ],
+   "file": "File:Butternut Squash Soup.jpg"
+  },
+  {
+   "en": "Cheese and egg toast",
+   "tr": "Peynirli yumurtalı tost",
+   "page": "Cookbook:Cheese Egg Toast",
+   "rev": 4523929,
+   "ingredients": [
+    0,
+    4,
+    40,
+    43,
+    2,
+    1
+   ],
+   "file": "File:Cheese egg toast.jpg"
+  },
+  {
+   "en": "Cauliflower cheese",
+   "tr": "Peynirli karnabahar",
+   "page": "Cookbook:Cauliflower Cheese",
+   "rev": 4514940,
+   "ingredients": [
+    109,
+    164,
+    38,
+    1,
+    66,
+    0,
+    4
+   ],
+   "file": "File:Cauliflower cheese side dish.jpg"
+  },
+  {
+   "en": "Chakalaka",
+   "tr": "Chakalaka",
+   "page": "Cookbook:Chakalaka (South African Vegetable Stew)",
+   "rev": 4524693,
+   "ingredients": [
+    41,
+    5,
+    165,
+    132,
+    26,
+    22,
+    15,
+    54,
+    9,
+    57,
+    0
+   ],
+   "file": "File:Chakalaka.jpg"
+  },
+  {
+   "en": "Crispy gingerbread cookies",
+   "tr": "Çıtır zencefilli kurabiye",
+   "page": "Cookbook:Crispy Gingerbread Cookies",
+   "rev": 4674781,
+   "ingredients": [
+    25,
+    110,
+    27,
+    16,
+    0,
+    34,
+    1,
+    2,
+    6
+   ],
+   "file": "File:CrispyGingerbreadCookies.jpg"
+  },
+  {
+   "en": "Double chocolate muffins",
+   "tr": "Çift çikolatalı muffin",
+   "page": "Cookbook:Chocolate Chocolate Chip Muffins",
+   "rev": 4523341,
+   "ingredients": [
+    6,
+    78,
+    3,
+    84,
+    12,
+    0,
+    2,
+    8,
+    14,
+    13
+   ],
+   "file": "File:Chocolate Chocolate Chip Muffins.JPG"
+  },
+  {
+   "en": "Gluten-free chocolate chip cookies",
+   "tr": "Glütensiz damla çikolatalı kurabiye",
+   "page": "Cookbook:Chocolate Chip Cookies (Gluten-Free)",
+   "rev": 4519181,
+   "ingredients": [
+    1,
+    3,
+    25,
+    2,
+    13,
+    51,
+    166,
+    12,
+    34,
+    78
+   ],
+   "file": "File:Gluten-free chocolate chip cookies.jpg"
+  },
+  {
+   "en": "Daifuku",
+   "tr": "Daifuku",
+   "page": "Cookbook:Daifuku (Sweet Filled Mochi)",
+   "rev": 4587382,
+   "ingredients": [
+    168,
+    169,
+    51,
+    9,
+    3
+   ],
+   "file": "File:Soft-rice-cake-stuffed-with-sweetened-bean-jam,daifuku,katori-city,japan.JPG"
+  },
+  {
+   "en": "Crème anglaise",
+   "tr": "İngiliz kreması",
+   "page": "Cookbook:Crème Anglaise",
+   "rev": 4621190,
+   "ingredients": [
+    8,
+    45,
+    3,
+    13
+   ],
+   "file": "File:Creme anglaise et pain d'epices DSC00137.JPG"
+  },
+  {
+   "en": "Corned beef pie",
+   "tr": "Konserve etli börek",
+   "page": "Cookbook:Corned Beef Pie",
+   "rev": 4523289,
+   "ingredients": [
+    6,
+    111,
+    97,
+    170,
+    5,
+    11,
+    1,
+    8
+   ],
+   "file": "File:Corned beef pie.jpg"
+  },
+  {
+   "en": "Cocoa coconut bites",
+   "tr": "Kakaolu hindistan cevizli toplar",
+   "page": "Cookbook:Cocoa-Coconut Bites",
+   "rev": 4511686,
+   "ingredients": [
+    171,
+    84,
+    172,
+    0
+   ],
+   "file": "File:Sugar-free Homemade Chocolate.jpg"
+  },
+  {
+   "en": "Christmas cinnamon cookies",
+   "tr": "Tarçınlı yılbaşı kurabiyesi",
+   "page": "Cookbook:Christmas Cinnamon Cookies",
+   "rev": 4587432,
+   "ingredients": [
+    126,
+    1,
+    55,
+    6,
+    2,
+    13,
+    16,
+    0
+   ],
+   "file": "File:Christmas cookies (2).jpg"
+  },
+  {
+   "en": "Chickpea omelette",
+   "tr": "Nohut unlu omlet",
+   "page": "Cookbook:Chickpea Omelette",
+   "rev": 4512644,
+   "ingredients": [
+    112,
+    12,
+    0,
+    28,
+    17,
+    113,
+    10
+   ],
+   "file": "File:Chickpea Omelette Complete.jpg"
+  },
+  {
+   "en": "Beans with clams",
+   "tr": "Deniz taraklı fasulye",
+   "page": "Cookbook:Fabes con Almejas (Spanish Beans with Clams)",
+   "rev": 4630305,
+   "ingredients": [
+    114,
+    85,
+    7,
+    24,
+    10,
+    5,
+    173,
+    17,
+    20,
+    40,
+    0
+   ],
+   "file": "File:Fabes con almejas - Jlastras.jpg"
+  },
+  {
+   "en": "Ensalada rusa",
+   "tr": "Uruguay usulü Rus salatası",
+   "page": "Cookbook:Ensalada Rusa (Uruguayan Potato Salad)",
+   "rev": 4524738,
+   "ingredients": [
+    11,
+    80,
+    22,
+    64,
+    0,
+    4
+   ],
+   "file": "File:Russian Salad.jpg"
+  },
+  {
+   "en": "Egyptian grilled pigeon",
+   "tr": "Mısır usulü ızgara güvercin",
+   "page": "Cookbook:Egyptian Grilled Pigeon (Fattah Meshaltet)",
+   "rev": 4510087,
+   "ingredients": [
+    21,
+    32,
+    17,
+    16,
+    4,
+    0,
+    7,
+    19,
+    10,
+    174
+   ],
+   "file": "File:2 of grilled pigeon at KC Seafood Restaurtant.jpg"
+  },
+  {
+   "en": "Egyptian stuffed grape leaves",
+   "tr": "Mısır usulü yaprak sarması",
+   "page": "Cookbook:Egyptian Stuffed Grape Leaves (Warak Enab Mahshi)",
+   "rev": 4531805,
+   "ingredients": [
+    175,
+    29,
+    5,
+    20,
+    115,
+    116,
+    10,
+    19,
+    21,
+    32,
+    0,
+    4
+   ],
+   "file": "File:Mahshi.JPG"
+  },
+  {
+   "en": "Egyptian roast lamb",
+   "tr": "Mısır usulü kuzu kızartma",
+   "page": "Cookbook:Egyptian Roast Lamb (Kharouf Mahshi)",
+   "rev": 4510089,
+   "ingredients": [
+    7,
+    10,
+    19,
+    21,
+    32,
+    17,
+    16,
+    0,
+    4,
+    117
+   ],
+   "file": "File:Two of roasted lamb legs.jpg"
+  },
+  {
+   "en": "Egyptian cabbage rolls",
+   "tr": "Mısır usulü lahana sarması",
+   "page": "Cookbook:Egyptian Cabbage Rolls (Mahshi Malfoof)",
+   "rev": 4587495,
+   "ingredients": [
+    79,
+    35,
+    29,
+    5,
+    7,
+    10,
+    21,
+    32,
+    16,
+    0,
+    4,
+    15,
+    42,
+    18
+   ],
+   "file": "File:Mahshi koromb.jpg"
+  },
+  {
+   "en": "Mozzarella bruschetta",
+   "tr": "Mozzarellalı bruschetta",
+   "page": "Cookbook:Fresh Mozzarella Bruschetta",
+   "rev": 4679629,
+   "ingredients": [
+    40,
+    15,
+    86,
+    87,
+    0,
+    4,
+    10,
+    75,
+    31
+   ],
+   "file": "File:FreshMozzarellaBruschetta.jpg"
+  },
+  {
+   "en": "Carrot halwa",
+   "tr": "Hint havuç helvası",
+   "page": "Cookbook:Gajjar Halwa (Carrot Pudding)",
+   "rev": 4679634,
+   "ingredients": [
+    22,
+    88,
+    46,
+    0,
+    3,
+    89,
+    16,
+    1,
+    8
+   ],
+   "file": "File:Gajjar ka halwa (carrot halwa).JPG"
+  },
+  {
+   "en": "Fried green tomatoes",
+   "tr": "Yeşil domates kızartması",
+   "page": "Cookbook:Fried Green Tomatoes",
+   "rev": 4493816,
+   "ingredients": [
+    15,
+    0,
+    4,
+    118,
+    14
+   ],
+   "file": "File:Fried green tomatoes.jpg"
+  },
+  {
+   "en": "Garlic shrimp",
+   "tr": "Sarımsaklı karides",
+   "page": "Cookbook:Gambas al Ajillo (Garlic Shrimp)",
+   "rev": 4533840,
+   "ingredients": [
+    90,
+    7,
+    17,
+    81,
+    10,
+    20,
+    37
+   ],
+   "file": "File:Gambas al ajillo.jpg"
+  },
+  {
+   "en": "Fried plantain and egg",
+   "tr": "Yumurtalı plantain kızartması",
+   "page": "Cookbook:Fried Plantain and Egg",
+   "rev": 4512197,
+   "ingredients": [
+    119,
+    14,
+    2,
+    0
+   ],
+   "file": "File:Fried plantain, potatoes and egg.jpg"
+  },
+  {
+   "en": "Gözleme",
+   "tr": "Gözleme",
+   "page": "Cookbook:Gözleme (Turkish Flatbread)",
+   "rev": 4503985,
+   "ingredients": [
+    6,
+    0,
+    47,
+    3,
+    9,
+    14,
+    1
+   ],
+   "file": "File:Gözleme.JPG"
+  },
+  {
+   "en": "Haupia",
+   "tr": "Haupia",
+   "page": "Cookbook:Haupia (Hawaiian Coconut Pudding)",
+   "rev": 4517922,
+   "ingredients": [
+    124,
+    3,
+    0,
+    69
+   ],
+   "file": "File:Haupia.jpg"
+  },
+  {
+   "en": "Herrencreme",
+   "tr": "Herrencreme",
+   "page": "Cookbook:Herrencreme (German Custard Dessert)",
+   "rev": 4587442,
+   "ingredients": [
+    8,
+    3,
+    178,
+    0,
+    60,
+    92,
+    179
+   ],
+   "file": "File:Herrencreme 3.jpg"
+  },
+  {
+   "en": "Gullisuwa",
+   "tr": "Gullisuwa",
+   "page": "Cookbook:Gullisuwa (Nigerian Milk Balls)",
+   "rev": 4540972,
+   "ingredients": [
+    180,
+    3,
+    69,
+    13,
+    9,
+    14
+   ],
+   "file": "File:Gulgule.jpg"
+  },
+  {
+   "en": "Khara pongal",
+   "tr": "Khara pongal",
+   "page": "Cookbook:Khara Pongal (Rice and Mung Bean Porridge)",
+   "rev": 4615203,
+   "ingredients": [
+    29,
+    181,
+    9,
+    28,
+    88,
+    182,
+    4,
+    21,
+    26,
+    41,
+    52,
+    183,
+    0
+   ],
+   "file": "File:Aesthetic Ven Pongal.jpg"
+  },
+  {
+   "en": "Double ka meetha",
+   "tr": "Double ka meetha",
+   "page": "Cookbook:Hyderabadi Fried Bread with Syrup and Nuts (Double ka meetha)",
+   "rev": 4541031,
+   "ingredients": [
+    40,
+    8,
+    184,
+    3,
+    125,
+    88,
+    185,
+    46,
+    52,
+    89,
+    9
+   ],
+   "file": "File:DoubleKaMeetha.JPG"
+  },
+  {
+   "en": "Kasnocken",
+   "tr": "Kasnocken",
+   "page": "Cookbook:Kasnocken (Austrian Cheese Dumplings)",
+   "rev": 4511373,
+   "ingredients": [
+    9,
+    2,
+    6,
+    1,
+    43,
+    0,
+    4,
+    5,
+    186
+   ],
+   "file": "File:Kasnocken.JPG"
+  },
+  {
+   "en": "Kesra",
+   "tr": "Kesra ekmeği",
+   "page": "Cookbook:Kesra (Algerian Semolina Flatbread)",
+   "rev": 4503219,
+   "ingredients": [
+    58,
+    0,
+    9,
+    14
+   ],
+   "file": "File:Khobz Kesra algérien.jpg"
+  },
+  {
+   "en": "Egyptian kunafa",
+   "tr": "Mısır usulü künefe",
+   "page": "Cookbook:Kanafeh (Egyptian Sweet Cheese Pastry)",
+   "rev": 4605269,
+   "ingredients": [
+    187,
+    1,
+    3,
+    86,
+    127,
+    37,
+    188,
+    128,
+    94
+   ],
+   "file": "File:Kanafeh Nabulsieh.jpg"
+  },
+  {
+   "en": "Kuih lapis",
+   "tr": "Kuih lapis",
+   "page": "Cookbook:Kuih Lapis (Malaysian Layered Steamed Confection)",
+   "rev": 4517484,
+   "ingredients": [
+    6,
+    69,
+    3,
+    124,
+    0,
+    129
+   ],
+   "file": "File:Kue lapis - driekleur en rozen.jpg"
+  },
+  {
+   "en": "Kyopolou",
+   "tr": "Köpoğlu (kyopolou)",
+   "page": "Cookbook:Kyopulo (Eggplant with Peppers and Tomatoes)",
+   "rev": 4514091,
+   "ingredients": [
+    123,
+    54,
+    15,
+    7,
+    189,
+    31,
+    0,
+    20
+   ],
+   "file": "File:Kyopoolu bg.jpg"
+  },
+  {
+   "en": "Lomo saltado",
+   "tr": "Lomo saltado",
+   "page": "Cookbook:Lomo Saltado (Peruvian Steak Stir-fry)",
+   "rev": 4523477,
+   "ingredients": [
+    35,
+    48,
+    7,
+    5,
+    15,
+    11,
+    190,
+    31,
+    103,
+    14,
+    0,
+    4,
+    191
+   ],
+   "file": "File:Lomo saltado.JPG"
+  },
+  {
+   "en": "Ladyfingers",
+   "tr": "Kedi dili",
+   "page": "Cookbook:Lady Finger Cookies (Savoiardi)",
+   "rev": 4515289,
+   "ingredients": [
+    6,
+    12,
+    3,
+    14,
+    2,
+    37,
+    55,
+    13
+   ],
+   "file": "File:Bizcochos de soletilla.jpg"
+  },
+  {
+   "en": "Lemon poppy seed muffins",
+   "tr": "Limonlu haşhaşlı muffin",
+   "page": "Cookbook:Lemon Poppy Seed Muffins (Glazed)",
+   "rev": 4523364,
+   "ingredients": [
+    8,
+    14,
+    19,
+    2,
+    6,
+    3,
+    192,
+    193,
+    194,
+    12,
+    34,
+    0,
+    55,
+    37
+   ],
+   "file": "File:Lemon Poppy Seed Muffins Glazed In Box.jpg"
+  },
+  {
+   "en": "Lemon pickle",
+   "tr": "Limon turşusu",
+   "page": "Cookbook:Lemon Pickle I",
+   "rev": 4615162,
+   "ingredients": [
+    19,
+    37,
+    0,
+    26,
+    3,
+    28,
+    130,
+    36,
+    131
+   ],
+   "file": "File:Lemon Pickle.jpg"
+  },
+  {
+   "en": "Mango chutney",
+   "tr": "Mango çatni",
+   "page": "Cookbook:Mango Chutney (Chunky)",
+   "rev": 4519081,
+   "ingredients": [
+    68,
+    46,
+    196,
+    25,
+    7,
+    5,
+    27,
+    0,
+    132,
+    4
+   ],
+   "file": "File:Mango Chutney.jpg"
+  },
+  {
+   "en": "Scouse",
+   "tr": "Scouse",
+   "page": "Cookbook:Liverpool Lamb and Vegetable Soup (Scouse)",
+   "rev": 4518433,
+   "ingredients": [
+    117,
+    41,
+    5,
+    22,
+    18,
+    11
+   ],
+   "file": "File:Posh Scouse at Liverpool Maritime Museum - Flickr - Radarsmum67.jpg"
+  },
+  {
+   "en": "Lefse",
+   "tr": "Lefse",
+   "page": "Cookbook:Lefse (Norwegian Potato Flatbread)",
+   "rev": 4519135,
+   "ingredients": [
+    11,
+    1,
+    6,
+    3,
+    0,
+    23
+   ],
+   "file": "File:Lefse on a griddle.jpg"
+  },
+  {
+   "en": "Mango avocado salsa",
+   "tr": "Mangolu avokadolu salsa",
+   "page": "Cookbook:Mango Avocado Salsa",
+   "rev": 4509829,
+   "ingredients": [
+    5,
+    91,
+    33,
+    120,
+    68,
+    0,
+    4,
+    121
+   ],
+   "file": "File:Mango Avocado Salsa.jpg"
+  },
+  {
+   "en": "Kwek-kwek",
+   "tr": "Kwek-kwek",
+   "page": "Cookbook:Kwek-Kwek (Deep-Fried Quail Eggs)",
+   "rev": 4508216,
+   "ingredients": [
+    134,
+    9,
+    6,
+    129,
+    14
+   ],
+   "file": "File:05223jfPhilippine cuisine dishes Bulacafvf 10.jpg"
+  },
+  {
+   "en": "Molasses cookies",
+   "tr": "Melaslı kurabiye",
+   "page": "Cookbook:Molasses Cookies",
+   "rev": 4517104,
+   "ingredients": [
+    31,
+    8,
+    3,
+    96,
+    2,
+    110,
+    6,
+    34,
+    16,
+    27,
+    94
+   ],
+   "file": "File:Molasses-Cookies-2006March09.JPG"
+  },
+  {
+   "en": "Chocolate chip meringues",
+   "tr": "Damla çikolatalı beze",
+   "page": "Cookbook:Meringue Cookies with Chocolate Chips",
+   "rev": 4517084,
+   "ingredients": [
+    0,
+    135,
+    44,
+    3,
+    13,
+    92
+   ],
+   "file": "File:Meringue cookies.jpg"
+  },
+  {
+   "en": "Barbecued chicken wings",
+   "tr": "Mangalda tavuk kanadı",
+   "page": "Cookbook:Nigerian Barbecued Chicken Wings",
+   "rev": 4513132,
+   "ingredients": [
+    6,
+    118,
+    4,
+    0,
+    27,
+    17,
+    30
+   ],
+   "file": "File:Barbecue-Chicken-Wings 14392-480x360 (4791989370).jpg"
+  },
+  {
+   "en": "Nigerian pancakes",
+   "tr": "Nijerya krebi",
+   "page": "Cookbook:Nigerian Pancakes",
+   "rev": 4683093,
+   "ingredients": [
+    6,
+    8,
+    3,
+    2,
+    0,
+    132,
+    9,
+    14
+   ],
+   "file": "File:Nigerian Hausa pancake.jpg"
+  },
+  {
+   "en": "Msemmen",
+   "tr": "Msemmen",
+   "page": "Cookbook:Msemmen",
+   "rev": 4680104,
+   "ingredients": [
+    6,
+    58,
+    0,
+    3,
+    47,
+    9,
+    14,
+    1
+   ],
+   "file": "File:Msemmen.JPG"
+  },
+  {
+   "en": "Mukimo",
+   "tr": "Mukimo",
+   "page": "Cookbook:Mukimo",
+   "rev": 4681837,
+   "ingredients": [
+    11,
+    82,
+    80,
+    202,
+    0,
+    9
+   ],
+   "file": "File:Mukimo & Beef Stew.jpg"
+  },
+  {
+   "en": "Oatmeal chocolate chip cookies",
+   "tr": "Yulaflı damla çikolatalı kurabiye",
+   "page": "Cookbook:Oatmeal Chocolate Chip Cookies III",
+   "rev": 4519197,
+   "ingredients": [
+    1,
+    3,
+    25,
+    2,
+    13,
+    0,
+    34,
+    6,
+    104,
+    78
+   ],
+   "file": "File:Ginny's Toll House Cookies Alc1.jpg"
+  },
+  {
+   "en": "Vegan pancakes",
+   "tr": "Vegan pankek",
+   "page": "Cookbook:Pancakes (Vegan)",
+   "rev": 4530551,
+   "ingredients": [
+    6,
+    12,
+    3,
+    0,
+    113,
+    14
+   ],
+   "file": "File:Pancakes (Vegan) (Cropped).jpg"
+  },
+  {
+   "en": "Ossobuco alla milanese",
+   "tr": "Milano usulü ossobuco",
+   "page": "Cookbook:Ossobuco Alla Milanese",
+   "rev": 4614652,
+   "ingredients": [
+    203,
+    5,
+    53,
+    22,
+    7,
+    1,
+    14,
+    48,
+    18,
+    42,
+    98,
+    83,
+    24,
+    19,
+    0,
+    4,
+    6
+   ],
+   "file": "File:Ossobuco.jpg"
+  },
+  {
+   "en": "Papadam",
+   "tr": "Papadam",
+   "page": "Cookbook:Papadam (Black Gram Flatbread)",
+   "rev": 4515421,
+   "ingredients": [
+    136,
+    4,
+    21,
+    0,
+    9,
+    14
+   ],
+   "file": "File:Stack of papadums.jpg"
+  },
+  {
+   "en": "Niçoise salad",
+   "tr": "Niçoise salatası",
+   "page": "Cookbook:Niçoise Salad",
+   "rev": 4518156,
+   "ingredients": [
+    15,
+    137,
+    204,
+    205,
+    54,
+    5,
+    87,
+    7,
+    134,
+    98,
+    138,
+    139,
+    10,
+    0,
+    4
+   ],
+   "file": "File:Salade nicoise.jpg"
+  },
+  {
+   "en": "Breadcrumb omelette",
+   "tr": "Galeta unlu omlet",
+   "page": "Cookbook:Omelette of Breadcrumbs",
+   "rev": 4517804,
+   "ingredients": [
+    2,
+    7,
+    20,
+    66,
+    0,
+    10
+   ],
+   "file": "File:Tortilla de pan rallado.jpg"
+  },
+  {
+   "en": "Puff-puff",
+   "tr": "Puff-puff",
+   "page": "Cookbook:Nigerian Puff Puff",
+   "rev": 4522345,
+   "ingredients": [
+    6,
+    3,
+    39,
+    47,
+    0,
+    8
+   ],
+   "file": "File:Nigerian-puff-puff-recipe cropped.jpg"
+  },
+  {
+   "en": "Tomato omelette",
+   "tr": "Domatesli omlet",
+   "page": "Cookbook:Nigerian Tomato Omelette",
+   "rev": 4493957,
+   "ingredients": [
+    2,
+    15,
+    14,
+    0,
+    4
+   ],
+   "file": "File:Omelette with butter and tomatoes.jpg"
+  },
+  {
+   "en": "Po’ boy",
+   "tr": "Po’ boy sandviç",
+   "page": "Cookbook:Po' Boy",
+   "rev": 4523469,
+   "ingredients": [
+    40,
+    65,
+    73,
+    43,
+    64
+   ],
+   "file": "File:Poboy.jpg"
+  },
+  {
+   "en": "Aloo gobi",
+   "tr": "Aloo gobi",
+   "page": "Cookbook:Potato and Cauliflower Curry (Aloo Gobi)",
+   "rev": 4510216,
+   "ingredients": [
+    15,
+    109,
+    11,
+    19,
+    52,
+    21,
+    0,
+    28,
+    32,
+    26,
+    106,
+    116
+   ],
+   "file": "File:Aloo gobi.jpg"
+  },
+  {
+   "en": "Pohe",
+   "tr": "Pohe",
+   "page": "Cookbook:Pohe (Spiced Flattened Rice)",
+   "rev": 4633573,
+   "ingredients": [
+    29,
+    14,
+    36,
+    28,
+    131,
+    26,
+    5,
+    33,
+    0
+   ],
+   "file": "File:Poha or Pauva or Spicy Rice Flakes WLF15.jpg"
+  },
+  {
+   "en": "Penne with meat sauce",
+   "tr": "Et soslu penne",
+   "page": "Cookbook:Penne with Hearty Meat Sauce",
+   "rev": 4525011,
+   "ingredients": [
+    76,
+    207,
+    42,
+    9,
+    208,
+    38
+   ],
+   "file": "File:Plated penne pasta with hearty meat sauce.jpg"
+  },
+  {
+   "en": "Pesto",
+   "tr": "Pesto",
+   "page": "Cookbook:Pesto II",
+   "rev": 4518821,
+   "ingredients": [
+    10,
+    209,
+    87,
+    7,
+    38
+   ],
+   "file": "File:Pesto being processed.jpg"
+  },
+  {
+   "en": "Jam-filled pastries",
+   "tr": "Reçelli hamur işi",
+   "page": "Cookbook:Pastries Filled with Jam (Marmeladetascherl)",
+   "rev": 4587212,
+   "ingredients": [
+    6,
+    12,
+    1,
+    210,
+    0,
+    44,
+    140
+   ],
+   "file": "File:Jam tascherl.JPG"
+  },
+  {
+   "en": "Pattaya fried rice",
+   "tr": "Pattaya kızarmış pilavı",
+   "page": "Cookbook:Pattaya Fried Rice",
+   "rev": 4517690,
+   "ingredients": [
+    10,
+    7,
+    26,
+    99,
+    30,
+    80,
+    22,
+    141,
+    29,
+    211,
+    212,
+    0,
+    4,
+    91,
+    2
+   ],
+   "file": "File:Nasi goreng Pattaya.JPG"
+  },
+  {
+   "en": "Peanut butter cookies",
+   "tr": "Fıstık ezmeli kurabiye",
+   "page": "Cookbook:Peanut Butter Cookies (Egg-Free)",
+   "rev": 4517165,
+   "ingredients": [
+    107,
+    59,
+    0,
+    14,
+    25,
+    13,
+    6
+   ],
+   "file": "File:2006-June-26-Peanut-Butter-Cookies-Cooked.JPG"
+  },
+  {
+   "en": "Red lentil soup",
+   "tr": "Kırmızı mercimek çorbası",
+   "page": "Cookbook:Red Lentil Soup",
+   "rev": 4518501,
+   "ingredients": [
+    10,
+    5,
+    22,
+    7,
+    133,
+    18,
+    24
+   ],
+   "file": "File:Lentil soup in a bowl.jpg"
+  },
+  {
+   "en": "Raisin oatmeal muffins",
+   "tr": "Üzümlü yulaflı muffin",
+   "page": "Cookbook:Raisin Oatmeal Muffins",
+   "rev": 4515911,
+   "ingredients": [
+    142,
+    104,
+    3,
+    12,
+    2,
+    8,
+    14,
+    46,
+    1
+   ],
+   "file": "File:CookbookRaisinOatmealMuffins.jpg"
+  },
+  {
+   "en": "Rhubarb pie",
+   "tr": "Raventli turta",
+   "page": "Cookbook:Rhubarb Pie",
+   "rev": 4633556,
+   "ingredients": [
+    213,
+    214,
+    3,
+    69,
+    0
+   ],
+   "file": "File:Rhubarb Pie.jpg"
+  },
+  {
+   "en": "Om Ali",
+   "tr": "Ümmü Ali",
+   "page": "Cookbook:Puff Pastry with Nuts and Whipped Cream (Om Ali)",
+   "rev": 4587217,
+   "ingredients": [
+    143,
+    94,
+    215,
+    216,
+    46,
+    62,
+    3,
+    8,
+    23
+   ],
+   "file": "File:Om ali.jpg"
+  },
+  {
+   "en": "Radish pie",
+   "tr": "Turplu börek",
+   "page": "Cookbook:Radish Pie",
+   "rev": 4517282,
+   "ingredients": [
+    144,
+    10,
+    1,
+    217,
+    5,
+    81,
+    2,
+    45,
+    23,
+    43,
+    94,
+    20
+   ],
+   "file": "File:2RadishPie250px.jpg"
+  },
+  {
+   "en": "Radish tart",
+   "tr": "Turplu tart",
+   "page": "Cookbook:Radish Tart",
+   "rev": 4517283,
+   "ingredients": [
+    6,
+    1,
+    43,
+    23,
+    2,
+    0,
+    144
+   ],
+   "file": "File:RadishPie250px.jpg"
+  },
+  {
+   "en": "Basic risotto",
+   "tr": "Sade risotto",
+   "page": "Cookbook:Risotto (Basic)",
+   "rev": 4525537,
+   "ingredients": [
+    29,
+    5,
+    48,
+    1,
+    18
+   ],
+   "file": "File:Risotto bowl.jpg"
+  },
+  {
+   "en": "Mushroom risotto",
+   "tr": "Mantarlı risotto",
+   "page": "Cookbook:Risotto ai Funghi",
+   "rev": 4610401,
+   "ingredients": [
+    29,
+    1,
+    5,
+    7,
+    18,
+    200,
+    20,
+    48,
+    38
+   ],
+   "file": "File:Steinpilzrisotto.jpg"
+  },
+  {
+   "en": "Queen of puddings",
+   "tr": "Queen of puddings",
+   "page": "Cookbook:Queen of Puddings",
+   "rev": 4587387,
+   "ingredients": [
+    8,
+    3,
+    19,
+    1,
+    66,
+    2,
+    140,
+    13
+   ],
+   "file": "File:Queen of Puddings.jpg"
+  },
+  {
+   "en": "Schweinsbraten",
+   "tr": "Schweinsbraten",
+   "page": "Cookbook:Roasted Pork with Potatoes and Onions (Schweinsbraten)",
+   "rev": 4508129,
+   "ingredients": [
+    100,
+    50,
+    11,
+    218,
+    0,
+    4,
+    7,
+    5
+   ],
+   "file": "File:Schweinsbraten on plate.JPG"
+  },
+  {
+   "en": "Spiced chicken drumsticks",
+   "tr": "Baharatlı tavuk baget",
+   "page": "Cookbook:Roasted Spiced Chicken Drumsticks",
+   "rev": 4505876,
+   "ingredients": [
+    17,
+    145,
+    132,
+    0,
+    10,
+    30
+   ],
+   "file": "File:Barbecued chicken drumsticks-01.jpg"
+  },
+  {
+   "en": "Tarragon quiche",
+   "tr": "Tarhunlu kiş",
+   "page": "Cookbook:Simple Tarragon Quiche",
+   "rev": 4536098,
+   "ingredients": [
+    2,
+    23,
+    147,
+    39,
+    0,
+    4,
+    213,
+    219
+   ],
+   "file": "File:Quiche Lorraine.jpg"
+  },
+  {
+   "en": "Snickerdoodles",
+   "tr": "Snickerdoodle kurabiyesi",
+   "page": "Cookbook:Snickerdoodles IV",
+   "rev": 4519193,
+   "ingredients": [
+    6,
+    0,
+    34,
+    135,
+    56,
+    1,
+    96,
+    2,
+    13,
+    3,
+    16
+   ],
+   "file": "File:Snickerdoodles.jpg"
+  },
+  {
+   "en": "Socca",
+   "tr": "Socca",
+   "page": "Cookbook:Socca (Italian Chickpea Flatbread)",
+   "rev": 4501211,
+   "ingredients": [
+    112,
+    9,
+    10,
+    0,
+    4
+   ],
+   "file": "File:Socca.jpg"
+  },
+  {
+   "en": "Shortbread",
+   "tr": "Shortbread kurabiyesi",
+   "page": "Cookbook:Shortbread",
+   "rev": 4515326,
+   "ingredients": [
+    6,
+    0,
+    1,
+    3
+   ],
+   "file": "File:Shortbread fingers.jpg"
+  },
+  {
+   "en": "Shakshuka",
+   "tr": "Şakşuka (shakshuka)",
+   "page": "Cookbook:Shakshuka I",
+   "rev": 4514011,
+   "ingredients": [
+    10,
+    17,
+    7,
+    54,
+    26,
+    15,
+    4,
+    0,
+    2
+   ],
+   "file": "File:Shakshoka.jpg"
+  },
+  {
+   "en": "Seafood risotto",
+   "tr": "Deniz mahsullü risotto",
+   "page": "Cookbook:Seafood Risotto",
+   "rev": 4525175,
+   "ingredients": [
+    220,
+    90,
+    221,
+    41,
+    31,
+    75,
+    0,
+    4,
+    18,
+    29,
+    5,
+    7,
+    48,
+    20,
+    1
+   ],
+   "file": "File:Risotto alla marinara.jpg"
+  },
+  {
+   "en": "Semolina pudding",
+   "tr": "İrmik tatlısı",
+   "page": "Cookbook:Semolina Pudding",
+   "rev": 4587444,
+   "ingredients": [
+    8,
+    0,
+    19,
+    16,
+    58,
+    3,
+    13,
+    1,
+    45,
+    44
+   ],
+   "file": "File:Griessbrei.jpg"
+  },
+  {
+   "en": "Spritzgebäck",
+   "tr": "Spritzgebäck",
+   "page": "Cookbook:Spritzgeback (German Spritz Butter Cookies)",
+   "rev": 4587264,
+   "ingredients": [
+    1,
+    55,
+    2,
+    45,
+    223,
+    6,
+    0,
+    12
+   ],
+   "file": "File:Spritz with no coloring.JPG"
+  },
+  {
+   "en": "Spanakopita",
+   "tr": "Spanakopita",
+   "page": "Cookbook:Spanakopita",
+   "rev": 4587227,
+   "ingredients": [
+    93,
+    5,
+    10,
+    141,
+    20,
+    115,
+    39,
+    37,
+    224,
+    225,
+    38,
+    2,
+    217,
+    52,
+    4,
+    0
+   ],
+   "file": "File:Spanokopita cropped.jpg"
+  },
+  {
+   "en": "Soft sugar cookies",
+   "tr": "Yumuşak şekerli kurabiye",
+   "page": "Cookbook:Soft Sugar Cookies",
+   "rev": 4540927,
+   "ingredients": [
+    2,
+    96,
+    13,
+    3,
+    0,
+    12,
+    6
+   ],
+   "file": "File:Grannie Gilbert's Sugar Cookies.jpg"
+  },
+  {
+   "en": "Spelt burger",
+   "tr": "Kavuzlu buğday burgeri",
+   "page": "Cookbook:Spelt Burger",
+   "rev": 4518220,
+   "ingredients": [
+    226,
+    148,
+    104,
+    5,
+    21,
+    26,
+    4
+   ],
+   "file": "File:Veggie-Burger.JPG"
+  },
+  {
+   "en": "Summer rolls",
+   "tr": "Vietnam yaz ruloları",
+   "page": "Cookbook:Summer Rolls",
+   "rev": 4630369,
+   "ingredients": [
+    227,
+    90,
+    50,
+    228,
+    137,
+    73,
+    229,
+    33,
+    9
+   ],
+   "file": "File:East-asian-food-spring-rolls-3.jpg"
+  },
+  {
+   "en": "Stargazy pie",
+   "tr": "Stargazy turtası",
+   "page": "Cookbook:Stargazy Pie",
+   "rev": 4517116,
+   "ingredients": [
+    149,
+    213,
+    20,
+    0,
+    4,
+    2,
+    66,
+    63,
+    147,
+    1
+   ],
+   "file": "File:Stargazy pie prebake.jpg"
+  },
+  {
+   "en": "Springerle",
+   "tr": "Springerle",
+   "page": "Cookbook:Springerle",
+   "rev": 4515337,
+   "ingredients": [
+    2,
+    55,
+    6,
+    12,
+    231
+   ],
+   "file": "File:Springerle with typical foot swabian Fuessle.jpg"
+  },
+  {
+   "en": "Steak and ale pie",
+   "tr": "Biralı etli turta",
+   "page": "Cookbook:Steak and Ale Pie",
+   "rev": 4613702,
+   "ingredients": [
+    35,
+    14,
+    5,
+    6,
+    95,
+    83,
+    36,
+    24,
+    0,
+    4,
+    18,
+    100,
+    143
+   ],
+   "file": "File:Making Steak and Ale pies for the weekend events (7318950220).jpg"
+  },
+  {
+   "en": "Seafood noodles",
+   "tr": "Deniz mahsullü erişte",
+   "page": "Cookbook:Stir Fried Seafood with Noodles",
+   "rev": 4525512,
+   "ingredients": [
+    232,
+    14,
+    7,
+    233,
+    90,
+    79,
+    141,
+    234,
+    103,
+    0,
+    3,
+    4,
+    5
+   ],
+   "file": "File:HK style pan-fried noodles 2.JPG"
+  },
+  {
+   "en": "Spinach fritters",
+   "tr": "Ispanak mücveri",
+   "page": "Cookbook:Spinach Fritters",
+   "rev": 4517768,
+   "ingredients": [
+    77,
+    6,
+    93,
+    2,
+    12,
+    7,
+    10,
+    0,
+    4
+   ],
+   "file": "File:Actual spinach fritters.jpg"
+  },
+  {
+   "en": "Strawberry milkshake",
+   "tr": "Çilekli milkshake",
+   "page": "Cookbook:Strawberry Milkshake",
+   "rev": 4587165,
+   "ingredients": [
+    13,
+    8,
+    60,
+    67
+   ],
+   "file": "File:Milkshake beverage strawberry drink-1021027.jpg"
+  },
+  {
+   "en": "Tartiflette",
+   "tr": "Tartiflette",
+   "page": "Cookbook:Tartiflette",
+   "rev": 4517434,
+   "ingredients": [
+    11,
+    63,
+    1,
+    5,
+    49,
+    23,
+    0,
+    4,
+    235
+   ],
+   "file": "File:Tartiflette and Fried Ham.jpg"
+  },
+  {
+   "en": "Tiramisu",
+   "tr": "Tiramisu",
+   "page": "Cookbook:Tiramisù",
+   "rev": 4608624,
+   "ingredients": [
+    44,
+    45,
+    3,
+    236,
+    71,
+    237,
+    84
+   ],
+   "file": "File:Tiramisu Fanes.jpg"
+  },
+  {
+   "en": "Tapenade",
+   "tr": "Zeytin ezmesi (tapenade)",
+   "page": "Cookbook:Tapenade",
+   "rev": 4509003,
+   "ingredients": [
+    98,
+    139,
+    138,
+    10
+   ],
+   "file": "File:Cuillere de tapenade.jpg"
+  },
+  {
+   "en": "Tortilla de patatas",
+   "tr": "İspanyol patatesli omleti",
+   "page": "Cookbook:Tortilla de Patatas",
+   "rev": 4517810,
+   "ingredients": [
+    11,
+    2,
+    10,
+    0
+   ],
+   "file": "File:Tortilla patatas.jpg"
+  },
+  {
+   "en": "Toum",
+   "tr": "Toum (sarımsak sosu)",
+   "page": "Cookbook:Toum (Lebanese Garlic Sauce)",
+   "rev": 4519034,
+   "ingredients": [
+    7,
+    10,
+    19,
+    0
+   ],
+   "file": "File:Toum.jpg"
+  },
+  {
+   "en": "Tattie scones",
+   "tr": "Patatesli scone",
+   "page": "Cookbook:Tattie Scones",
+   "rev": 4518310,
+   "ingredients": [
+    11,
+    1,
+    0,
+    6
+   ],
+   "file": "File:Potato scone with vegetable bake.jpg"
+  },
+  {
+   "en": "Sima",
+   "tr": "Sima",
+   "page": "Cookbook:Traditional Finnish Lemon Mead (Sima)",
+   "rev": 4510635,
+   "ingredients": [
+    9,
+    25,
+    3,
+    19,
+    47,
+    46
+   ],
+   "file": "File:Sima.jpg"
+  },
+  {
+   "en": "Tempe mendoan",
+   "tr": "Tempe mendoan",
+   "page": "Cookbook:Tempe Mendoan I",
+   "rev": 4680603,
+   "ingredients": [
+    51,
+    6,
+    7,
+    99,
+    32,
+    4,
+    0,
+    9,
+    141,
+    238,
+    14
+   ],
+   "file": "File:Tempe mendoan fried tempeh.jpg"
+  },
+  {
+   "en": "Szegedin goulash",
+   "tr": "Szeged gulaşı",
+   "page": "Cookbook:Szegedin Goulash",
+   "rev": 4512108,
+   "ingredients": [
+    111,
+    50,
+    5,
+    42,
+    17,
+    18,
+    24,
+    7,
+    0,
+    4,
+    239,
+    61
+   ],
+   "file": "File:Bon appetit goulash.jpg"
+  },
+  {
+   "en": "Welsh rarebit",
+   "tr": "Welsh rarebit",
+   "page": "Cookbook:Welsh Rarebit",
+   "rev": 4613377,
+   "ingredients": [
+    1,
+    6,
+    150,
+    95,
+    0,
+    4,
+    100,
+    23,
+    151,
+    241
+   ],
+   "file": "File:Welsh Rarebit.jpg"
+  },
+  {
+   "en": "Waterzooi",
+   "tr": "Waterzooi",
+   "page": "Cookbook:Waterzooi",
+   "rev": 4494372,
+   "ingredients": [
+    149,
+    1,
+    18,
+    148,
+    22,
+    11,
+    24,
+    4,
+    2,
+    23,
+    0
+   ],
+   "file": "File:Waterzooi at De Vlaamsche Pot (2175547879).jpg"
+  },
+  {
+   "en": "Welsh cakes",
+   "tr": "Galler keki",
+   "page": "Cookbook:Welsh Cakes",
+   "rev": 4656763,
+   "ingredients": [
+    6,
+    1,
+    56,
+    2,
+    244,
+    8,
+    0
+   ],
+   "file": "File:Welsh cakes on a bake stone.jpg"
+  },
+  {
+   "en": "Vedhmi",
+   "tr": "Vedhmi",
+   "page": "Cookbook:Vedhmi (Sweet Stuffed Flatbread)",
+   "rev": 4508061,
+   "ingredients": [
+    245,
+    0,
+    89,
+    246,
+    6,
+    41,
+    52
+   ],
+   "file": "File:Vedhmi.jpg"
+  },
+  {
+   "en": "Zimtsterne",
+   "tr": "Zimtsterne",
+   "page": "Cookbook:Zimtsterne (German Cinnamon Star Cookies)",
+   "rev": 4587443,
+   "ingredients": [
+    44,
+    55,
+    16,
+    125,
+    19
+   ],
+   "file": "File:Zimtstern.jpg"
+  },
+  {
+   "en": "Chicken yassa",
+   "tr": "Tavuk yassa",
+   "page": "Cookbook:Yassa Poulet (Senegalese Chicken)",
+   "rev": 4613409,
+   "ingredients": [
+    30,
+    5,
+    7,
+    150,
+    247,
+    19,
+    17,
+    132,
+    57,
+    0,
+    10
+   ],
+   "file": "File:Yassa poulet, Senegal.jpg"
+  }
+ ]
+}

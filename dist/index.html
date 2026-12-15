@@ -1622,7 +1622,7 @@ const QZ=[
 ['League of Legends Şampiyonları','Oyunlar ve E-spor','League of Legends'],['Valorant Ajanları','Oyunlar ve E-spor','Diğer video oyunları'],
 ['Sitcom Karakterleri','Film ve Diziler','Sitcomlar'],['Film Türleri','Film ve Diziler','Film türleri'],
 ['Naruto Karakterleri','Anime, Manga ve Çizgi Roman','Naruto'],['One Piece Evreni','Anime, Manga ve Çizgi Roman','One Piece'],
-['Futbol Kuralları','Spor','Futbol'],['Olimpiyat Sporları','Spor','Olimpiyatlar'],
+['Futbolcular','Spor','Futbol'],['Olimpiyat Sporları','Spor','Olimpiyatlar'],
 ['Müzik Enstrümanları','Müzik','Enstrümanlar'],['Türkçe Pop','Müzik','Türkçe pop'],
 ['Ünlü Ressamlar','Kültür ve Sanat','Resim ve ressamlar'],['Mimari Akımlar','Kültür ve Sanat','Mimari'],
 ['Psikolojinin Temel Kavramları','İnsan ve Toplum','Psikoloji'],['Ekonominin Temelleri','İnsan ve Toplum','Ekonomi'],
@@ -1745,6 +1745,7 @@ function syncCatalog(){
 }
 function migrate(){
   let ch=syncCatalog();
+  {const q=DB.quizzes.find(x=>x.id==='q21');if(q&&q.t==='Futbol Kuralları'){q.t='Futbolcular';ch=true}}
   DB.cats.forEach(c=>{if(!ART[c.i]){let m=c;while(m.p){const n=DB.cats.find(x=>x.id===m.p);if(!n)break;m=n}c.i=KEYBYNAME[m.n]||'pin';ch=true}});
   {const fresh=buildStore(),old={};(DB.store||[]).forEach(i=>{old[i.id]=i});
    const merged=fresh.map(f=>{const o=old[f.id];return o?{...f,price:(o.price!=null?o.price:f.price),on:o.on!==false}:f});
@@ -2617,7 +2618,7 @@ const DAILY_MODES=[
   {id:'globe',title:'Günlük Dünya',enTitle:'Daily Globe',lead:'Gizli ülkeyi sıcaklık ipuçlarıyla keşfet.',enLead:'Find the hidden country with warmer and colder clues.',family:'world',bg:'var(--brand-feature-amber)',art:'globe',playable:true},
   {id:'flag',title:'Günlük Bayrak',enTitle:'Daily Flag',lead:'Açılan bayrağı ve yön ipuçlarını kullanarak ülkeyi bul.',enLead:'Reveal the flag and use direction clues to name the country.',family:'world',bg:'var(--brand-feature)',art:'flag',playable:true},
   {id:'five',title:'Günlük Beş Harf',enTitle:'Daily Five',lead:'Altı tahminde beş harfli günün kelimesini çöz.',enLead:'Solve today’s five-letter word in six guesses.',family:'words',bg:'var(--brand-feature-mint)',art:'five',playable:true},
-  {id:'food-duel',title:'Yemek Düellosu',enTitle:'Food Faceoff',lead:'Collon tariflerinden hangisinde daha fazla farklı malzeme var?',enLead:'Which of two Collon recipes has more distinct ingredients?',family:'food',group:'a',bg:'var(--brand-feature-amber)',art:'food-duel',playable:true},
+  {id:'food-duel',title:'Yemek Düellosu',enTitle:'Food Faceoff',lead:'İki tariften hangisinde daha fazla farklı malzeme var?',enLead:'Which of two recipes has more distinct ingredients?',family:'food',group:'a',bg:'var(--brand-feature-amber)',art:'food-duel',playable:true},
   {id:'perception',title:'Beş Algı Oyunu',enTitle:'Perception Five',lead:'Say, izle, ölç ve ritmi yakala: beş kısa algı turu.',enLead:'Count, track, measure and keep time in five quick rounds.',family:'visual',group:'a',bg:'var(--brand-feature)',art:'perception',playable:true},
   {id:'estimate',title:'Üç Tahmin',enTitle:'Estimate Three',lead:'Üç kaynaklı tarihi olayın üzerinden geçen yılı tahmin et.',enLead:'Estimate the years elapsed since three sourced historical events.',family:'numbers',group:'a',bg:'var(--brand-feature-mint)',art:'estimate',playable:true},
   {id:'gradient',title:'Renk Sırası',enTitle:'Gradient Order',lead:'Karışmış renkleri kusursuz bir geçişe dönüştür.',enLead:'Put scrambled swatches into a smooth color sequence.',family:'visual',group:'a',bg:'var(--brand-feature-amber)',art:'gradient',playable:true},

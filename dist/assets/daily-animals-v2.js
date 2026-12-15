@@ -1,8 +1,11 @@
 // Animal Trivia: six photo rounds built only from reviewed taxonomy and licensed photos.
 import {species} from './daily-animals-data.js?v=20261216';
 import {dailySample,dailyIndex} from './daily-core.js';
+import {deal,rested} from './daily-deck.js?v=20261216';
 import {mountKit,esc,btn} from './daily-kit.js?v=20261216';
 export const ANIMALS2_START='2026-12-16',ROUNDS=6;
+// From this day the animals being asked about rest before they return. Earlier boards keep the original draw.
+export const ANIMALS_REST='2026-12-17';
 export {species};
 const GROUPS={Mammalia:['Mammals','Memeliler'],Aves:['Birds','Kuşlar'],Amphibia:['Amphibians','Amfibiler'],Insecta:['Insects','Böcekler'],Cephalopoda:['Cephalopods','Kafadanbacaklılar'],
  Carnivora:['carnivorans','etçiller'],Proboscidea:['elephants and kin','hortumlular'],Rodentia:['rodents','kemirgenler'],Lagomorpha:['rabbits and hares','tavşanımsılar'],Falconiformes:['falcons','doğanlar takımı'],Accipitriformes:['eagles and hawks','yırtıcı kuşlar takımı'],Perissodactyla:['odd-toed ungulates','tek toynaklılar'],Artiodactyla:['even-toed ungulates','çift toynaklılar'],Primates:['primates','primatlar'],Cetacea:['whales and dolphins','balinalar ve yunuslar'],Strigiformes:['owls','baykuşlar takımı'],Ciconiiformes:['storks','leylekler takımı'],Passeriformes:['perching birds','ötücü kuşlar'],Anseriformes:['waterfowl','kaz ve ördekler takımı'],Sphenisciformes:['penguins','penguenler takımı'],Struthioniformes:['ostriches','deve kuşları takımı'],Anura:['frogs and toads','kurbağalar'],Caudata:['salamanders','semenderler'],Hymenoptera:['bees, wasps and ants','zar kanatlılar'],Lepidoptera:['butterflies and moths','kelebekler ve güveler'],Coleoptera:['beetles','kın kanatlılar'],Octopoda:['octopuses','ahtapotlar'],Sepiida:['cuttlefish','mürekkep balıkları'],
@@ -15,7 +18,31 @@ const deck=dailySample(species,'v2','safari',species.length);
 const kinTargets=deck.filter(a=>species.some(b=>b!==a&&rank(a,b)>=3));
 const ORDERS=[...new Set(species.map(a=>a.order))].filter(o=>species.filter(a=>a.order===o).length>=3);
 const mixed=(list,day,salt)=>dailySample(list,day,salt,list.length);
+const plans=new Map();
+function restedRounds(order,day){
+  const place=new Map(order.map((a,i)=>[a,i])),at=a=>place.get(a)??species.length,used=new Set(),rounds=[],asked=[];
+  const free=ok=>species.filter(a=>!used.has(a)&&ok(a)),due=list=>list.slice().sort((a,b)=>at(a)-at(b));
+  const near=(list,a,salt)=>mixed(list,day,salt).sort((x,y)=>rank(y,a)-rank(x,a));
+  const add=(type,answer,others,extra={})=>{
+    const options=mixed([answer,...others],day,`safari3-${rounds.length}`);options.forEach(a=>used.add(a));if(extra.subject)used.add(extra.subject);
+    asked.push(extra.subject||answer);rounds.push({type,options,answer:options.indexOf(answer),...extra});
+  };
+  const groups=deal(ORDERS,day,'safari-orders',2,ANIMALS_REST);
+  for(let pair=0;pair<2;pair++){
+    const subject=due(free(()=>true))[0],pool=near(free(a=>a!==subject&&rank(a,subject)<4),subject,'near3'+pair),close=pool.slice(0,2);
+    add('name',subject,[...close,pool.find(a=>!close.includes(a)&&rank(a,subject)<=1)]);
+    const kin=due(free(a=>species.some(b=>b!==a&&!used.has(b)&&rank(a,b)>=3)))[0];
+    const relative=near(free(b=>b!==kin&&rank(kin,b)>=3),kin,'kin3'+pair)[0];
+    add('kin',relative,near(free(b=>rank(kin,b)<3&&!disputed(kin,b)),kin,'other3'+pair).slice(0,3),{subject:kin});
+    const enough=o=>free(a=>a.order===o).length>=3,group=[groups[pair],...mixed(ORDERS,day,'order3'+pair).filter(o=>o!==groups[1-pair]),groups[1-pair]].find(enough);
+    const trio=mixed(free(a=>a.order===group),day,'trio3'+pair).slice(0,3),others=free(a=>a.order!==group&&!disputed(a,trio[0]));
+    const best=Math.max(...others.map(a=>rank(a,trio[0])));
+    add('odd',due(others.filter(a=>rank(a,trio[0])===best))[0],trio,{order:group});
+  }
+  plans.set(day,{rounds});return asked;
+}
 export function makeSafari(day){
+  if(day>=ANIMALS_REST){rested(species,day,'safari',ROUNDS,restedRounds,ANIMALS_REST);return plans.get(day)}
   const ordinal=Math.floor(Date.parse(day)/86400000),used=new Set(),rounds=[];
   const at=(list,n,ok)=>{for(let i=0;i<list.length;i++){const a=list[(ordinal*2+n+i)%list.length];if(!used.has(a.species)&&ok(a))return a}throw Error('Animal deck exhausted')};
   const add=(type,answer,others,extra={})=>{const options=mixed([answer,...others],day,`safari-${rounds.length}`);options.forEach(a=>used.add(a.species));if(extra.subject)used.add(extra.subject.species);rounds.push({type,options,answer:options.indexOf(answer),...extra})};

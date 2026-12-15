@@ -3,6 +3,8 @@ import {estimates} from './daily-quality-v1.js';
 import {utcDayKey,dailyIndex,dailySample} from './daily-core.js';
 import {editorialRecipes,ingredientNames,verifiedEvents} from './daily-extra-a-data.js';
 import {foodPhotos} from './daily-foods-data.js?v=20261216';
+import {recipes,ingredientList} from './daily-recipes-data.js';
+import {FOOD_START,recipePairs} from './daily-food-decks.js';
 
 const IDS=new Set(['food-duel','perception','estimate','gradient','jar']);
 const title={
@@ -18,6 +20,7 @@ const locale=()=>window.collonI18n?.current()==='tr'?'tr':'en';
 const storageKey=(id,day)=>`collon-daily-a-${id==='gradient'?'v2':'v1'}:${day}:${id}`;
 
 export function foodPairs(day){
+  if(day>=FOOD_START)return recipePairs(recipes,day);
   const available=dailySample(editorialRecipes,day,'collon-recipes',editorialRecipes.length);
   const pairs=[];
   while(available.length>=2&&pairs.length<10){
@@ -56,7 +59,7 @@ export function gradientPuzzle(day,size=9){
 }
 export function jarTargets(day){return dailySample(Array.from({length:46},(_,i)=>i+25),day,'jar-counts',5)}
 
-function initialState(id,day){return id==='gradient'?{order:gradientPuzzle(day,11),lives:3,status:'playing',notice:''}:{round:0,results:[],notice:''}}
+function initialState(id,day){return id==='gradient'?{order:gradientPuzzle(day,11),lives:3,status:'playing',notice:''}:{round:0,results:[],notice:'',...(id==='food-duel'&&day>=FOOD_START?{version:2}:{})}}
 function loadState(id,day){
   const fallback=initialState(id,day);
   try{
@@ -66,7 +69,7 @@ function loadState(id,day){
       if(!Array.isArray(value.order)||value.order.length!==11||new Set(value.order).size!==11||!value.order.every(x=>Number.isInteger(x)&&x>=0&&x<11)||!Number.isInteger(value.lives)||value.lives<0||value.lives>3||!['playing','won','lost'].includes(value.status))return fallback;
       return {...fallback,...value,notice:''};
     }
-    const limit=id==='food-duel'?10:id==='estimate'?3:5;
+    const limit=id==='food-duel'?(day>=FOOD_START?5:10):id==='estimate'?3:5;
     if(!Array.isArray(value.results)||value.results.length<value.round||value.results.length>value.round+1||
       value.results.some(r=>!r||(id==='food-duel'?typeof r.correct!=='boolean':id==='estimate'?!Number.isFinite(r.ratio)||r.ratio<1:!Number.isFinite(r.points)||r.points<0||r.points>100)))return fallback;
     if(!Number.isInteger(value.round)||value.round<0||value.round>limit||!Array.isArray(value.results)||value.results.length>limit||value.results.some(row=>!row||typeof row!=='object'))return fallback;
@@ -86,7 +89,7 @@ export function mountGroupA(id,element){
   const clear=()=>{timers.forEach(clearTimeout);timers=[];if(pulse){clearInterval(pulse);pulse=0}};
   const resetTransient=()=>{clear();audioContext?.close().catch(()=>{});audioContext=null;phase='idle';selected=-1;tapTimes=[];firstTap=0;jarDeadline=0};
   const issue=message=>`<p class="daily-notice" role="status">${esc(message)}</p>`;
-  const header=()=>`<div class="daily-play-head"><div><span class="eyebrow">${t().daily} · ${today}</span><h1>${title[id][language==='tr'?1:0]}</h1><p>${esc(t()[{ 'food-duel':'foodIntro',perception:'perceptionIntro',estimate:'estimateIntro',gradient:'gradientIntro',jar:'jarIntro'}[id]])}</p></div><a class="btn out" href="#/gunluk">← ${t().all}</a></div>`;
+  const header=()=>`<div class="daily-play-head"><div><span class="eyebrow">${t().daily} · ${today}</span><h1>${title[id][language==='tr'?1:0]}</h1><p>${esc(id==='food-duel'&&today>=FOOD_START?(language==='tr'?'İki tariften hangisinde daha fazla farklı malzeme var? Malzeme listeleri Wikibooks Yemek Kitabı’ndaki tariflerden gelir.':'Which of the two recipes lists more different ingredients? The lists come from the Wikibooks Cookbook.'):t()[{ 'food-duel':'foodIntro',perception:'perceptionIntro',estimate:'estimateIntro',gradient:'gradientIntro',jar:'jarIntro'}[id]])}</p></div><a class="btn out" href="#/gunluk">← ${t().all}</a></div>`;
   const progress=(step,total)=>`<div class="daily-game-progress"><span>${t().round} ${Math.min(step,total)} / ${total}</span><div class="daily-progress-track"><i style="width:${Math.min(100,step/total*100)}%"></i></div></div>`;
   const shell=content=>{element.innerHTML=`<div class="daily-play daily-a">${header()}${content}<p class="daily-fineprint">${t().saved} · ${t().tomorrow}</p></div>`};
   const finish=value=>`<div class="daily-finish" role="status"><span>${t().done}</span><strong>${esc(value)}</strong><p>${t().tryAgain}</p><a class="btn pri" href="#/gunluk">${t().all}</a></div>`;
@@ -98,14 +101,15 @@ export function mountGroupA(id,element){
     const pairs=foodPairs(today),max=pairs.length;
     if(state.round>=max){const wins=state.results.filter(row=>row.correct).length;shell(`${progress(max,max)}<section class="daily-puzzle a-food">${finish(`${wins} / ${max}`)}</section>`);return}
     const [a,b]=pairs[state.round],result=state.results[state.round];
-    const names=recipe=>recipe.ingredients.map(key=>ingredientNames[key][language==='tr'?1:0]).sort((x,y)=>x.localeCompare(y,language));
+    const deck=today>=FOOD_START,photoOf=recipe=>deck?recipe.photo:foodPhotos[recipe.en],folder=deck?'assets/daily-recipes/':'assets/daily-foods/';
+    const names=recipe=>recipe.ingredients.map(key=>(deck?ingredientList:ingredientNames)[key][language==='tr'?1:0]).sort((x,y)=>x.localeCompare(y,language));
     const more=a.ingredients.length>b.ingredients.length?0:1;
-    const dish=(recipe,side)=>{const photo=foodPhotos[recipe.en];return `<button type="button" class="a-food-choice${result&&result.pick===side?' picked':''}${result&&side===more?' is-more':''}" data-side="${side}" ${result?'disabled':''}><img src="assets/daily-foods/${photo.file}" width="${photo.width}" height="${photo.height}" alt="" decoding="async"><strong>${esc(recipe[language])}</strong><small>${result?`${result.pick===side?(result.correct?'✓ ':'× '):''}${recipe.ingredients.length} ${t().ingredients}`:t().choose}</small></button>`};
-    const list=recipe=>`<div class="a-food-list"><h3>${esc(recipe[language])} <span>${recipe.ingredients.length}</span></h3><ul>${names(recipe).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-    const credit=[a,b].map(recipe=>{const photo=foodPhotos[recipe.en];return `<a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(recipe[language])}: ${esc(photo.creator)}, ${esc(photo.license)}</a>`}).join(' · ');
+    const dish=(recipe,side)=>{const photo=photoOf(recipe);return `<button type="button" class="a-food-choice${result&&result.pick===side?' picked':''}${result&&side===more?' is-more':''}" data-side="${side}" ${result?'disabled':''}><img src="${folder}${photo.file}" width="${photo.width}" height="${photo.height}" alt="" decoding="async"><strong>${esc(recipe[language])}</strong><small>${result?`${result.pick===side?(result.correct?'✓ ':'× '):''}${recipe.ingredients.length} ${t().ingredients}`:t().choose}</small></button>`};
+    const list=recipe=>`<div class="a-food-list"><h3>${esc(recipe[language])} <span>${recipe.ingredients.length}</span></h3><ul>${names(recipe).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${deck?`<a class="a-food-source" href="${esc(recipe.recipe)}" target="_blank" rel="noopener noreferrer">${language==='tr'?'Tarif':'Recipe'}: Wikibooks, CC BY-SA 4.0 ↗</a>`:''}</div>`;
+    const credit=[a,b].map(recipe=>{const photo=photoOf(recipe);return `<a href="${esc(photo.source)}" target="_blank" rel="noopener noreferrer">${esc(recipe[language])}: ${esc(photo.creator)}, ${esc(photo.license)}</a>`}).join(' · ');
     const reveal=result?`<div class="a-food-reveal" role="status"><p><b>${result.correct?t().correct:t().wrong}.</b> ${language==='tr'?`Daha fazla malzeme: ${esc([a,b][more].tr)}.`:`More ingredients: ${esc([a,b][more].en)}.`}</p><div class="a-food-lists">${list(a)}${list(b)}</div></div><button class="btn pri a-next" type="button">${state.round===max-1?t().results:t().next}</button>`:'';
     shell(`${progress(state.round+1,max)}<section class="daily-puzzle a-food"><h2 class="a-food-ask">${language==='tr'?'Hangi tarifte daha fazla malzeme var?':'Which recipe has more ingredients?'}</h2><div class="a-food-options">${dish(a,0)}${dish(b,1)}</div>${reveal}<p class="a-food-credit">${language==='tr'?'Fotoğraflar temsilidir.':'Photos are illustrative.'} ${credit}</p></section>`);
-    const upcoming=pairs[state.round+1];if(upcoming)upcoming.forEach(recipe=>{new Image().src='assets/daily-foods/'+foodPhotos[recipe.en].file});
+    const upcoming=pairs[state.round+1];if(upcoming)upcoming.forEach(recipe=>{new Image().src=folder+photoOf(recipe).file});
     element.querySelectorAll('[data-side]').forEach(button=>button.addEventListener('click',()=>{if(result)return;const pick=Number(button.dataset.side),correct=pick===(a.ingredients.length>b.ingredients.length?0:1);state.results[state.round]={pick,correct};save();render();element.querySelector('.a-next')?.focus({preventScroll:true})}));
     bindNext();
   }
@@ -215,7 +219,7 @@ export function mountGroupA(id,element){
   }
   function completeJar(guess){if(state.results[state.round])return;delete state.deadline;const answer=jarTargets(today)[state.round],points=guess===0?0:Math.max(0,Math.round(100*(1-Math.abs(guess-answer)/answer)));state.results[state.round]={guess,points};state.notice=guess===0?t().zero:'';clear();phase='idle';save();render()}
 
-  function render(){if(disposed)return;language=locale();element.dataset.dailyGame=id;element.dataset.dailyStatus=id==='gradient'?state.status:state.round>=(id==='food-duel'?10:id==='estimate'?3:5)?'completed':'playing';({ 'food-duel':renderFood,perception:renderPerception,estimate:renderEstimate,gradient:renderGradient,jar:renderJar})[id]()}
+  function render(){if(disposed)return;language=locale();element.dataset.dailyGame=id;element.dataset.dailyStatus=id==='gradient'?state.status:state.round>=(id==='food-duel'?(today>=FOOD_START?5:10):id==='estimate'?3:5)?'completed':'playing';({ 'food-duel':renderFood,perception:renderPerception,estimate:renderEstimate,gradient:renderGradient,jar:renderJar})[id]()}
   const onLanguage=()=>{resetTransient();if(id==='jar')restoreJar();else render()};
   window.addEventListener('collon:languagechange',onLanguage);
   const dayTimer=setInterval(()=>{const current=utcDayKey();if(current!==today){today=current;state=loadState(id,today);onLanguage()}},1000);

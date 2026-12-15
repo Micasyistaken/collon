@@ -22,7 +22,7 @@ test('fresh routes have branches but preserve a unique solution',()=>{
   assert.equal(countPathSolutions(p),1);
   assert.ok(p.solution.slice(1).every((n,i)=>isPathMove(p,p.solution[i],n)));
   assert.ok(!isPathMove(p,0,-1));
-  assert.equal(foodPairs(day).length,10);
+  assert.equal(foodPairs(day).length,5);
   const m=generateMix(day);
   assert.equal(blendedHex(m.palette,m.sources),m.hex);
  }

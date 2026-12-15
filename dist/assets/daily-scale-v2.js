@@ -1,11 +1,34 @@
 // Planet Scale v2: compare sourced sizes from sea turtles to Jupiter, always in one unit per round.
 import {scaleItems} from './daily-scale-data.js?v=20261216';
 import {dailySample} from './daily-core.js';
+import {rested} from './daily-deck.js?v=20261216';
 import {mountKit,esc,btn} from './daily-kit.js?v=20261216';
 export const SCALE2_START='2026-12-16',LIMIT_RATIO=15,MIN_RATIO=1.25,MAX_RATIO=12;
+// From this day the objects that rested longest are asked first. Earlier boards keep the original draw.
+export const SCALE_REST='2026-12-17';
 export {scaleItems};
 const PLAN=[['animal','animal'],['animal','craft'],['tower','tower'],['tower','tower'],['world','world']];
+const fits=(a,b,[from,to],used)=>{
+  if(a===b||a.kind!==from||b.kind!==to||used.has(a.id)||used.has(b.id)||a.measure!==b.measure||a.unit!==b.unit)return false;
+  const r=b.size/a.size;return Math.max(r,1/r)>=MIN_RATIO&&Math.max(r,1/r)<=MAX_RATIO;
+};
+// With 44 objects each one returns within days, so the same pairing also has to stay away.
+const PAIR_REST=25,met=new Map(),pairKey=(a,b)=>[a.id,b.id].sort().join('~');
+const restedPairs=(order,day)=>{
+  const recent=new Set(Array.from({length:PAIR_REST},(_,i)=>met.get(new Date(Date.parse(day)-(i+1)*86400000).toISOString().slice(0,10))||[]).flat());
+  const used=new Set(),rank=new Map(order.map((x,i)=>[x,i])),at=x=>rank.get(x)??scaleItems.length,cost=([a,b])=>at(a)+at(b)+(recent.has(pairKey(a,b))?1000:0);
+  const items=PLAN.flatMap((plan,n)=>{
+    const all=scaleItems.flatMap(a=>scaleItems.filter(b=>fits(a,b,plan,used)).map(b=>[a,b])),pairs=dailySample(all,day,'scale3-'+n,all.length);
+    const pair=pairs.reduce((best,p)=>cost(p)<cost(best)?p:best);
+    pair.forEach(x=>used.add(x.id));return pair;
+  });
+  met.set(day,PLAN.map((_,n)=>pairKey(items[n*2],items[n*2+1])));return items;
+};
 export function makeScale(day){
+  if(day>=SCALE_REST){
+    const items=rested(scaleItems,day,'scale',PLAN.length*2,restedPairs,SCALE_REST);
+    return {rounds:PLAN.map((_,n)=>{const [reference,target]=items.slice(n*2,n*2+2);return {reference,target,ratio:target.size/reference.size}})};
+  }
   const used=new Set();
   const rounds=PLAN.map(([from,to],n)=>{
     const pairs=[];

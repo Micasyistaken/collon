@@ -52,3 +52,9 @@ logo, emoji, vektör/çizgi film görünümü ile filigranı dışlar.
 `dist/assets/daily-animals/` ve `dist/assets/daily-foods/` altındaki fotoğraflar Wikimedia Commons'tan alınmış, en fazla 480 px olacak şekilde küçültülüp WebP'ye çevrilmiştir. Her dosyanın yazarı, kaynağı ve lisansı (CC0, kamu malı, CC BY veya CC BY-SA) `daily-animals-data.js` ve `daily-foods-data.js` kayıtlarında tutulur ve oyunda gösterilir. CC BY-SA görsellerin küçültülmüş hâlleri aynı lisansla sunulur. İndirme ve lisans denetimi: `scripts/media/`. Taksonomi: GBIF Backbone Taxonomy, DOI 10.15468/39omei, CC BY 4.0.
 
 `dist/assets/daily-scale/` fotoğrafları da aynı yöntemle hazırlanmıştır; yazar, kaynak ve lisans `daily-scale-data.js` içinde ve oyunda gösterilir. Boyutlar: NOAA Fisheries tür sayfaları ve NASA Planetary Fact Sheet (kamu malı), Wikidata (CC0); 15.12.2026'da okundu.
+
+## Food Face Off ve Food Atlas (17 Aralık 2026'dan itibaren)
+
+Yemeklerin köken ülkesi Wikidata P495 kayıtlarından (CC0) gelir; yalnız tek ülkesi olan ve kaynak gösteren kayıtlar kullanılır. Tarif malzemeleri İngilizce Wikibooks Cookbook sayfalarının sabit sürümlerinden (CC BY-SA 4.0) alınmış, adları sadeleştirilip Türkçeye çevrilmiştir; her tarifin sürüm bağlantısı oyunda gösterilir. `dist/assets/daily-recipes-data.js` içindeki malzeme listeleri de CC BY-SA 4.0 ile paylaşılır.
+
+`dist/assets/daily-dishes/` ve `dist/assets/daily-recipes/` fotoğrafları Wikimedia Commons'tandır, en fazla 480 px WebP'ye çevrilmiştir. Yazar, kaynak ve lisans veri dosyalarında ve oyunda yer alır. Yalnız CC0, kamu malı, CC BY ve CC BY-SA kullanılır.

@@ -16,7 +16,7 @@ export function outcome(id,s,level){
     const score=results.filter(Boolean).length;
     return {status:score===3?'won':'lost',display:score+'/3',marks:results.map(x=>x?'◆':'·').join(' '),perfect:results.every(x=>x===1)};
   }
-  const n=Object.hasOwn(limits,id)&&limits[id];
+  const n=Object.hasOwn(limits,id)&&(id==='food-duel'&&s.version===2?5:limits[id]);
   if(n){
     const rows=id==='moreless'?s.answers:s.results;
     if(s.round!==n||!Array.isArray(rows)||rows.length!==n)return null;
@@ -95,6 +95,8 @@ export function summary(rows,day,size){
 }
 export function priorBest(id,history){
   if(id==='rng')history=history.filter(r=>typeof r?.display==='string'&&r.display.endsWith('/17'));
+  // Five-round duels are not compared with the old ten-round scores.
+  if(id==='food-duel'&&history.some(r=>r?.display?.endsWith('/5')))history=history.filter(r=>r?.display?.endsWith('/5'));
   const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id);
   if(!lower&&!['map','chain','moreless','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals'].includes(id))return '';
   const scores=history.filter(r=>r&&typeof r.display==='string'&&(!lower||r.status==='won')&&/^\d{1,4}\/[1-9]\d{0,3}$/.test(r.display)&&parseInt(r.display)<=Number(r.display.split('/')[1]));

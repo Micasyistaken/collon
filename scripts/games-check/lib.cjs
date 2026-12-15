@@ -1,14 +1,15 @@
 // Ortak tarayıcı kontrolü (node scripts/games-check/server.cjs açıkken). Kullanım: require('./lib.cjs')
 const path=require('path'),fs=require('fs');
 const {chromium}=require(process.env.PW_CORE||path.join(process.env.APPDATA||'','npm/node_modules/@playwright/cli/node_modules/playwright-core'));
-const BASE=process.env.BASE||'http://localhost:3000/';
+const BASE=process.env.BASE||'http://localhost:3000/',DAY=process.env.DAY||'2026-12-17';
+exports.DAY=DAY;
 exports.run=async(name,fn)=>{
   const out=path.join(__dirname,'../../artifacts',name);fs.mkdirSync(out,{recursive:true});
   let browser;for(const opt of [{},{channel:'chrome'},{channel:'msedge'}]){try{browser=await chromium.launch(opt);break}catch{}}
   if(!browser)throw Error('no browser');
   const rows=[];let failed=0;
   const ok=(label,cond,info='')=>{if(!cond)failed++;rows.push(`${cond?'PASS':'FAIL'} ${label}${info!==''?' — '+info:''}`)};
-  const open=async({id,lang='en',theme='light',width=1280,date='2026-12-16',ready,reduced,route='gunluk'})=>{
+  const open=async({id,lang='en',theme='light',width=1280,date=DAY,ready,reduced,route='gunluk'})=>{
     const ctx=await browser.newContext({viewport:{width,height:width<500?740:900},colorScheme:theme,hasTouch:width<500,reducedMotion:reduced?'reduce':'no-preference'});
     const page=await ctx.newPage(),errors=[];
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('pageerror',e=>errors.push(String(e)));
