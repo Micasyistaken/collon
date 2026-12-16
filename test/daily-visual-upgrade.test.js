@@ -10,7 +10,7 @@ const ids='chain map globe flag five food-duel perception estimate gradient jar 
 
 test('every playable daily game has a scoped visual identity without changing its route',()=>{
   assert.equal(ids.length,41);
-  assert.match(html,/daily-visual-upgrade\.css\?v=20261216/);
+  assert.match(html,/daily-visual-upgrade\.css\?v=\d{8}/);
   for(const id of ids){
     assert.match(html,new RegExp(`id:'${id}'`),`${id} catalog entry`);
     assert.ok(css.includes(`data-mini-game="${id}"`),`${id} visual mapping`);

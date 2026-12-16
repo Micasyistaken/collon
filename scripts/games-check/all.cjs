@@ -63,7 +63,7 @@ run('all',async({ok,open})=>{
       if(id!=='merge'){
         await play[id]();await page.waitForTimeout(200);ok(tag+' tekrar bitti',['won','lost','completed'].includes(await status()));
         await page.clock.setFixedTime(new Date(NEXT+'T00:00:06Z'));await page.evaluate(()=>document.dispatchEvent(new Event('visibilitychange')));
-        await page.clock.runFor(6500).catch(()=>{});await page.waitForTimeout(900);await page.locator('.daily-game-host h1').first().waitFor();
+        await page.clock.runFor(6500).catch(()=>{});await page.waitForTimeout(900);if(await page.locator('.intro-play').count()){await page.locator('.intro-play').click();await page.waitForTimeout(500)}await page.locator('.daily-game-host h1').first().waitFor();
         const text=await page.locator('.daily-game-host').innerText();ok(tag+' gece yarısı yeni oyun',!['won','lost','completed'].includes(await status())&&text.includes(NEXT),await status()+' '+(text.match(/2026-\d\d-\d\d/)||''));
         const kept=await page.evaluate(([i,d])=>Object.keys(localStorage).some(k=>k.includes(':'+d+':')&&k.endsWith(':'+i)),[id,DAY]);ok(tag+' dünkü kayıt duruyor',kept);
       }
@@ -74,7 +74,7 @@ run('all',async({ok,open})=>{
   for(const f of await h.locator('[data-daily-filter]:visible').all()){await f.click();const n=await h.locator('.daily-tile:visible').count(),text=await h.textContent('.daily-filter-status');ok('sekme '+await f.textContent(),n>0&&text.startsWith(n+' ')&&await f.getAttribute('aria-pressed')==='true',n+' '+text)}
   await h.locator('[data-daily-filter=all]').click();await h.fill('.daily-find','gezegen');await h.fill('.daily-find','son tas');ok('arama',await h.locator('.daily-tile:visible').count()===1||all===0);await h.fill('.daily-find','');
   // Yarım kalan oyun "Devam eden" sekmesinde görünür
-  await h.goto(h.url().replace(/gunluk.*/,'gunluk/chain'));await h.locator('#daily-guess').fill('x');await h.locator('#daily-guess').press('Enter');await h.locator('.chain-tries s').first().waitFor();
+  await h.goto(h.url().replace(/gunluk.*/,'gunluk/chain'));await h.locator('.intro-play').click();await h.locator('#daily-guess').fill('x');await h.locator('#daily-guess').press('Enter');await h.locator('.chain-tries s').first().waitFor();
   await h.goto(h.url().replace(/gunluk.*/,'gunluk'));await h.locator('[data-daily-filter=resume]:visible').click();ok('devam eden sekmesi',await h.locator('.daily-tile:visible').count()===1&&await h.locator('.daily-tile[data-game=chain]').isVisible());await h.locator('[data-daily-filter=all]').click();
   await h.click('.game-lab summary');ok('geliştiriliyor sekmesi',await h.locator('.game-lab a:visible').count()===11);ok('hub console temiz',!hub.errors.length,hub.errors.join());await hub.ctx.close();
 });

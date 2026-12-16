@@ -2641,12 +2641,12 @@ const DAILY_MODES=[
   {id:'ladder',title:'Kelime Merdiveni',enTitle:'Word Ladder',lead:'Bir kelimeden diğerine her adımda tek harf değiştirerek ulaş.',enLead:'Change one letter at a time to reach the target word.',family:'words',group:'d',art:'ladder',playable:true},
   {id:'mini-sudoku',title:'Günlük Sudoku',enTitle:'Daily Sudoku',lead:'9×9 tahtayı üç zorluktan birinde çöz.',enLead:'Solve the 9×9 grid at one of three levels.',family:'numbers',group:'d',art:'mini-sudoku',playable:true},
   {id:'merge',title:'Sayı Birleştir',enTitle:'Sum Break',lead:'Komşu eş sayıları birleştirerek tek taş bırak.',enLead:'Merge equal neighbors until one tile remains.',family:'numbers',group:'d',art:'merge',playable:true},
-  {id:'weave',title:'Kelime Örgüsü',enTitle:'Word Weave',lead:'Harfleri değiştirerek kesişen sekiz kelimeyi tamamla.',enLead:'Swap letters to complete eight crossing words.',family:'words',group:'d',art:'weave',playable:true},
+  {id:'weave',title:'Kelime Örgüsü',enTitle:'Word Weave',lead:'Harfleri değiştirerek kesişen kelimeleri tamamla.',enLead:'Swap letters to complete the crossing words.',family:'words',group:'d',art:'weave',playable:true},
   {id:'patches',title:'Alan Parçaları',enTitle:'Patchwork',lead:'Izgarayı günün parçalarıyla boşluksuz kapla.',enLead:'Cover the grid with today’s pieces, leaving no gaps.',family:'logic',group:'d',art:'patches',playable:true},
   {id:'domino',title:'Domino Mantığı',enTitle:'Domino Logic',lead:'Taşları yerleştir; satır ve sütun toplamlarını tuttur.',enLead:'Place dominoes to match each row and column total.',family:'logic',group:'d',art:'domino',playable:true},
   {id:'captures',title:'Son Taş',enTitle:'Last Piece',lead:'Her hamlede bir taş al, tahtada yalnız şah kalsın.',enLead:'Take a piece on every move until only the king is left.',family:'logic',group:'d',art:'captures',playable:true},
   {id:'lawn',title:'Çim Yolu',enTitle:'Lawn Route',lead:'Çimlerin tamamından geç ve kulübeye dön.',enLead:'Visit every grass square and finish at the shed.',family:'logic',group:'d',art:'lawn',playable:true},
-  {id:'trivia-walk',title:'Bilgi Yolu',enTitle:'Trivia Walk',lead:'Kaynaklı on iki soruyu üç hata hakkıyla geç.',enLead:'Cross twelve sourced questions with three misses allowed.',family:'trivia',group:'d',art:'trivia-walk',playable:true},
+  {id:'trivia-walk',title:'Bilgi Yolu',enTitle:'Trivia Walk',lead:'Bilimden sanata on iki soru. Üç yanlışta yürüyüş biter.',enLead:'Twelve questions from science to art. Three mistakes end the walk.',family:'trivia',group:'d',art:'trivia-walk',playable:true},
   {id:'orbs',title:'Günlük Eşleştirme',enTitle:'Daily Pairs',lead:'16 kelimede dört gizli bağ bul.',enLead:'Find four hidden links in 16 words.',family:'words',group:'e',art:'orbs',playable:true},
   {id:'rng',title:'Günün Sayısı',enTitle:'Daily Roll',lead:'Gizli sayıyı 17 tahminde bul.',enLead:'Narrow the range in 17 guesses.',family:'numbers',group:'e',art:'rng',playable:true},
   {id:'moreless',title:'Daha mı fazla, daha mı az?',enTitle:'More or Less',lead:'Verilen ölçüte göre iki değeri karşılaştır.',enLead:'Compare two values using the measure shown.',family:'numbers',group:'f',art:'moreless',playable:true},
@@ -2798,7 +2798,20 @@ V.gunluk=id=>{
       const third=edition&&today()>='2026-12-17';
       if(edition&&!third){const hop=setInterval(()=>{if(today()>='2026-12-17'){clearInterval(hop);route()}},1000);FAN_CLEANUPS.push(()=>clearInterval(hop))}
       const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v=20261217h',edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217f','mountDailyGame'];
-      import(modulePath).then(module=>(third?module[mountName](host):module[mountName](id,host))).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
+      const startGame=()=>import(modulePath).then(module=>(third?module[mountName](host):module[mountName](id,host))).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
+      const introTitle=l=>l==='tr'?mode.title:mode.enTitle,langNow=()=>window.collonI18n.current()==='tr'?'tr':'en';
+      import('./assets/daily-intro.js?v=20261217h').then(async intro=>{
+        if(!host.isConnected)return;
+        if(!intro.hasIntro(id,today()))return startGame();
+        const help=document.createElement('button');help.type='button';help.className='daily-retry-btn daily-help-btn';help.onclick=()=>intro.openHelp({id,title:introTitle,lang:langNow()});
+        const label=()=>{help.textContent=intro.introLabel(langNow())};label();window.addEventListener('collon:languagechange',label);FAN_CLEANUPS.push(()=>window.removeEventListener('collon:languagechange',label));
+        const begin=()=>{retryButton.hidden=false;retryButton.before(help);startGame()};
+        const {dailyStorage}=await import('./assets/daily-storage.js');
+        if(!host.isConnected)return;
+        if(!intro.needsIntro(dailyStorage,today(),id))return begin();
+        retryButton.hidden=true;
+        FAN_CLEANUPS.push(intro.mountIntro(host,{id,title:introTitle,lang:langNow(),onPlay:()=>{host.innerHTML='';host.tabIndex=-1;host.focus({preventScroll:true});begin();window.scrollTo(0,0)}}));
+      }).catch(error=>{console.error('Intro:',error);startGame()});
       return;
     }
     return setApp(`<section class="daily-game" data-mini-game="${mode.id}" data-i18n-ignore><p class="eyebrow">${copy.daily}</p><h1>${dailyModeTitle(mode)}</h1><p>${dailyModeLead(mode)}</p><div class="daily-stage" role="status"><div><strong>${tr?'Bu oyun henüz hazır değil':'This game is not ready yet'}</strong><p>${tr?'Diğer günlük oyunlara göz atabilirsin.':'Explore the other daily games while it is being built.'}</p></div></div><a class="btn pri" href="#/gunluk">${tr?'Günlük oyunlara dön':'Back to daily games'}</a></section>`);

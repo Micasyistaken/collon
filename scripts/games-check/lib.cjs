@@ -9,12 +9,14 @@ exports.run=async(name,fn)=>{
   if(!browser)throw Error('no browser');
   const rows=[];let failed=0;
   const ok=(label,cond,info='')=>{if(!cond)failed++;rows.push(`${cond?'PASS':'FAIL'} ${label}${info!==''?' — '+info:''}`)};
-  const open=async({id,lang='en',theme='light',width=1280,date=DAY,ready,reduced,route='gunluk'})=>{
+  const open=async({id,lang='en',theme='light',width=1280,date=DAY,ready,reduced,route='gunluk',intro})=>{
     const ctx=await browser.newContext({viewport:{width,height:width<500?740:900},colorScheme:theme,hasTouch:width<500,reducedMotion:reduced?'reduce':'no-preference'});
     const page=await ctx.newPage(),errors=[];
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});page.on('pageerror',e=>errors.push(String(e)));
     page.on('response',r=>{if(r.status()>=400&&r.url().startsWith(BASE))errors.push(r.status()+' '+r.url())});
     await page.clock.install({time:new Date(date+'T10:00:00Z')});
+    // Tanıtım ekranı kendi testinde (intro.cjs) denenir; diğer testler doğrudan oyunu açar.
+    if(!intro)await page.addInitScript(g=>{try{localStorage.setItem('collon-intro:'+g,new Date().toISOString().slice(0,10))}catch{}},id);
     await page.goto(BASE+'#/'+route+'/'+id);
     await page.evaluate(l=>window.collonI18n.setLocale(l),lang);
     await page.locator(ready||'.daily-game-host h1').first().waitFor({timeout:20000});
