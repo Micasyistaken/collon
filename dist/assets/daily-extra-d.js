@@ -16,6 +16,7 @@ const TEXT={
 const names={mines:['Mayın Tarlası','Daily Mines'],ladder:['Kelime Merdiveni','Word Ladder'],'mini-sudoku':['Mini Sudoku','Mini Sudoku'],merge:['Sayı Birleştir','Sum Break'],weave:['Kelime Örgüsü','Word Weave'],patches:['Alan Parçaları','Patchwork'],domino:['Domino Mantığı','Domino Logic'],captures:['Son Taş','Last Piece'],lawn:['Çim Yolu','Lawn Route'],'trivia-walk':['Bilgi Yolu','Trivia Walk']};
 TEXT.en.empty='Empty';TEXT.en.current='Current';TEXT.en.mowed='Mowed';TEXT.en.grassCell='Grass';
 TEXT.tr.empty='Boş';TEXT.tr.current='Mevcut';TEXT.tr.mowed='Biçilmiş';TEXT.tr.grassCell='Çim';
+import {LADDER3_START,makeLadder3} from './daily-ladder-v3.js';
 export const ladderPaths={en:[['COLD','CORD','CARD','WARD','WARM'],['HEAD','HEAL','TEAL','TELL','TALL'],['CATS','BATS','BARS','BARN','BORN'],['LOVE','DOVE','DOME','HOME'],['HAND','BAND','BOND','BONE','CONE'],['SAND','BAND','BEND','SEND','SEED'],['MOON','MOOR','DOOR','DOUR','TOUR'],['DARK','DARE','DATE','GATE','GAME'],['LAMP','LIMP','LIME','LIKE','BIKE'],['BOAT','COAT','COST','CAST','CASE']],tr:[['KARA','KARE','KALE','KULE'],['KAPI','KARI','KARA','KARE'],['DARI','KARI','KARA','KARE'],['SARI','KARI','KARA','KARE'],['YARA','KARA','KARE','KALE'],['SARA','KARA','KARE','KALE'],['KALA','KARA','KARE','KALE'],['KULA','KULE','KALE','KARE'],['KURU','KURA','KARA','KARE'],['KATI','KARI','KARA','KARE']]};
 const extraWords={en:'COLD CORD CARD WARD WARM HEAD HEAL TEAL TELL TALL CATS BATS BARS BARN BORN LOVE DOVE DOME HOME HAND BAND BOND BONE CONE SAND BEND SEND SEED MOON MOOR DOOR DOUR TOUR DARK DARE DATE GATE GAME LAMP LIMP LIME LIKE BIKE BOAT COAT COST CAST CASE CARS CARE CORE MORE MARE BARE BORE GONE TONE TUNE',tr:'KARA KARE KALE KULE KAPI KARI DARI SARI SARA YARA YARE YARI KALI KALA KULA KURU KURA KATI'};
 export function longLadders(lang){
@@ -40,7 +41,7 @@ export function longLadders(lang){
 }
 function puzzleFor(id,date,lang,questions,dictionary,level){
   if(id==='mines')return null;
-  if(id==='ladder'){const long=Math.floor(Date.parse(date)/86400000)%2===1,paths=long?longLadders(lang):date>="2026-12-14"?lexicon[lang].ladder:ladderPaths[lang],path=paths[Math.floor(Date.parse(date)/172800000)%paths.length];return {start:path[0],target:path.at(-1),words:new Set((dictionary?.[lang]||[]).map(word=>normalizeWord(word,lang)).concat(extraWords[lang].split(' '),path))}}
+  if(id==='ladder'){const third=date>=LADDER3_START,long=!third&&Math.floor(Date.parse(date)/86400000)%2===1,paths=long?longLadders(lang):date>="2026-12-14"?lexicon[lang].ladder:ladderPaths[lang],path=third?makeLadder3(date,lang):paths[Math.floor(Date.parse(date)/172800000)%paths.length];return {start:path[0],target:path.at(-1),words:new Set((dictionary?.[lang]||[]).map(word=>normalizeWord(word,lang)).concat(extraWords[lang].split(' '),path))}}
   if(id==='mini-sudoku')return makeSudoku(date,level);
   if(id==='merge')return makeMerge(date);
   if(id==='weave')return makeWeave(date,lang);
@@ -163,7 +164,7 @@ export async function mountGroupD(id,element){
     if(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(seed||'')&&Number.isFinite(Date.parse(seed)))date=seed;
     else dailyStorage.setItem(practiceKey,date);
   }
-  if(id==='ladder'){const response=await fetch(Math.floor(Date.parse(date)/86400000)%2?'./assets/daily-allowed-words.json':'./assets/daily-ladder-words.json');if(!response.ok)throw Error('Word dictionary unavailable');dictionary=await response.json()}
+  if(id==='ladder'){const response=await fetch(date<LADDER3_START&&Math.floor(Date.parse(date)/86400000)%2?'./assets/daily-allowed-words.json':'./assets/daily-ladder-words.json');if(!response.ok)throw Error('Word dictionary unavailable');dictionary=await response.json()}
   if(id==='trivia-walk')questions=await loadTrivia();
   const levels=['easy','medium','hard'];
   const graded=['mines','mini-sudoku'].includes(id);
@@ -181,7 +182,7 @@ export async function mountGroupD(id,element){
     const done=dailyStorage.getItem('collon-daily-d-v2:'+date+':'+x+':'+id)?.includes('"status":"won"');
     return `<button data-act="grade-${x}" aria-pressed="${x===level}">${label}${done?' ✓':''}</button>`;
   }).join('');
-  const stateKey=()=>id==='merge'?practiceKey+':board':graded?'collon-daily-d-v2:'+date+':'+level+':'+id:`collon-daily-d-${['trivia-walk','ladder'].includes(id)||id==='patches'&&date>=PATCH2_START||id==='captures'&&date>=CAPTURES2_START?'v2':'v1'}:${date}:${id==='ladder'||id==='weave'?lang:'shared'}:${id}`;
+  const stateKey=()=>id==='merge'?practiceKey+':board':id==='ladder'&&date>=LADDER3_START?`collon-daily-d-v3:${date}:${lang}:ladder`:graded?'collon-daily-d-v2:'+date+':'+level+':'+id:`collon-daily-d-${['trivia-walk','ladder'].includes(id)||id==='patches'&&date>=PATCH2_START||id==='captures'&&date>=CAPTURES2_START?'v2':'v1'}:${date}:${id==='ladder'||id==='weave'?lang:'shared'}:${id}`;
   let puzzle=puzzleFor(id,date,lang,questions,dictionary,level),key=stateKey(),state=safeState(id,puzzle,key),disposed=false;
   const t=()=>TEXT[lang];
   const save=()=>{try{dailyStorage.setItem(key,JSON.stringify(state))}catch{}};

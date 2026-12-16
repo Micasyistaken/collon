@@ -19,6 +19,8 @@ import {makeSunMoon,sunInitial,loadSun,playSun,follow} from '../dist/assets/dail
 import {countTangoSolutions,validateTango} from '../dist/assets/daily-extra-b.js';
 import {makeWeave3,weaveInitial,loadWeave,swapLetters,playWeave,locked} from '../dist/assets/daily-weave-v3.js';
 import {lexicon} from '../dist/assets/daily-lexicon-v1.js';
+import {makeLadder3} from '../dist/assets/daily-ladder-v3.js';
+import {oneLetterApart} from '../dist/assets/daily-extra-d-engine.js';
 import {weaveBank} from '../dist/assets/daily-weave-v2.js';
 import {makeTrivia3,triviaInitial,loadTrivia3,playTrivia} from '../dist/assets/daily-trivia-v3.js';
 import {makeScale3,scale3Initial,loadScale3,playScale,boxes} from '../dist/assets/daily-scale-v3.js';
@@ -148,6 +150,15 @@ test('sun and moon v3: every board has one answer that follows without a guess',
   for(const level of ['easy','medium','hard']){const seen=new Set();for(const [i,day] of days.entries()){const p=makeSunMoon(day,'en',level);assert.ok(validateTango(p,p.solution),level+day);assert.deepEqual(follow(p,level!=='easy'),p.solution,level+day);if(level!=='hard'&&i%5===0)assert.equal(countTangoSolutions(p,2),1);seen.add(JSON.stringify([p.givens,p.constraints]))}assert.equal(seen.size,365,level)}
   const p=makeSunMoon(days[0],'en','hard'),s=sunInitial(p);assert.equal(playSun(p,s,'c-'+p.givens.findIndex(v=>v!==null)),false);p.solution.forEach((v,i)=>{if(p.givens[i]===null)playSun(p,s,(v?'moon-':'sun-')+i)});
   assert.deepEqual(outcome('tango',s,'hard'),{status:'won',display:'',perfect:true});assert.equal(loadSun(p,copy(s)).status,'won');const l=sunInitial(p);playSun(p,l,'reveal');assert.equal(l.status,'playing');playSun(p,l,'reveal');assert.equal(l.status,'lost');
+});
+test('word ladder v3: start and target share no letter, every step is a real word, no pair repeats in a year',()=>{
+  const plain=w=>w.replace(/[ÇĞİÖŞÜ]/g,c=>({Ç:'C',Ğ:'G',İ:'I',Ö:'O',Ş:'S',Ü:'U'})[c]),dict=JSON.parse(readFileSync(new URL('../dist/assets/daily-ladder-words.json',import.meta.url),'utf8'));
+  for(const lang of ['en','tr']){const known=new Set(lexicon[lang].short),allowed=new Set(dict[lang].map(w=>w.toLocaleUpperCase(lang))),pairs=new Set(),last=new Map();
+    for(const [d,day] of days.entries()){const path=makeLadder3(day,lang),a=path[0],b=path.at(-1);
+      assert.ok([...plain(b)].every(c=>!plain(a).includes(c)),day+' '+a+' '+b);assert.ok(path.length>=5&&path.length<=7);assert.equal(new Set(path).size,path.length);
+      for(const [i,w] of path.entries()){assert.equal([...w].length,4);assert.ok(known.has(w)&&allowed.has(w),w);if(i)assert.ok(oneLetterApart(path[i-1],w))}
+      for(const w of [a,b]){if(last.has(w))assert.ok(d-last.get(w)>=15,w+day);last.set(w,d)}pairs.add([a,b].sort().join())}
+    assert.equal(pairs.size,365)}
 });
 test('word weave v3: a letter in its place is locked, from the start or after a swap, on every level',()=>{
   for(const lang of ['en','tr'])for(const level of ['easy','medium','hard'])for(const day of days.slice(0,60)){
