@@ -46,6 +46,8 @@ export function greatCircle(a,b,steps=48){
   if(w<1e-6||Math.PI-w<1e-6)return [[a.lon,a.lat],[b.lon,b.lat]];
   return Array.from({length:steps+1},(_,i)=>{const s=Math.sin((1-i/steps)*w)/Math.sin(w),t=Math.sin(i/steps*w)/Math.sin(w),r=p.map((n,j)=>n*s+q[j]*t);return [Math.atan2(r[1],r[0])/RAD,Math.asin(Math.max(-1,Math.min(1,r[2])))/RAD]});
 }
+/** Radius the globe is lit to: its own edge while that is in view, then the edge of the round window, so a close-up stays a ball. */
+export const litRadius=(R,W,H)=>Math.min(R,Math.min(W,H)/2);
 export const newView=(lon=12,lat=24)=>({lon,lat,k:0});
 /**
  * frame: the .atlas element. scene: {kind,paint:{code:color},plain,marks:[{lon,lat,type}],line:[a,b]}.
@@ -88,10 +90,10 @@ export function mountAtlas(frame,{atlas,view,scene,label,tr,onPick}){
     }
   }
   function drawGlobe(palette){
-    const R=scale(),cx=W/2,cy=H/2,cl=Math.cos(view.lon*RAD),sl=Math.sin(view.lon*RAD),cp=Math.cos(view.lat*RAD),sp=Math.sin(view.lat*RAD);
+    const R=scale(),L=litRadius(R,W,H),cx=W/2,cy=H/2,cl=Math.cos(view.lon*RAD),sl=Math.sin(view.lon*RAD),cp=Math.cos(view.lat*RAD),sp=Math.sin(view.lat*RAD);
     const front=[cp*cl,cp*sl,sp],seen=Math.hypot(W,H)/2>=R?Math.PI/2:Math.asin(Math.hypot(W,H)/2/R);
-    ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.clip();
-    const sea=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);sea.addColorStop(0,palette.sea);sea.addColorStop(1,palette.deep);ctx.fillStyle=sea;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.beginPath();ctx.arc(cx,cy,L,0,7);ctx.clip();
+    const sea=ctx.createRadialGradient(cx-L*.35,cy-L*.4,L*.1,cx,cy,L);sea.addColorStop(0,palette.sea);sea.addColorStop(1,palette.deep);ctx.fillStyle=sea;ctx.fillRect(0,0,W,H);
     for(const a of data.arcs)a.ready=false;
     const project=a=>{
       if(a.ready)return;a.ready=true;a.xy??=new Float32Array(a.n*2);a.z??=new Float32Array(a.n);
@@ -116,8 +118,10 @@ export function mountAtlas(frame,{atlas,view,scene,label,tr,onPick}){
       ctx.beginPath();for(const a of lines)if(a.used>1===border)for(let i=0,pen=false;i<a.n-1;i++){if(a.z[i]<0||a.z[i+1]<0||data.seam(a,i)){pen=false;continue}if(!pen)ctx.moveTo(a.xy[i*2],a.xy[i*2+1]);ctx.lineTo(a.xy[i*2+2],a.xy[i*2+3]);pen=true}
       ctx.lineJoin='round';ctx.lineWidth=border?.9:.7;ctx.strokeStyle=border?palette.border:palette.coast;ctx.stroke();
     }
-    const shade=ctx.createRadialGradient(cx-R*.25,cy-R*.3,R*.55,cx,cy,R);shade.addColorStop(0,'rgba(8,24,40,0)');shade.addColorStop(1,'rgba(8,24,40,.3)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
-    ctx.restore();ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.lineWidth=1.5;ctx.strokeStyle=palette.coast;ctx.stroke();
+    const shade=ctx.createRadialGradient(cx-L*.25,cy-L*.3,L*.55,cx,cy,L);shade.addColorStop(0,'rgba(8,24,40,0)');shade.addColorStop(1,'rgba(8,24,40,.3)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+    // The surface turns away at the limb; the middle stays clear so heat colours keep their exact tone.
+    const limb=ctx.createRadialGradient(cx,cy,L*.72,cx,cy,L);for(const [at,dark] of [[0,0],[.45,.05],[.75,.14],[1,.3]])limb.addColorStop(at,`rgba(8,24,40,${dark})`);ctx.fillStyle=limb;ctx.fillRect(0,0,W,H);
+    ctx.restore();ctx.beginPath();ctx.arc(cx,cy,L-.75,0,7);ctx.lineWidth=1.5;ctx.strokeStyle=palette.coast;ctx.stroke();
   }
   function drawMarks(palette){
     if(scene.line){

@@ -416,6 +416,9 @@
 .daily-e-panel .weave3 button:disabled{opacity:1;cursor:default}.daily-e-panel .weave3 button:hover:not(:disabled){border-color:#3a1dff}
 .daily-e-panel .weave3 .is-ok,.weave3-key .is-ok{background:#5dfbc2;border-color:#16a77a}.daily-e-panel .weave3 .is-near,.weave3-key .is-near{background:#ffd76a;border-color:#c48f00}
 .daily-e-panel .weave3 .is-held,.daily-e-panel .weave3 .is-target{outline:4px solid #3a1dff;outline-offset:-1px}.daily-e-panel .weave3 .is-lifted{position:relative;z-index:4;box-shadow:0 10px 20px rgba(15,25,50,.35)}
+/* A letter in its place is fixed: no grab cursor, no hover, a small lock in the corner */
+.daily-e-panel .weave3 [aria-disabled=true]{position:relative;cursor:default}.daily-e-panel .weave3 [aria-disabled=true]:hover{border-color:#16a77a}
+.weave3 [aria-disabled=true]::after{content:"";position:absolute;top:7%;right:8%;width:15%;aspect-ratio:12/14;background:#0b5f45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1 6h10v8H1z'/%3E%3Cpath d='M3 6V4a3 3 0 0 1 6 0v2' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M1 6h10v8H1z'/%3E%3Cpath d='M3 6V4a3 3 0 0 1 6 0v2' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/svg%3E") center/contain no-repeat}
 html[data-theme=dark] .daily-e-panel .weave3 :is(.is-held,.is-target){outline-color:#fff}
 .weave3.is-9 button{font-size:clamp(.95rem,4.200vw,1.600rem)!important}
 .weave3-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:6px 0 0;font-size:.95rem}.weave3-key i{width:20px;height:20px;margin-left:12px;border:2px solid;border-radius:5px}
