@@ -3,7 +3,7 @@ import {dailySample,dailyIndex,normalizeWord} from './daily-core.js';
 import {rested} from './daily-deck.js?v=20261216';
 
 // From this day the clues that rested longest come first. Earlier boards keep the original draw.
-export const CHAIN_REST='2026-12-17';
+export const CHAIN_REST='2026-12-16';
 
 // Parallel editorial clues. The canonical answer comes first in each language.
 const extra={

@@ -19,7 +19,6 @@ for(const [name,{from,rest,items}] of Object.entries(games))test(`${name}: 400 d
   }
   assert.equal(sets.size,400);
 });
-test('the boards already published for 16 December stay as they were',()=>{
-  assert.deepEqual(PUBLISHED,{scale:games.scale.items('2026-12-16'),animals:games.animals.items('2026-12-16'),en:games['chain en'].items('2026-12-16'),tr:games['chain tr'].items('2026-12-16')});
+test('the clues published for 15 December stay as they were',()=>{
+  assert.deepEqual({en:games['chain en'].items('2026-12-15'),tr:games['chain tr'].items('2026-12-15')},{en:["letter","camera","mirror","winter","easy"],tr:["mektup","kamera","ayna","kış","kolay"]});
 });
-const PUBLISHED={"scale":["leatherback~whiteshark","concorde~spermwhale","christ~milan","eiffel~shanghai","mars~mercury"],"animals":["Cygnus olor","Orcinus orca","Passer montanus","Ursus arctos","Canis latrans","Sciurus vulgaris"],"en":["apple","ship","cheese","train","cold"],"tr":["elma","gemi","peynir","tren","soğuk"]};

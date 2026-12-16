@@ -5,7 +5,7 @@ import {rested} from './daily-deck.js?v=20261216';
 import {mountKit,esc,btn} from './daily-kit.js?v=20261216';
 export const SCALE2_START='2026-12-16',LIMIT_RATIO=15,MIN_RATIO=1.25,MAX_RATIO=12;
 // From this day the objects that rested longest are asked first. Earlier boards keep the original draw.
-export const SCALE_REST='2026-12-17';
+export const SCALE_REST='2026-12-16';
 export {scaleItems};
 const PLAN=[['animal','animal'],['animal','craft'],['tower','tower'],['tower','tower'],['world','world']];
 const fits=(a,b,[from,to],used)=>{

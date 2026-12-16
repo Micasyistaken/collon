@@ -1,7 +1,7 @@
 // Small shell shared by the second-edition daily games: save, language, focus, UTC rollover.
 import {dailyStorage} from './daily-storage.js';
 import {utcDayKey} from './daily-core.js';
-export const V3_START='2026-12-17';
+export const V3_START='2026-12-16';
 const GRADES={en:{easy:'Easy',medium:'Medium',hard:'Hard'},tr:{easy:'Kolay',medium:'Orta',hard:'Zor'}};
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const locale=()=>window.collonI18n?.current()==='tr'?'tr':'en';

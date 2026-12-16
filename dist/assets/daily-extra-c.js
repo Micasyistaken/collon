@@ -2,6 +2,7 @@ import {dailyStorage} from './daily-storage.js';
 import {DECK_START,deal,seedDay} from './daily-deck.js?v=20261216';
 import {utcDayKey,dailyIndex,dailySample} from './daily-core.js';
 import {dishes} from './daily-dishes-data.js';
+import {editionKey} from './daily-switch.js';
 import {FOOD_START,atlasRounds} from './daily-food-decks.js';
 
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -14,7 +15,7 @@ const titles={history:{en:'History Order',tr:'Tarih Sıralaması'},border:{en:'B
 const descriptions={history:'historyHelp',border:'borderHelp','food-atlas':'foodHelp','one-up':'oneHelp',putt:'puttHelp'};
 const day=()=>utcDayKey();
 const readJson=async path=>{const response=await fetch(path);if(!response.ok)throw Error(`Daily data unavailable: ${path}`);return response.json()};
-const stateKey=(date,id)=>`collon-daily-c-${id==='food-atlas'?'v2':'v1'}:${date}:${id}`;
+const stateKey=(date,id)=>editionKey(`collon-daily-c-${id==='food-atlas'?'v2':'v1'}:${date}:${id}`);
 function readState(key,initial){try{const parsed=JSON.parse(dailyStorage.getItem(key));return parsed&&typeof parsed==='object'&&['playing','won','lost'].includes(parsed.status)?{...initial,...parsed}:initial}catch{return initial}}
 function saveState(key,state){try{dailyStorage.setItem(key,JSON.stringify(state))}catch{}}
 

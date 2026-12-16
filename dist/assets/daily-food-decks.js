@@ -2,7 +2,7 @@ import {dailySample} from './daily-core.js';
 import {rested} from './daily-deck.js?v=20261216';
 
 // Both food games deal from sourced decks from this day. Earlier days keep their original boards.
-export const FOOD_START='2026-12-17';
+export const FOOD_START='2026-12-16';
 
 /** Five pairs a day. The counts differ by two to eight, so there is a clear answer but not a giveaway. */
 export function recipePairs(recipes,day){

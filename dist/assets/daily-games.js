@@ -1,3 +1,4 @@
+import {editionKey} from './daily-switch.js';
 import {dailyStorage} from './daily-storage.js';
 import {lexicon} from './daily-lexicon-v1.js';
 import {DECK_START,deal,rested} from './daily-deck.js?v=20261216';
@@ -25,7 +26,7 @@ export function globeRound(countries,day){
   return {target,from:dailySample(far,'globe-from',target.code,far.length)[step%far.length]};
 }
 export const mapRound=(countries,day)=>day>=DECK_START?deal(countries,day,'map',5):dailySample(countries,day,'map',5);
-const gameKey=(day,id,locale)=>`collon-daily-${id==='flag'?'v3':'v2'}:${day}:${['map','globe','flag'].includes(id)?'geo':locale}:${id}`;
+const gameKey=(day,id,locale)=>editionKey(`collon-daily-${id==='flag'?'v3':'v2'}:${day}:${['map','globe','flag'].includes(id)?'geo':locale}:${id}`);
 function readState(key,id,initial){
   try{
     const value=JSON.parse(dailyStorage.getItem(key));

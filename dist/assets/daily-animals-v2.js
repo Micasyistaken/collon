@@ -1,11 +1,12 @@
 // Animal Trivia: six photo rounds built only from reviewed taxonomy and licensed photos.
+import {editionKey} from './daily-switch.js';
 import {species} from './daily-animals-data.js?v=20261216';
 import {dailySample,dailyIndex} from './daily-core.js';
 import {deal,rested} from './daily-deck.js?v=20261216';
 import {mountKit,esc,btn} from './daily-kit.js?v=20261216';
 export const ANIMALS2_START='2026-12-16',ROUNDS=6;
 // From this day the animals being asked about rest before they return. Earlier boards keep the original draw.
-export const ANIMALS_REST='2026-12-17';
+export const ANIMALS_REST='2026-12-16';
 export {species};
 const GROUPS={Mammalia:['Mammals','Memeliler'],Aves:['Birds','Kuşlar'],Amphibia:['Amphibians','Amfibiler'],Insecta:['Insects','Böcekler'],Cephalopoda:['Cephalopods','Kafadanbacaklılar'],
  Carnivora:['carnivorans','etçiller'],Proboscidea:['elephants and kin','hortumlular'],Rodentia:['rodents','kemirgenler'],Lagomorpha:['rabbits and hares','tavşanımsılar'],Falconiformes:['falcons','doğanlar takımı'],Accipitriformes:['eagles and hawks','yırtıcı kuşlar takımı'],Perissodactyla:['odd-toed ungulates','tek toynaklılar'],Artiodactyla:['even-toed ungulates','çift toynaklılar'],Primates:['primates','primatlar'],Cetacea:['whales and dolphins','balinalar ve yunuslar'],Strigiformes:['owls','baykuşlar takımı'],Ciconiiformes:['storks','leylekler takımı'],Passeriformes:['perching birds','ötücü kuşlar'],Anseriformes:['waterfowl','kaz ve ördekler takımı'],Sphenisciformes:['penguins','penguenler takımı'],Struthioniformes:['ostriches','deve kuşları takımı'],Anura:['frogs and toads','kurbağalar'],Caudata:['salamanders','semenderler'],Hymenoptera:['bees, wasps and ants','zar kanatlılar'],Lepidoptera:['butterflies and moths','kelebekler ve güveler'],Coleoptera:['beetles','kın kanatlılar'],Octopoda:['octopuses','ahtapotlar'],Sepiida:['cuttlefish','mürekkep balıkları'],
@@ -50,7 +51,7 @@ function restedRounds(order,day){
     const relative=near(free(b=>b!==kin&&rank(kin,b)>=3),kin,'kin3'+pair)[0];
     add('kin',relative,near(free(b=>rank(kin,b)<3&&!disputed(kin,b)),kin,'other3'+pair).slice(0,3),{subject:kin});
     const enough=o=>free(a=>a.order===o).length>=3,group=[groups[pair],...mixed(ORDERS,day,'order3'+pair).filter(o=>o!==groups[1-pair]),groups[1-pair]].find(enough);
-    const trio=mixed(free(a=>a.order===group),day,'trio3'+pair).slice(0,3),others=free(a=>a.order!==group&&!disputed(a,trio[0]));
+    const trio=mixed(free(a=>a.order===group),day,'trio3'+pair).slice(0,3),strange=free(a=>a.order!==group&&!disputed(a,trio[0])),rest=strange.filter(a=>at(a)<species.length-ROUNDS*10),others=rest.length?rest:strange;
     const best=Math.max(...others.map(a=>rank(a,trio[0])));
     add('odd',due(others.filter(a=>rank(a,trio[0])===best))[0],trio,{order:group});
   }
@@ -120,5 +121,5 @@ export function safariView(p,s,l){
 }
 export const mountAnimals2=element=>mountKit(element,{id:'animals',title:{en:'Animal Trivia',tr:'Hayvan Bilgisi'},
   help:{en:'Six photo questions: name the animal, find its closest relative, spot the one that does not belong. Each answer shows where the animal sits in the family tree.',tr:'Fotoğraflı altı soru: hayvanı tanı, en yakın akrabasını bul, gruba ait olmayanı seç. Her cevap hayvanın akrabalık ağacındaki yerini gösterir.'},
-  key:day=>`collon-daily-e-v2:${day}:shared:animals`,make:makeSafari,load:safariState,view:safariView,act:safariAct,
+  key:day=>editionKey(`collon-daily-e-v2:${day}:shared:animals`),make:makeSafari,load:safariState,view:safariView,act:safariAct,
   keys:(p,s,e)=>/^[1-4]$/.test(e.key)&&!s.seen?'pick-'+(e.key-1):null});

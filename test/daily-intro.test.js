@@ -13,7 +13,8 @@ test('every playable daily game has rules and a moving example in both languages
 });
 test('the intro opens once a day and never over a started game',()=>{
   const store=(o={})=>({o,getItem:k=>o[k]??null,setItem(k,v){o[k]=v},keys:()=>Object.keys(o)}),day='2026-12-17';
-  const s=store();assert.equal(needsIntro(s,'2026-12-16','mines'),false);assert.equal(needsIntro(s,day,'mines'),true);passIntro(s,day,'mines');assert.equal(needsIntro(s,day,'mines'),false);assert.equal(needsIntro(s,'2026-12-18','mines'),true);assert.equal(needsIntro(s,day,'jar'),true);
+  const s=store();assert.equal(needsIntro(s,'2026-12-15','mines'),false);assert.equal(needsIntro(s,day,'mines'),true);passIntro(s,day,'mines');assert.equal(needsIntro(s,day,'mines'),false);assert.equal(needsIntro(s,'2026-12-18','mines'),true);assert.equal(needsIntro(s,day,'jar'),true);
   assert.equal(needsIntro(store({'collon-daily-d-v3:2026-12-17:hard:mines':'{}'}),day,'mines'),false);assert.equal(needsIntro(store({'collon-daily-d-v3:2026-12-16:hard:mines':'{}'}),day,'mines'),true);
+  assert.equal(needsIntro(store({'collon-daily-d-v2:2026-12-16:hard:mines':'{}'}),'2026-12-16','mines'),true);assert.equal(needsIntro(store({'collon-daily-d-v3:2026-12-16:hard:mines':'{}'}),'2026-12-16','mines'),false);assert.equal(needsIntro(store({'collon-daily-v2:2026-12-16:tr:five':'{}'}),'2026-12-16','five'),false);
   assert.equal(needsIntro(store({'collon-daily-a-v1:2026-12-17:jar':'{}'}),day,'jar'),false);assert.equal(needsIntro(s,day,'no-such-game'),false);
 });

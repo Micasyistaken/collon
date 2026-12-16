@@ -4,6 +4,7 @@ import {utcDayKey,dailyIndex,dailySample} from './daily-core.js';
 import {editorialRecipes,ingredientNames,verifiedEvents} from './daily-extra-a-data.js';
 import {foodPhotos} from './daily-foods-data.js?v=20261216';
 import {recipes,ingredientList} from './daily-recipes-data.js';
+import {editionKey} from './daily-switch.js';
 import {FOOD_START,recipePairs} from './daily-food-decks.js';
 
 const IDS=new Set(['food-duel','perception','estimate','gradient','jar']);
@@ -17,7 +18,7 @@ const copy={
 };
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const locale=()=>window.collonI18n?.current()==='tr'?'tr':'en';
-const storageKey=(id,day)=>`collon-daily-a-${id==='gradient'?'v2':'v1'}:${day}:${id}`;
+const storageKey=(id,day)=>editionKey(`collon-daily-a-${id==='gradient'?'v2':'v1'}:${day}:${id}`);
 
 export function foodPairs(day){
   if(day>=FOOD_START)return recipePairs(recipes,day);

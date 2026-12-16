@@ -1,7 +1,7 @@
 // Ortak tarayıcı kontrolü (node scripts/games-check/server.cjs açıkken). Kullanım: require('./lib.cjs')
 const path=require('path'),fs=require('fs');
 const {chromium}=require(process.env.PW_CORE||path.join(process.env.APPDATA||'','npm/node_modules/@playwright/cli/node_modules/playwright-core'));
-const BASE=process.env.BASE||'http://localhost:3000/',DAY=process.env.DAY||'2026-12-17';
+const BASE=process.env.BASE||'http://localhost:3000/',DAY=process.env.DAY||'2026-12-16';
 exports.DAY=DAY;
 exports.run=async(name,fn)=>{
   const out=path.join(__dirname,'../../artifacts',name);fs.mkdirSync(out,{recursive:true});

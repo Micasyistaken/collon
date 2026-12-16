@@ -1,3 +1,4 @@
+import {oldEdition} from './daily-switch.js';
 const limits={chain:5,map:5,moreless:10,perception:5,estimate:3,jar:5,'food-duel':10};
 const iso=n=>new Date(n*86400000).toISOString().slice(0,10);
 const terminalArrays={
@@ -134,7 +135,9 @@ export function readLedger(storage,modes,day,lang,selected,level){
     if(result&&date<day&&id===selected)history.push(result);
     if(saved||date!==day||tongue&&tongue!==lang||(['tr','en'].includes(locale)&&locale!==lang))continue;
     if(level&&selected===id&&level!==locale)continue;
-    if(result)current.set(id,result);
+    const old=oldEdition(key);
+    if(result){if(!old||!current.has(id))current.set(id,result)}
+    else if(old)continue;
     else if(s && (s.status==='playing'||s.status==null)){
       if(s.version===3){if(s.moved===true)active.add(id)}
       else if(Object.hasOwn(limits,id)){

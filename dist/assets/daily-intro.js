@@ -1,17 +1,18 @@
 // The screen shown before a daily game: short rules, a looping demonstration and the play button.
 import {DEMOS} from './daily-intro-demos.js?v=20261217i';
+import {oldEdition} from './daily-switch.js';
 import {dailyStorage} from './daily-storage.js';
 const T={en:{play:'Play',how:'How to play',close:'Close',demo:'Example of play'},tr:{play:'Oyna',how:'Nasıl oynanır',close:'Kapat',demo:'Oynanış örneği'}};
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const key=id=>'collon-intro:'+id;
 export const introLabel=lang=>T[lang].how;
 // The rules describe the third editions, so the screen starts on their first day.
-export const INTRO_START='2026-12-17';
+export const INTRO_START='2026-12-16';
 export const hasIntro=(id,day=INTRO_START)=>day>=INTRO_START&&Object.hasOwn(DEMOS,id);
 /** Shown once a day, and not over a game that already has progress today. */
 export function needsIntro(storage,day,id){
   if(!hasIntro(id,day)||storage.getItem(key(id))===day)return false;
-  return !storage.keys().some(k=>k?.startsWith('collon-daily-')&&k.split(':')[1]===day&&k.endsWith(':'+id));
+  return !storage.keys().some(k=>k?.startsWith('collon-daily-')&&k.split(':')[1]===day&&k.endsWith(':'+id)&&!oldEdition(k));
 }
 export const passIntro=(storage,day,id)=>storage.setItem(key(id),day);
 const PEN='M0 0L0 19L5 15L9 23L13 21L9 13L15 13z';

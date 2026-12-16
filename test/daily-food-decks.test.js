@@ -49,10 +49,10 @@ test('the shorter Food Face Off is scored out of five',()=>{
   assert.equal(outcome('food-duel',{version:2,round:4,results:[1,1,1,1].map(()=>({correct:true}))}),null);
   assert.equal(outcome('food-duel',{version:2,round:5,results:[1,1,1,1,0].map(n=>({correct:!!n}))}).display,'4/5');
 });
-test('the food boards already published for 16 December stay as they were',async()=>{
+test('the food boards already published for 15 December stay as they were',async()=>{
   globalThis.window??={};
   const {foodPairs}=await import('../dist/assets/daily-extra-a.js'),{planFoodRounds}=await import('../dist/assets/daily-extra-c.js'),{active}=await import('../dist/assets/daily-factory.js');
-  const bank=JSON.parse(readFileSync(new URL('../dist/assets/daily-extra-c-food.json',import.meta.url))),day='2026-12-16';
+  const bank=JSON.parse(readFileSync(new URL('../dist/assets/daily-extra-c-food.json',import.meta.url))),day='2026-12-15';
   const boards=JSON.stringify({duel:foodPairs(day).map(p=>p.map(r=>r.en).join('~')),atlas:planFoodRounds(bank.concat(active(day)?.food??[]),day,5)});
-  assert.equal(createHash('sha256').update(boards).digest('hex'),'b37dca6ed1b978a92a52a3afacda6d0b2a5a68d697ddf28313250ddfe77daa6b');
+  assert.equal(createHash('sha256').update(boards).digest('hex'),'602a113e8c1e4c522e8518ae1aabb679b507741c7f436f7747ff4f1688494684');
 });
