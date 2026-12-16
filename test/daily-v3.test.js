@@ -4,6 +4,11 @@ import {SIZES,neighbours,makeField,grade,minesInitial,loadMines,playMines} from 
 import {makeJar,jarInitial,loadJar,playJar} from '../dist/assets/daily-jar-v3.js';
 import {makeGradient,gradientInitial,loadGradient,playGradient,placed,STEPS,CHECKS} from '../dist/assets/daily-gradient-v3.js';
 import {loadMorse,guessMorse,canSlow,schedule,SPEEDS} from '../dist/assets/daily-morse-v3.js';
+import {readFileSync} from 'node:fs';
+import {detailBorder} from '../dist/assets/daily-border-v3.js';
+import {makeBorderPuzzle} from '../dist/assets/daily-extra-c.js';
+import {heatColor} from '../dist/assets/daily-games.js';
+import {millerY,millerLat,greatCircle} from '../dist/assets/daily-atlas.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -56,4 +61,19 @@ test('morse v3: four guesses, one slower step per miss, tampered saves are settl
   s.slow=1;assert.equal(canSlow(p,s),false);guessMorse(p,s,'ship');assert.equal(s.status,'won');assert.equal(s.result.display,'2/4');
   assert.equal(loadMorse(p,{...copy(s),guesses:['A','B','C','D'],status:'won'}).status,'lost');assert.equal(loadMorse(p,{version:3,guesses:['A'],slow:9}).slow,1);
   assert.ok(SPEEDS.every((v,i)=>!i||v<SPEEDS[i-1]));const a=schedule('.- -',12),u=.1;assert.deepEqual(a.tones.map(t=>t.map(v=>+v.toFixed(3))),[[0,u],[.2,.3],[.8,.3]]);
+});
+const asset=name=>JSON.parse(readFileSync(new URL('../dist/assets/'+name,import.meta.url),'utf8'));
+test('atlas: every playable country has a shape in both detail levels, on land where its label sits',()=>{
+  const world=asset('daily-world.json').countries;
+  for(const file of ['daily-atlas.json','daily-atlas-detail.json']){const atlas=asset(file),codes=atlas.countries.map(c=>c[0]).filter(Boolean);assert.equal(new Set(codes).size,codes.length);for(const c of world)assert.ok(codes.includes(c.code),file+' '+c.code);
+    for(const [,rings] of atlas.countries)for(const ring of rings)for(const n of ring)assert.ok(atlas.arcs[n<0?~n:n]?.length>=2)}
+  for(const lat of [-80,-30,0,45,84])assert.ok(Math.abs(millerLat(millerY(lat))-lat)<1e-6);
+  const line=greatCircle({lon:0,lat:0},{lon:90,lat:0});assert.ok(Math.abs(line[24][0]-45)<.01&&Math.abs(line[24][1])<.01);
+  assert.equal(new Set([0,900,3000,7000,15000].map(heatColor)).size,5);
+});
+test('border v3: 365 days of real shared borders that fit the board and stay hidden',()=>{
+  const world=asset('daily-world.json').countries,atlas=asset('daily-atlas-detail.json');
+  for(const day of days){const p=makeBorderPuzzle(world,day),f=detailBorder(atlas,p.a.code,p.b.code),tag=day+' '+p.a.code+p.b.code;assert.ok(f,tag);
+    assert.ok(f.target.flat().every(([x,y])=>x>=100&&x<=600&&y>=50&&y<=310),tag+' fits');assert.equal(f.lands.filter(l=>l.own).length,2,tag);
+    assert.ok(!f.borders.includes(f.hidden.slice(0,60)),tag+' hidden');assert.ok(f.lands.filter(l=>l.own).every(l=>l.spot),tag+' names')}
 });

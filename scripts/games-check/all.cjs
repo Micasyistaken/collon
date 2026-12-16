@@ -73,7 +73,7 @@ run('all',async({ok,open})=>{
   for(const f of await h.locator('[data-daily-filter]:visible').all()){await f.click();const n=await h.locator('.daily-tile:visible').count(),text=await h.textContent('.daily-filter-status');ok('sekme '+await f.textContent(),n>0&&text.startsWith(n+' ')&&await f.getAttribute('aria-pressed')==='true',n+' '+text)}
   await h.locator('[data-daily-filter=all]').click();await h.fill('.daily-find','gezegen');await h.fill('.daily-find','son tas');ok('arama',await h.locator('.daily-tile:visible').count()===1||all===0);await h.fill('.daily-find','');
   // Yarım kalan oyun "Devam eden" sekmesinde görünür
-  await h.goto(h.url().replace(/gunluk.*/,'gunluk/mines'));await h.locator('[data-act=c-0]').click();await h.locator('.mines3-board .is-open').first().waitFor();
-  await h.goto(h.url().replace(/gunluk.*/,'gunluk'));await h.locator('[data-daily-filter=resume]:visible').click();ok('devam eden sekmesi',await h.locator('.daily-tile:visible').count()===1&&await h.locator('.daily-tile[data-game=mines]').isVisible());await h.locator('[data-daily-filter=all]').click();
+  await h.goto(h.url().replace(/gunluk.*/,'gunluk/chain'));await h.locator('#daily-guess').fill('x');await h.locator('#daily-guess').press('Enter');await h.locator('.chain-tries s').first().waitFor();
+  await h.goto(h.url().replace(/gunluk.*/,'gunluk'));await h.locator('[data-daily-filter=resume]:visible').click();ok('devam eden sekmesi',await h.locator('.daily-tile:visible').count()===1&&await h.locator('.daily-tile[data-game=chain]').isVisible());await h.locator('[data-daily-filter=all]').click();
   await h.click('.game-lab summary');ok('geliştiriliyor sekmesi',await h.locator('.game-lab a:visible').count()===11);ok('hub console temiz',!hub.errors.length,hub.errors.join());await hub.ctx.close();
 });

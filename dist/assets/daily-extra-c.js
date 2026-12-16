@@ -43,6 +43,8 @@ export function scoreBorder(target,stroke){
   return Math.round((coverage*.7+precision*.3)*100);
 }
 import {active} from './daily-factory.js';
+import {detailBorder,borderPanel} from './daily-border-v3.js?v=20261217b';
+import {V3_START} from './daily-kit.js?v=20261217a';
 const foodEdition='paella pad-thai sushi bibimbap tacos pho pizza schnitzel poutine moussaka pastel pierogi fondue fish-chips goulash'.split(' ');
 export function planFoodRounds(records,date,count=3){
   if(date>=FOOD_START)return atlasRounds(dishes,date).slice(0,count);
@@ -192,10 +194,12 @@ export async function mountGroupC(id,element){
   let bank=null,puzzle=null;
   if(id==='history')bank=await readJson('./assets/daily-extra-c-history.json');
   if(id==='food-atlas')bank=await readJson('./assets/daily-extra-c-food.json');
-  if(id==='border')bank=(await readJson('./assets/daily-world.json')).countries;
+  let atlas=null;
+  if(id==='border')[{countries:bank},atlas]=await Promise.all([readJson('./assets/daily-world.json'),readJson('./assets/daily-atlas-detail.json')]);
+  const borderFor=date=>{const p=makeBorderPuzzle(bank,date),fine=date>=V3_START&&detailBorder(atlas,p.a.code,p.b.code);return fine?{...p,...fine,fine:true}:p};
   const original=bank;
   const foodFor=date=>{bank=date>=FOOD_START?dishes:original.concat(active(date)?.food??[]);return planFoodRounds(bank,date,5)};
-  const makePuzzle=date=>id==='history'?selectHistory(bank,date):id==='border'?makeBorderPuzzle(bank,date):id==='food-atlas'?foodFor(date):id==='one-up'?makeOneUp(date):makePuttCourse(date);
+  const makePuzzle=date=>id==='history'?selectHistory(bank,date):id==='border'?borderFor(date):id==='food-atlas'?foodFor(date):id==='one-up'?makeOneUp(date):makePuttCourse(date);
   puzzle=makePuzzle(today);
   let key=stateKey(today,id),state=checkedState(key,id,puzzle,today);
   const t=()=>copy[language()];
@@ -222,6 +226,7 @@ export async function mountGroupC(id,element){
     const markers=[from,to].map(([x,y])=>'<circle class="trace-end" cx="'+x+'" cy="'+y+'" r="8"/>').join('');
 
     const done=state.status!=='playing',stroke=tracePath(),targetPath=puzzle.target.map(([a,b])=>`M${a.join(' ')}L${b.join(' ')}`).join('');
+    if(puzzle.fine){shell(borderPanel(puzzle,{tr:language()==='tr',done,esc:escapeHtml,name:countryName,left:`${t().remaining}: ${3-state.attempts}`,help:`${t().borderHelp} ${t().borderKeyboard}`,markers,stroke,cursor,erase,submit:t().submit,reset:t().reset,notice:notice(),result:done?result(state.status==='won'?t().solved:t().complete,`${state.best}%`):''}));return}
     shell(`<section class="daily-c-panel"><div class="daily-c-toolbar"><strong>${escapeHtml(countryName(puzzle.a))} · ${escapeHtml(countryName(puzzle.b))}</strong><span>${t().remaining}: ${3-state.attempts}</span></div>${done?'':`<div class="grade-tabs"><button data-action="pen" aria-pressed="${!erase}">${language()==='tr'?'Kalem':'Pen'}</button><button data-action="eraser" aria-pressed="${erase}">${language()==='tr'?'Silgi':'Eraser'}</button></div>`}<svg class="daily-c-border-map"  viewBox="0 0 700 360" role="button" tabindex="${done?'-1':'0'}" aria-label="${t().borderHelp}"><rect width="700" height="360" class="daily-c-sea"/><path d="${puzzle.pathA}" class="daily-c-land"/><path d="${puzzle.pathB}" class="daily-c-land secondary"/>${done?`<path d="${targetPath}" class="daily-c-border-answer"/>`:''}${markers}<path class="daily-c-border-stroke" d="${stroke}"/><circle class="daily-c-border-cursor" cx="${cursor.x}" cy="${cursor.y}" r="5"/></svg><p class="daily-c-hint">${t().borderKeyboard}</p>${done?result(state.status==='won'?t().solved:t().complete,`${state.best}%`):`<div class="daily-c-actions"><button class="btn pri" type="button" data-action="border-submit">${t().submit}</button><button class="btn out" type="button" data-action="border-reset">${t().reset}</button></div>`}${notice()}<p class="daily-c-credit">Natural Earth · <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Public domain geography</a></p></section>`);
   }
   function renderFood(){

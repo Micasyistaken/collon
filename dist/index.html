@@ -1486,9 +1486,9 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-moreless.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-visual-upgrade.css?v=20261216">
 <link rel="stylesheet" href="assets/daily-journey.css">
-<link rel="stylesheet" href="assets/daily-studio.css?v=20261215">
+<link rel="stylesheet" href="assets/daily-studio.css?v=20261217b">
 <link rel="stylesheet" href="assets/daily-v2.css?v=20261217a">
-<link rel="stylesheet" href="assets/daily-v3.css?v=20261217a">
+<link rel="stylesheet" href="assets/daily-v3.css?v=20261217b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -2791,13 +2791,13 @@ V.gunluk=id=>{
         clearDailyProgress(dailyStorage,new Date().toISOString().slice(0,10),id,window.collonI18n.current(),host.dataset.level);
         route();
       });
-      const extraModules={a:['./assets/daily-extra-a.js?v=20261217a','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261217a','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261217a','mountGroupC'],d:['./assets/daily-extra-d.js?v=20261217a','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261217a','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
+      const extraModules={a:['./assets/daily-extra-a.js?v=20261217a','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261217a','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261217b','mountGroupC'],d:['./assets/daily-extra-d.js?v=20261217a','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261217a','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
       // Third editions open on their first UTC day; a page left open overnight moves to them by itself.
       const today=()=>new Date().toISOString().slice(0,10);
       const edition={mines:['mines-v3','mountMines3'],jar:['jar-v3','mountJar3'],gradient:['gradient-v3','mountGradient3'],morse:['morse-v3','mountMorse3']}[id];
       const third=edition&&today()>='2026-12-17';
       if(edition&&!third){const hop=setInterval(()=>{if(today()>='2026-12-17'){clearInterval(hop);route()}},1000);FAN_CLEANUPS.push(()=>clearInterval(hop))}
-      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v=20261217a',edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217a','mountDailyGame'];
+      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v=20261217a',edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217b','mountDailyGame'];
       import(modulePath).then(module=>(third?module[mountName](host):module[mountName](id,host))).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
       return;
     }

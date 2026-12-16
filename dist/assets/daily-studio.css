@@ -27,24 +27,6 @@
 .daily-game[data-mini-game=chain] .daily-clues span{background:#ffe6b4;color:#342339;box-shadow:0 5px #bb825c;transform:rotate(-3deg);font-family:Georgia,serif;max-width:100%;overflow-wrap:anywhere}
 .daily-game[data-mini-game=chain] .daily-clues span:last-child{transform:rotate(3deg);background:#fff7e8}
 .daily-game .daily-chain .btn.pri{background:#ffcd74;color:#351e36}
-.daily-game[data-mini-game] .daily-puzzle.daily-map{background:#112f38;color:#feefd6;--daily-land:#7ca592;--daily-sea:#103743;--daily-map-line:#244554;--brand-muted:#bcdbd8;--brand-text:#ffdc92;padding:clamp(10px,2.4vw,26px)}
-.daily-game .daily-map-top b{font:700 clamp(18px,2.5vw,30px) Georgia,serif;color:#ffe1a8}
-.daily-game .daily-map-top .daily-timer b{font-family:monospace}
-.chart-frame{position:relative;border:1px solid #8cb8b5;overflow:hidden}
-.chart-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#d5fff526 1px,transparent 1px),linear-gradient(90deg,#d5fff526 1px,transparent 1px);background-size:8.3333% 16.666%}
-.chart-frame .daily-world{border:0;border-radius:0}
-.chart-frame:focus-within{outline:3px solid #ffdc92}
-.chart-frame .daily-world .chart-course{stroke:#fff7ba;stroke-width:2;stroke-dasharray:5 5;fill:none}
-.chart-frame .daily-map-target{fill:#fc6449;stroke:#fff}
-.daily-game .daily-map .daily-map-place{color:#fff7d0;background:#16323c;border-color:#aae2db}
-.daily-game[data-mini-game] .daily-puzzle.daily-globe{background:#0a1e39;--daily-sea:#0a1e39;--daily-land:#406790;--daily-map-line:#112e50;color:#eff9ff}
-.daily-game .daily-globe .daily-world{border:none}
-.locator{display:grid;gap:6px;margin-bottom:18px}
-.locator b{font:700 clamp(24px,3vw,36px) monospace;letter-spacing:-.04em}
-.heatScale{display:flex;align-items:center;gap:10px;font-size:13px}
-.heatScale span{height:6px;flex:1;background:linear-gradient(90deg,#2984ed,#36e89f,#eddb43,#fd6332)}
-.daily-game .daily-globe .daily-guess-list>div{color:white;background:#163659}
-.daily-game .daily-globe .daily-guess-list span{color:#cceaff}
 .daily-game[data-mini-game] .daily-puzzle.daily-flag{background:#f7f0e0;color:#282546;border:6px double #9e4337;border-radius:5px}
 .daily-game .daily-flag-visual{border-radius:2px;box-shadow:3px 4px 0 #cbbda7}
 .daily-game[data-mini-game=flag] .daily-flag-mask i{display:grid;place-items:center;font:italic 24px Georgia,serif;background:#253155;color:#cedaff;border:1px dashed #a6b2d0}
@@ -86,9 +68,6 @@
 .daily-game[data-mini-game=nodes] .daily-e-canvas :is(text,.point,.pencil){pointer-events:none}
 .daily-game[data-mini-game=chain] .daily-chain .daily-feedback{background:#432854;color:#fff6db}
 .daily-game .daily-flag-side .daily-finish,.daily-game .daily-flag-side .daily-guess-list>div{color:var(--brand-text);background:var(--brand-surface)}
-.daily-game .daily-globe-side .daily-finish{background:#173860;color:#fff}
-.daily-game .daily-globe .daily-notice{color:#ffc4a0}
-.daily-game .daily-map .daily-feedback{background:#113335;color:#fff}
 .daily-game .daily-five-row.current span:empty{background:#1e2e41}
 .daily-game .daily-d-panel:has(.daily-d-words){text-align:center}
 .daily-game .daily-d-panel:has(.daily-d-words) form{justify-content:center}
@@ -106,11 +85,6 @@
 .game-lab a{display:block;padding:14px 12px;border-radius:10px;background:color-mix(in srgb,currentColor 7%,transparent)}
 .game-lab a:first-child{background:#5dfbc2;color:#232537}
 .game-lab a:hover{text-decoration:underline}
-.daily-game .daily-puzzle.daily-globe{grid-template-columns:minmax(0,1fr);gap:12px}
-.daily-game .daily-globe .daily-world,.daily-game .daily-map .daily-world{width:100%;max-width:none;max-height:none;aspect-ratio:2;height:auto;cursor:grab}
-.daily-game .daily-world:active{cursor:grabbing}
-.geo-tools{display:flex;gap:8px;justify-content:center;padding:6px;position:relative;z-index:2}
-.geo-tools button{min-width:44px;min-height:44px;border:1px solid #7084a3;border-radius:12px;background:#162941;color:#eff8ff;font-size:19px}
 .daily-game .daily-flag .daily-flag-mask{grid-template-rows:repeat(3,1fr)}
 @media(prefers-reduced-motion:no-preference){.daily-flag-mask i.open.uncover{animation:flag-lift .44s ease-out both}}
 @keyframes flag-lift{from{transform:scale(1);opacity:1}to{transform:scale(.6) rotate(6deg);opacity:0}}
