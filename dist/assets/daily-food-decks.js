@@ -20,14 +20,14 @@ export function recipePairs(recipes,day){
 }
 
 const demonym=/french|greek|polish|polonya|yunan|fransız|iskoç|scotch|macar|pekin|peking|chicago|yorkshire|buffalo/i;
-/** Five dishes from five countries. Every option belongs to a different country, so only one can be right. */
+/** Five dishes from five countries, one question each: where is the dish in the photo from? Every option belongs to a different country, so only one can be right. */
 export function atlasRounds(dishes,day){
   const answers=rested(dishes,day,'food-atlas',5,order=>{
     const seen=new Set(),out=[];
     for(const dish of order)if(!seen.has(dish.country.en)){seen.add(dish.country.en);out.push(dish);if(out.length===5)break}
     return out;
   },FOOD_START);
-  // A dish named after its country goes to a round that only shows the photo.
+  // Every round asks for the country of the dish in the photo. The seats keep the boards of days already begun.
   const ordered=[...answers].sort((a,b)=>demonym.test(b.name.en+b.name.tr)-demonym.test(a.name.en+a.name.tr));
   const seats=[0,3,1,2,4],rounds=[];ordered.forEach((dish,i)=>{rounds[seats[i]]=dish});
   return rounds.map((answer,index)=>{
@@ -36,6 +36,6 @@ export function atlasRounds(dishes,day){
       if(seen.has(dish.country.en)||answers.includes(dish)||(index%3&&demonym.test(dish.name.en+dish.name.tr)))continue;
       seen.add(dish.country.en);options.push(dish);if(options.length===4)break;
     }
-    return {type:['country','dish','close'][index%3],answer:answer.id,options:dailySample(options,day,'atlas-order-'+index,4).map(dish=>dish.id)};
+    return {type:'country',answer:answer.id,options:dailySample(options,day,'atlas-order-'+index,4).map(dish=>dish.id)};
   });
 }

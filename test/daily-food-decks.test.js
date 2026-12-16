@@ -37,9 +37,9 @@ test('Food Face Off: 730 days, five clear pairs, recipes rest',()=>{
 test('Food Atlas: 730 days, five countries a day, one right answer, dishes rest',()=>{
   const byId=new Map(dishes.map(d=>[d.id,d])),last=new Map(),days=new Set(),rest=Math.floor(dishes.length/5/2);
   for(let n=0;n<730;n++){
-    const rounds=atlasRounds(dishes,addDays(n)),answers=rounds.map(r=>r.answer);assert.deepEqual(rounds.map(r=>r.type),['country','dish','close','country','dish']);
+    const rounds=atlasRounds(dishes,addDays(n)),answers=rounds.map(r=>r.answer);assert.deepEqual(rounds.map(r=>r.type),Array(5).fill('country'));
     assert.equal(new Set(answers.map(id=>byId.get(id).country.en)).size,5);
-    for(const r of rounds){assert.ok(r.options.includes(r.answer));assert.equal(new Set(r.options.map(id=>byId.get(id).country.en)).size,4)}
+    for(const r of rounds){assert.ok(r.options.includes(r.answer));assert.ok(existsSync(new URL('../dist/assets/daily-dishes/'+byId.get(r.answer).photo.file,import.meta.url)),r.answer);assert.equal(new Set(r.options.map(id=>byId.get(id).country.en)).size,4)}
     for(const id of answers){if(last.has(id))assert.ok(n-last.get(id)>=rest,`${byId.get(id).name.en} after ${n-last.get(id)} days`);last.set(id,n)}
     days.add(answers.slice().sort().join());
   }
