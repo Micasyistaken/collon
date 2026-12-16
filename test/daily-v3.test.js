@@ -20,6 +20,10 @@ import {countTangoSolutions,validateTango} from '../dist/assets/daily-extra-b.js
 import {makeWeave3,weaveInitial,loadWeave,swapLetters} from '../dist/assets/daily-weave-v3.js';
 import {lexicon} from '../dist/assets/daily-lexicon-v1.js';
 import {weaveBank} from '../dist/assets/daily-weave-v2.js';
+import {makeTrivia3,triviaInitial,loadTrivia3,playTrivia} from '../dist/assets/daily-trivia-v3.js';
+import {makeScale3,scale3Initial,loadScale3,playScale,boxes} from '../dist/assets/daily-scale-v3.js';
+import {shapeOf} from '../dist/assets/daily-scale-shapes.js';
+import {scaleItems} from '../dist/assets/daily-scale-data.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -152,4 +156,21 @@ test('word weave v3: three levels from reviewed words, a new board every day, al
     assert.equal(seen.size,365)}}
   const p=makeWeave3(days[0],'tr','hard'),s=weaveInitial(p),wrong=()=>p.active.filter(i=>s.letters[i]!==p.solution[i]);while(s.status==='playing'){const [a]=wrong(),b=p.active.find(j=>s.letters[j]!==s.letters[a]&&p.solution[j]!==s.letters[a]&&p.solution[a]!==s.letters[j]);swapLetters(p,s,a,b)}
   assert.deepEqual(outcome('weave',s,'hard'),{status:'lost',display:'34/34',perfect:false});assert.equal(loadWeave(p,copy(s)).status,'lost');assert.equal(loadWeave(p,{version:3,letters:p.solution.map(v=>v&&'A'),swaps:0}).swaps,0);
+});
+test('trivia walk v3: twelve sourced questions a day, little history, nothing back within a month',()=>{
+  const last=new Map();
+  for(const [d,day] of days.entries()){const {steps}=makeTrivia3(day);assert.equal(steps.length,12);assert.equal(steps.filter(s=>s.topic==='history').length,1);assert.ok(new Set(steps.map(s=>s.topic)).size>=8);
+    assert.ok(steps.every((s,i)=>!i||s.level>=steps[i-1].level));
+    for(const s of steps){assert.equal(new Set(s.options.map(String)).size,4,s.q[0]);assert.ok(s.right>=0&&s.right<4);assert.match(s.source,/^https:\/\/(www\.wikidata\.org\/wiki\/Q\d+|www\.gbif\.org\/species\/\d+)$/);assert.ok(!/\{|undefined/.test(s.q+s.options));
+      if(s.from==='Wikidata'&&s.topic!=='history'){if(last.has(s.q[0]))assert.ok(d-last.get(s.q[0])>=25,s.q[0]+' '+(d-last.get(s.q[0])));last.set(s.q[0],d)}}}
+});
+test('trivia walk v3: score, three mistakes, the clock and saves',()=>{
+  const p=makeTrivia3(days[0]),s=triviaInitial();p.steps.forEach(x=>{playTrivia(p,s,'next',0);playTrivia(p,s,'a-'+x.right,5)});assert.deepEqual(outcome('trivia-walk',s),{status:'won',display:'12/12',perfect:true});assert.equal(loadTrivia3(p,copy(s)).status,'won');
+  const l=triviaInitial();assert.equal(playTrivia(p,l,'a-0',0),false);playTrivia(p,l,'next',0);playTrivia(p,l,'a-'+p.steps[0].right,60000);assert.equal(l.answers[0],-1);for(let i=1;i<3;i++){playTrivia(p,l,'next',0);playTrivia(p,l,'late',0)}assert.equal(l.status,'lost');assert.equal(outcome('trivia-walk',l).display,'0/12');
+});
+test('scale v3: a silhouette for everything, true proportions, checked saves',()=>{
+  for(const x of scaleItems){const s=shapeOf(x);assert.ok(s.w>0&&s.h>0&&!/NaN|undefined/.test(s.d),x.id)}
+  for(const day of days)for(const r of makeScale3(day).rounds)for(const guess of [1/15,1,15]){const [a,b]=boxes(r.reference,r.target,guess,320,230),k=r.target.measure==='height'?'h':'w';assert.ok(Math.abs(b[k]/a[k]/guess-1)<1e-6);assert.ok(a.w+b.w<=320&&Math.max(a.h,b.h)<=230)}
+  const p=makeScale3(days[0]),s=scale3Initial();for(const r of p.rounds){s.value=Math.log(r.ratio)/Math.log(15);playScale(p,s,'lock');assert.equal(playScale(p,s,'lock'),false);playScale(p,s,'next')}
+  assert.deepEqual(outcome('magnitude',s),{status:'completed',display:'500/500',perfect:true});assert.equal(loadScale3(p,copy(s)).status,'completed');assert.equal(loadScale3(p,{version:3,guesses:[9]}).guesses.length,0);
 });

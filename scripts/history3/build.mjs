@@ -8,11 +8,11 @@ const PROPS=['P585','P580','P1619','P619','P571','P577','P569','P1191'],entity=n
 const ask=async titles=>{for(let i=0;i<titles.length;i+=40){
   const url='https://www.wikidata.org/w/api.php?'+new URLSearchParams({action:'wbgetentities',sites:'enwiki',titles:titles.slice(i,i+40).join('|'),props:'claims|sitelinks',sitefilter:'enwiki',redirects:'yes',format:'json'});
 const json=await get(url);
-  for(const e of Object.values(json.entities||{}))if(e.id&&e.sitelinks?.enwiki)entity.set(e.sitelinks.enwiki.title,e);await new Promise(d=>setTimeout(d,2500))}};
+  for(const e of Object.values(json.entities||{}))if(e.id&&e.sitelinks?.enwiki)entity.set(e.sitelinks.enwiki.title,e);await new Promise(d=>setTimeout(d,6300))}};
 // Redirected titles are resolved by Wikipedia first.
 const real=new Map(),all=[...new Set(picks.flatMap(p=>[p.other,p.title]).filter(Boolean))];
 for(let i=0;i<all.length;i+=40){const r=await get('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',titles:all.slice(i,i+40).join('|'),redirects:'1',format:'json',formatversion:'2'}));
-  const step=new Map([...(r.query.normalized||[]),...(r.query.redirects||[])].map(x=>[x.from,x.to])),gone=new Set(r.query.pages.filter(p=>p.missing).map(p=>p.title));for(const t of all.slice(i,i+40)){let x=t;for(let n=0;n<4&&step.has(x);n++)x=step.get(x);if(!gone.has(x))real.set(t,x)}await new Promise(d=>setTimeout(d,2500))}
+  const step=new Map([...(r.query.normalized||[]),...(r.query.redirects||[])].map(x=>[x.from,x.to])),gone=new Set(r.query.pages.filter(p=>p.missing).map(p=>p.title));for(const t of all.slice(i,i+40)){let x=t;for(let n=0;n<4&&step.has(x);n++)x=step.get(x);if(!gone.has(x))real.set(t,x)}await new Promise(d=>setTimeout(d,6300))}
 await ask([...new Set(real.values())]);
 const years=e=>PROPS.flatMap(p=>(e.claims?.[p]||[]).filter(c=>c.rank!=='deprecated'&&c.mainsnak.datavalue).map(c=>{const v=c.mainsnak.datavalue.value,m=/^([+-])0*(\d+)-/.exec(v.time);return {p,year:(m[1]==='-'?-1:1)*Number(m[2]),precision:v.precision}})).filter(x=>x.precision>=9);
 const out=[],missing=[];

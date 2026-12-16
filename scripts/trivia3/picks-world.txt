@@ -1,0 +1,438 @@
+# symbol | science | P246
+gold{Gold}~altın|Au|1
+silver{Silver}~gümüş|Ag|1
+iron{Iron}~demir|Fe|1
+copper{Copper}~bakır|Cu|1
+lead{Lead}~kurşun|Pb|1
+tin{Tin}~kalay|Sn|2
+mercury{Mercury (element)}~cıva|Hg|1
+sodium{Sodium}~sodyum|Na|1
+potassium{Potassium}~potasyum|K|1
+calcium{Calcium}~kalsiyum|Ca|1
+oxygen{Oxygen}~oksijen|O|1
+hydrogen{Hydrogen}~hidrojen|H|1
+helium{Helium}~helyum|He|1
+carbon{Carbon}~karbon|C|1
+nitrogen{Nitrogen}~azot|N|1
+zinc{Zinc}~çinko|Zn|1
+magnesium{Magnesium}~magnezyum|Mg|1
+aluminium{Aluminium}~alüminyum|Al|1
+silicon{Silicon}~silisyum|Si|2
+phosphorus{Phosphorus}~fosfor|P|2
+sulfur{Sulfur}~kükürt|S|1
+chlorine{Chlorine}~klor|Cl|1
+iodine{Iodine}~iyot|I|2
+uranium{Uranium}~uranyum|U|1
+platinum{Platinum}~platin|Pt|2
+nickel{Nickel}~nikel|Ni|2
+neon{Neon}~neon|Ne|1
+fluorine{Fluorine}~flor|F|2
+lithium{Lithium}~lityum|Li|1
+tungsten{Tungsten}~tungsten|W|3
+antimony{Antimony}~antimon|Sb|3
+arsenic{Arsenic}~arsenik|As|2
+barium{Barium}~baryum|Ba|3
+titanium{Titanium}~titanyum|Ti|2
+chromium{Chromium}~krom|Cr|2
+manganese{Manganese}~mangan|Mn|3
+cobalt{Cobalt}~kobalt|Co|2
+bromine{Bromine}~brom|Br|3
+radium{Radium}~radyum|Ra|2
+plutonium{Plutonium}~plütonyum|Pu|3
+# inventor | science | P61
+penicillin{Penicillin}~penisilin|Alexander Fleming|1
+radium{Radium}~radyum|Marie Curie|1
+electron{Electron}~elektron|J. J. Thomson|3
+neutron{Neutron}~nötron|James Chadwick|3
+proton{Proton}~proton|Ernest Rutherford|3
+World Wide Web~World Wide Web|Tim Berners-Lee|1
+dynamite{Dynamite}~dinamit|Alfred Nobel|1
+X-ray{X-ray}~X ışını|Wilhelm Röntgen|1
+telephone{Telephone}~telefon|Alexander Graham Bell|1
+Rubik's Cube~Rubik Küpü|Ernő Rubik|1
+Morse code~Mors alfabesi|Samuel Morse|2
+Braille~Braille alfabesi|Louis Braille|1
+Uranus~Uranüs|William Herschel|2
+Titan{Titan (moon)}~Satürn'ün uydusu Titan|Christiaan Huygens|3
+Ganymede{Ganymede (moon)}~Jüpiter'in uydusu Ganymede|Galileo Galilei|2
+Pluto~Plüton|Clyde Tombaugh|3
+Linux kernel~Linux çekirdeği|Linus Torvalds|2
+Tetris|Alexey Pajitnov~Aleksey Pajitnov|2
+electric battery{Voltaic pile}~Volta pili|Alessandro Volta|2
+mercury barometer{Barometer}~barometre|Evangelista Torricelli|3
+lightning rod{Lightning rod}~paratoner|Benjamin Franklin|2
+vulcanized rubber{Vulcanization}~kauçuğun vulkanizasyonu|Charles Goodyear|3
+basketball{Basketball}~basketbol|James Naismith|2
+Esperanto|L. L. Zamenhof|2
+Diesel engine{Diesel engine}~dizel motor|Rudolf Diesel|1
+ballpoint pen{Ballpoint pen}~tükenmez kalem|László Bíró|3
+insulin{Insulin}~insülin|Frederick Banting|3
+AK-47~AK-47 tüfeği|Mikhail Kalashnikov~Mihail Kalaşnikov|2
+# moon | science | P397
+Titan{Titan (moon)}|Saturn~Satürn|1
+Europa{Europa (moon)}|Jupiter~Jüpiter|1
+Ganymede{Ganymede (moon)}|Jupiter~Jüpiter|2
+Io{Io (moon)}|Jupiter~Jüpiter|2
+Callisto{Callisto (moon)}|Jupiter~Jüpiter|2
+Phobos{Phobos (moon)}|Mars|1
+Deimos{Deimos (moon)}|Mars|2
+Enceladus|Saturn~Satürn|2
+Mimas{Mimas (moon)}|Saturn~Satürn|3
+Triton{Triton (moon)}|Neptune~Neptün|2
+Titania{Titania (moon)}|Uranus~Uranüs|3
+Oberon{Oberon (moon)}|Uranus~Uranüs|3
+Miranda{Miranda (moon)}|Uranus~Uranüs|3
+Nereid{Nereid (moon)}|Neptune~Neptün|3
+# unit | science | P111
+volt{Volt}~volt|voltage{Voltage}~gerilim|1
+ampere{Ampere}~amper|electric current{Electric current}~elektrik akımı|1
+watt{Watt}~vat|power{Power (physics)}~güç|1
+joule{Joule}~jul|energy{Energy}~enerji|1
+newton{Newton (unit)}~newton|force{Force}~kuvvet|1
+pascal{Pascal (unit)}~paskal|pressure{Pressure}~basınç|1
+hertz{Hertz}~hertz|frequency{Frequency}~frekans|1
+ohm{Ohm}~ohm|electrical resistance{Electrical resistance and conductance}~elektrik direnci|1
+kelvin{Kelvin}~kelvin|temperature{Temperature}~sıcaklık|1
+light-year{Light-year}~ışık yılı|length{Length}~uzunluk|1
+parsec{Parsec}~parsek|length{Length}~uzunluk|2
+hectare{Hectare}~hektar|area{Area}~alan|1
+litre{Litre}~litre|volume{Volume}~hacim|1
+candela{Candela}~kandela|luminous intensity{Luminous intensity}~ışık şiddeti|3
+tonne{Tonne}~ton|mass{Mass}~kütle|1
+# capital | geography | P36
+Canada~Kanada|Ottawa|1
+Australia~Avustralya|Canberra|1
+Brazil~Brezilya|Brasília|1
+Switzerland~İsviçre|Bern{Bern}|1
+Morocco~Fas|Rabat|2
+New Zealand~Yeni Zelanda|Wellington|2
+Norway~Norveç|Oslo|1
+Hungary~Macaristan|Budapest~Budapeşte|1
+Portugal~Portekiz|Lisbon~Lizbon|1
+Poland~Polonya|Warsaw~Varşova|1
+Egypt~Mısır|Cairo~Kahire|1
+Kenya|Nairobi|1
+Vietnam|Hanoi|1
+Thailand~Tayland|Bangkok|1
+South Korea~Güney Kore|Seoul~Seul|1
+Argentina~Arjantin|Buenos Aires|1
+Peru|Lima|1
+Cuba~Küba|Havana|1
+Iceland~İzlanda|Reykjavík~Reykjavik|1
+Finland~Finlandiya|Helsinki|1
+Ukraine~Ukrayna|Kyiv~Kiev|1
+Romania~Romanya|Bucharest~Bükreş|1
+Bulgaria~Bulgaristan|Sofia~Sofya|1
+Serbia~Sırbistan|Belgrade~Belgrad|1
+Croatia~Hırvatistan|Zagreb|1
+Austria~Avusturya|Vienna~Viyana|1
+Ethiopia~Etiyopya|Addis Ababa|2
+Nigeria~Nijerya|Abuja|2
+Pakistan|Islamabad~İslamabad|1
+Kazakhstan~Kazakistan|Astana|2
+Azerbaijan~Azerbaycan|Baku~Bakü|1
+Mongolia~Moğolistan|Ulaanbaatar~Ulanbator|2
+Philippines~Filipinler|Manila|2
+Chile~Şili|Santiago|1
+Colombia~Kolombiya|Bogotá|1
+Senegal|Dakar|2
+Slovenia~Slovenya|Ljubljana|2
+Slovakia~Slovakya|Bratislava|2
+Latvia~Letonya|Riga|2
+Estonia~Estonya|Tallinn|2
+Nepal|Kathmandu~Katmandu|2
+Uruguay|Montevideo|2
+Jamaica~Jamaika|Kingston{Kingston, Jamaica}|2
+Ghana~Gana|Accra~Akra|3
+Madagascar~Madagaskar|Antananarivo|3
+# currency | geography | P38
+Japan~Japonya|Japanese yen~Japon yeni|1
+United Kingdom~Birleşik Krallık|pound sterling{Pound sterling}~sterlin|1
+India~Hindistan|Indian rupee~Hindistan rupisi|1
+Mexico~Meksika|Mexican peso~Meksika pesosu|1
+Switzerland~İsviçre|Swiss franc~İsviçre frangı|1
+Sweden~İsveç|Swedish krona~İsveç kronu|1
+Poland~Polonya|Polish złoty~Polonya zlotisi|1
+Hungary~Macaristan|Hungarian forint~Macar forinti|2
+Brazil~Brezilya|Brazilian real~Brezilya reali|2
+South Africa~Güney Afrika|South African rand~Güney Afrika randı|2
+South Korea~Güney Kore|South Korean won~Güney Kore wonu|1
+Thailand~Tayland|Thai baht~Tayland bahtı|2
+Israel~İsrail|Israeli new shekel{New Israeli shekel}~yeni İsrail şekeli|1
+Azerbaijan~Azerbaycan|Azerbaijani manat~Azerbaycan manatı|1
+Georgia{Georgia (country)}~Gürcistan|Georgian lari~Gürcistan larisi|2
+Kazakhstan~Kazakistan|Kazakhstani tenge~Kazakistan tengesi|2
+Czech Republic~Çekya|Czech koruna~Çek korunası|2
+China~Çin|renminbi{Renminbi}~renminbi (yuan)|1
+Vietnam|Vietnamese đồng~Vietnam dongu|3
+Egypt~Mısır|Egyptian pound~Mısır lirası|2
+Morocco~Fas|Moroccan dirham~Fas dirhemi|3
+# landmark | geography | P17
+Machu Picchu|Peru|1
+Petra|Jordan~Ürdün|1
+Angkor Wat|Cambodia~Kamboçya|1
+Taj Mahal|India~Hindistan|1
+Colosseum~Kolezyum|Italy~İtalya|1
+Acropolis of Athens~Atina Akropolisi|Greece~Yunanistan|1
+Chichén Itzá{Chichen Itza}|Mexico~Meksika|1
+Stonehenge|United Kingdom~Birleşik Krallık|1
+Sagrada Família{Sagrada Família}|Spain~İspanya|1
+Alhambra~Elhamra Sarayı|Spain~İspanya|1
+Neuschwanstein Castle~Neuschwanstein Şatosu|Germany~Almanya|2
+Mont-Saint-Michel|France~Fransa|1
+Burj Khalifa~Burç Halife|United Arab Emirates~Birleşik Arap Emirlikleri|1
+Petronas Towers~Petronas Kuleleri|Malaysia~Malezya|1
+Christ the Redeemer{Christ the Redeemer (statue)}~Kurtarıcı İsa Heykeli|Brazil~Brezilya|1
+Easter Island~Paskalya Adası|Chile~Şili|2
+Mount Kilimanjaro~Kilimanjaro Dağı|Tanzania~Tanzanya|1
+Mount Fuji~Fuji Dağı|Japan~Japonya|1
+Uluru|Australia~Avustralya|1
+Table Mountain~Masa Dağı|South Africa~Güney Afrika|2
+Göbekli Tepe|Turkey~Türkiye|1
+Borobudur|Indonesia~Endonezya|2
+Persepolis|Iran~İran|2
+Abu Simbel{Abu Simbel temples}~Abu Simbel Tapınağı|Egypt~Mısır|1
+Great Barrier Reef~Büyük Set Resifi|Australia~Avustralya|1
+Ha Long Bay~Ha Long Körfezi|Vietnam|2
+Salar de Uyuni~Uyuni Tuz Gölü|Bolivia~Bolivya|2
+Galápagos Islands~Galápagos Adaları|Ecuador~Ekvador|2
+Plitvice Lakes{Plitvice Lakes National Park}~Plitvice Gölleri|Croatia~Hırvatistan|2
+Bran Castle~Bran Kalesi|Romania~Romanya|2
+Loch Ness~Loch Ness Gölü|United Kingdom~Birleşik Krallık|1
+Bagan~Bagan tapınakları|Myanmar|3
+Lalibela~Lalibela kaya kiliseleri|Ethiopia~Etiyopya|3
+Timbuktu~Timbuktu|Mali|2
+Mount Etna~Etna Yanardağı|Italy~İtalya|1
+The Little Mermaid statue{The Little Mermaid (statue)}~Küçük Deniz Kızı heykeli|Denmark~Danimarka|2
+Atomium|Belgium~Belçika|2
+Samarkand~Semerkant|Uzbekistan~Özbekistan|1
+Marrakesh~Marakeş|Morocco~Fas|1
+Dubrovnik|Croatia~Hırvatistan|1
+Cusco{Cusco}~Cusco|Peru|2
+Casablanca~Kazablanka|Morocco~Fas|1
+Kraków{Kraków}~Krakov|Poland~Polonya|2
+Porto|Portugal~Portekiz|1
+Salzburg|Austria~Avusturya|1
+Gothenburg~Göteborg|Sweden~İsveç|2
+Bergen~Bergen|Norway~Norveç|2
+Osaka|Japan~Japonya|1
+Mumbai|India~Hindistan|1
+Cartagena{Cartagena, Colombia}~Cartagena de Indias|Colombia~Kolombiya|3
+# continent | geography | P30
+Sahara{Sahara}~Sahra Çölü|Africa~Afrika|1
+Gobi Desert~Gobi Çölü|Asia~Asya|1
+Atacama Desert~Atacama Çölü|South America~Güney Amerika|1
+Kalahari Desert~Kalahari Çölü|Africa~Afrika|2
+Mojave Desert~Mojave Çölü|North America~Kuzey Amerika|2
+Alps~Alpler|Europe~Avrupa|1
+Andes~And Dağları|South America~Güney Amerika|1
+Rocky Mountains~Kayalık Dağlar|North America~Kuzey Amerika|1
+Himalayas~Himalayalar|Asia~Asya|1
+Atlas Mountains~Atlas Dağları|Africa~Afrika|2
+Pyrenees~Pireneler|Europe~Avrupa|1
+Carpathian Mountains~Karpatlar|Europe~Avrupa|2
+Amazon rainforest~Amazon yağmur ormanları|South America~Güney Amerika|1
+Lake Victoria~Victoria Gölü|Africa~Afrika|1
+Lake Titicaca~Titicaca Gölü|South America~Güney Amerika|1
+Lake Baikal~Baykal Gölü|Asia~Asya|1
+Lake Superior~Superior Gölü|North America~Kuzey Amerika|2
+Danube~Tuna Nehri|Europe~Avrupa|1
+Nile~Nil Nehri|Africa~Afrika|1
+Mississippi River~Mississippi Nehri|North America~Kuzey Amerika|1
+Mekong~Mekong Nehri|Asia~Asya|2
+Congo River~Kongo Nehri|Africa~Afrika|1
+Zambezi~Zambezi Nehri|Africa~Afrika|2
+Yukon River~Yukon Nehri|North America~Kuzey Amerika|3
+Mauna Kea|Oceania~Okyanusya|3
+Aconcagua|South America~Güney Amerika|2
+Denali|North America~Kuzey Amerika|2
+Kilimanjaro{Mount Kilimanjaro}~Kilimanjaro|Africa~Afrika|1
+Paraguay|South America~Güney Amerika|1
+Botswana~Botsvana|Africa~Afrika|1
+Laos|Asia~Asya|1
+Belize|North America~Kuzey Amerika|2
+Namibia~Namibya|Africa~Afrika|1
+Bhutan~Butan|Asia~Asya|1
+Suriname~Surinam|South America~Güney Amerika|2
+Andorra|Europe~Avrupa|1
+Fiji|Oceania~Okyanusya|1
+Tuvalu|Oceania~Okyanusya|2
+Burkina Faso|Africa~Afrika|1
+Honduras|North America~Kuzey Amerika|2
+Moldova|Europe~Avrupa|1
+Samoa|Oceania~Okyanusya|2
+# athlete | sport | P641
+Serena Williams|tennis{Tennis}~tenis|1
+Roger Federer|tennis{Tennis}~tenis|1
+Rafael Nadal|tennis{Tennis}~tenis|1
+Michael Jordan|basketball{Basketball}~basketbol|1
+LeBron James|basketball{Basketball}~basketbol|1
+Kobe Bryant|basketball{Basketball}~basketbol|1
+Hidayet Türkoğlu|basketball{Basketball}~basketbol|1
+Michael Phelps|swimming{Swimming (sport)}~yüzme|1
+Katie Ledecky|swimming{Swimming (sport)}~yüzme|2
+Usain Bolt|athletics{Sport of athletics}~atletizm|1
+Carl Lewis|athletics{Sport of athletics}~atletizm|2
+Süreyya Ayhan|athletics{Sport of athletics}~atletizm|2
+Eliud Kipchoge|athletics{Sport of athletics}~atletizm|2
+Tiger Woods|golf{Golf}~golf|1
+Rory McIlroy|golf{Golf}~golf|3
+Muhammad Ali|boxing{Boxing}~boks|1
+Mike Tyson|boxing{Boxing}~boks|1
+Busenaz Sürmeneli|boxing{Boxing}~boks|2
+Lance Armstrong|cycle sport{Cycle sport}~bisiklet|1
+Eddy Merckx|cycle sport{Cycle sport}~bisiklet|3
+Magnus Carlsen|chess{Chess}~satranç|1
+Garry Kasparov~Garri Kasparov|chess{Chess}~satranç|1
+Wayne Gretzky|ice hockey{Ice hockey}~buz hokeyi|2
+Nadia Comăneci|artistic gymnastics{Artistic gymnastics}~artistik jimnastik|2
+Simone Biles|artistic gymnastics{Artistic gymnastics}~artistik jimnastik|1
+Ayşe Begüm Onbaşı|aerobic gymnastics{Aerobic gymnastics}~aerobik jimnastik|3
+Babe Ruth|baseball{Baseball}~beyzbol|2
+Shohei Ohtani|baseball{Baseball}~beyzbol|2
+Tom Brady|American football{American football}~Amerikan futbolu|1
+Sachin Tendulkar|cricket{Cricket}~kriket|2
+Jonah Lomu|rugby union{Rugby union}~ragbi|3
+Ronnie O'Sullivan|snooker{Snooker}~snooker|2
+Semih Saygıner|carom billiards{Carom billiards}~karambol bilardo|2
+Eda Erdem|volleyball{Volleyball}~voleybol|1
+Melissa Vargas|volleyball{Volleyball}~voleybol|1
+Naim Süleymanoğlu|Olympic weightlifting{Olympic weightlifting}~halter|1
+Halil Mutlu|Olympic weightlifting{Olympic weightlifting}~halter|1
+Rıza Kayaalp|Greco-Roman wrestling{Greco-Roman wrestling}~grekoromen güreş|1
+Taha Akgül|freestyle wrestling{Freestyle wrestling}~serbest güreş|1
+Mete Gazoz|archery{Archery}~okçuluk|1
+Kenan Sofuoğlu|motorcycle racing{Motorcycle racing}~motosiklet yarışı|1
+Valentino Rossi|motorcycle racing{Motorcycle racing}~motosiklet yarışı|1
+Tony Hawk|skateboarding{Skateboarding}~kaykay|2
+Kelly Slater|surfing{Surfing}~sörf|3
+Shaun White|snowboarding{Snowboarding}~snowboard|3
+Teddy Riner|judo{Judo}~judo|3
+Servet Tazegül|taekwondo{Taekwondo}~tekvando|2
+# stadium | sport | P131
+Camp Nou|Barcelona~Barselona|1
+San Siro|Milan~Milano|1
+Anfield|Liverpool|1
+Old Trafford|Trafford~Trafford (Manchester)|3
+Santiago Bernabéu{Santiago Bernabéu Stadium}|Madrid|1
+Allianz Arena|Munich~Münih|1
+Maracanã{Maracanã Stadium}|Rio de Janeiro|1
+Parc des Princes|Paris|1
+Stadio Olimpico|Rome~Roma|1
+Johan Cruyff Arena|Amsterdam|1
+Celtic Park|Glasgow|2
+Estádio da Luz|Lisbon~Lizbon|2
+La Bombonera|Buenos Aires|2
+Signal Iduna Park{Westfalenstadion}|Dortmund|1
+Mestalla{Mestalla Stadium}|Valencia~Valensiya|2
+Stade Vélodrome|Marseille~Marsilya|2
+# winner | sport | P1346
+1998 FIFA World Cup~1998 Dünya Kupası|France national football team~Fransa{en:France}|1
+2002 FIFA World Cup~2002 Dünya Kupası|Brazil national football team~Brezilya{en:Brazil}|1
+2006 FIFA World Cup~2006 Dünya Kupası|Italy national football team~İtalya{en:Italy}|1
+2010 FIFA World Cup~2010 Dünya Kupası|Spain national football team~İspanya{en:Spain}|1
+2014 FIFA World Cup~2014 Dünya Kupası|Germany national football team~Almanya{en:Germany}|1
+2018 FIFA World Cup~2018 Dünya Kupası|France national football team~Fransa{en:France}|1
+2022 FIFA World Cup~2022 Dünya Kupası|Argentina national football team~Arjantin{en:Argentina}|1
+1966 FIFA World Cup~1966 Dünya Kupası|England national football team~İngiltere{en:England}|2
+1986 FIFA World Cup~1986 Dünya Kupası|Argentina national football team~Arjantin{en:Argentina}|2
+UEFA Euro 2004~Euro 2004|Greece national football team~Yunanistan{en:Greece}|2
+UEFA Euro 2016~Euro 2016|Portugal national football team~Portekiz{en:Portugal}|1
+UEFA Euro 2020~Euro 2020|Italy national football team~İtalya{en:Italy}|1
+UEFA Euro 1992~Euro 1992|Denmark national football team~Danimarka{en:Denmark}|3
+# brand | life | P17
+IKEA|Sweden~İsveç|2
+Nokia|Finland~Finlandiya|1
+Samsung|South Korea~Güney Kore|1
+LEGO{The Lego Group}~LEGO|Denmark~Danimarka|1
+Adidas|Germany~Almanya|1
+Puma{Puma (brand)}|Germany~Almanya|2
+Nintendo|Japan~Japonya|1
+Sony|Japan~Japonya|1
+Toyota|Japan~Japonya|1
+Hyundai{Hyundai Motor Company}|South Korea~Güney Kore|1
+Volvo{Volvo Cars}|Sweden~İsveç|1
+Ferrari|Italy~İtalya|1
+Porsche|Germany~Almanya|1
+Renault|France~Fransa|1
+Škoda{Škoda Auto}|Czech Republic~Çekya|2
+Rolex|Switzerland~İsviçre|1
+Nestlé|Switzerland~İsviçre|1
+Heineken{Heineken N.V.}|Netherlands~Hollanda|1
+Philips|Netherlands~Hollanda|2
+Zara{Zara (retailer)}|Spain~İspanya|1
+H&M|Sweden~İsveç|2
+Gucci|Italy~İtalya|1
+Chanel|France~Fransa|1
+Lacoste|France~Fransa|1
+Spotify|Sweden~İsveç|2
+Huawei|China~Çin|1
+Lenovo|China~Çin|2
+Red Bull{Red Bull GmbH}|Austria~Avusturya|2
+Bosch{Robert Bosch GmbH}|Germany~Almanya|1
+Arçelik|Turkey~Türkiye|1
+Lavazza|Italy~İtalya|2
+Ryanair|Republic of Ireland{Republic of Ireland}~İrlanda|2
+Tata Motors|India~Hindistan|2
+# founder | life | P112
+Microsoft|Bill Gates|1
+Apple{Apple Inc.}|Steve Jobs|1
+Amazon{Amazon (company)}|Jeff Bezos|1
+Facebook|Mark Zuckerberg|1
+Google|Larry Page|1
+IKEA|Ingvar Kamprad|2
+Wikipedia~Vikipedi|Jimmy Wales|1
+Tesla{Tesla, Inc.}|Martin Eberhard|3
+SpaceX|Elon Musk|1
+Nike{Nike, Inc.}|Phil Knight|2
+Dell|Michael Dell|2
+Ferrari|Enzo Ferrari|1
+Ford{Ford Motor Company}|Henry Ford|1
+Alibaba{Alibaba Group}|Jack Ma|2
+Netflix|Reed Hastings|2
+Twitter|Jack Dorsey|1
+Adidas|Adolf Dassler|2
+Telegram{Telegram (software)}|Pavel Durov|2
+Zara{Zara (retailer)}|Amancio Ortega|3
+# breed | nature | P495
+Siberian Husky~Sibirya Kurdu|Russia~Rusya|1
+German Shepherd~Alman Çoban Köpeği|Germany~Almanya|1
+Chihuahua{Chihuahua (dog breed)}~Chihuahua köpeği|Mexico~Meksika|1
+Akita{Akita (dog breed)}~Akita köpeği|Japan~Japonya|1
+Shiba Inu|Japan~Japonya|1
+Dachshund~Dachshund (sosis köpek)|Germany~Almanya|2
+Dobermann~Doberman|Germany~Almanya|2
+Rottweiler|Germany~Almanya|2
+Kangal Shepherd Dog{Kangal Shepherd Dog}~Kangal|Turkey~Türkiye|1
+Shih Tzu|China~Çin|2
+Pug~Pug köpeği|China~Çin|2
+St. Bernard{St. Bernard (dog breed)}~Saint Bernard köpeği|Switzerland~İsviçre|1
+Afghan Hound~Afgan Tazısı|Afghanistan~Afganistan|1
+Dalmatian{Dalmatian (dog)}~Dalmaçyalı|Croatia~Hırvatistan|2
+Australian Cattle Dog~Avustralya Sığır Köpeği|Australia~Avustralya|1
+Siamese cat~Siyam kedisi|Thailand~Tayland|1
+Turkish Van~Van kedisi|Turkey~Türkiye|1
+Maine Coon|United States~Amerika Birleşik Devletleri|2
+Persian cat~İran kedisi|Iran~İran|1
+Russian Blue~Rus Mavisi|Russia~Rusya|1
+Norwegian Forest Cat~Norveç Orman Kedisi|Norway~Norveç|1
+Akhal-Teke~Ahal Teke atı|Turkmenistan~Türkmenistan|2
+Shetland pony|United Kingdom~Birleşik Krallık|2
+# developer | life | P178
+Minecraft|Mojang Studios|1
+Grand Theft Auto V|Rockstar North|2
+The Witcher 3: Wild Hunt|CD Projekt Red{CD Projekt}|1
+Fortnite|Epic Games|1
+League of Legends|Riot Games|1
+Counter-Strike 2|Valve{Valve Corporation}|1
+Overwatch{Overwatch (video game)}|Blizzard Entertainment|1
+The Sims{The Sims (video game)}|Maxis|2
+Dark Souls{Dark Souls (video game)}|FromSoftware|2
+The Last of Us|Naughty Dog|2
+Assassin's Creed{Assassin's Creed (video game)}|Ubisoft Montreal|2
+Among Us|Innersloth|3
+Candy Crush Saga|King{King (company)}|2
+Angry Birds{Angry Birds (video game)}|Rovio Entertainment|2
+PUBG: Battlegrounds|PUBG Studios|2
+Roblox|Roblox Corporation|1
+Clash of Clans|Supercell{Supercell (video game company)}|1

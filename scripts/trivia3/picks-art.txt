@@ -1,0 +1,232 @@
+# painter | art | P170
+Mona Lisa|Leonardo da Vinci|1
+The Last Supper{The Last Supper (Leonardo)}~Son Akşam Yemeği|Leonardo da Vinci|1
+Lady with an Ermine~Kakımlı Kadın|Leonardo da Vinci|2
+The Starry Night~Yıldızlı Gece|Vincent van Gogh|1
+Café Terrace at Night~Gece Kafe Terası|Vincent van Gogh|2
+The Potato Eaters~Patates Yiyenler|Vincent van Gogh|2
+Girl with a Pearl Earring~İnci Küpeli Kız|Johannes Vermeer|1
+The Milkmaid{The Milkmaid (Vermeer)}~Sütçü Kadın|Johannes Vermeer|2
+The Scream~Çığlık|Edvard Munch|1
+Guernica{Guernica (Picasso)}|Pablo Picasso|1
+Les Demoiselles d'Avignon~Avignonlu Kızlar|Pablo Picasso|2
+The Persistence of Memory~Belleğin Azmi|Salvador Dalí|1
+The Night Watch~Gece Nöbeti|Rembrandt|1
+The Anatomy Lesson of Dr. Nicolaes Tulp~Dr. Nicolaes Tulp'un Anatomi Dersi|Rembrandt|2
+The Birth of Venus~Venüs'ün Doğuşu|Sandro Botticelli|1
+Primavera{Primavera (Botticelli)}~İlkbahar (Primavera)|Sandro Botticelli|2
+The Creation of Adam~Âdem'in Yaratılışı|Michelangelo|1
+The School of Athens~Atina Okulu|Raphael~Raffaello|2
+The Kiss{The Kiss (Klimt)}~Öpücük|Gustav Klimt|1
+Impression, Sunrise~İzlenim: Gün Doğumu|Claude Monet|2
+Liberty Leading the People~Halka Yol Gösteren Özgürlük|Eugène Delacroix|2
+The Raft of the Medusa~Medusa'nın Salı|Théodore Géricault|3
+Las Meninas~Nedimeler (Las Meninas)|Diego Velázquez|2
+The Third of May 1808~3 Mayıs 1808|Francisco Goya|2
+Saturn Devouring His Son~Çocuklarını Yiyen Satürn|Francisco Goya|2
+The Garden of Earthly Delights~Dünyevi Zevkler Bahçesi|Hieronymus Bosch|2
+American Gothic~Amerikan Gotiği|Grant Wood|2
+Nighthawks{Nighthawks (Hopper)}~Gece Kuşları|Edward Hopper|2
+The Son of Man~İnsanoğlu|René Magritte|2
+The Two Fridas~İki Frida|Frida Kahlo|1
+The Tortoise Trainer~Kaplumbağa Terbiyecisi|Osman Hamdi Bey|1
+A Sunday Afternoon on the Island of La Grande Jatte~La Grande Jatte Adasında Bir Pazar Günü|Georges Seurat|2
+Wanderer above the Sea of Fog~Sis Denizinin Üstündeki Gezgin|Caspar David Friedrich|2
+The Hay Wain~Saman Arabası|John Constable|3
+The Fighting Temeraire~Savaşan Temeraire|J. M. W. Turner|3
+Campbell's Soup Cans~Campbell's Çorba Konserveleri|Andy Warhol|1
+Arnolfini Portrait~Arnolfini'nin Evlenmesi|Jan van Eyck|3
+Olympia{Olympia (Manet)}|Édouard Manet|3
+# author | art | P50
+Don Quixote~Don Kişot|Miguel de Cervantes|1
+Hamlet|William Shakespeare|1
+Romeo and Juliet~Romeo ve Juliet|William Shakespeare|1
+Crime and Punishment~Suç ve Ceza|Fyodor Dostoevsky~Fyodor Dostoyevski|1
+The Brothers Karamazov~Karamazov Kardeşler|Fyodor Dostoevsky~Fyodor Dostoyevski|2
+War and Peace~Savaş ve Barış|Leo Tolstoy~Lev Tolstoy|1
+Anna Karenina|Leo Tolstoy~Lev Tolstoy|1
+Les Misérables~Sefiller|Victor Hugo|1
+The Hunchback of Notre-Dame~Notre Dame'ın Kamburu|Victor Hugo|2
+Nineteen Eighty-Four~Bin Dokuz Yüz Seksen Dört|George Orwell|1
+Animal Farm~Hayvan Çiftliği|George Orwell|1
+Pride and Prejudice~Aşk ve Gurur|Jane Austen|1
+The Little Prince~Küçük Prens|Antoine de Saint-Exupéry|1
+One Hundred Years of Solitude~Yüzyıllık Yalnızlık|Gabriel García Márquez|1
+The Old Man and the Sea~Yaşlı Adam ve Deniz|Ernest Hemingway|1
+Moby-Dick~Moby Dick|Herman Melville|1
+Frankenstein|Mary Shelley|1
+Dracula|Bram Stoker|1
+The Metamorphosis~Dönüşüm|Franz Kafka|1
+The Trial~Dava|Franz Kafka|2
+The Stranger{The Stranger (Camus novel)}~Yabancı|Albert Camus|1
+The Plague{The Plague (novel)}~Veba|Albert Camus|2
+Madame Bovary|Gustave Flaubert|2
+The Great Gatsby~Muhteşem Gatsby|F. Scott Fitzgerald|1
+The Catcher in the Rye~Çavdar Tarlasında Çocuklar|J. D. Salinger|1
+To Kill a Mockingbird~Bülbülü Öldürmek|Harper Lee|1
+Brave New World~Cesur Yeni Dünya|Aldous Huxley|1
+Fahrenheit 451|Ray Bradbury|1
+Lord of the Flies~Sineklerin Tanrısı|William Golding|2
+Of Mice and Men~Fareler ve İnsanlar|John Steinbeck|1
+The Grapes of Wrath~Gazap Üzümleri|John Steinbeck|2
+The Hobbit~Hobbit|J. R. R. Tolkien|1
+The Lord of the Rings~Yüzüklerin Efendisi|J. R. R. Tolkien|1
+Harry Potter|J. K. Rowling|1
+A Game of Thrones~Taht Oyunları|George R. R. Martin|1
+The Hunger Games{The Hunger Games (novel)}~Açlık Oyunları|Suzanne Collins|2
+The Da Vinci Code~Da Vinci Şifresi|Dan Brown|1
+The Name of the Rose~Gülün Adı|Umberto Eco|2
+The Alchemist{The Alchemist (novel)}~Simyacı|Paulo Coelho|1
+Murder on the Orient Express~Doğu Ekspresinde Cinayet|Agatha Christie|1
+And Then There Were None~On Kişiydiler|Agatha Christie|2
+Oliver Twist|Charles Dickens|1
+A Tale of Two Cities~İki Şehrin Hikâyesi|Charles Dickens|1
+Great Expectations~Büyük Umutlar|Charles Dickens|2
+Robinson Crusoe|Daniel Defoe|1
+Gulliver's Travels~Güliver'in Gezileri|Jonathan Swift|1
+Treasure Island~Define Adası|Robert Louis Stevenson|1
+Around the World in Eighty Days~Seksen Günde Devriâlem|Jules Verne|1
+Journey to the Center of the Earth~Dünyanın Merkezine Yolculuk|Jules Verne|1
+The Three Musketeers~Üç Silahşorlar|Alexandre Dumas|1
+The Count of Monte Cristo~Monte Kristo Kontu|Alexandre Dumas|1
+Alice's Adventures in Wonderland~Alice Harikalar Diyarında|Lewis Carroll|1
+The Adventures of Tom Sawyer~Tom Sawyer'ın Maceraları|Mark Twain|1
+The Jungle Book~Orman Kitabı|Rudyard Kipling|2
+White Fang~Beyaz Diş|Jack London|1
+Martin Eden|Jack London|1
+The Picture of Dorian Gray~Dorian Gray'in Portresi|Oscar Wilde|1
+Wuthering Heights~Uğultulu Tepeler|Emily Brontë|2
+Jane Eyre|Charlotte Brontë|2
+Little Women~Küçük Kadınlar|Louisa May Alcott|2
+The Divine Comedy{Divine Comedy}~İlahi Komedya|Dante Alighieri|1
+Faust{Goethe's Faust}|Johann Wolfgang von Goethe|1
+Siddhartha{Siddhartha (novel)}|Hermann Hesse|2
+Steppenwolf{Steppenwolf (novel)}~Bozkırkurdu|Hermann Hesse|2
+Waiting for Godot~Godot'yu Beklerken|Samuel Beckett|2
+The Cherry Orchard~Vişne Bahçesi|Anton Chekhov~Anton Çehov|2
+Dead Souls~Ölü Canlar|Nikolai Gogol~Nikolay Gogol|2
+Fathers and Sons{Fathers and Sons (novel)}~Babalar ve Oğullar|Ivan Turgenev~İvan Turgenyev|2
+The Master and Margarita~Usta ve Margarita|Mikhail Bulgakov~Mihail Bulgakov|2
+Charlie and the Chocolate Factory~Charlie'nin Çikolata Fabrikası|Roald Dahl|1
+Pinocchio{The Adventures of Pinocchio}~Pinokyo|Carlo Collodi|2
+Dune{Dune (novel)}|Frank Herbert|2
+The Handmaid's Tale~Damızlık Kızın Öyküsü|Margaret Atwood|2
+Life of Pi~Pi'nin Yaşamı|Yann Martel|3
+The Kite Runner~Uçurtma Avcısı|Khaled Hosseini|1
+Norwegian Wood{Norwegian Wood (novel)}~İmkânsızın Şarkısı|Haruki Murakami|2
+My Name Is Red~Benim Adım Kırmızı|Orhan Pamuk|1
+Snow{Snow (Pamuk novel)}~Kar|Orhan Pamuk|1
+Madonna in a Fur Coat~Kürk Mantolu Madonna|Sabahattin Ali|1
+The Forty Rules of Love~Aşk (The Forty Rules of Love)|Elif Shafak~Elif Şafak|2
+Les Fleurs du mal~Kötülük Çiçekleri|Charles Baudelaire|3
+Oedipus Rex~Kral Oidipus|Sophocles~Sofokles|2
+Odyssey~Odysseia|Homer~Homeros|1
+# composer | art | P86
+Für Elise|Ludwig van Beethoven|1
+The Four Seasons{The Four Seasons (Vivaldi)}~Dört Mevsim|Antonio Vivaldi|1
+The Magic Flute~Sihirli Flüt|Wolfgang Amadeus Mozart|1
+The Marriage of Figaro~Figaro'nun Düğünü|Wolfgang Amadeus Mozart|2
+Swan Lake~Kuğu Gölü|Pyotr Ilyich Tchaikovsky~Pyotr İlyiç Çaykovski|1
+The Nutcracker~Fındıkkıran|Pyotr Ilyich Tchaikovsky~Pyotr İlyiç Çaykovski|1
+Carmen|Georges Bizet|1
+Aida|Giuseppe Verdi|2
+La traviata|Giuseppe Verdi|2
+Madama Butterfly|Giacomo Puccini|2
+Tosca|Giacomo Puccini|3
+The Barber of Seville~Sevil Berberi|Gioachino Rossini|2
+Boléro|Maurice Ravel|2
+Clair de lune{Suite bergamasque}~Suite bergamasque (Clair de lune)|Claude Debussy|2
+The Rite of Spring~Bahar Ayini|Igor Stravinsky~İgor Stravinski|2
+Peter and the Wolf~Peter ile Kurt|Sergei Prokofiev~Sergey Prokofyev|2
+The Blue Danube~Mavi Tuna|Johann Strauss II|2
+Tristan und Isolde~Tristan ve Isolde|Richard Wagner|3
+The Planets~Gezegenler|Gustav Holst|3
+Rhapsody in Blue|George Gershwin|3
+Peer Gynt{Peer Gynt (Grieg)}~Peer Gynt Süiti|Edvard Grieg|3
+Goldberg Variations~Goldberg Varyasyonları|Johann Sebastian Bach|2
+Brandenburg Concertos~Brandenburg Konçertoları|Johann Sebastian Bach|2
+Pictures at an Exhibition~Bir Sergiden Tablolar|Modest Mussorgsky~Modest Musorgski|3
+Carmina Burana{Carmina Burana (Orff)}|Carl Orff|3
+# director | film | P57
+Titanic{Titanic (1997 film)}~Titanik|James Cameron|1
+Avatar{Avatar (2009 film)}|James Cameron|1
+Inception~Başlangıç (Inception)|Christopher Nolan|1
+Interstellar{Interstellar (film)}~Yıldızlararası|Christopher Nolan|1
+Pulp Fiction~Ucuz Roman|Quentin Tarantino|1
+Kill Bill{Kill Bill: Volume 1}|Quentin Tarantino|1
+Jurassic Park{Jurassic Park (film)}|Steven Spielberg|1
+Schindler's List~Schindler'in Listesi|Steven Spielberg|1
+Jaws{Jaws (film)}|Steven Spielberg|1
+Psycho{Psycho (1960 film)}~Sapık|Alfred Hitchcock|1
+The Birds{The Birds (film)}~Kuşlar|Alfred Hitchcock|2
+The Godfather~Baba|Francis Ford Coppola|1
+Apocalypse Now~Kıyamet|Francis Ford Coppola|2
+Taxi Driver~Taksi Şoförü|Martin Scorsese|1
+Goodfellas~Sıkı Dostlar|Martin Scorsese|2
+The Shining{The Shining (film)}~Cinnet (The Shining)|Stanley Kubrick|1
+A Clockwork Orange{A Clockwork Orange (film)}~Otomatik Portakal|Stanley Kubrick|2
+2001: A Space Odyssey~2001: Bir Uzay Destanı|Stanley Kubrick|1
+Star Wars{Star Wars (film)}~Yıldız Savaşları (1977)|George Lucas|1
+Gladiator{Gladiator (2000 film)}~Gladyatör|Ridley Scott|2
+Blade Runner~Bıçak Sırtı|Ridley Scott|2
+Alien{Alien (film)}~Yaratık|Ridley Scott|2
+Fight Club~Dövüş Kulübü|David Fincher|1
+Seven{Seven (1995 film)}~Yedi|David Fincher|2
+Forrest Gump|Robert Zemeckis|2
+Back to the Future~Geleceğe Dönüş|Robert Zemeckis|2
+Spirited Away~Ruhların Kaçışı|Hayao Miyazaki|1
+My Neighbor Totoro~Komşum Totoro|Hayao Miyazaki|1
+Seven Samurai~Yedi Samuray|Akira Kurosawa|2
+Parasite{Parasite (2019 film)}~Parazit|Bong Joon Ho{Bong Joon-ho}~Bong Joon-ho|1
+Life Is Beautiful~Hayat Güzeldir|Roberto Benigni|2
+La Dolce Vita~Tatlı Hayat|Federico Fellini|2
+Modern Times{Modern Times (film)}~Modern Zamanlar|Charlie Chaplin|1
+The Great Dictator~Büyük Diktatör|Charlie Chaplin|1
+Citizen Kane~Yurttaş Kane|Orson Welles|2
+The Pianist{The Pianist (2002 film)}~Piyanist|Roman Polanski|2
+The Grand Budapest Hotel~Büyük Budapeşte Oteli|Wes Anderson|2
+Edward Scissorhands~Makas Eller|Tim Burton|2
+Barbie{Barbie (film)}|Greta Gerwig|1
+Dune{Dune (2021 film)}|Denis Villeneuve|2
+Winter Sleep{Winter Sleep (film)}~Kış Uykusu|Nuri Bilge Ceylan|1
+Head-On{Head-On (film)}~Duvara Karşı|Fatih Akin{Fatih Akın}~Fatih Akın|2
+Babam ve Oğlum{My Father and My Son}~Babam ve Oğlum|Çağan Irmak|1
+Metropolis{Metropolis (1927 film)}|Fritz Lang|3
+Pan's Labyrinth~Pan'ın Labirenti|Guillermo del Toro|2
+Joker{Joker (2019 film)}|Todd Phillips|2
+The Sixth Sense~Altıncı His|M. Night Shyamalan|2
+The Matrix|The Wachowskis~Wachowski Kardeşler|1
+# band | film | P175
+The Dark Side of the Moon|Pink Floyd|1
+The Wall{The Wall (Pink Floyd album)}|Pink Floyd|1
+Abbey Road{Abbey Road (album)}|The Beatles|1
+Sgt. Pepper's Lonely Hearts Club Band|The Beatles|1
+Nevermind|Nirvana{Nirvana (band)}|1
+Thriller{Thriller (album)}|Michael Jackson|1
+Back in Black|AC/DC|1
+A Night at the Opera{A Night at the Opera (Queen album)}|Queen{Queen (band)}|2
+The Joshua Tree|U2|2
+Hotel California{Hotel California (album)}|Eagles{Eagles (band)}|2
+Rumours{Rumours (album)}|Fleetwood Mac|2
+OK Computer|Radiohead|2
+Master of Puppets{Master of Puppets}|Metallica|1
+Highway 61 Revisited|Bob Dylan|2
+Born to Run{Born to Run (album)}|Bruce Springsteen|3
+Purple Rain{Purple Rain (album)}|Prince{Prince (musician)}|2
+Like a Virgin{Like a Virgin (album)}|Madonna|2
+21{21 (Adele album)}|Adele|1
+1989{1989 (album)}|Taylor Swift|1
+Lemonade{Lemonade (album)}|Beyoncé|2
+The Eminem Show|Eminem|1
+Hybrid Theory|Linkin Park|1
+Parachutes{Parachutes (Coldplay album)}|Coldplay|2
+Random Access Memories|Daft Punk|2
+AM{AM (Arctic Monkeys album)}|Arctic Monkeys|1
+Kind of Blue|Miles Davis|3
+Exile on Main St.|The Rolling Stones|3
+Led Zeppelin IV|Led Zeppelin|1
+Arrival{Arrival (ABBA album)}|ABBA|2
+Violator{Violator (album)}|Depeche Mode|2
+The Queen Is Dead|The Smiths|3
+American Idiot|Green Day|2
+When We All Fall Asleep, Where Do We Go?|Billie Eilish|1
