@@ -1487,7 +1487,8 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-visual-upgrade.css?v=20261216">
 <link rel="stylesheet" href="assets/daily-journey.css">
 <link rel="stylesheet" href="assets/daily-studio.css?v=20261215">
-<link rel="stylesheet" href="assets/daily-v2.css?v=20261216">
+<link rel="stylesheet" href="assets/daily-v2.css?v=20261217a">
+<link rel="stylesheet" href="assets/daily-v3.css?v=20261217a">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -2616,7 +2617,7 @@ A.mscroll=t=>{const e=$('#'+t.dataset.id);if(e&&e.scrollIntoView)e.scrollIntoVie
 V.modlar=()=>setApp(`<h1 class="visually-hidden">Oyun modları</h1><details class="game-lab" data-i18n-ignore><summary>${window.collonI18n.current()==="tr"?"Mini Oyunlar":"Mini Games"}</summary><a href="#/mini/merge">${dailyModeTitle(sumBreak)} →</a></details><div class="mqlist">${MQ.map(m=>`<section class="mqb" id="${m.id}" style="background:${m.bg};--ac:${m.ac}"><div class="mqt"><div class="mqtags">${m.tags.map(t=>`<span class="mqtag">${t}</span>`).join('')}</div><h2>${m.t}</h2><p>${m.lead}</p><ul class="mql">${m.items.map(i=>`<li>${i}</li>`).join('')}</ul><a class="btn" href="${m.href}">${m.cta} ${gl('arrow',18)}</a></div>${m.art()}</section>`).join('')}</div>`);
 
 const DAILY_MODES=[
-  {id:'chain',title:'Günlük Kelime Zinciri',enTitle:'Daily Word Chain',lead:'Beş bağlantı, beş tahmin. İpuçlarını birleştiren kelimeyi bul.',enLead:'Five links, five guesses. Find the word connecting each set of clues.',family:'words',bg:'var(--brand-feature)',art:'chain',playable:true},
+  {id:'chain',title:'Günlük Kelime Zinciri',enTitle:'Daily Word Chain',lead:'Beş bağlantı, her biri için üç deneme. İpuçlarını birleştiren kelimeyi bul.',enLead:'Five links, three tries each. Find the word connecting the clues.',family:'words',bg:'var(--brand-feature)',art:'chain',playable:true},
   {id:'map',title:'Günlük Harita',enTitle:'Daily Map',lead:'Beş konumu haritada işaretle ve hedefe ne kadar yaklaşabildiğini gör.',enLead:'Pin five places on the map and see how close you can get.',family:'world',bg:'var(--brand-feature-mint)',art:'map',playable:true},
   {id:'globe',title:'Günlük Dünya',enTitle:'Daily Globe',lead:'Gizli ülkeyi sıcaklık ipuçlarıyla keşfet.',enLead:'Find the hidden country with warmer and colder clues.',family:'world',bg:'var(--brand-feature-amber)',art:'globe',playable:true},
   {id:'flag',title:'Günlük Bayrak',enTitle:'Daily Flag',lead:'Açılan bayrağı ve yön ipuçlarını kullanarak ülkeyi bul.',enLead:'Reveal the flag and use direction clues to name the country.',family:'world',bg:'var(--brand-feature)',art:'flag',playable:true},
@@ -2625,7 +2626,7 @@ const DAILY_MODES=[
   {id:'perception',title:'Beş Algı Oyunu',enTitle:'Perception Five',lead:'Say, izle, ölç ve ritmi yakala: beş kısa algı turu.',enLead:'Count, track, measure and keep time in five quick rounds.',family:'visual',group:'a',bg:'var(--brand-feature)',art:'perception',playable:true},
   {id:'estimate',title:'Üç Tahmin',enTitle:'Estimate Three',lead:'Üç kaynaklı tarihi olayın üzerinden geçen yılı tahmin et.',enLead:'Estimate the years elapsed since three sourced historical events.',family:'numbers',group:'a',bg:'var(--brand-feature-mint)',art:'estimate',playable:true},
   {id:'gradient',title:'Renk Sırası',enTitle:'Gradient Order',lead:'Karışmış renkleri kusursuz bir geçişe dönüştür.',enLead:'Put scrambled swatches into a smooth color sequence.',family:'visual',group:'a',bg:'var(--brand-feature-amber)',art:'gradient',playable:true},
-  {id:'jar',title:'Kavanozu Say',enTitle:'Count the Jar',lead:'Kısa süre görünen nesneleri sayıp tahminini yap.',enLead:'Estimate how many objects appeared before time runs out.',family:'visual',group:'a',bg:'var(--brand-feature)',art:'jar',playable:true},
+  {id:'jar',title:'Kavanozu Say',enTitle:'Count the Jar',lead:'Kısa süre görünen toplar verilen sayıdan fazla mıydı, az mı?',enLead:'Balls flash for a moment: more or fewer than the number shown?',family:'visual',group:'a',bg:'var(--brand-feature)',art:'jar',playable:true},
   {id:'mix',title:'Renk Karışımı',enTitle:'Color Mix',lead:'Rengi hatırla, aynı tonu seç.',enLead:'Remember a shade and spot its match.',family:'visual',group:'b',bg:'var(--brand-feature-mint)',art:'mix',playable:true},
   {id:'enclose',title:'Alanı Çevir',enTitle:'Fence the Field',lead:'Sınırlı çitlerle kaçış yolunu kapat.',enLead:'Place a few fences to close the escape route.',family:'logic',group:'b',bg:'var(--brand-feature-amber)',art:'enclose',playable:true},
   {id:'path',title:'Sayı Yolu',enTitle:'Number Path',lead:'Tüm karelerden geçerek sayıları sırayla bağla.',enLead:'Visit every square while connecting numbered checkpoints.',family:'logic',group:'b',bg:'var(--brand-feature)',art:'path',playable:true},
@@ -2633,7 +2634,7 @@ const DAILY_MODES=[
   {id:'queens',title:'Vezir Bölgeleri',enTitle:'Queen Regions',lead:'Her satır, sütun ve bölgede tek vezir bırak.',enLead:'Place one queen in each row, column and region.',family:'logic',group:'b',bg:'var(--brand-feature-amber)',art:'queens',playable:true},
   {id:'history',title:'Tarih Sıralaması',enTitle:'History Order',lead:'Altı kaynaklı olayı tarihe göre sırala.',enLead:'Arrange six sourced events from earliest to latest.',family:'world',group:'c',bg:'var(--brand-feature)',art:'history',playable:true},
   {id:'border',title:'Sınırı Çiz',enTitle:'Border Trace',lead:'Haritadaki kayıp ülke sınırını yeniden çiz.',enLead:'Trace the missing border on the map.',family:'world',group:'c',bg:'var(--brand-feature-mint)',art:'border',playable:true},
-  {id:'food-atlas',title:'Lezzet Atlası',enTitle:'Food Atlas',lead:'Yemeğin kökenini fotoğraf ve ipuçlarından bul.',enLead:'Find a dish’s origin from its photo and clues.',family:'food',group:'c',bg:'var(--brand-feature-amber)',art:'food-atlas',playable:true},
+  {id:'food-atlas',title:'Lezzet Atlası',enTitle:'Food Atlas',lead:'Fotoğraftaki yemeği ve ülkesini bul.',enLead:'Name the dish in the photo and where it comes from.',family:'food',group:'c',bg:'var(--brand-feature-amber)',art:'food-atlas',playable:true},
   {id:'one-up',title:'Sayı Dizileri',enTitle:'Number Segments',lead:'Her bölmeye 1’den uzunluğuna kadar sayıları yerleştir.',enLead:'Fill every segment with the numbers from one to its length.',family:'logic',group:'c',bg:'var(--brand-feature)',art:'one-up',playable:true},
   {id:'putt',title:'Günlük Putt',enTitle:'Daily Putt',lead:'Üç delikli günün sahasını az vuruşla bitir.',enLead:'Finish today’s three holes in as few strokes as you can.',family:'sports',group:'c',bg:'var(--brand-feature-mint)',art:'putt',playable:true},
   {id:'mines',title:'Mayın Tarlası',enTitle:'Daily Mines',lead:'Güvenli kareleri aç, mayınları işaretle.',enLead:'Reveal safe squares and mark the hidden mines.',family:'logic',group:'d',art:'mines',playable:true},
@@ -2662,7 +2663,7 @@ const DAILY_MODES=[
   {id:'pixel',title:'Günlük Pixel Quiz',enTitle:'Daily Pixel Quiz',lead:'Piksellerin ardındaki görüntüyü tahmin et.',enLead:'A new picture puzzle is being prepared.',bg:'var(--brand-feature-amber)',art:'pixel'},
   {id:'film',title:'Günlük Film Quiz',enTitle:'Daily Film Quiz',lead:'Film dünyasından bir ipucuyla tahminini yap.',enLead:'A new movie challenge is being prepared.',bg:'var(--brand-feature)',art:'film'}
 ];
-const retiredGames=new Set('path queens domino nodes estimate districts lawn'.split(' '));
+const retiredGames=new Set('path queens domino nodes estimate districts lawn rng'.split(' '));
 const labGames='mix tango mystery revealed putt enclose perception wend one-up border magnitude'.split(' ').map(id=>DAILY_MODES.find(m=>m.id===id));
 const sumBreak=DAILY_MODES.find(m=>m.id==='merge');
 for(let i=DAILY_MODES.length-1;i>=0;i--){
@@ -2764,7 +2765,7 @@ function initDailyTilt(){
   });
 }
 V.gunluk=id=>{
-  const attachJourney=root=>import('./assets/daily-journey.js?v=20261216').then(({journey})=>{
+  const attachJourney=root=>import('./assets/daily-journey.js?v=20261217a').then(({journey})=>{
     if(root.isConnected)FAN_CLEANUPS.push(journey(root,DAILY_MODES.filter(m=>m.playable),id,dailyModeTitle,route));
   }).catch(()=>{if(root.isConnected)root.dataset.history='unavailable'});
   const tr=window.collonI18n.current()==='tr';
@@ -2784,16 +2785,20 @@ V.gunluk=id=>{
       retryButton.addEventListener('click',async()=>{
         if(host.querySelector('.daily-stage[role=alert]')){route();return}
         if(!host.querySelector('h1'))return;
-        const {clearDailyProgress}=await import('./assets/daily-retry.js?v=2');
+        const {clearDailyProgress}=await import('./assets/daily-retry.js?v=3');
         const {dailyStorage}=await import('./assets/daily-storage.js');
         if(id==='merge'){dailyStorage.removeItem('collon-practice:merge:board');route();return}
-        if(host.dataset.level){dailyStorage.removeItem('collon-daily-d-v2:'+new Date().toISOString().slice(0,10)+':'+host.dataset.level+':'+id);route();return}
-        clearDailyProgress(dailyStorage,new Date().toISOString().slice(0,10),id,window.collonI18n.current());
+        clearDailyProgress(dailyStorage,new Date().toISOString().slice(0,10),id,window.collonI18n.current(),host.dataset.level);
         route();
       });
-      const extraModules={a:['./assets/daily-extra-a.js?v=20261216','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261216','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261216','mountGroupC'],d:['./assets/daily-extra-d.js?v=20261216y','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261216','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
-      const [modulePath,mountName]=mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261216','mountDailyGame'];
-      import(modulePath).then(module=>module[mountName](id,host)).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
+      const extraModules={a:['./assets/daily-extra-a.js?v=20261217a','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261217a','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261217a','mountGroupC'],d:['./assets/daily-extra-d.js?v=20261217a','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261217a','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
+      // Third editions open on their first UTC day; a page left open overnight moves to them by itself.
+      const today=()=>new Date().toISOString().slice(0,10);
+      const edition={mines:['mines-v3','mountMines3'],jar:['jar-v3','mountJar3'],gradient:['gradient-v3','mountGradient3'],morse:['morse-v3','mountMorse3']}[id];
+      const third=edition&&today()>='2026-12-17';
+      if(edition&&!third){const hop=setInterval(()=>{if(today()>='2026-12-17'){clearInterval(hop);route()}},1000);FAN_CLEANUPS.push(()=>clearInterval(hop))}
+      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v=20261217a',edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217a','mountDailyGame'];
+      import(modulePath).then(module=>(third?module[mountName](host):module[mountName](id,host))).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
       return;
     }
     return setApp(`<section class="daily-game" data-mini-game="${mode.id}" data-i18n-ignore><p class="eyebrow">${copy.daily}</p><h1>${dailyModeTitle(mode)}</h1><p>${dailyModeLead(mode)}</p><div class="daily-stage" role="status"><div><strong>${tr?'Bu oyun henüz hazır değil':'This game is not ready yet'}</strong><p>${tr?'Diğer günlük oyunlara göz atabilirsin.':'Explore the other daily games while it is being built.'}</p></div></div><a class="btn pri" href="#/gunluk">${tr?'Günlük oyunlara dön':'Back to daily games'}</a></section>`);

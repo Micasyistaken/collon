@@ -1,0 +1,198 @@
+/* Third-edition daily games. Colors come from the site tokens; boards keep their own play surface. */
+.daily-game[data-mini-game] .daily-e-shell:is(.v2-mines,.v2-jar,.v2-gradient,.v2-morse,.v2-putt) .daily-e-panel{background:var(--brand-surface);color:var(--brand-text)}
+.daily-game:has(:is(.v2-putt,.v2-mines,.v2-morse,.v2-jar,.v2-gradient)){max-width:1040px}
+.daily-e-shell:is(.v2-putt,.v2-mines,.v2-morse,.v2-jar,.v2-gradient){max-width:1040px}
+.daily-e-shell .daily-e-panel .grade-tabs{margin-bottom:20px}
+.daily-e-shell .daily-e-panel .grade-tabs button{min-width:88px;border:1px solid var(--brand-line);background:transparent;color:var(--brand-text);cursor:pointer}
+.daily-e-shell .daily-e-panel .grade-tabs button[aria-pressed=true]{background:var(--brand-action);border-color:var(--brand-action);color:var(--brand-action-text)}
+.v3-center{justify-content:center;margin:18px 0 0!important}
+.v3-tip{max-width:60ch;margin:16px auto 0;color:var(--brand-muted);font-size:.9rem;line-height:1.5;text-align:center}
+.for-touch{display:none}
+@media(hover:none) and (pointer:coarse){.for-touch{display:inline}.for-mouse{display:none}}
+.v3-note{min-height:1.5em;margin:10px 0;color:var(--brand-text);font-weight:650}
+.v3-line{display:flex;justify-content:space-between;gap:12px;min-height:1.6em;margin-bottom:14px;color:var(--brand-muted);font-weight:650}
+.v3-line strong{color:var(--brand-text)}
+.v3-result{margin:22px auto 0;max-width:560px;padding:18px 20px;border-radius:14px;background:var(--brand-soft);text-align:center;color:var(--brand-text)}
+.v3-result.won{background:color-mix(in srgb,#5dfbc2 24%,var(--brand-surface))}
+.v3-result.lost{background:color-mix(in srgb,#e2596b 18%,var(--brand-surface))}
+.v3-result strong{display:block;font-size:1.6rem;letter-spacing:-.03em}
+.v3-result p{margin:6px 0 0;color:var(--brand-text)}
+.v3-pips{display:flex;justify-content:center;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.v3-pips li{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--brand-line);border-radius:50%;color:var(--brand-muted);font-weight:750;font-variant-numeric:tabular-nums}
+.v3-pips .now{border:2px solid var(--brand-action);color:var(--brand-text)}
+.v3-pips .hit{background:#5dfbc2;border-color:#5dfbc2;color:#16242e}
+.v3-pips .miss{background:#f2a3ad;border-color:#f2a3ad;color:#43101a}
+
+/* Daily Mines */
+.mines3-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-bottom:16px}
+.mines3-bar p{display:grid;margin:0;text-align:center}
+.mines3-bar small{color:var(--brand-muted);font-size:.8rem;font-weight:650}
+.mines3-bar p b{font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.2}
+.daily-e-panel .mines3-flag{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 18px 6px 12px;border:2px solid #c4344a;border-radius:12px;background:transparent;color:var(--brand-text);font-weight:750;cursor:pointer}
+.mines3-flag svg{width:34px;height:34px}
+.mines3-flag em{min-width:3.6em;font-style:normal;color:var(--brand-muted);text-align:right}
+.daily-e-panel .mines3-flag[aria-pressed=true]{background:#b32940;color:#fff}
+.mines3-flag[aria-pressed=true] em{color:#fff}
+.mines3-flag[aria-pressed=true] .pole{stroke:#fff}
+.mines3-flag[aria-pressed=true] .cloth{fill:#ffd9de}
+.mines3-flag:disabled{opacity:.5;cursor:default}
+.daily-e-panel svg .pole{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.daily-e-panel svg .cloth{fill:#e2364f}
+.mines3-scroll{overflow-x:auto;overscroll-behavior-x:contain;margin-inline:calc(-1*clamp(8px,2vw,20px));padding:4px;scrollbar-width:thin}
+.mines3-board{--cell:clamp(34px,5.6vw,46px);display:grid;grid-template-columns:repeat(var(--w),var(--cell));gap:2px;width:max-content;margin:0 auto;padding:7px;border-radius:10px;background:#27323f;-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+.mines3-scroll{container-type:inline-size}
+.mines3-board.easy{--cell:clamp(27px,calc((100cqw - 32px)/9),58px)}
+.mines3-board.medium{--cell:clamp(34px,5.6vw,50px)}
+.daily-e-panel .mines3-board button{display:grid;place-items:center;width:var(--cell);height:var(--cell);padding:0;border:0;border-radius:5px;background:#7f9bb3;box-shadow:inset 0 -3px 0 #5f7c95,inset 0 2px 0 #a3bacd;color:#10202c;font:800 calc(var(--cell)*.5)/1 "Collon UI",Arial,sans-serif;cursor:pointer;transition:background-color .12s}
+.daily-e-panel .mines3-board button:hover:not(.is-open){background:#96b0c6}
+.daily-e-panel .mines3-board button.is-open{background:#e9eff4;box-shadow:none;cursor:default}
+.daily-e-panel .mines3-board button:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px;z-index:1}
+.mines3-board svg{width:72%;height:72%}
+.mines3-board svg circle{fill:currentColor}
+.daily-e-panel .mines3-board .is-hit{background:#c4344a;box-shadow:none;color:#fff}
+.daily-e-panel .mines3-board .is-mine{background:#b9c6d1;box-shadow:none;color:#22303c}
+.daily-e-panel .mines3-board .is-wrong{background:#f2c1c8;box-shadow:inset 0 0 0 3px #c4344a}
+.mines3-board .n1{color:#1f53c9}.mines3-board .n2{color:#17703a}.mines3-board .n3{color:#bb2036}.mines3-board .n4{color:#4c2a9a}.mines3-board .n5{color:#8a3c0c}.mines3-board .n6{color:#0b6a72}.mines3-board .n7{color:#222}.mines3-board .n8{color:#5b5b5b}
+
+/* Count the Jar */
+.jar3-stage{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;max-width:860px;margin:0 auto;border-radius:18px;background:#0b0d14}
+.jar3-stage svg{display:block;width:100%;height:auto}
+.jar3-stage circle{fill:#fff}
+.jar3-stage p{position:absolute;max-width:24ch;margin:0;padding:0 16px;color:#c6d2e4;font-size:clamp(1.05rem,2.4vw,1.5rem);font-weight:650;line-height:1.4;text-align:center}
+.jar3-stage.is-answer circle{fill:#5dfbc2}
+.jar3-below{display:grid;justify-items:center;align-content:start;gap:14px;min-height:150px;padding-top:20px;text-align:center}
+.daily-e-panel .jar3-ask{margin:0;font-size:clamp(1.3rem,3.2vw,1.9rem);letter-spacing:-.03em}
+.jar3-ask b{font-variant-numeric:tabular-nums;color:var(--brand-action)}
+.jar3-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,520px)}
+.daily-e-panel .jar3-choice button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:2px solid var(--brand-line);border-radius:14px;background:var(--brand-soft);color:var(--brand-text);font-size:1.15rem;font-weight:750;cursor:pointer}
+.daily-e-panel .jar3-choice button:hover{border-color:var(--brand-action)}
+.jar3-choice i{font-style:normal;font-size:1.6rem;line-height:1}
+.jar3-answer strong{display:block;font-size:1.5rem}
+.jar3-answer.ok strong::before{content:"✓ "}.jar3-answer.no strong::before{content:"× "}
+.jar3-below .v3-result{margin-top:0;width:100%}
+
+/* Gradient Order */
+.grad3{display:flex;height:clamp(230px,34vw,340px);border-radius:14px;overflow:hidden;touch-action:manipulation}
+.grad3>*{flex:1 1 0;min-width:0;padding:0;border:0;border-radius:0;cursor:pointer}
+.grad3 .is-end{position:relative;cursor:default}
+.grad3 .is-end::after{content:"";position:absolute;left:50%;bottom:12px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#16242e}
+.daily-e-panel .grad3 button:hover:not(:disabled){filter:brightness(1.06)}
+.daily-e-panel .grad3 button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #16242e,inset 0 0 0 6px #fff}
+.daily-e-panel .grad3 button:focus-visible{outline:4px solid #16242e;outline-offset:-5px}
+.grad3.is-answer{height:70px}
+.grad3-label{margin:16px 0 8px;color:var(--brand-muted);font-weight:650}
+@media(max-width:600px){.grad3{flex-direction:column;height:576px}.grad3 .is-end::after{left:14px;bottom:auto;top:50%;margin:-4px 0 0}.grad3.is-answer{flex-direction:row}}
+
+/* Morse Word */
+.morse3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:30px;align-items:start}
+.morse3-radio{display:grid;gap:16px;padding:22px;border-radius:16px;background:#1d2434;color:#e6eef8}
+.daily-e-panel .morse3-play{display:flex;align-items:center;justify-content:center;gap:12px;min-height:66px;border:0;border-radius:12px;background:#5dfbc2;color:#16242e;font-size:1.15rem;font-weight:800;cursor:pointer}
+.morse3-play svg{width:30px;height:30px;fill:currentColor}
+.morse3-play .halt,.is-live .morse3-play .go{display:none}.is-live .morse3-play .halt{display:block}
+.morse3-wave{display:flex;align-items:center;justify-content:center;gap:7px;height:38px}
+.morse3-wave i{width:5px;height:38px;border-radius:3px;background:#8fa6c4;transform:scaleY(.14)}
+@media(prefers-reduced-motion:no-preference){.is-live .morse3-wave i{animation:morse3-wave .9s ease-in-out infinite alternate}.morse3-wave i:nth-child(3n){animation-delay:-.35s!important}.morse3-wave i:nth-child(3n+1){animation-delay:-.62s!important}}
+@keyframes morse3-wave{to{transform:scaleY(.95)}}
+.daily-e-shell .daily-e-panel .morse3-volume{display:grid;grid-template-columns:auto 1fr 3.4em;align-items:center;gap:12px;color:#e6eef8;font-weight:650;font-size:.95rem}
+.daily-e-shell .daily-e-panel .morse3-volume input{width:100%;min-height:44px;margin:0;background:transparent;accent-color:#5dfbc2}
+.morse3-volume output{text-align:right;font-variant-numeric:tabular-nums}
+.morse3-speed{display:flex;align-items:center;gap:12px;margin:0;font-weight:650;font-size:.95rem}
+.morse3-speed b{display:flex;gap:5px}.morse3-speed i{width:24px;height:9px;border-radius:3px;background:#465269}.morse3-speed i.on{background:#5dfbc2}
+.morse3-form{margin-top:22px}
+.daily-e-shell .daily-e-panel .morse3-form label{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--brand-text);font-weight:700;font-size:1rem}
+.morse3-form small{color:var(--brand-muted);font-size:.9rem;font-weight:650}
+.morse3-form>div{display:flex;gap:10px}
+.daily-e-shell .daily-e-panel .morse3-form input{flex:1;min-width:0;max-width:none;min-height:54px;padding:0 14px;border:1px solid var(--brand-line);border-radius:11px;background:var(--brand-page);color:var(--brand-text);font-size:1.25rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.morse3-log{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.morse3-log li{padding:7px 12px;border:1px solid var(--brand-line);border-radius:9px;font-weight:700;letter-spacing:.06em;color:var(--brand-text)}
+.morse3-table{padding:4px 0 0}
+.morse3-table dl{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:column;grid-template-rows:repeat(13,auto);gap:0 22px;margin:0}
+.morse3-table dl div{display:flex;align-items:center;gap:14px;min-height:34px;border-bottom:1px solid color-mix(in srgb,var(--brand-line) 45%,transparent)}
+.morse3-table dt{width:1.3em;font-size:1.1rem;font-weight:800;color:var(--brand-text)}
+.morse3-table dd,.morse3-solved em{display:flex;align-items:center;gap:5px;margin:0}
+:is(.morse3-table,.morse3-solved) i{height:9px;border-radius:5px;background:var(--brand-action)}
+:is(.morse3-table,.morse3-solved) i.dot{width:9px}:is(.morse3-table,.morse3-solved) i.dash{width:25px}
+.morse3-solved{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:14px}
+.morse3-solved span{display:grid;justify-items:center;gap:6px;font-size:1.3rem}
+@media(max-width:760px){.morse3{grid-template-columns:minmax(0,1fr);gap:22px}.morse3-radio{padding:16px}}
+
+/* Word Ladder */
+.ladder-target{display:grid;justify-items:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 22px;padding:12px 16px 16px;border:2px solid var(--brand-text);border-radius:14px}
+.ladder-target small{font-size:.95rem;font-weight:750;color:var(--brand-text)}
+.daily-game .ladder-log span{font-size:1.45rem}
+.daily-game .ladder-target .ladder-log span{background:var(--brand-text);color:var(--brand-surface)}
+.daily-game .ladder-log .changed{text-decoration:none}
+.daily-game .ladder-log .moved{box-shadow:inset 0 0 0 2px currentColor}
+.ladder-steps{margin:14px 0 0;color:var(--brand-muted)}
+
+/* Word Chain: the clue tiles join and the answer drops out of them */
+.daily-game[data-mini-game=chain] .daily-clues.is-joined{gap:0;flex-wrap:nowrap}
+.daily-game[data-mini-game=chain] .daily-clues.is-joined b{display:none}
+.daily-game[data-mini-game=chain] .daily-clues.is-joined span{display:grid;place-items:center;min-height:68px;border-radius:0;transform:none;animation:none;text-align:center}
+.daily-game[data-mini-game=chain] .daily-clues.is-joined span:first-child{border-radius:12px 0 0 12px}
+.daily-game[data-mini-game=chain] .daily-clues.is-joined span:last-child{border-radius:0 12px 12px 0;transform:none}
+.daily-clues.is-joined{min-height:96px}
+.chain-answer{position:relative;display:grid;place-items:center;margin:0 auto}
+.chain-answer::before{content:"";width:3px;height:24px;background:#ffd698}
+.chain-answer strong{padding:14px 26px;border-radius:12px;font-family:Georgia,serif;font-size:clamp(1.4rem,3.6vw,2.2rem);line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.chain-answer.is-right strong{background:#5dfbc2;color:#12372a;box-shadow:0 5px #2aa57b}
+.chain-answer.is-wrong strong{background:#ffb3ab;color:#5b0f19;box-shadow:0 5px #c4525b}
+.chain-answer i{position:absolute;left:50%;top:60%;width:9px;height:9px;margin:-4px;border-radius:50%;background:#5dfbc2;opacity:0}
+.chain-answer i:nth-of-type(2n){background:#ffd23f}.chain-answer i:nth-of-type(3n){background:#fff7e8}
+.daily-game[data-mini-game=chain] .chain-points{margin:18px 0 0;color:#ffe6b4;font-weight:700;text-align:center}
+.chain-tries{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin-top:16px;color:#ffe6b4}
+.chain-tries>span[aria-hidden]{display:flex;gap:6px}
+.chain-tries i{width:13px;height:13px;border-radius:50%;background:#5dfbc2}.chain-tries i.used{background:transparent;box-shadow:inset 0 0 0 2px #ffaea4}
+.chain-tries em{font-style:normal}.chain-tries s{margin-right:8px}
+@media(prefers-reduced-motion:no-preference){
+ .chain-answer.is-new::before{animation:chain-stem .2s .34s ease-out both;transform-origin:top}
+ .chain-answer.is-new strong{animation:chain-drop .36s .46s cubic-bezier(.2,.9,.3,1.25) both}
+ .chain-answer.is-new i{animation:chain-burst .62s .56s ease-out}
+}
+@keyframes chain-stem{from{transform:scaleY(0)}}
+@keyframes chain-drop{from{opacity:0;transform:translateY(-26px) scale(.8)}}
+@keyframes chain-burst{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-92px) scale(.4)}}
+.chain-answer i:nth-of-type(1){--a:0deg}.chain-answer i:nth-of-type(2){--a:36deg}.chain-answer i:nth-of-type(3){--a:72deg}.chain-answer i:nth-of-type(4){--a:108deg}.chain-answer i:nth-of-type(5){--a:144deg}.chain-answer i:nth-of-type(6){--a:180deg}.chain-answer i:nth-of-type(7){--a:216deg}.chain-answer i:nth-of-type(8){--a:252deg}.chain-answer i:nth-of-type(9){--a:288deg}.chain-answer i:nth-of-type(10){--a:324deg}
+@media(max-width:430px){.daily-game[data-mini-game=chain] .daily-clues.is-joined span{flex:1 1 0;min-width:0;padding:10px 6px;font-size:1.1rem}}
+
+/* Daily Putt: the green is the page */
+.putt-stage{display:grid;justify-items:center;gap:14px}
+.putt-green{display:block;width:100%;height:auto;border:10px solid #6f4c33;border-radius:18px;background:#3d8b4c;user-select:none;-webkit-user-select:none}
+.putt-green:not(.is-wide){width:min(100%,480px);border-width:7px}
+.putt-green:focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
+.p-sand{fill:url(#putt-sand)}.p-lip{fill:#2f7240}.p-bank{fill:#2c6b45}.p-water{fill:#2c86bd}
+.p-wave{fill:none;stroke:#b9e4f7;stroke-width:2.5;stroke-linecap:round}
+.p-tee{fill:none;stroke:#d9f2dc;stroke-width:2;stroke-dasharray:4 4;opacity:.7}
+.p-rim{fill:#2c6b3a}.p-cup{fill:url(#putt-cup)}
+.p-shade{fill:#14351f;opacity:.45}.p-wall{fill:#a8734a;stroke:#6f4c33;stroke-width:2}.p-post{fill:#a8734a;stroke:#6f4c33;stroke-width:2}.p-cap{fill:#c99363}
+.p-pole{stroke:#f7f4ea;stroke-width:3;stroke-linecap:round}.p-flag{fill:#e2364f}
+.p-ball{fill:url(#putt-ball)}.p-ball-shade{fill:#0d2415;opacity:.35}
+.p-ring{fill:none;stroke:#fff;stroke-width:2;opacity:.55}
+.p-grab{fill:transparent;cursor:grab;touch-action:none}
+.is-pulling .p-grab{cursor:grabbing}.is-pulling .p-ring,.is-rolling .p-ring{opacity:0}
+.p-dots circle{fill:#fff}
+.p-band{fill:color-mix(in oklab,#e2364f var(--pull),#ffd23f)}.p-hand{fill:#fff;stroke:#14351f;stroke-width:1.5}
+.p-dust,.p-bump,.p-cheer,.p-splash{fill:none;opacity:0;transform-box:fill-box;transform-origin:center}
+.p-dust{fill:#e3f5e5}.p-bump{stroke:#fff;stroke-width:2}.p-cheer{stroke:#ffd23f;stroke-width:2.5}.p-splash{stroke:#e6f7ff;stroke-width:3}
+.putt-below{display:grid;justify-items:center;gap:12px;width:100%;min-height:64px}
+.putt-note{margin:0;font-size:1.1rem;font-weight:700;text-align:center;color:var(--brand-text)}
+.putt-below .v3-result{margin-top:0;width:100%}
+.putt-card{width:100%;max-width:520px;margin:18px auto 0;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center;color:var(--brand-text)}
+.putt-card :is(th,td){padding:8px 6px;border-bottom:1px solid var(--brand-line)}
+.putt-card th:first-child{text-align:left;color:var(--brand-muted);font-size:.9rem}
+.putt-card [aria-current]{box-shadow:inset 0 -3px 0 var(--brand-action)}
+@media(prefers-reduced-motion:no-preference){
+ .p-dust{animation:putt-dust .5s ease-out}.p-bump{animation:putt-ring .35s ease-out}.p-cheer{animation:putt-ring .7s ease-out}.p-splash{animation:putt-ring .6s ease-out}
+ .p-ring{animation:putt-breathe 1.6s ease-in-out infinite alternate}
+ .is-in .p-ball,.is-sunk .p-ball{transition:transform .22s ease-in;transform:scale(.1)}
+ .p-ball-set:is(.is-in,.is-sunk) .p-ball-shade{opacity:0}
+}
+@keyframes putt-dust{from{opacity:.45}to{opacity:0}}
+@keyframes putt-ring{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(2.6)}}
+@keyframes putt-breathe{to{opacity:.15}}
+.daily-e-shell .daily-e-panel .morse3-speed{color:#e6eef8}
+@media(max-width:430px){.morse3-radio{padding:14px}.morse3-wave{gap:4px}.morse3-form>div{flex-wrap:wrap}.morse3-form .daily-primary,.morse3-form button{flex:1 0 auto}.daily-e-shell .daily-e-panel .morse3-form input{flex:1 1 150px;letter-spacing:.08em}.morse3-table dl{gap:0 12px}.morse3-table dl div{gap:9px}}
+@media(max-width:430px){.morse3-table i{height:7px!important}.morse3-table i.dot{width:7px!important}.morse3-table i.dash{width:17px!important}.morse3-table dd{gap:4px}}
+.daily-game[data-mini-game=chain] .daily-notice{color:#ffb9b1}
+.ladder-steps,.daily-game[data-mini-game=ladder] .daily-d-word-form{justify-content:center;text-align:center}
+.daily-game[data-mini-game=ladder] .daily-d-word-form input{flex:0 1 220px;text-align:center;text-transform:uppercase;letter-spacing:.1em}

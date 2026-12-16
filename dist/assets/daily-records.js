@@ -10,6 +10,12 @@ const terminalArrays={
 };
 export function outcome(id,s,level){
   if(!s||typeof s!=='object')return null;
+  // Third-edition games store their own checked result.
+  if(s.version===3){
+    const r=s.result;
+    if(!['won','lost','completed'].includes(s.status)||!r||typeof r.display!=='string'||!/^(?:\d{1,5}\/[1-9]\d{0,4})?$/.test(r.display)||r.display&&parseInt(r.display)>Number(r.display.split('/')[1]))return null;
+    return {status:s.status,display:r.display,perfect:r.perfect===true,...(typeof r.marks==='string'&&/^[◆◈· ]{1,40}$/.test(r.marks)?{marks:r.marks}:{})};
+  }
   if(id==='flag'&&Array.isArray(s.flags)){
     if(s.flags.length!==2||!s.flags.every(n=>Number.isInteger(n)&&n>=0&&n<=9)||!['won','lost'].includes(s.status)||!Array.isArray(s.guesses)||!s.guesses.length||s.guesses.length>9)return null;
     const results=[...s.flags,s.status==='won'?s.guesses.length:0];
@@ -95,8 +101,9 @@ export function summary(rows,day,size){
 }
 export function priorBest(id,history){
   if(id==='rng')history=history.filter(r=>typeof r?.display==='string'&&r.display.endsWith('/17'));
-  // Five-round duels are not compared with the old ten-round scores.
-  if(id==='food-duel'&&history.some(r=>r?.display?.endsWith('/5')))history=history.filter(r=>r?.display?.endsWith('/5'));
+  // A new edition with another scale is not compared with the scores of the old one.
+  const scale={'food-duel':'/5',jar:'/5',morse:'/4',history:'/4',mix:'/300'}[id];
+  if(scale&&history.some(r=>r?.display?.endsWith(scale)))history=history.filter(r=>r?.display?.endsWith(scale));
   const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id);
   if(!lower&&!['map','chain','moreless','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals'].includes(id))return '';
   const scores=history.filter(r=>r&&typeof r.display==='string'&&(!lower||r.status==='won')&&/^\d{1,4}\/[1-9]\d{0,3}$/.test(r.display)&&parseInt(r.display)<=Number(r.display.split('/')[1]));
@@ -115,9 +122,9 @@ export function readLedger(storage,modes,day,lang,selected,level){
   const history=[];
   const keys=typeof storage.keys==='function'?storage.keys():Array.from({length:storage.length},(_,i)=>storage.key(i));
   for(const key of keys){
-    const match=/^(collon-daily-(?:extra-b-|[acde]-|moreless-)?v[123]|collon-finish-v1):(\d{4}-\d\d-\d\d):(?:(tr|en|shared|geo|easy|medium|hard):)?([a-z-]+)$/.exec(key);
+    const match=/^(collon-daily-(?:extra-b-|[acde]-|moreless-)?v[123]|collon-finish-v1):(\d{4}-\d\d-\d\d):(?:(?:(tr|en)-)?(tr|en|shared|geo|easy|medium|hard):)?([a-z-]+)$/.exec(key);
     if(!match)continue;
-    const [,prefix,date,locale,id]=match;
+    const [,prefix,date,tongue,locale,id]=match;
     if(!ids.has(id)||date>day||!Number.isFinite(Date.parse(date))||iso(Date.parse(date)/86400000)!==date)continue;
     let s;
     try{s=JSON.parse(storage.getItem(key))}catch{continue}
@@ -125,12 +132,13 @@ export function readLedger(storage,modes,day,lang,selected,level){
     const result=saved?(['won','lost','completed'].includes(s?.status)&&s.version===1?s:null):outcome(id,s,locale);
     if(result){rows.push([date,id]);perfect ||= result.perfect===true}
     if(result&&date<day&&id===selected)history.push(result);
-    if(saved||date!==day||(['tr','en'].includes(locale)&&locale!==lang))continue;
+    if(saved||date!==day||tongue&&tongue!==lang||(['tr','en'].includes(locale)&&locale!==lang))continue;
     if(level&&selected===id&&level!==locale)continue;
     if(result)current.set(id,result);
     else if(s && (s.status==='playing'||s.status==null)){
-      if(Object.hasOwn(limits,id)){
-        if(Number.isInteger(s.round)&&s.round>0&&s.round<limits[id])active.add(id);
+      if(s.version===3){if(s.moved===true)active.add(id)}
+      else if(Object.hasOwn(limits,id)){
+        if(Number.isInteger(s.round)&&(s.round>0||s.tries?.length)&&s.round<limits[id])active.add(id);
       }else if(['five','flag','globe','rng','animals','morse'].includes(id)&&s.version!==2){
         if((id==='flag'&&Array.isArray(s.flags)&&s.flags.length)||(s.status==='playing'&&Array.isArray(s.guesses)&&s.guesses.length>0))active.add(id);
       }else if(id==='animals'&&s.version===2){

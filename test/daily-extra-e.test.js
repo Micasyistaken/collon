@@ -7,7 +7,7 @@ const ids=['orbs','rng','wend','nodes','magnitude','districts','revealed','anima
 test('the ten daily concepts are catalogued and routed',()=>{
   const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
   for(const id of ids)assert.match(html,new RegExp(`id:'${id}'.*group:'e'.*playable:true`));
-  assert.match(html,/daily-extra-e\.js\?v=20261216','mountGroupE'/);
+  assert.match(html,/daily-extra-e\.js\?v=\d+\w?','mountGroupE'/);
 });
 test('daily generators are deterministic and have valid solutions in both languages',()=>{
   for(let n=1;n<=31;n++)for(const lang of ['en','tr']){

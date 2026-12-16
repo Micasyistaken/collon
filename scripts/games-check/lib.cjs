@@ -32,7 +32,7 @@ exports.run=async(name,fn)=>{
       const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
       const rgba=c=>{cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);const d=cv.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],d[3]/255]};
       const lum=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
-      for(const el of host.querySelectorAll('button,a,input:not([type=range]):not([type=checkbox]),select')){if(el.matches('p a,li a,small a,figcaption a'))continue;const r=el.getBoundingClientRect();if(r.width&&(r.width<43.5||r.height<43.5))small.push((el.className||el.tagName)+':'+el.textContent.trim().slice(0,14)+' '+r.width.toFixed(0)+'x'+r.height.toFixed(0))}
+      for(const el of host.querySelectorAll('button,a,input:not([type=range]):not([type=checkbox]),select')){if(el.matches('p a,li a,small a,figcaption a'))continue;const r=el.getBoundingClientRect();const min=el.closest('[data-dense]')?26.5:43.5;/* sık tahtalar: büyük hücre yerine kaydırma ve uzun basma */if(r.width&&(r.width<min||r.height<min))small.push((el.className||el.tagName)+':'+el.textContent.trim().slice(0,14)+' '+r.width.toFixed(0)+'x'+r.height.toFixed(0))}
       for(const el of host.querySelectorAll('*')){
         if(el.closest('svg,[aria-hidden=true]')||el.matches(':disabled,:disabled *')||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!el.getClientRects().length)continue;
         const st=getComputedStyle(el);let bg=null,image=false;

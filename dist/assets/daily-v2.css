@@ -39,21 +39,6 @@
 @media(max-width:700px){.a-food-lists{gap:12px}.daily-a .a-food-choice small{padding-inline:4px}}
 .daily-game[data-mini-game] .v2 .daily-e-head .daily-e-kicker{color:color-mix(in srgb,var(--game-accent,var(--brand-action)) 72%,var(--brand-text))}
 .daily-game[data-mini-game=animals] .v2 .daily-e-panel::before{content:none}
-/* Daily Putt */
-.putt-card{width:100%;max-width:460px;margin:0 auto 18px;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:center}
-.putt-card :is(th,td){padding:7px 6px;border-bottom:1px solid var(--brand-line);font-size:.95rem}.putt-card :is(th:first-child){text-align:left;color:var(--brand-muted);font-size:.85rem}
-.putt-card [aria-current]{box-shadow:inset 0 -3px 0 var(--brand-action)}
-.putt-stage{display:grid;grid-template-columns:minmax(0,400px) minmax(220px,1fr);gap:26px;align-items:start}
-.daily-game .putt-green{display:block;width:100%;height:auto;border:8px solid #6b4a33;border-radius:14px;background:#3f8a4d;cursor:crosshair;touch-action:none;user-select:none}
-.putt-green:focus-visible{outline:3px solid var(--brand-action);outline-offset:3px}
-.p-sand{fill:url(#putt-sand);stroke:#c9ae6a;stroke-width:2}.p-water{fill:#2f8fd0;stroke:#bfe6ff;stroke-width:3}.p-wave{fill:none;stroke:#d6f0ff;stroke-width:2.5;stroke-linecap:round}
-.p-shade{fill:#17391f;opacity:.4}.p-wall{fill:#c89463;stroke:#5c3d27;stroke-width:2}.p-post{fill:#f3efe4;stroke:#b3402e;stroke-width:5}
-.p-tee{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2;stroke-dasharray:4 5}.p-cup{fill:#10231a;stroke:#fff;stroke-width:2.5}
-.p-pole{stroke:#fff;stroke-width:3;stroke-linecap:round}.p-flag{fill:#e2453a}.p-aim{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:1 10;stroke-linecap:round}
-.p-ball{fill:#fff;stroke:#10231a;stroke-width:2}
-.putt-side{display:grid;gap:14px;justify-items:stretch}.putt-side label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-weight:700;color:var(--brand-text)}.putt-side label input{grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:var(--brand-action)}
-.putt-note{min-height:1.5em;margin:0;font-weight:700}.putt-total{margin:0;font-size:2.6rem;font-weight:800;line-height:1.15}.putt-total small{display:block;font-size:1rem;font-weight:650;color:var(--brand-muted)}
-.putt-keys{margin:0}@media(hover:none){.putt-keys{display:none}}
 @media(max-width:700px){.putt-stage{grid-template-columns:1fr;gap:14px}.daily-game .putt-green{width:min(100%,56vh);margin-inline:auto;border-width:6px}}
 .daily-game[data-mini-game] .v2 .daily-e-panel .daily-e-btn{border:1px solid var(--brand-line);border-radius:10px;background:var(--brand-soft);color:var(--brand-text);min-height:48px;padding:10px 20px;font-weight:750}
 .daily-game[data-mini-game] .v2 .daily-e-panel .daily-e-btn.primary{border-color:var(--brand-action);background:var(--brand-action);color:var(--brand-action-text)}
