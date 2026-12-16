@@ -24,6 +24,7 @@ import {makeTrivia3,triviaInitial,loadTrivia3,playTrivia} from '../dist/assets/d
 import {makeScale3,scale3Initial,loadScale3,playScale,boxes} from '../dist/assets/daily-scale-v3.js';
 import {shapeOf} from '../dist/assets/daily-scale-shapes.js';
 import {scaleItems} from '../dist/assets/daily-scale-data.js';
+import {makePerception,perceptionInitial,loadPerception,playPerception,points as seePoints,goal,average} from '../dist/assets/daily-perception-v3.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -173,4 +174,16 @@ test('scale v3: a silhouette for everything, true proportions, checked saves',()
   for(const day of days)for(const r of makeScale3(day).rounds)for(const guess of [1/15,1,15]){const [a,b]=boxes(r.reference,r.target,guess,320,230),k=r.target.measure==='height'?'h':'w';assert.ok(Math.abs(b[k]/a[k]/guess-1)<1e-6);assert.ok(a.w+b.w<=320&&Math.max(a.h,b.h)<=230)}
   const p=makeScale3(days[0]),s=scale3Initial();for(const r of p.rounds){s.value=Math.log(r.ratio)/Math.log(15);playScale(p,s,'lock');assert.equal(playScale(p,s,'lock'),false);playScale(p,s,'next')}
   assert.deepEqual(outcome('magnitude',s),{status:'completed',display:'500/500',perfect:true});assert.equal(loadScale3(p,copy(s)).status,'completed');assert.equal(loadScale3(p,{version:3,guesses:[9]}).guesses.length,0);
+});
+test('perception v3: five bounded tests a day, drawn as asked',()=>{
+  for(const day of days){const p=makePerception(day);assert.deepEqual(p.targets.map(t=>t.kind),['count','track','angle','tempo','split']);assert.equal(p.dots.length,p.targets[0].answer);
+    assert.ok(p.dots.every(([x,y],i)=>x>10&&x<590&&y>10&&y<390&&p.dots.every(([a,b],j)=>j<=i||Math.hypot(a-x,b-y)>=18)));
+    for(const t of p.targets)assert.equal(seePoints(t,t.kind==='tempo'?0:goal(t)),100)}
+});
+test('perception v3: a full game, order of steps, saves',()=>{
+  const p=makePerception(days[0]),s=perceptionInitial();assert.equal(playPerception(p,s,'lock'),false);
+  for(const t of p.targets){if(s.phase==='idle'){playPerception(p,s,'start');assert.equal(playPerception(p,s,'lock'),false);if(['count','track'].includes(t.kind))assert.equal(loadPerception(p,copy(s)).phase,'answer');playPerception(p,s,'seen')}
+    if(t.kind==='tempo')playPerception(p,s,'taps',0);else{s.value=goal(t);playPerception(p,s,'lock')}assert.equal(playPerception(p,s,'lock'),false);assert.equal(loadPerception(p,copy(s)).phase,'told');playPerception(p,s,'next')}
+  assert.deepEqual(outcome('perception',s),{status:'completed',display:'100/100',perfect:true,marks:'◆ ◆ ◆ ◆ ◆'});assert.equal(average(p,loadPerception(p,copy(s))),100);
+  assert.equal(loadPerception(p,{version:3,values:[500]}).values.length,0);assert.equal(seePoints(p.targets[2],(p.targets[2].answer+180)%360),0);
 });
