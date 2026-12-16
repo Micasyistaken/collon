@@ -159,35 +159,10 @@
   "year": "MÖ 620",
   "status": "doğru"
  },
- "ki_868b4f78-3a2a-47cd-879a-2c3136c24045": {
-  "item": "Q48305",
-  "year": "MÖ 480",
-  "status": "kaynakta kesin yıl yok"
- },
  "ki_a55b6002-54d8-40f1-8987-fe0c370ca813": {
   "item": "Q7235",
   "year": "MÖ 496",
   "status": "doğru"
- },
- "ki_f57e63ec-d622-4615-820d-4d499f5d6573": {
-  "item": "Q9441",
-  "year": "MÖ 500",
-  "status": "kaynakta kesin yıl yok"
- },
- "ki_efd6cb6b-150f-47da-90e8-f3bcbbdde60d": {
-  "item": "Q153187",
-  "year": "MÖ 500",
-  "status": "kaynakta kesin yıl yok"
- },
- "ki_06d97077-8aaa-4483-8360-ccd3340c37a7": {
-  "item": "Q176287",
-  "year": "MÖ 500",
-  "status": "kaynakta kesin yıl yok"
- },
- "ki_ef7e7acb-362d-4350-995d-c0157bc403bb": {
-  "item": "Q125247",
-  "year": "MÖ 500",
-  "status": "kaynakta kesin yıl yok"
  },
  "ki_fc570a20-9266-407b-9a8a-07506862729e": {
   "item": "Q191964",
@@ -198,16 +173,6 @@
   "item": "Q4604",
   "year": "MÖ 479",
   "status": "doğru"
- },
- "ki_15420fdf-55c0-4e64-8dd1-9cbd38e7c8c0": {
-  "item": "Q10261",
-  "year": "MÖ 490",
-  "status": "kaynakta kesin yıl yok"
- },
- "ki_7561e335-9d32-4f1b-a36f-7c9915542b1c": {
-  "item": "Q41980",
-  "year": "MÖ 360",
-  "status": "kaynakta kesin yıl yok"
  },
  "ki_b3a45a5a-e6fd-4447-81f9-2467ba27f6f5": {
   "item": "Q43216",
@@ -224,20 +189,10 @@
   "year": "MÖ 55",
   "status": "doğru"
  },
- "ki_52bbcf32-b932-437d-ad15-5099ca34208b": {
-  "item": "Q288467",
-  "year": "MÖ 400",
-  "status": "kaynakta kesin yıl yok"
- },
  "ki_f1748aa2-c766-44fd-b2b8-c8768bc47b33": {
   "item": "Q294092",
   "year": "MÖ 403",
   "status": "doğru"
- },
- "ki_08f71ead-4207-4f17-98bc-3b0c45945f75": {
-  "item": "Q298860",
-  "year": "MÖ 500",
-  "status": "kaynakta kesin yıl yok"
  },
  "ki_13fd5d39-859d-4660-90b8-3c67e5fd81f3": {
   "item": "Q325955",
@@ -253,11 +208,6 @@
   "item": "Q311485",
   "year": "MÖ 499",
   "status": "doğru"
- },
- "ki_bc58c9c2-6469-4f57-bd90-329a34ac2065": {
-  "item": "Q311835",
-  "year": "MÖ 570",
-  "status": "kaynakta kesin yıl yok"
  },
  "ki_f7b9cfe5-0a8f-4065-a2d6-78c3c7227103": {
   "item": "Q312682",

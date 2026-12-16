@@ -42,8 +42,8 @@ test('a position answer has no broader or narrower position beside it',()=>{
 
 test('questions sent to review are out of the pool but keep their place in the daily edition',()=>{
   const old=rd('assets/daily-retired-v1.json').questions,ids=new Set(rd('assets/daily-ids-v1.json'));
-  assert.equal(old.length,31);
-  for(const q of old){assert(!live.has(q.id),q.id);assert.equal(q.from,'2026-12-17');assert(ids.has(q.id)||/https?:/.test(q.options.join()),q.id)}
+  assert.equal(old.length,41);assert.equal(old.filter(q=>/düşünürü .* hangi yılda (doğmuştur|ölmüştür)/.test(q.question)&&!q.from).length,10);
+  for(const q of old){assert(!live.has(q.id),q.id);assert.ok(!q.from||q.from==='2026-12-17');assert(ids.has(q.id)||/https?:/.test(q.options.join()),q.id)}
 });
 
 test('an unknown source value never becomes an answer',()=>{
