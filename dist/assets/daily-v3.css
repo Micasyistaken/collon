@@ -409,3 +409,15 @@
 @media(max-width:760px){.sky3-wrap{grid-template-columns:1fr;gap:14px}.sky3{gap:3px;padding:4px}}
 @media(max-width:400px){.sky3{gap:2px;padding:2px;margin-inline:-14px;border-radius:9px}}
 @media(min-width:761px){.last3-side .daily-e-row,.sky3-side .daily-e-row{justify-content:flex-start}}
+
+/* Word Weave */
+.weave3{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;width:100%;margin:16px auto}.weave3.is-5{max-width:390px}.weave3.is-7{max-width:500px}.weave3.is-9{max-width:600px}
+.daily-e-panel .weave3 button{display:grid;place-items:center;min-width:0;min-height:0;aspect-ratio:1;padding:0;border:2px solid #9fb0c8;border-radius:8px;background:#fff;color:#16242e;font:800 clamp(1.05rem,5vw,1.9rem)/1 "Collon UI",Arial,sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.daily-e-panel .weave3 button:disabled{opacity:1;cursor:default}.daily-e-panel .weave3 button:hover:not(:disabled){border-color:#3a1dff}
+.daily-e-panel .weave3 .is-ok,.weave3-key .is-ok{background:#5dfbc2;border-color:#16a77a}.daily-e-panel .weave3 .is-near,.weave3-key .is-near{background:#ffd76a;border-color:#c48f00}
+.daily-e-panel .weave3 .is-held,.daily-e-panel .weave3 .is-target{outline:4px solid #3a1dff;outline-offset:-1px}.daily-e-panel .weave3 .is-lifted{position:relative;z-index:4;box-shadow:0 10px 20px rgba(15,25,50,.35)}
+html[data-theme=dark] .daily-e-panel .weave3 :is(.is-held,.is-target){outline-color:#fff}
+.weave3.is-9 button{font-size:clamp(.95rem,4.200vw,1.600rem)!important}
+.weave3-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin:6px 0 0;font-size:.95rem}.weave3-key i{width:20px;height:20px;margin-left:12px;border:2px solid;border-radius:5px}
+@media(prefers-reduced-motion:no-preference){.weave3 .is-new{animation:weave3-in .22s ease-out}}@keyframes weave3-in{from{transform:scale(.7)}}
+@media(max-width:480px){.weave3{gap:3px}.weave3.is-9,.weave3.is-7{margin-inline:-12px;width:auto;gap:2px}.daily-e-panel .weave3.is-9 button{border-width:1px;border-radius:5px}}

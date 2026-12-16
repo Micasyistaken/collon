@@ -17,6 +17,9 @@ import {makePieces3,piecesInitial,loadPieces,playPieces,boardAfter} from '../dis
 import {makeMix3,mixInitial,loadMix,playMix,closeness} from '../dist/assets/daily-mix-v3.js';
 import {makeSunMoon,sunInitial,loadSun,playSun,follow} from '../dist/assets/daily-sunmoon-v3.js';
 import {countTangoSolutions,validateTango} from '../dist/assets/daily-extra-b.js';
+import {makeWeave3,weaveInitial,loadWeave,swapLetters} from '../dist/assets/daily-weave-v3.js';
+import {lexicon} from '../dist/assets/daily-lexicon-v1.js';
+import {weaveBank} from '../dist/assets/daily-weave-v2.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -138,4 +141,15 @@ test('sun and moon v3: every board has one answer that follows without a guess',
   for(const level of ['easy','medium','hard']){const seen=new Set();for(const [i,day] of days.entries()){const p=makeSunMoon(day,'en',level);assert.ok(validateTango(p,p.solution),level+day);assert.deepEqual(follow(p,level!=='easy'),p.solution,level+day);if(level!=='hard'&&i%5===0)assert.equal(countTangoSolutions(p,2),1);seen.add(JSON.stringify([p.givens,p.constraints]))}assert.equal(seen.size,365,level)}
   const p=makeSunMoon(days[0],'en','hard'),s=sunInitial(p);assert.equal(playSun(p,s,'c-'+p.givens.findIndex(v=>v!==null)),false);p.solution.forEach((v,i)=>{if(p.givens[i]===null)playSun(p,s,(v?'moon-':'sun-')+i)});
   assert.deepEqual(outcome('tango',s,'hard'),{status:'won',display:'',perfect:true});assert.equal(loadSun(p,copy(s)).status,'won');const l=sunInitial(p);playSun(p,l,'reveal');assert.equal(l.status,'playing');playSun(p,l,'reveal');assert.equal(l.status,'lost');
+});
+test('word weave v3: three levels from reviewed words, a new board every day, always solvable in time',()=>{
+  for(const lang of ['en','tr']){const known=new Set([...lexicon[lang].five,...weaveBank(lang).flat(2)]);for(const level of ['easy','medium','hard']){const seen=new Set(),last=new Map();
+    for(const [d,day] of days.entries()){const p=makeWeave3(day,lang,level),s=weaveInitial(p);assert.equal(p.words.length,{easy:6,medium:8,hard:10}[level]);assert.equal(new Set(p.words).size,p.words.length);seen.add(p.words.join());
+      p.lines.forEach((line,i)=>assert.equal(line.map(c=>p.solution[c]).join(''),p.words[i]));
+      for(const w of p.words){assert.ok(known.has(w),w);if(level!=='medium'&&last.has(w))assert.ok(d-last.get(w)>=12,w+day);last.set(w,d)}
+      for(const i of p.active)if(s.letters[i]!==p.solution[i]&&s.status==='playing'){const j=p.active.find(j=>j>i&&s.letters[j]===p.solution[i]&&s.letters[j]!==p.solution[j]);swapLetters(p,s,i,j)}
+      assert.equal(s.status,'won',level+day);assert.ok(s.swaps<p.limit,level+day)}
+    assert.equal(seen.size,365)}}
+  const p=makeWeave3(days[0],'tr','hard'),s=weaveInitial(p),wrong=()=>p.active.filter(i=>s.letters[i]!==p.solution[i]);while(s.status==='playing'){const [a]=wrong(),b=p.active.find(j=>s.letters[j]!==s.letters[a]&&p.solution[j]!==s.letters[a]&&p.solution[a]!==s.letters[j]);swapLetters(p,s,a,b)}
+  assert.deepEqual(outcome('weave',s,'hard'),{status:'lost',display:'34/34',perfect:false});assert.equal(loadWeave(p,copy(s)).status,'lost');assert.equal(loadWeave(p,{version:3,letters:p.solution.map(v=>v&&'A'),swaps:0}).swaps,0);
 });
