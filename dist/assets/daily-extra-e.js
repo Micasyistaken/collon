@@ -107,7 +107,7 @@ async function questionFor(day){
 function beepMorse(code,wpm,volume){const AudioContext=window.AudioContext||window.webkitAudioContext;if(!AudioContext)throw Error('Audio');const ctx=new AudioContext(),unit=1.2/wpm,master=ctx.createGain();master.gain.value=volume/100;master.connect(ctx.destination);let at=ctx.currentTime+.07;for(const symbol of code){if(symbol===' '){at+=unit*2;continue}const length=symbol==='.'?unit:unit*3,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=660;gain.gain.setValueAtTime(0.0001,at);gain.gain.exponentialRampToValueAtTime(.12,at+.005);gain.gain.setValueAtTime(.12,at+length-.005);gain.gain.exponentialRampToValueAtTime(.0001,at+length);osc.connect(gain).connect(master);osc.start(at);osc.stop(at+length);at+=length+unit}const timer=setTimeout(()=>ctx.close(),Math.max(0,(at-ctx.currentTime+1)*1000));return ()=>{clearTimeout(timer);if(ctx.state!=='closed')ctx.close()}}
 export async function mountGroupE(id,element){
  if(!IDS.includes(id))throw Error(`Unknown daily game: ${id}`);
- if(id==='animals'&&utcDayKey()>='2026-12-16')return (await import('./daily-animals-v2.js?v=20261216')).mountAnimals2(element);
+ if(id==='animals'&&utcDayKey()>='2026-12-16')return (await import('./daily-animals-v2.js?v=20261217g')).mountAnimals2(element);
  if(id==='magnitude'&&utcDayKey()>='2026-12-16')return (await import('./daily-scale-v2.js?v=20261216')).mountScale2(element);
  // An open page moves to the new edition the moment its first UTC day begins.
  if(id==='animals'||id==='magnitude'){const hop=setInterval(()=>{if(!element.isConnected)clearInterval(hop);else if(utcDayKey()>='2026-12-16'){clearInterval(hop);location.reload()}},1000)}

@@ -99,23 +99,24 @@ const T={
 const img=(a,alt,eager)=>`<img src="assets/daily-animals/${a.photo.file}" width="${a.photo.width}" height="${a.photo.height}" ${a.photo.height>a.photo.width?'class="is-tall"':''} alt="${esc(alt)}" ${eager?'':'loading="lazy"'} decoding="async">`;
 const credit=(a,l)=>`<li>${esc(a[l])} · <a href="${esc(a.photo.source)}" target="_blank" rel="noopener noreferrer">${esc(a.photo.creator)}, ${esc(a.photo.license)}</a> · <a href="https://www.gbif.org/species/${a.key}" target="_blank" rel="noopener noreferrer">GBIF</a></li>`;
 const lineage=(a,l)=>`${groupName(a.class,l)} › ${groupName(a.order,l)} › ${groupName(a.family,l)}`;
+const branch=(a,l)=>`<ol class="zoo3-branch" aria-label="${T[l].tax}">${[a.class,a.order,a.family].map(g=>`<li>${esc(groupName(g,l))}</li>`).join('')}<li><i>${esc(a.species)}</i></li></ol>`;
 export function safariView(p,s,l){
   const t=T[l],right=s.answers.filter((n,i)=>n===p.rounds[i].answer).length;
+  const pips=`<ol class="v3-pips" aria-label="${t.score}: ${right}">${p.rounds.map((r,i)=>{const told=i<s.answers.length,ok=told&&s.answers[i]===r.answer;return `<li class="${told?(ok?'hit':'miss'):i===s.answers.length?'now':''}">${told?(ok?'✓':'×'):i+1}</li>`}).join('')}</ol>`;
   if(s.status!=='playing'){
     const met=p.rounds.map(r=>r.options[r.answer]);
-    return `<div class="daily-e-number">${s.score}/${ROUNDS}</div><h2>${t.done}</h2><ul class="safari-met">${met.map((a,i)=>`<li>${img(a,'')}<span><b>${s.answers[i]===p.rounds[i].answer?'✓':'×'} ${esc(a[l])}</b><small>${esc(lineage(a,l))}</small></span></li>`).join('')}</ul><details class="safari-credit"><summary>${t.source}</summary><ul>${met.map(a=>credit(a,l)).join('')}</ul><p>GBIF Backbone Taxonomy, <a href="https://doi.org/10.15468/39omei" target="_blank" rel="noopener noreferrer">10.15468/39omei</a>, CC BY 4.0</p></details>`;
+    return `${pips}<div class="v3-result ${s.score===ROUNDS?'won':''}" role="status"><strong>${s.score}/${ROUNDS}</strong><p>${t.done}</p></div><ul class="zoo3-met">${met.map((a,i)=>`<li>${img(a,'')}<b>${s.answers[i]===p.rounds[i].answer?'✓':'×'} ${esc(a[l])}</b><small>${esc(lineage(a,l))}</small></li>`).join('')}</ul><details class="safari-credit"><summary>${t.source}</summary><ul>${met.map(a=>credit(a,l)).join('')}</ul><p>GBIF Backbone Taxonomy, <a href="https://doi.org/10.15468/39omei" target="_blank" rel="noopener noreferrer">10.15468/39omei</a>, CC BY 4.0</p></details>`;
   }
   const n=s.seen?s.answers.length-1:s.answers.length,r=p.rounds[n],picked=s.seen?s.answers[n]:null,good=r.options[r.answer],shown=r.type==='name'?good:r.subject;
   const ask=r.type==='name'?t.name:r.type==='kin'?t.kin(l==='en'?r.subject.en.toLowerCase().replace(/\b(african|asian|american|european|eurasian|arctic|sumatran)\b/g,c=>c[0].toUpperCase()+c.slice(1)):r.subject.tr):t.odd(groupName(r.order,l));
   const why=r.type==='kin'?(r.subject.genus===good.genus?t.why.kinGenus(r.subject[l],good[l],good.genus):t.why.kinFamily(r.subject[l],good[l],groupName(good.family,l))):r.type==='odd'?t.why.odd(good[l],groupName(good.order,l)):'';
   const pics=r.type!=='name';
-  const option=(a,i)=>`<button type="button" class="safari-option ${picked===null?'':i===r.answer?'is-right':i===picked?'is-wrong':'is-rest'}" data-act="pick-${i}" ${picked===null?'':'disabled'}>${pics?img(a,'',true):''}<span>${picked===null?'':i===r.answer?'✓ ':i===picked?'× ':''}${esc(a[l])}</span></button>`;
+  const option=(a,i)=>`<button type="button" class="safari-option ${picked===null?'':i===r.answer?'is-right':i===picked?'is-wrong':'is-rest'}" data-act="pick-${i}" ${picked===null?'':'disabled'}>${pics?img(a,'',true):''}<span><kbd aria-hidden="true">${picked===null?i+1:i===r.answer?'✓':i===picked?'×':i+1}</kbd>${esc(a[l])}</span></button>`;
   const photos=[...new Set([...(shown?[shown]:[]),...(pics?r.options:[])])];
-  return `<div class="daily-e-row between"><span class="daily-e-stat">${t.round} <strong>${n+1}/${ROUNDS}</strong></span><span class="daily-e-stat">${t.score} <strong>${right}</strong></span></div>
-  ${shown?`<div class="safari-photo">${img(shown,r.type==='name'?t.name:r.subject[l],true)}</div>`:''}<h2>${esc(ask)}</h2>
-  <div class="safari-options${pics?' has-pics':''}">${r.options.map(option).join('')}</div>
-  ${picked===null?'':`<div class="safari-answer" role="status"><strong>${picked===r.answer?t.right:`${t.wrong}. ${t.answer}: ${esc(good[l])}`}</strong>${why?`<p>${esc(why)}</p>`:''}<p>${esc(good[l])} (<i>${esc(good.species)}</i>): ${esc(lineage(good,l))}</p></div>
-  <div class="daily-e-row">${btn('next',s.answers.length===ROUNDS?t.end:t.next,{primary:true}).replace('<button','<button data-focus')}</div><details class="safari-credit"><summary>${t.source}</summary><ul>${photos.map(a=>credit(a,l)).join('')}</ul></details>`}`;
+  return `${pips}<div class="zoo3 is-${r.type}">${shown?`<div class="safari-photo">${img(shown,r.type==='name'?t.name:r.subject[l],true)}</div>`:''}<div class="zoo3-ask"><h2>${esc(ask)}</h2>${pics?'</div>':''}
+  <div class="safari-options${pics?' has-pics':''}">${r.options.map(option).join('')}</div>${pics?'':'</div>'}</div>
+  ${picked===null?'':`<div class="zoo3-told"><div role="status"><strong>${picked===r.answer?t.right:`${t.wrong}. ${t.answer}: ${esc(good[l])}`}</strong>${why?`<p>${esc(why)}</p>`:''}</div>${btn('next',s.answers.length===ROUNDS?t.end:t.next,{primary:true}).replace('<button','<button data-focus')}${branch(good,l)}</div>
+  <details class="safari-credit"><summary>${t.source}</summary><ul>${photos.map(a=>credit(a,l)).join('')}</ul></details>`}`;
 }
 export const mountAnimals2=element=>mountKit(element,{id:'animals',title:{en:'Animal Trivia',tr:'Hayvan Bilgisi'},
   help:{en:'Six photo questions: name the animal, find its closest relative, spot the one that does not belong. Each answer shows where the animal sits in the family tree.',tr:'Fotoğraflı altı soru: hayvanı tanı, en yakın akrabasını bul, gruba ait olmayanı seç. Her cevap hayvanın akrabalık ağacındaki yerini gösterir.'},

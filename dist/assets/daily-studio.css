@@ -27,12 +27,6 @@
 .daily-game[data-mini-game=chain] .daily-clues span{background:#ffe6b4;color:#342339;box-shadow:0 5px #bb825c;transform:rotate(-3deg);font-family:Georgia,serif;max-width:100%;overflow-wrap:anywhere}
 .daily-game[data-mini-game=chain] .daily-clues span:last-child{transform:rotate(3deg);background:#fff7e8}
 .daily-game .daily-chain .btn.pri{background:#ffcd74;color:#351e36}
-.daily-game[data-mini-game] .daily-puzzle.daily-flag{background:#f7f0e0;color:#282546;border:6px double #9e4337;border-radius:5px}
-.daily-game .daily-flag-visual{border-radius:2px;box-shadow:3px 4px 0 #cbbda7}
-.daily-game[data-mini-game=flag] .daily-flag-mask i{display:grid;place-items:center;font:italic 24px Georgia,serif;background:#253155;color:#cedaff;border:1px dashed #a6b2d0}
-.daily-game .daily-flag-side>p{color:#57362f}
-.daily-game .daily-flag-side>p b{font:700 2rem Georgia,serif}
-.daily-game .daily-flag-side .btn.pri{background:#a32f26;color:#fff}
 .daily-directory .daily-tile[data-game=five]{--tile-bg:#144e43!important;--tile-ink:#ebfff4!important}
 .daily-directory .daily-tile[data-game=path]{--tile-bg:#fdbe65!important;--tile-ink:#442416!important}
 .daily-directory .daily-tile[data-game=mini-sudoku]{--tile-bg:#dbe6ff!important;--tile-ink:#102f64!important}
@@ -51,7 +45,6 @@
 .daily-game .daily-five-row.latest span{animation:studioPrint .32s ease-out backwards}
 .daily-five-row.latest span:nth-child(even){animation-delay:.07s}
 .daily-game[data-mini-game=chain] .daily-clues span{animation:studioSlip .28s ease-out}
-.daily-game[data-mini-game=flag] .daily-flag-mask i.open:last-of-type,.daily-game[data-mini-game=flag] .daily-flag-mask i.open:not(:has(+.open)){animation:studioLift .3s ease-in both}
 .chart-course{animation:studioLine .6s linear}
 .daily-game .daily-guess-list>div:first-child,.daily-game .dj:not([hidden]){animation:studioSlip .2s ease-out}
 .daily-game button:active:not(:disabled){scale:.97}
@@ -67,7 +60,6 @@
 .daily-game[data-mini-game] .daily-d-panel .daily-d-grid{width:min(100%,410px)}
 .daily-game[data-mini-game=nodes] .daily-e-canvas :is(text,.point,.pencil){pointer-events:none}
 .daily-game[data-mini-game=chain] .daily-chain .daily-feedback{background:#432854;color:#fff6db}
-.daily-game .daily-flag-side .daily-finish,.daily-game .daily-flag-side .daily-guess-list>div{color:var(--brand-text);background:var(--brand-surface)}
 .daily-game .daily-five-row.current span:empty{background:#1e2e41}
 .daily-game .daily-d-panel:has(.daily-d-words){text-align:center}
 .daily-game .daily-d-panel:has(.daily-d-words) form{justify-content:center}

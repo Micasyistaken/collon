@@ -53,7 +53,6 @@
 
 /* Geography and food: preserve the real flags and photos; frame their playable visual. */
 .daily-game:is([data-mini-game="map"],[data-mini-game="globe"],[data-mini-game="border"]) :is(.daily-world,.daily-c-border-map){box-shadow:0 0 0 6px color-mix(in srgb,var(--game-accent) 12%,transparent);border-color:var(--game-rule)}
-.daily-game[data-mini-game="flag"] .daily-flag-visual{border:4px solid var(--brand-surface);outline:1px solid var(--game-rule);box-shadow:0 14px 28px color-mix(in srgb,var(--brand-text) 14%,transparent)}
 .daily-game[data-mini-game="food-atlas"] .daily-c-food-layout{grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr)}
 .daily-game[data-mini-game="food-atlas"] .daily-c-food-photo img{height:clamp(300px,40vw,460px);border:3px solid var(--brand-surface);outline:1px solid var(--game-rule)}
 .daily-game[data-mini-game="food-duel"] .a-food-choice{background:var(--brand-surface);border-bottom:4px solid var(--game-rule)}

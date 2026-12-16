@@ -1,7 +1,7 @@
 // Trivia Walk, third edition: twelve steps of general knowledge, one of them history.
 import {general} from './daily-general.js';
 import {famousEvents} from './daily-history-famous.js?v=20261217c';
-import {species,groupName} from './daily-animals-v2.js?v=20261216';
+import {species,groupName} from './daily-animals-v2.js?v=20261217g';
 import {dailyIndex,dailySample} from './daily-core.js';
 import {rested} from './daily-deck.js?v=20261216';
 import {mountKit,esc,btn,V3_START} from './daily-kit.js?v=20261217a';
@@ -39,7 +39,7 @@ function animalOf(day){
 export function makeTrivia3(day){
   const steps=Object.entries(PLAN).flatMap(([topic,n])=>rested(byTopic[topic],day,'walk3-'+topic,n,order=>{const s=[];for(const x of order){if(s.every(c=>c.set!==x.set))s.push(x);if(s.length===n)break}return s},V3_START).map(x=>fromFact(x,day)));
   const n=Math.round((Date.parse(day)-Date.parse(V3_START))/864e5);
-  steps.push(firstOf(day),n%3===1?fromFact(rested(byTopic.nature,day,'walk3-breed',1,o=>[o[0]],V3_START)[0],day):animalOf(day));
+  steps.push(firstOf(day),n%3===1?fromFact(byTopic.nature[Math.floor(n/3)*7%byTopic.nature.length],day):animalOf(day));
   // Easier steps first; inside a level the topics are shuffled.
   return {day,steps:dailySample(steps,day,'walk3-order',STEPS).sort((a,b)=>a.level-b.level)};
 }

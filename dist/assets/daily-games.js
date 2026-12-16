@@ -195,23 +195,23 @@ export async function mountDailyGame(id,element){
   }
   const small=country=>{const ring=(country.geometry.type==='Polygon'?[country.geometry.coordinates]:country.geometry.coordinates).map(p=>p[0]).flat();const x=ring.map(p=>p[0]),y=ring.map(p=>p[1]);return Math.max(...x)-Math.min(...x)<3.5&&Math.max(...y)-Math.min(...y)<3.5};
   function renderFlag(){
-    const round=state.flags.length, target=flagRound(countries,today)[round],won=state.status==='won',done=state.status!=='playing';
-    const order=dailySample([0,1,2,3,4,5,6,7,8],today,'tile-'+round,9);
-    const wins=state.flags.filter(Boolean).length+Number(won);
-    element.dataset.dailyStatus='playing';
-    const reveal=done?9:Math.min(9,state.guesses.length+1);
-    shell(`${progress(t().round,round+1,3)}<section class="daily-puzzle daily-flag"><div class="daily-flag-visual"><img src="assets/daily-flags/${target.code.toLowerCase()}.svg" alt="${done?esc(name(target,language)):language==='tr'?'Gizli bayrak':'Hidden flag'}"><div class="daily-flag-mask">${Array.from({length:9},(_,i)=>`<i aria-hidden="true" class="${order.indexOf(i)<reveal?'open':''} ${order[reveal-1]===i&&!done?'uncover':''}">${i+1}</i>`).join('')}</div></div><div class="daily-flag-side">${done?'':`<p>${t().remaining}: <b>${9-state.guesses.length}</b></p>`}${done?finishBanner(won,name(target,language)):countryForm(countries,t())}${message(state)}<div class="daily-guess-list">${state.guesses.slice().reverse().map(code=>{const c=countries.find(item=>item.code===code),km=Math.round(haversineKm(c.lat,c.lon,target.lat,target.lon));return `<div><b>${esc(name(c,language))}</b><span>${code===target.code?t().correct:`${km} ${t().km} · ${bearingDirection(c.lat,c.lon,target.lat,target.lon)}`}</span></div>`}).join('')}</div></div></section>`);
-    if(done&&round<2){
-      element.dataset.dailyStatus='playing';
-      const next=document.createElement('button');next.className='btn pri';next.textContent=t().next+' →';
-      next.onclick=()=>{if(!next.isConnected)return;state.flags.push(won?state.guesses.length:0);state.guesses=[];state.status='playing';state.notice='';save();render()};
-      element.querySelector('.daily-flag-side').prepend(next);
-    }else if(done){
-      element.dataset.dailyStatus=wins===3?'won':'lost';
-      const tally=document.createElement('strong');tally.textContent=t().score+' · '+wins+'/3';
-      element.querySelector('.daily-flag-side').prepend(tally);
-    }
-    element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries);if(!country){state.notice=t().invalidCountry;render();return}if(state.guesses.includes(country.code)){state.notice=t().already;render();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':state.guesses.length>=9?'lost':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
+    const rounds=flagRound(countries,today),round=state.flags.length,target=rounds[round],won=state.status==='won',done=state.status!=='playing',tr=language==='tr',over=done&&round===2;
+    const order=dailySample([0,1,2,3,4,5,6,7,8],today,'tile-'+round,9),tries=[...state.flags,...(done?[won?state.guesses.length:0]:[])],wins=tries.filter(Boolean).length;
+    const reveal=done?9:Math.min(9,state.guesses.length+1),file=c=>`assets/daily-flags/${c.code.toLowerCase()}.svg`;
+    const solved=n=>n?(tr?`${n}. tahminde bildin`:`Solved in ${n}`):(tr?'Bulunamadı':'Not found');
+    const turn=c=>{const r=Math.PI/180,d=(target.lon-c.lon)*r;return Math.round(Math.atan2(Math.sin(d)*Math.cos(target.lat*r),Math.cos(c.lat*r)*Math.sin(target.lat*r)-Math.sin(c.lat*r)*Math.cos(target.lat*r)*Math.cos(d))/r)};
+    const way=c=>(tr?{N:'kuzey',NE:'kuzeydoğu',E:'doğu',SE:'güneydoğu',S:'güney',SW:'güneybatı',W:'batı',NW:'kuzeybatı'}:{N:'north',NE:'northeast',E:'east',SE:'southeast',S:'south',SW:'southwest',W:'west',NW:'northwest'})[bearingDirection(c.lat,c.lon,target.lat,target.lon)];
+    const guessRow=code=>{const c=countries.find(v=>v.code===code),hit=code===target.code,km=Math.round(haversineKm(c.lat,c.lon,target.lat,target.lon)).toLocaleString(language);return `<li class="${hit?'is-hit':''}"><img src="${file(c)}" alt="" width="40" height="30"><b>${esc(name(c,language))}</b>${hit?`<span>${t().correct}</span>`:`<span>${km} km<i aria-hidden="true" style="transform:rotate(${turn(c)}deg)">↑</i><span class="visually-hidden">${way(c)}</span></span>`}</li>`};
+    shell(`<section class="daily-puzzle daily-flag flag3"><ol class="v3-pips" aria-label="${t().round} ${round+1} / 3">${rounds.map((_,i)=>`<li class="${i<tries.length?(tries[i]?'hit':'miss'):i===round?'now':''}">${i<tries.length?(tries[i]?'✓':'×'):i+1}</li>`).join('')}</ol>
+    ${over?`<div class="v3-result ${wins===3?'won':''}" role="status"><strong>${wins} / 3</strong><p>${tr?'bayrağı bildin. Yarın üç yeni bayrak.':'flags found. Three new ones tomorrow.'}</p></div><ul class="flag3-all">${rounds.map((c,i)=>`<li><img src="${file(c)}" alt="" width="320" height="240"><b>${esc(name(c,language))}</b><span>${tries[i]?'✓':'×'} ${solved(tries[i])}</span></li>`).join('')}</ul>`
+    :`<div class="flag3-play"><div class="daily-flag-visual"><img src="${file(target)}" alt="${done?esc(name(target,language)):tr?'Gizli bayrak':'Hidden flag'}"><div class="daily-flag-mask" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i class="${order.indexOf(i)<reveal?'open':''} ${order[reveal-1]===i&&!done?'uncover':''}"></i>`).join('')}</div></div>
+    <div class="daily-flag-side">${done?`<div class="flag3-told" role="status"><strong>${esc(name(target,language))}</strong><p>${solved(tries[round])}</p><button type="button" class="btn pri" data-flag-next>${t().next} →</button></div>`
+      :`<h2>${tr?'Bu hangi ülkenin bayrağı?':'Whose flag is this?'}</h2>${countryForm(countries,t())}<p class="flag3-left"><span>${t().remaining}: <b>${9-state.guesses.length}</b></span><span class="flag3-dots" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i class="${i<state.guesses.length?'used':''}"></i>`).join('')}</span></p>`}${message(state)}
+    ${state.guesses.length?`<ol class="flag3-guesses" aria-label="${tr?'Tahminlerin, en yenisi üstte':'Your guesses, newest first'}">${state.guesses.slice().reverse().map(guessRow).join('')}</ol>`:`<p class="flag3-tip">${tr?'Her yanlış tahmin bir parça daha açar; ok ve mesafe doğru ülkeyi gösterir.':'Every wrong guess opens another piece; the arrow and distance point to the right country.'}</p>`}</div></div>`}</section>`);
+    element.dataset.dailyStatus=over?(wins===3?'won':'lost'):'playing';
+    const next=element.querySelector('[data-flag-next]');
+    if(next){next.focus({preventScroll:true});next.onclick=()=>{if(!next.isConnected)return;state.flags.push(won?state.guesses.length:0);state.guesses=[];state.status='playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})}}
+    element.querySelector('form')?.addEventListener('submit',event=>{event.preventDefault();if(!event.currentTarget.isConnected||state.status!=='playing')return;const country=countryFromInput(element.querySelector('#daily-guess').value,countries),again=()=>{render();element.querySelector('#daily-guess')?.focus({preventScroll:true})};if(!country){state.notice=t().invalidCountry;again();return}if(state.guesses.includes(country.code)){state.notice=t().already;again();return}state.guesses.push(country.code);state.status=country.code===target.code?'won':state.guesses.length>=9?'lost':'playing';state.notice='';save();render();element.querySelector('#daily-guess')?.focus({preventScroll:true})});
   }
   function renderFive(){
     const bank=today>="2026-12-14"?lexicon[language].five:fiveLetterWords[language],answer=bank[dailyIndex(today,`five-${language}`,bank.length)],done=state.status!=='playing';

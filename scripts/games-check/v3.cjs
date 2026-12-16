@@ -18,6 +18,8 @@ run('v3',async({ok,matrix,layout})=>{
     weave:{ready:'.weave3',go:async p=>{await act(p,'grade-hard');const c=p.locator('.weave3 button:not(.is-ok)');await c.nth(0).click();await c.nth(5).click();await c.nth(2).click()}},
     'trivia-walk':{ready:'.walk3-path',go:async p=>{for(let i=0;i<2;i++){await act(p,'next');await act(p,'a-1')}}},
     magnitude:{ready:'.size3-stage',go:async p=>{for(let i=0;i<9;i++)await act(p,'plus');await act(p,'lock')}},
+    flag:{ready:'.daily-flag',go:async p=>{for(const c of ['TR','FR','BR']){await p.fill('#daily-guess',c);await p.keyboard.press('Enter')}}},
+    animals:{ready:'.safari-options',go:async p=>{await act(p,'pick-0')}},
     border:{ready:'.trace3',go:async p=>{const b=await p.locator('.daily-c-border-map').boundingBox();await p.mouse.move(b.x+b.width*.3,b.y+b.height*.4);await p.mouse.down();await p.mouse.move(b.x+b.width*.6,b.y+b.height*.6,{steps:12});await p.mouse.up();for(let i=0;i<3;i++)await p.locator('[data-action=border-submit]').click()}},
     map:{ready:'.atlas canvas',go:async p=>{await p.locator('.daily-world').click({position:{x:200,y:120}});await p.locator('.daily-map-place').click();await p.clock.runFor(900)}},
     globe:{ready:'.atlas canvas',go:async p=>{for(const c of ['TR','BR','LU','CN']){await p.fill('#daily-guess',c);await p.keyboard.press('Enter');await p.clock.runFor(900)}}},

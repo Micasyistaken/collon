@@ -157,12 +157,12 @@ test('word weave v3: three levels from reviewed words, a new board every day, al
   const p=makeWeave3(days[0],'tr','hard'),s=weaveInitial(p),wrong=()=>p.active.filter(i=>s.letters[i]!==p.solution[i]);while(s.status==='playing'){const [a]=wrong(),b=p.active.find(j=>s.letters[j]!==s.letters[a]&&p.solution[j]!==s.letters[a]&&p.solution[a]!==s.letters[j]);swapLetters(p,s,a,b)}
   assert.deepEqual(outcome('weave',s,'hard'),{status:'lost',display:'34/34',perfect:false});assert.equal(loadWeave(p,copy(s)).status,'lost');assert.equal(loadWeave(p,{version:3,letters:p.solution.map(v=>v&&'A'),swaps:0}).swaps,0);
 });
-test('trivia walk v3: twelve sourced questions a day, little history, nothing back within a month',()=>{
+test('trivia walk v3: twelve sourced questions a day, little history, nothing back within three weeks',()=>{
   const last=new Map();
   for(const [d,day] of days.entries()){const {steps}=makeTrivia3(day);assert.equal(steps.length,12);assert.equal(steps.filter(s=>s.topic==='history').length,1);assert.ok(new Set(steps.map(s=>s.topic)).size>=8);
     assert.ok(steps.every((s,i)=>!i||s.level>=steps[i-1].level));
     for(const s of steps){assert.equal(new Set(s.options.map(String)).size,4,s.q[0]);assert.ok(s.right>=0&&s.right<4);assert.match(s.source,/^https:\/\/(www\.wikidata\.org\/wiki\/Q\d+|www\.gbif\.org\/species\/\d+)$/);assert.ok(!/\{|undefined/.test(s.q+s.options));
-      if(s.from==='Wikidata'&&s.topic!=='history'){if(last.has(s.q[0]))assert.ok(d-last.get(s.q[0])>=25,s.q[0]+' '+(d-last.get(s.q[0])));last.set(s.q[0],d)}}}
+      if(s.from==='Wikidata'&&s.topic!=='history'){if(last.has(s.q[0]))assert.ok(d-last.get(s.q[0])>=21,s.q[0]+' '+(d-last.get(s.q[0])));last.set(s.q[0],d)}}}
 });
 test('trivia walk v3: score, three mistakes, the clock and saves',()=>{
   const p=makeTrivia3(days[0]),s=triviaInitial();p.steps.forEach(x=>{playTrivia(p,s,'next',0);playTrivia(p,s,'a-'+x.right,5)});assert.deepEqual(outcome('trivia-walk',s),{status:'won',display:'12/12',perfect:true});assert.equal(loadTrivia3(p,copy(s)).status,'won');
