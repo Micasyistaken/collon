@@ -9,6 +9,14 @@ import {detailBorder} from '../dist/assets/daily-border-v3.js';
 import {makeBorderPuzzle} from '../dist/assets/daily-extra-c.js';
 import {heatColor} from '../dist/assets/daily-games.js';
 import {millerY,millerLat,greatCircle} from '../dist/assets/daily-atlas.js';
+import {makeSudoku9,solveSudoku,sudokuInitial,loadSudoku,playSudoku,clashes} from '../dist/assets/daily-sudoku-v3.js';
+import {grade as gradeSudoku} from '../scripts/sudoku9/grade.mjs';
+import {makePatchwork3,patchInitial,loadPatch,putPiece,playPatch,squares,fits} from '../dist/assets/daily-patchwork-v3.js';
+import {makeHistory3,historyInitial,loadHistory,moveEvent,playHistory,famousEvents} from '../dist/assets/daily-history-v3.js';
+import {makePieces3,piecesInitial,loadPieces,playPieces,boardAfter} from '../dist/assets/daily-pieces-v3.js';
+import {makeMix3,mixInitial,loadMix,playMix,closeness} from '../dist/assets/daily-mix-v3.js';
+import {makeSunMoon,sunInitial,loadSun,playSun,follow} from '../dist/assets/daily-sunmoon-v3.js';
+import {countTangoSolutions,validateTango} from '../dist/assets/daily-extra-b.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -76,4 +84,58 @@ test('border v3: 365 days of real shared borders that fit the board and stay hid
   for(const day of days){const p=makeBorderPuzzle(world,day),f=detailBorder(atlas,p.a.code,p.b.code),tag=day+' '+p.a.code+p.b.code;assert.ok(f,tag);
     assert.ok(f.target.flat().every(([x,y])=>x>=100&&x<=600&&y>=50&&y<=310),tag+' fits');assert.equal(f.lands.filter(l=>l.own).length,2,tag);
     assert.ok(!f.borders.includes(f.hidden.slice(0,60)),tag+' hidden');assert.ok(f.lands.filter(l=>l.own).every(l=>l.spot),tag+' names')}
+});
+test('sudoku 9x9: a year of single-solution grids whose grade is what the level says',()=>{
+  const rank={easy:1,medium:2,hard:3},clues={easy:[37,41],medium:[28,33],hard:[21,27]};
+  for(const level of Object.keys(rank)){const seen=new Set();for(const day of days){const p=makeSudoku9(day,level),n=p.givens.filter(Boolean).length,tag=day+' '+level;
+    assert.equal(solveSudoku(p.givens,2).length,1,tag);assert.equal(gradeSudoku(p.givens),rank[level],tag);assert.ok(n>=clues[level][0]&&n<=clues[level][1],tag+' '+n);assert.equal(clashes(p.solution).size,0);seen.add(p.givens.join(''))}assert.equal(seen.size,365)}
+});
+test('sudoku 9x9: fixed squares hold, wrong numbers show, notes clear, bad saves restart',()=>{
+  const p=makeSudoku9(days[0],'easy'),s=sudokuInitial(p),free=p.givens.findIndex(v=>!v),fixed=p.givens.findIndex(Boolean);
+  playSudoku(p,s,'s-'+fixed);assert.equal(playSudoku(p,s,'n-5'),false);assert.equal(outcome('mini-sudoku',s),null);
+  for(let i=0;i<81;i++)if(!p.givens[i]){playSudoku(p,s,'s-'+i);playSudoku(p,s,'n-'+p.solution[i])}
+  assert.equal(s.status,'won');assert.ok(outcome('mini-sudoku',s));assert.equal(loadSudoku(p,copy(s)).status,'won');assert.equal(playSudoku(p,s,'erase'),false);
+  const bad=copy(sudokuInitial(p));bad.cells[fixed]=p.givens[fixed]%9+1;assert.deepEqual(loadSudoku(p,bad),sudokuInitial(p));
+  const x=sudokuInitial(p);x.cells[free]=p.givens.find((v,i)=>v&&Math.floor(i/9)===Math.floor(free/9))||1;assert.ok(clashes(x.cells).size>=2||!p.givens.some((v,i)=>v&&Math.floor(i/9)===Math.floor(free/9)));
+});
+test('patchwork v3: every day can be filled without turning a piece',()=>{
+  const seen=new Set();
+  for(const day of days){const p=makePatchwork3(day),s=patchInitial(p);assert.equal(p.pieces.length,8);seen.add(JSON.stringify(p));
+    for(const [i,x] of p.pieces.entries())assert.ok(putPiece(p,s,i,x.answer),day+' '+i);assert.equal(s.status,'won');assert.equal(new Set([...p.fixed.cells,...p.pieces.flatMap(x=>squares(x.shape,x.answer))]).size,36)}
+  assert.equal(seen.size,365);
+});
+test('patchwork v3: overlaps and overhangs are refused, pieces go back, saves are checked',()=>{
+  const p=makePatchwork3(days[0]),s=patchInitial(p);putPiece(p,s,0,p.pieces[0].answer);
+  assert.ok(Array.from({length:36},(_,i)=>i).every(at=>!fits(p,s.at,1,at)||squares(p.pieces[1].shape,at).every(c=>!squares(p.pieces[0].shape,p.pieces[0].answer).includes(c)&&!p.fixed.cells.includes(c))));
+  assert.equal(squares([[0,0],[0,1],[0,2],[0,3]],3),null);assert.equal(putPiece(p,s,1,35),false);
+  assert.ok(putPiece(p,s,0,null));assert.equal(s.at[0],null);assert.equal(putPiece(p,s,0,null),false);assert.equal(playPatch(p,s,'c-3'),false);
+  assert.deepEqual(loadPatch(p,{version:3,at:p.pieces.map(()=>0)}),patchInitial(p));assert.deepEqual(loadPatch(p,{version:2}),patchInitial(p));
+});
+test('history v3: sourced famous events, varied days, no repeats inside a month',()=>{
+  for(const e of famousEvents){assert.match(e.id,/^Q\d+$/);assert.match(e.prop,/^P\d+$/);assert.ok(Number.isInteger(e.year)&&e.en&&e.tr);for(const l of ['en','tr'])assert.ok(!e[l].includes(String(Math.abs(e.year))),e[l])}
+  const seen=new Set(),last=new Map();let gap=999;
+  for(const [d,day] of days.entries()){const p=makeHistory3(day),years=p.events.map(e=>e.year).sort((a,b)=>a-b);assert.equal(new Set(p.events).size,6);assert.ok(years.every((y,i)=>!i||y-years[i-1]>=3),day);assert.ok(p.events.filter(e=>e.kind==='battle').length<=2,day);assert.notDeepEqual(p.start,p.rank);
+    for(const e of p.events){if(last.has(e.en))gap=Math.min(gap,d-last.get(e.en));last.set(e.en,d)}seen.add(p.events.map(e=>e.en).sort().join())}
+  assert.equal(seen.size,365);assert.ok(gap>=20,'shortest gap '+gap);assert.equal(last.size,famousEvents.length);
+});
+test('history v3: win, loss and checked saves',()=>{
+  const p=makeHistory3(days[0]),s=historyInitial(p);for(let i=0;i<6;i++)moveEvent(s,s.order.indexOf(p.rank[i]),i);playHistory(p,s,'check');assert.equal(s.status,'won');assert.deepEqual(outcome('history',s),{status:'won',display:'1/3',perfect:true});assert.equal(loadHistory(p,copy(s)).status,'won');
+  const l=historyInitial(p);for(let i=0;i<3;i++)playHistory(p,l,'check');assert.equal(l.status,'lost');assert.equal(moveEvent(l,0,1),false);assert.deepEqual(loadHistory(p,{version:3,order:[0,0,1,2,3,4],checks:0}),historyInitial(p));
+});
+test('last piece v3: every day ends with the king alone, hints and saves hold',()=>{
+  for(const day of days){const p=makePieces3(day),s=piecesInitial();for(const [a,b] of p.solution){playPieces(p,s,'q-'+a);assert.ok(playPieces(p,s,'q-'+b),day)}assert.equal(s.status,'won');assert.deepEqual(boardAfter(p,s.log).filter(Boolean),['K'],day)}
+  const p=makePieces3(days[0]),s=piecesInitial();while(s.status==='playing'){playPieces(p,s,'hint');const [a,b]=s.tip;playPieces(p,s,'q-'+a);playPieces(p,s,'q-'+b)}
+  assert.deepEqual(outcome('captures',s),{status:'won',display:'',perfect:false});assert.equal(loadPieces(p,copy(s)).status,'won');assert.equal(loadPieces(p,{version:3,log:[[0,0]]}).log.length,0);
+});
+test('color mix v3: distinct colors, one extra try, score from the better try',()=>{
+  const seen=new Set();for(const day of days){const {targets}=makeMix3(day);seen.add(JSON.stringify(targets));for(let i=0;i<3;i++)for(let j=0;j<i;j++)assert.ok(closeness(targets[i],targets[j])<80,day+' '+closeness(targets[i],targets[j]))}assert.equal(seen.size,365);
+  assert.equal(closeness([10,50,50],[10,50,50]),100);assert.ok(closeness([10,90,90],[190,90,90])<35);
+  const p=makeMix3(days[0]),s=mixInitial(p);assert.equal(playMix(p,s,'confirm'),false);
+  for(let i=0;i<3;i++){playMix(p,s,'show',0);assert.equal(loadMix(p,copy(s),9e9).phase,'pick');playMix(p,s,'hide');s.pick=[(p.targets[i][0]+180)%360,60,60];playMix(p,s,'confirm');assert.equal(s.phase,'judge');playMix(p,s,'again');s.pick=p.targets[i].slice();playMix(p,s,'confirm');assert.equal(s.phase,'shown');assert.equal(playMix(p,s,'again'),false);playMix(p,s,'next')}
+  assert.deepEqual(outcome('mix',s),{status:'completed',display:'300/300',perfect:true});assert.equal(loadMix(p,copy(s)).status,'completed');assert.equal(loadMix(p,{version:3,tries:[[[999,0,0]]]}).tries.length,0);
+});
+test('sun and moon v3: every board has one answer that follows without a guess',()=>{
+  for(const level of ['easy','medium','hard']){const seen=new Set();for(const [i,day] of days.entries()){const p=makeSunMoon(day,'en',level);assert.ok(validateTango(p,p.solution),level+day);assert.deepEqual(follow(p,level!=='easy'),p.solution,level+day);if(level!=='hard'&&i%5===0)assert.equal(countTangoSolutions(p,2),1);seen.add(JSON.stringify([p.givens,p.constraints]))}assert.equal(seen.size,365,level)}
+  const p=makeSunMoon(days[0],'en','hard'),s=sunInitial(p);assert.equal(playSun(p,s,'c-'+p.givens.findIndex(v=>v!==null)),false);p.solution.forEach((v,i)=>{if(p.givens[i]===null)playSun(p,s,(v?'moon-':'sun-')+i)});
+  assert.deepEqual(outcome('tango',s,'hard'),{status:'won',display:'',perfect:true});assert.equal(loadSun(p,copy(s)).status,'won');const l=sunInitial(p);playSun(p,l,'reveal');assert.equal(l.status,'playing');playSun(p,l,'reveal');assert.equal(l.status,'lost');
 });

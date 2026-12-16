@@ -1,5 +1,5 @@
 import {dailyStorage} from './daily-storage.js';
-import {readLedger,improves} from './daily-records.js?v=20261216';
+import {readLedger,improves} from './daily-records.js?v=20261217c';
 const utc=()=>new Date().toISOString().slice(0,10);
 export function journey(root,modes,id,title,refresh){
   const day=utc(),lang=window.collonI18n.current(),t=(en,tr)=>lang==='tr'?tr:en;
@@ -47,7 +47,8 @@ export function journey(root,modes,id,title,refresh){
     try{stats=readLedger(dailyStorage,modes,day,lang,id,host?.dataset.level)}catch{panel.hidden=false;panel.textContent=t('Local history unavailable','Cihaz geçmişi kullanılamıyor');return}
     const {today,active,current,total,streak,best,days}=stats;
     const result=current.get(id);
-    const metric=result?.display?[result.display,unit].filter(Boolean).join(' '):'';
+    const scale=result?.display?.split('/')[1],shown=id==='gradient'&&scale==='16'?t('in place','yerinde'):id==='mix'&&scale==='300'||id==='mini-sudoku'&&scale==='81'?'':unit;
+    const metric=result?.display?[result.display,shown].filter(Boolean).join(' '):'';
     const pattern=id==='five'&&result?Array.from(host.querySelectorAll('.daily-five-row'),row=>
       Array.from(row.querySelectorAll('span.correct,span.present,span.absent'),el=>
         el.classList.contains('correct')?'🟩':el.classList.contains('present')?'🟨':'⬜').join('')
