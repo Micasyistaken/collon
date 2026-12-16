@@ -1,8 +1,8 @@
 // Bütün aktif günlük oyunlar: çöz → kayıt → ikinci sekme → yeniden dene → UTC gece geçişi. ONLY="five,flag" ile daraltılır.
 const {DAY,run}=require('./lib.cjs'),NEXT=new Date(Date.parse(DAY)+864e5).toISOString().slice(0,10);
 run('all',async({ok,open})=>{
-  const ids=(process.env.ONLY||'five flag globe chain map food-duel gradient jar history food-atlas mines ladder mini-sudoku weave patches captures trivia-walk orbs moreless animals morse mix tango mystery revealed putt enclose perception wend one-up border magnitude merge').replace(/,/g,' ').split(' ');
-  const LAB='mix tango mystery revealed putt enclose perception wend one-up border magnitude merge'.split(' '),passes=process.env.FAST?[['en',1280]]:[['en',1280],['tr',320]];
+  const ids=(process.env.ONLY||'five flag globe chain map food-duel gradient jar history food-atlas mines ladder mini-sudoku weave patches captures trivia-walk orbs moreless animals morse mix tango mystery revealed putt enclose perception wend one-up border magnitude population merge').replace(/,/g,' ').split(' ');
+  const LAB='mix tango mystery revealed putt enclose perception wend one-up border magnitude population merge'.split(' '),passes=process.env.FAST?[['en',1280]]:[['en',1280],['tr',320]];
   for(const [lang,width] of passes)for(const id of ids){
     const ready=id==='five'||id==='flag'?'#daily-guess, .daily-game-host h1':'.daily-game-host h1',tag=`${id} ${lang}-${width}`;let x;
     try{x=await open({id,lang,width,ready,route:id==='merge'?'mini':'gunluk'})}catch(e){ok(tag+' açılış',false,e.message.split('\n')[0]);continue}
@@ -32,7 +32,8 @@ run('all',async({ok,open})=>{
       captures:async()=>{const line=await js("return (await imp('daily-pieces-v3.js')).makePieces3(day).solution");for(const [n,[a,b]] of line.entries()){if(n%2){await act('q-'+a);await act('q-'+b);continue}const at=await page.evaluate(([a,b])=>{document.querySelector('.last3-board').scrollIntoView({block:'center'});return [a,b].map(i=>{const r=document.querySelector(`[data-act="q-${i}"]`).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})},[a,b]);await page.mouse.move(...at[0]);await page.mouse.down();await page.mouse.move(at[1][0]+3,at[1][1]+3,{steps:4});await page.mouse.up();await page.clock.runFor(120)}},
       'trivia-walk':async()=>{const a=await js("return (await imp('daily-trivia-v3.js')).makeTrivia3(day).steps.map(x=>x.right)");for(const i of a){await act('next');await act('a-'+i)}},
       orbs:async()=>{const p=await js("return (await imp('word-groups-v2.js')).board2(day,lang)");for(let g=0;g<4;g++){for(let j=0;j<4;j++)await click(`[data-left="${p.order.indexOf(g*4+j)}"]`);await action('check')}},
-      moreless:async()=>{for(let i=0;i<10;i++){await click('[data-ml-choice]');await click('[data-ml-next]')}},
+      moreless:async()=>{for(let i=0;i<10;i++){await act(i%2?'more':'less');await act('next')}},
+      population:async()=>{for(let i=0;i<10;i++){await act(i%2?'more':'less');await act('next')}},
       animals:async()=>{for(let i=0;i<6;i++){await act('pick-0');await act('next')}},
       morse:async()=>{await type('.morse3-form input','zzz');await type('.morse3-form input',await js("return (await imp('daily-extra-e-engine.js')).makeMorse(day,lang).word"))},
       mix:async()=>{for(let i=0;i<3;i++){await act('show');await page.waitForTimeout(60);await page.clock.runFor(3100);const spot=await js(`const m=await imp('daily-mix-v3.js'),[h,s,v]=m.makeMix3(day).targets[${i}],e=document.querySelector('.mix3-wheel');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect(),w=h*Math.PI/180,at=(x,y)=>[r.x+r.width*x/100,r.y+r.height*y/100];return [at(50+44*Math.sin(w),50-44*Math.cos(w)),at(24+s*.52,76-v*.52)]`);for(const at of spot)await page.mouse.click(...at);await act('confirm');if(await page.locator('[data-act=again]').count()){await act('again');await act('confirm')}await act('next')}},
@@ -76,5 +77,5 @@ run('all',async({ok,open})=>{
   // Yarım kalan oyun "Devam eden" sekmesinde görünür
   await h.goto(h.url().replace(/gunluk.*/,'gunluk/chain'));await h.locator('.intro-play').click();await h.locator('#daily-guess').fill('x');await h.locator('#daily-guess').press('Enter');await h.locator('.chain-tries s').first().waitFor();
   await h.goto(h.url().replace(/gunluk.*/,'gunluk'));await h.locator('[data-daily-filter=resume]:visible').click();ok('devam eden sekmesi',await h.locator('.daily-tile:visible').count()===1&&await h.locator('.daily-tile[data-game=chain]').isVisible());await h.locator('[data-daily-filter=all]').click();
-  await h.click('.game-lab summary');ok('geliştiriliyor sekmesi',await h.locator('.game-lab a:visible').count()===11);ok('hub console temiz',!hub.errors.length,hub.errors.join());await hub.ctx.close();
+  await h.click('.game-lab summary');ok('geliştiriliyor sekmesi',await h.locator('.game-lab a:visible').count()===12);ok('hub console temiz',!hub.errors.length,hub.errors.join());await hub.ctx.close();
 });

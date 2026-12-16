@@ -1,5 +1,5 @@
 // The screen shown before a daily game: short rules, a looping demonstration and the play button.
-import {DEMOS} from './daily-intro-demos.js?v=20261217h';
+import {DEMOS} from './daily-intro-demos.js?v=20261217i';
 import {dailyStorage} from './daily-storage.js';
 const T={en:{play:'Play',how:'How to play',close:'Close',demo:'Example of play'},tr:{play:'Oyna',how:'Nasıl oynanır',close:'Kapat',demo:'Oynanış örneği'}};
 const esc=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

@@ -546,3 +546,8 @@ html[data-theme=dark] :is(.intro,.intro-dialog){--demo:#93a4ff;--demo-text:#1624
 .daily-retry-btn[hidden]{display:none}.daily-retry-toolbar .daily-help-btn{margin-left:auto}
 @media(max-width:560px){.intro{gap:14px}.intro-play{width:100%}.daily-retry-toolbar{gap:8px;flex-wrap:wrap}.daily-retry-btn{padding:0 11px;font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){.intro-hand,.intro-hand.is-tap circle{transition:none;animation:none}}
+
+.pop3-chain small{display:inline-flex;gap:8px;margin-left:10px;font-weight:600}.pop3-chain small a{color:var(--brand-muted)}.pop3-note a{color:inherit}
+.daily-game .v2 .daily-e-panel .pop3-card :is(h2,p,b,.pop3-kind){color:inherit}
+.v2-moreless .pop3-dots,.v2-population .pop3-dots{justify-content:center}.v3-result+.pop3-dots{margin:14px 0 22px}
+@media(max-width:420px){.daily-retry-toolbar{gap:6px;flex-wrap:nowrap}.daily-retry-btn{padding:0 9px;font-size:.82rem;gap:5px;white-space:nowrap}.daily-retry-btn svg{display:none}}

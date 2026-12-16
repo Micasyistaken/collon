@@ -105,7 +105,7 @@ export function priorBest(id,history){
   const scale={'food-duel':'/5',jar:'/5',morse:'/4',gradient:'/16',mix:'/300'}[id];
   if(scale&&history.some(r=>r?.display?.endsWith(scale)))history=history.filter(r=>r?.display?.endsWith(scale));
   const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id)&&!(id==='mix'&&history.some(r=>r?.display?.endsWith('/300')));
-  if(!lower&&!['map','chain','moreless','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals','mix'].includes(id))return '';
+  if(!lower&&!['map','chain','moreless','population','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals','mix'].includes(id))return '';
   const scores=history.filter(r=>r&&typeof r.display==='string'&&(!lower||r.status==='won')&&/^\d{1,4}\/[1-9]\d{0,3}$/.test(r.display)&&parseInt(r.display)<=Number(r.display.split('/')[1]));
   return scores.sort((a,b)=>(parseInt(a.display)-parseInt(b.display))*(lower?1:-1))[0]?.display||'';
 }

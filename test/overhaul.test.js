@@ -6,8 +6,8 @@ import {countryFromInput} from '../dist/assets/daily-games.js';
 test('hub order includes each game once',()=>{
  const page=readFileSync('dist/index.html','utf8');
  const order=page.match(/const dailyOrder='([^']+)'/)[1].split(' ');
- assert.equal(order.length,41);
- assert.equal(new Set(order).size,41);
+ assert.equal(order.length,42);
+ assert.equal(new Set(order).size,42);
  for(const id of order)assert.ok(page.includes("id:'"+id+"'"),id);
 });
 test('number search record preserves legacy, rejects impossible score, no spoiler',()=>{

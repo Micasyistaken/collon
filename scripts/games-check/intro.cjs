@@ -1,6 +1,6 @@
 // Tanıtım ekranı: her oyunda açılır, oynanır, aynı gün tekrar gelmez, "Nasıl oynanır" ile yeniden açılır.
 require('./lib.cjs').run('intro',async({ok,open,layout})=>{
-  const ids=(process.env.ONLY||'five flag globe chain map food-duel gradient jar history food-atlas mines ladder mini-sudoku weave patches captures trivia-walk orbs moreless animals morse mix tango mystery revealed putt enclose perception wend one-up border magnitude merge').replace(/,/g,' ').split(' ');
+  const ids=(process.env.ONLY||'five flag globe chain map food-duel gradient jar history food-atlas mines ladder mini-sudoku weave patches captures trivia-walk orbs moreless animals morse mix tango mystery revealed putt enclose perception wend one-up border magnitude population merge').replace(/,/g,' ').split(' ');
   for(const [k,id] of ids.entries())for(const [lang,width,theme] of [['en',1280,k%2?'dark':'light'],['tr',320,k%2?'light':'dark']]){
     const {ctx,page,errors,tag,shot}=await open({id,lang,width,theme,route:id==='merge'?'mini':'gunluk',ready:'.intro-play',intro:true});page.setDefaultTimeout(9000);
     try{

@@ -25,6 +25,8 @@ import {makeScale3,scale3Initial,loadScale3,playScale,boxes} from '../dist/asset
 import {shapeOf} from '../dist/assets/daily-scale-shapes.js';
 import {scaleItems} from '../dist/assets/daily-scale-data.js';
 import {makePerception,perceptionInitial,loadPerception,playPerception,points as seePoints,goal,average} from '../dist/assets/daily-perception-v3.js';
+import {makePopular,makePopulation,popularInitial,loadPopular,playPopular,isRight} from '../dist/assets/daily-popular-v3.js';
+import {popular} from '../dist/assets/daily-popular.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -186,4 +188,17 @@ test('perception v3: a full game, order of steps, saves',()=>{
     if(t.kind==='tempo')playPerception(p,s,'taps',0);else{s.value=goal(t);playPerception(p,s,'lock')}assert.equal(playPerception(p,s,'lock'),false);assert.equal(loadPerception(p,copy(s)).phase,'told');playPerception(p,s,'next')}
   assert.deepEqual(outcome('perception',s),{status:'completed',display:'100/100',perfect:true,marks:'◆ ◆ ◆ ◆ ◆'});assert.equal(average(p,loadPerception(p,copy(s))),100);
   assert.equal(loadPerception(p,{version:3,values:[500]}).values.length,0);assert.equal(seePoints(p.targets[2],(p.targets[2].answer+180)%360),0);
+});
+test('more or less v3: sourced views, varied chains that are never too close to call',()=>{
+  const last=new Map(),day12=popular.items;assert.ok(day12.length>=600,String(day12.length));assert.equal(new Set(day12.map(x=>x.page)).size,day12.length);
+  for(const l of ['en','tr'])assert.equal(new Set(day12.map(x=>x[l].toLocaleLowerCase(l))).size,day12.length,l);
+  for(const x of day12)assert.ok(Number.isInteger(x.value)&&x.value>1000&&x.page&&x.en&&x.tr&&!/\(|_/.test(x.en+x.tr),x.en);
+  for(const [d,day] of days.entries()){const {chain}=makePopular(day);assert.equal(new Set(chain).size,11);
+    chain.forEach((x,i)=>{if(i){const r=x.value/chain[i-1].value;assert.ok(Math.max(r,1/r)>=1.25,x.en);assert.notEqual(x.kind,chain[i-1].kind)}if(last.has(x.page))assert.ok(d-last.get(x.page)>=30,x.en+' '+(d-last.get(x.page)));last.set(x.page,d)})}
+});
+test('population: official figures, clear differences, full game and saves',()=>{
+  for(const day of ['2026-12-16',...days]){const {chain}=makePopulation(day);assert.equal(new Set(chain).size,11);chain.forEach((x,i)=>{assert.ok(x.value>=1e6&&x.en&&x.tr);if(i){const r=x.value/chain[i-1].value;assert.ok(Math.max(r,1/r)>=1.15)}})}
+  for(const [make,id] of [[makePopulation,'population'],[makePopular,'moreless']]){const p=make(days[0]),s=popularInitial();assert.equal(playPopular(p,s,'next'),false);
+    for(let i=0;i<10;i++){playPopular(p,s,p.chain[i+1].value>p.chain[i].value?'more':'less');assert.ok(isRight(p,s,i));assert.equal(playPopular(p,s,'more'),false);assert.equal(loadPopular(p,copy(s)).seen,true);playPopular(p,s,'next')}
+    assert.deepEqual(outcome(id,s),{status:'completed',display:'10/10',perfect:true});assert.equal(loadPopular(p,copy(s)).status,'completed');assert.equal(loadPopular(p,{version:3,answers:[2]}).answers.length,0)}
 });

@@ -17,7 +17,7 @@ export function makePopular(day){
 let lands;
 export function makePopulation(day){
   const data=active(day);lands??=data.series['SP.POP.TOTL'].filter(([c,v])=>data.names[c]&&Number(v)>=1e6).map(([code,v])=>({kind:code,en:data.names[code].en,tr:data.names[code].tr,value:Number(v)}));
-  const chain=rested(lands,day,'population3',ROUNDS+1,order=>{const out=[];while(out.length<=ROUNDS)out.push(order.find(x=>!out.includes(x)&&(!out.length||ratio(x,out.at(-1))>=1.15)));return out},V3_START);
+  const chain=rested(lands,day,'population3',ROUNDS+1,order=>{const out=[];while(out.length<=ROUNDS)out.push(order.find(x=>!out.includes(x)&&(!out.length||ratio(x,out.at(-1))>=1.15)));return out},'2026-12-16');
   return {day,chain,year:data.year};
 }
 export const popularInitial=()=>({version:3,status:'playing',moved:false,answers:[],seen:false});
@@ -39,16 +39,16 @@ const T={
  en:{is:'Is this one',more:'More popular',less:'Less popular',bigger:'More people',smaller:'Fewer people',next:'Next',end:'See the result',yes:'Correct',no:'Not this time',round:n=>`${n} / 10`,score:n=>`${n} correct`,views:'views',people:'people',done:n=>`${n} out of 10`,chain:'Today’s chain',times:(a,b,x)=>`${a} gets ${x} times as many views as ${b}.`,timesP:(a,b,x)=>`${a} has ${x} times as many people as ${b}.`,source:'See the source'},
  tr:{is:'Peki bu',more:'Daha popüler',less:'Daha az popüler',bigger:'Daha kalabalık',smaller:'Daha az nüfuslu',next:'Sıradaki',end:'Sonucu gör',yes:'Doğru',no:'Bu kez olmadı',round:n=>`${n} / 10`,score:n=>`${n} doğru`,views:'görüntülenme',people:'kişi',done:n=>`10 üzerinden ${n}`,chain:'Bugünün zinciri',times:(a,b,x)=>`${a}, şununkinin ${x} katı görüntüleniyor: ${b}.`,timesP:(a,b,x)=>`${a}, şununkinin ${x} katı nüfusa sahip: ${b}.`,source:'Kaynağı gör'}
 };
-const link=x=>'https://pageviews.wmcloud.org/?project=en.wikipedia.org&platform=all-access&agent=user&redirects=0&start='+popular.from+'&end='+popular.to+'&pages='+encodeURIComponent(x.page.replaceAll(' ','_'));
+const link=(x,l='en')=>'https://pageviews.wmcloud.org/?project='+l+'.wikipedia.org&platform=all-access&agent=user&redirects=0&start='+popular.from+'&end='+popular.to+'&pages='+encodeURIComponent((l==='tr'?x.trPage:x.page).replaceAll(' ','_'));
 const mount=o=>element=>{
   const last=new WeakMap();
   return mountKit(element,{id:o.id,title:o.title,help:o.help,key:o.key,make:o.make,load:loadPopular,act:playPopular,
     keys:(p,s,e)=>s.seen?null:{ArrowUp:'more',ArrowDown:'less'}[e.key]||null,
     view:(p,s,l)=>{
-      const t=T[l],n=l==='tr'?1:0,num=x=>x.toLocaleString(l==='tr'?'tr-TR':'en-US'),unit=o.people?t.people:t.views,href=o.people?()=>'https://data.worldbank.org/indicator/SP.POP.TOTL':link,good=s.answers.filter((_,i)=>isRight(p,s,i)).length;
-      const head=x=>o.people?'':`<span class="pop3-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[x.kind]}"/></svg>${KIND[x.kind][n]}</span>`,note=`<p class="pop3-note">${o.note(p)[n]}</p>`;
+      const t=T[l],n=l==='tr'?1:0,num=x=>x.toLocaleString(l==='tr'?'tr-TR':'en-US'),unit=o.people?t.people:t.views,good=s.answers.filter((_,i)=>isRight(p,s,i)).length;
+      const head=x=>o.people?'':`<span class="pop3-kind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[x.kind]}"/></svg>${KIND[x.kind][n]}</span>`,note=`<p class="pop3-note">${o.note(p)[n]}${o.people?` <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener noreferrer">${t.source}</a>`:''}</p>`;
       const dots=`<ol class="pop3-dots" aria-hidden="true">${Array.from({length:ROUNDS},(_,i)=>`<li class="${i<s.answers.length?isRight(p,s,i)?'is-ok':'is-no':''}"></li>`).join('')}</ol>`;
-      if(s.status!=='playing'){const top=Math.max(...p.chain.map(x=>x.value));return `<div class="v3-result won" role="status"><strong>${t.done(good)}</strong></div>${dots}<h2 class="pop3-h">${t.chain}</h2><ol class="pop3-chain">${p.chain.map((x,i)=>`<li><span>${i?isRight(p,s,i-1)?'✓ ':'× ':''}<a href="${esc(href(x))}" target="_blank" rel="noopener noreferrer">${esc(x[l])}</a></span><b>${num(x.value)}</b><i style="--w:${Math.max(.5,x.value/top*100)}%"></i></li>`).join('')}</ol>${note}`}
+      if(s.status!=='playing'){const top=Math.max(...p.chain.map(x=>x.value));return `<div class="v3-result ${good===ROUNDS?'won':''}" role="status"><strong>${t.done(good)}</strong></div>${dots}<h2 class="pop3-h">${t.chain}</h2><ol class="pop3-chain">${p.chain.map((x,i)=>`<li><span>${i?isRight(p,s,i-1)?'✓ ':'× ':''}${esc(x[l])}${o.people?'':`<small>${['en',...(x.trPage?['tr']:[])].map(k=>`<a href="${esc(link(x,k))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x[l])}: ${t.source} (${k})">${k.toUpperCase()}</a>`).join('')}</small>`}</span><b>${num(x.value)}</b><i style="--w:${Math.max(.5,x.value/top*100)}%"></i></li>`).join('')}</ol>${note}`}
       const i=s.seen?s.answers.length-1:s.answers.length,a=p.chain[i],b=p.chain[i+1],ok=s.seen&&isRight(p,s,i),big=a.value>b.value?a:b,small=big===a?b:a,times=(big.value/small.value).toLocaleString(l==='tr'?'tr-TR':'en-US',{maximumFractionDigits:big.value/small.value<10?1:0}),top=Math.max(a.value,b.value);
       return `<div class="v3-line"><strong>${t.round(i+1)}</strong>${dots}<span>${t.score(good)}</span></div><div class="pop3"><section class="pop3-card is-known">${head(a)}<h2>${esc(a[l])}</h2><p class="pop3-value"><b>${num(a.value)}</b> ${unit}</p>${s.seen?`<i class="pop3-bar" style="--w:${a.value/top}"></i>`:''}</section>
       <section class="pop3-card is-asked${s.seen?ok?' is-ok':' is-no':''}">${head(b)}<h2>${esc(b[l])}</h2>${s.seen?`<p class="pop3-value"><b data-count="${b.value}">${num(b.value)}</b> ${unit}</p><i class="pop3-bar" style="--w:${b.value/top}"></i>`:`<div class="pop3-choice">${btn('more','▲ '+(o.people?t.bigger:t.more),{primary:true})}${btn('less','▼ '+(o.people?t.smaller:t.less),{primary:true})}</div>`}</section></div>
