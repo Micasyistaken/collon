@@ -62,3 +62,7 @@ Yemeklerin köken ülkesi Wikidata P495 kayıtlarından (CC0) gelir; yalnız tek
 ## Alfabe Turu / Alphabet Run
 
 Tanımlar Vikisözlük ve English Wiktionary kayıtlarından alınmıştır (CC BY-SA 4.0, 17.12.2026'da okundu). Her kelimenin sürüm numarası veri dosyasında tutulur ve sonuç ekranından o sürüme bağlantı verilir. Bazı tanımlar kısaltıldı, birkaç yazım hatası düzeltildi (`scripts/alphabet/build.mjs`, `FIX`). `dist/assets/alphabet-tr.js` ve `dist/assets/alphabet-en.js` aynı lisansla paylaşılır. Kelime seçimi Collon'a aittir; başka bir oyunun soru veya kelime listesi kullanılmamıştır.
+
+## More or Less: tüm zamanlar popülerliği
+
+`dist/assets/daily-popular-all-time.js`: Wikimedia Pageviews API (CC0), Temmuz 2015 – Kasım 2026, yalnız kullanıcı görüntülenmeleri, 10 Wikipedia dilinin toplamı. Sayfa eşleşmeleri Wikidata (CC0) kaydından gelir. 17.12.2026'da okundu.

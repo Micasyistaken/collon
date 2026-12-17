@@ -1488,7 +1488,7 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-journey.css">
 <link rel="stylesheet" href="assets/daily-studio.css?v=20261217f">
 <link rel="stylesheet" href="assets/daily-v2.css?v=20261217a">
-<link rel="stylesheet" href="assets/daily-v3.css?v=20261217j">
+<link rel="stylesheet" href="assets/daily-v3.css?v=20261217m">
 <link rel="stylesheet" href="assets/alphabet-run.css?v=20261217">
 </head>
 <body>
@@ -2808,10 +2808,10 @@ V.gunluk=id=>{
       const edition={mines:['mines-v3','mountMines3'],jar:['jar-v3','mountJar3'],gradient:['gradient-v3','mountGradient3'],morse:['morse-v3','mountMorse3'],'mini-sudoku':['sudoku-v3','mountSudoku3'],patches:['patchwork-v3','mountPatchwork3'],history:['history-v3','mountHistory3'],captures:['pieces-v3','mountPieces3'],mix:['mix-v3','mountMix3'],tango:['sunmoon-v3','mountSunMoon3'],weave:['weave-v3','mountWeave3'],'trivia-walk':['trivia-v3','mountTrivia3'],magnitude:['scale-v3','mountScale3'],perception:['perception-v3','mountPerception3'],moreless:['popular-v3','mountPopular3'],population:['popular-v3','mountPopulation']}[id];
       const third=edition&&(today()>='2026-12-16');
       if(edition&&!third){const hop=setInterval(()=>{if(today()>='2026-12-16'){clearInterval(hop);route()}},1000);FAN_CLEANUPS.push(()=>clearInterval(hop))}
-      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v=20261217j',edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217g','mountDailyGame'];
+      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v=20261217m',edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217g','mountDailyGame'];
       const startGame=()=>import(modulePath).then(module=>(third?module[mountName](host):module[mountName](id,host))).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
       const introTitle=l=>l==='tr'?mode.title:mode.enTitle,langNow=()=>window.collonI18n.current()==='tr'?'tr':'en';
-      import('./assets/daily-intro.js?v=20261216d').then(async intro=>{
+      import('./assets/daily-intro.js?v=20261217m').then(async intro=>{
         if(!host.isConnected)return;
         if(!intro.hasIntro(id,today()))return startGame();
         const help=document.createElement('button');help.type='button';help.className='daily-retry-btn daily-help-btn';help.onclick=()=>intro.openHelp({id,title:introTitle,lang:langNow()});

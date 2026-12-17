@@ -27,8 +27,9 @@ import {makeScale3,scale3Initial,loadScale3,playScale,boxes} from '../dist/asset
 import {shapeOf} from '../dist/assets/daily-scale-shapes.js';
 import {scaleItems} from '../dist/assets/daily-scale-data.js';
 import {makePerception,perceptionInitial,loadPerception,playPerception,points as seePoints,goal,average} from '../dist/assets/daily-perception-v3.js';
-import {makePopular,makePopulation,popularInitial,loadPopular,playPopular,isRight} from '../dist/assets/daily-popular-v3.js';
+import {makePopular,makePopulation,popularInitial,loadPopular,playPopular,isRight,popularSet,ALL_TIME_START} from '../dist/assets/daily-popular-v3.js';
 import {popular} from '../dist/assets/daily-popular.js';
+import {popularAll} from '../dist/assets/daily-popular-all-time.js';
 import {outcome} from '../dist/assets/daily-records.js';
 import {V3_START} from '../dist/assets/daily-kit.js';
 
@@ -220,6 +221,14 @@ test('more or less v3: sourced views, varied chains that are never too close to 
   for(const x of day12)assert.ok(Number.isInteger(x.value)&&x.value>1000&&x.page&&x.en&&x.tr&&!/\(|_/.test(x.en+x.tr),x.en);
   for(const [d,day] of days.entries()){const {chain}=makePopular(day);assert.equal(new Set(chain).size,11);
     chain.forEach((x,i)=>{if(i){const r=x.value/chain[i-1].value;assert.ok(Math.max(r,1/r)>=1.25,x.en);assert.notEqual(x.kind,chain[i-1].kind)}if(last.has(x.page))assert.ok(d-last.get(x.page)>=30,x.en+' '+(d-last.get(x.page)));last.set(x.page,d)})}
+});
+test('more or less: all-time views start on their day, earlier boards stay as they were',()=>{
+  const before=new Date(Date.parse(ALL_TIME_START)-864e5).toISOString().slice(0,10);assert.equal(popularSet(before),popular);assert.equal(popularSet(ALL_TIME_START),popularAll);
+  // The chain of 16 December as it was published.
+  assert.deepEqual(makePopular('2026-12-16').chain.map(x=>x.page),["Airbnb","The Matrix","Samsung","USB","Taco","Superman","Galatasaray S.K. (football)","Motorcycle","The Last of Us","Giant panda","Tea"]);
+  const items=popularAll.items;assert.ok(items.length>=600,String(items.length));assert.equal(popularAll.from,'2015-07-01');assert.ok(popularAll.langs.includes('en')&&popularAll.langs.includes('tr'));
+  assert.equal(new Set(items.map(x=>x.id)).size,items.length);for(const x of items)assert.match(x.id,/^Q\d+$/);
+  const old=new Map(popular.items.map(x=>[x.en,x]));for(const x of items)assert.ok(x.value>old.get(x.en).value&&x.kind===old.get(x.en).kind&&x.tr===old.get(x.en).tr,x.en);
 });
 test('population: official figures, clear differences, full game and saves',()=>{
   for(const day of ['2026-12-16',...days]){const {chain}=makePopulation(day);assert.equal(new Set(chain).size,11);chain.forEach((x,i)=>{assert.ok(x.value>=1e6&&x.en&&x.tr);if(i){const r=x.value/chain[i-1].value;assert.ok(Math.max(r,1/r)>=1.15)}})}
