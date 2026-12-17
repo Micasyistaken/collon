@@ -58,3 +58,7 @@ logo, emoji, vektör/çizgi film görünümü ile filigranı dışlar.
 Yemeklerin köken ülkesi Wikidata P495 kayıtlarından (CC0) gelir; yalnız tek ülkesi olan ve kaynak gösteren kayıtlar kullanılır. Tarif malzemeleri İngilizce Wikibooks Cookbook sayfalarının sabit sürümlerinden (CC BY-SA 4.0) alınmış, adları sadeleştirilip Türkçeye çevrilmiştir; her tarifin sürüm bağlantısı oyunda gösterilir. `dist/assets/daily-recipes-data.js` içindeki malzeme listeleri de CC BY-SA 4.0 ile paylaşılır.
 
 `dist/assets/daily-dishes/` ve `dist/assets/daily-recipes/` fotoğrafları Wikimedia Commons'tandır, en fazla 480 px WebP'ye çevrilmiştir. Yazar, kaynak ve lisans veri dosyalarında ve oyunda yer alır. Yalnız CC0, kamu malı, CC BY ve CC BY-SA kullanılır.
+
+## Alfabe Turu / Alphabet Run
+
+Tanımlar Vikisözlük ve English Wiktionary kayıtlarından alınmıştır (CC BY-SA 4.0, 17.12.2026'da okundu). Her kelimenin sürüm numarası veri dosyasında tutulur ve sonuç ekranından o sürüme bağlantı verilir. Bazı tanımlar kısaltıldı, birkaç yazım hatası düzeltildi (`scripts/alphabet/build.mjs`, `FIX`). `dist/assets/alphabet-tr.js` ve `dist/assets/alphabet-en.js` aynı lisansla paylaşılır. Kelime seçimi Collon'a aittir; başka bir oyunun soru veya kelime listesi kullanılmamıştır.

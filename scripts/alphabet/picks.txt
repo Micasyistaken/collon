@@ -1,0 +1,53 @@
+tr ayna anahtar ağaç akvaryum arı ateş ayakkabı asansör atkı avukat ahtapot:1 ambulans akrep:1 alfabe altın armağan aşçı avize ayçiçeği ayı azot ada akordeon avuç ayran
+tr balık bardak bıçak balon bulut buz baykuş bavul bebek bilezik böbrek börek balta baston battaniye bahçe beşik boğa boya burun boynuz
+tr cam ceket ceviz:1 cüzdan cetvel cami cımbız ceza civciv cenaze cerrah cevap cila coğrafya cacık cellat cephe cirit cins
+tr çadır çanta çatal çay:2 çekiç çiçek çikolata çorap çocuk çöl çorba çizme çan çakal çekirge çığ çoban çuval çita çapa çatı çekirdek çit çamur
+tr dağ davul deniz defter deve diş dolap düğme:1 dalga dalgıç dede değirmen deprem dergi dere dil diz düğün dudak düdük dantel destan domuz damat
+tr ekmek eldiven elmas eşek eczane elbise emzik enginar erozyon etek evren eylül ekim elçi ekran el eyer
+tr fare fener fes fidan fincan flüt fosil fabrika fatura felsefe fıçı filiz fren fıkra flamingo fıskiye fırın:2 fil:1 fotoğraf füze
+tr gemi güneş:1 gitar gömlek gökkuşağı gelin gece gergedan gerdanlık gölge goril güreş garaj gaga güve göbek:1 göç:2
+tr halı havlu helikopter horoz hamak hamur hazine hırka hortum hatıra hilal:1 hırsız huni hakem halka hasat hendek hamam:1 hayvan
+tr ıspanak ıhlamur:2 ırmak ıstakoz ıslık ısı ışık ırgat ısıtıcı ışın ırk ıskarta ızgara
+tr iğne istasyon imza inci iskelet iskele iplik ilaç imam iskemle işaret itfaiye izin irmik imece ihracat ithalat ibrik
+tr jilet jeton jüri:1 jeoloji jimnastik jambon judo jaguar jant jöle jet jest jübile jartiyer joker
+tr kalem kapı kaşık kitap kalp kamyon kar kemer keman koyun kumbara kundak kürek:1 kutup kuyu:1
+tr lamba liman lokanta lokum lider:1 lav lise litre lokomotif lüfer lezzet lodos leğen lavanta lakap labirent linyit lif
+tr masa maymun merdiven müze makarna mıknatıs:1 maske mayo meyve mimar minder mürekkep mutfak mağara maden marangoz matkap
+tr nota nakış namaz ninni nişan nöbet:2 nüfus nisan neşe nem nadas nal nazar:2 nesne nokta nine
+tr okul orman otobüs ok okyanus orkestra ocak otel orak otopark ordu obruk oje omuz opera otoyol ova oy oklava orta olta:1 oda
+tr ördek ödül öksürük örs öykü özür ödev öfke ölçü öküz öksüz özgürlük öğüt ödünç örgü:1 önlük:3
+tr para pantolon perde peynir pil pilav piyano pusula palto palyaço pasaport pasta pilot pijama plaj polis pul pırasa pergel parmak pamuk piramit:1
+tr resim radyo robot reçel ray rakam ressam ramazan randevu reçete rende renk rota rulo rapor romatizma
+tr saat sabun sandalye sinek su süt salyangoz satranç sakız:1 sakal saksı salata salıncak silgi simit sinema soba somun sandık sünger
+tr şapka şelale şişe şato şair şalvar şampuan şarap şahin şerbet şafak şerit şube şubat şırınga şofben şoför:1 şirket şurup şantiye şamdan şarkı
+tr tabak tarak top tren tuz taç takvim tebeşir televizyon tencere terazi testere tırnak tırtıl timsah tiyatro torun traktör turşu tüy tabela tarla tavuk telefon
+tr uçak uzay un uçurum usta ulak uyarı uydu ufuk urgan ut:1 uygarlık:1 uyluk
+tr ütü üçgen ünlem üzengi ünlü üye ülser üstat üzüntü üniforma üs üst üzüm
+tr vapur valiz vişne vagon vali vampir vida vücut varil veda vezir vaşak vestiyer viski vantilatör vadi vinç vals
+tr yağmur yastık yatak yaprak yılan yıldız yoğurt yorgan yüzük yakut yara yelkovan yengeç yelek yelpaze yıldırım yosun yufka yün yüksük yol yumurta:1
+tr zeytin:1 zürafa zarf zincir zebra zaman zımba zindan zımpara zırh zafer zehir ziyafet zıpkın
+en anchor arrow acorn alphabet ambulance antenna aquarium avalanche altar archer almond aunt author artist apple actor:1 athlete:1
+en balloon barn basket beach beard blanket bone bottle brick bridge broom bucket butterfly balcony bandage barber beaver blizzard bracelet bride bronze burglar butcher button:1
+en calendar camera candle carpet cave cheese clock cloud coffin compass copper cradle crown curtain caterpillar cemetery chalk crutch
+en daisy dentist desert detective dew doll donkey drawer dream dungeon dusk dawn dessert diary dome duel dune dynamite diver:1 deck
+en earthquake easel echo eel elbow emerald emperor envelope evening evergreen eyebrow eyelash ember exile estuary emu ear:1 elf:1
+en farm feather fence ferry fist flag flea floor fog forest fossil freezer frog fur furnace fjord factory fang famine firefly
+en garage garden garlic gate ghost giant glacier globe glove glue gold gallery geyser ginger gladiator goggles gondola gong grave guard
+en hair hammer harbor:1 hawk heart heel helmet hen herd hive honey hoof horn horse hourglass hurricane handkerchief hermit hinge harvest:3
+en ice igloo ink island ivory idol immigrant incense inn intestine isthmus itch instrument inheritance insomnia
+en jaguar jar jaw jeans jewel jockey journalist:2 jury javelin janitor jackal jackpot joke journey judo juice judge:2 jet jelly:1
+en kettle kidney king kiss kitchen kitten knee kennel kindergarten kiwi knuckle kebab knight
+en ladle lake lamb lamp lantern lava lawn leaf lemon leopard letter lettuce lion lip lock log lung lace lagoon landlord lens lid
+en map marble mask maze medal mermaid microscope mole monk moon mouse moustache mud marathon mummy:1 melon
+en neck nest net:1 night nose notebook nurse nut navel nickel nebula nomad nightmare nectar:1
+en oasis ocean octagon olive onion orchard ostrich otter oven ox obelisk orphan orbit origami oat outlaw:1
+en palace pan pebble pillow pirate plumber:1 pocket poet pond potato puddle puppet pyramid:2 peacock peanut pumpkin pilot
+en queen quilt quarry quartet quarter quicksand quiver quay quotation quest quicksilver quince quadrilateral quarrel quaver quack quota quintet
+en radio raft rain raisin razor recipe ring roof rope rose ruby reef referee ransom rug rust:2 rice
+en sandal saw scarf shark sheep shell ship shower silver skull snail snake soap sock spider spoon stove submarine
+en tailor telescope thermometer thief:1 thunder tornado towel tower tractor treasure triangle tunnel table tomato tea:2 tail
+en umbrella uncle uniform urn usher utensil ukulele umpire universe uranium undertaker utopia udder unicycle undergraduate uproar underground
+en vacuum valley vampire vase vault vein velvet vest veterinarian village vine vinegar vulture vegetarian verdict vineyard visa vodka voyage
+en waffle wagon waist waiter wall wallet walrus warehouse wasp watch web wedding well wheat wheel whale wine wing wolf wool whisker
+en yard yarn yogurt yolk yeti yesterday yam year youth yeast:1 yacht:1
+en zoo zucchini zigzag zenith zest zipper:1 zero:1 zone:1 zombie:3

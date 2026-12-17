@@ -1489,6 +1489,7 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-studio.css?v=20261217f">
 <link rel="stylesheet" href="assets/daily-v2.css?v=20261217a">
 <link rel="stylesheet" href="assets/daily-v3.css?v=20261217j">
+<link rel="stylesheet" href="assets/alphabet-run.css?v=20261217">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -2024,7 +2025,7 @@ function initClock(){
 function navMenuItems(key){
   if(key==='gunluk')return [...DAILY_FEATURED_IDS.map(id=>DAILY_MODES.find(mode=>mode.id===id)).map(m=>[`#/gunluk/${m.id}`,dailyModeTitle(m),'sun']),['#/gunluk',window.collonI18n.current()==='tr'?'Tüm günlük oyunlar':'All daily games','sun']];
   if(key==='kesfet')return MAINS().map(m=>[`#/kategori/${m.id}`,m.n,m]);
-  if(key==='modlar')return [['#/sinav','Süreli sınav','timer'],['#/yolculuk','Yolculuk','flag'],['#/duello','1’e 1 düello','swords']];
+  if(key==='modlar')return [['#/alfabe','Alfabe Turu','grid'],['#/sinav','Süreli sınav','timer'],['#/yolculuk','Yolculuk','flag'],['#/duello','1’e 1 düello','swords']];
   return [];
 }
 function initDock(){
@@ -2599,7 +2600,15 @@ function mqDuel(){
    <div class="mqbars"><span><i style="--w:86%"></i></span><em>50</em><span class="r"><i style="--w:64%"></i></span></div>
    <div class="mqrounds">${rounds.map(([k,n])=>`<span><b class="mqri"><svg viewBox="0 0 100 100" width="34" height="34">${ART[k]}</svg></b><small>${n}</small></span>`).join('')}</div></div>`;
 }
+function mqAbc(){
+  const tile=(c,i)=>{const x=24+i%5*68,y=8+Math.floor(i/5)*74,done='ABCE'.includes(c),now=c==='F';return `<g><rect x="${x}" y="${y}" width="58" height="58" rx="10" fill="${now?'#fff':done?'#5DFBC2':'rgba(255,255,255,.14)'}" stroke="#fff" stroke-width="${done||now?0:2}"/><text x="${x+29}" y="${y+39}" text-anchor="middle" font-size="28" font-weight="800" fill="${now||done?'#292B3A':'#fff'}">${c}</text></g>`};
+  return `<div class="mqart mqabc" aria-hidden="true"><svg viewBox="0 0 380 226" width="380" height="226">${[...'ABCDEFGHIJKLMNO'].map(tile).join('')}</svg></div>`;
+}
 const MQ=[
+ {id:'mq-alfabe',href:'#/alfabe',cta:'Tura başla',t:'Alfabe Turu',ic:'grid',ac:'var(--collon-lime)',bg:'var(--brand-feature)',art:mqAbc,
+  tags:['Misafir olarak oynanır','Her gün yeni tur · 5 dk'],
+  lead:'Her harf için bir tanım görürsün, cevap o harfle başlar. Bütün harfler için toplam beş dakikan var.',
+  items:['Emin olmadığın harfi pas geçersin; diğer harflerden sonra geri gelir.','Yanlış cevap harfi kapatır.','Bugünün turu herkes için aynıdır. Serbest turda dilediğin kadar oynarsın.']},
  {id:'mq-sinav',href:'#/sinav',cta:'Sınavı başlat',t:'Süreli sınav',ic:'timer',ac:'var(--collon-lime)',bg:'var(--brand-feature)',art:mqTim,
   tags:['Misafir olarak denenebilir','25 soru · 10 dk'],
   lead:'Sınav 25 sorudan oluşur. Standart süre 10 dakikadır; zorluğa göre değişir.',
@@ -2850,6 +2859,10 @@ function topicSelect(id,sel){
 }
 
 /* --- süreli sınav --- */
+V.alfabe=()=>{
+  setApp('<div class="abc-host"></div>');const host=app.querySelector('.abc-host');
+  import('./assets/alphabet-run.js?v=20261217').then(module=>host.isConnected&&module.mountAlphabet(host)).then(stop=>{if(typeof stop!=='function')return;if(host.isConnected)FAN_CLEANUPS.push(stop);else stop()}).catch(error=>{console.error('Alphabet Run:',error);if(host.isConnected)host.innerHTML='<div class="card empty" role="alert">Oyun yüklenemedi. Lütfen tekrar dene.</div>'});
+};
 V.sinav=id=>{
   if(!VERIFIED_READY){const here=location.hash;setApp('<div class="card empty"><div class="spinner"></div></div>');VERIFIED_POOL_READY.then(()=>{if(location.hash===here)V.sinav(id)});return}
   if(!VERIFIED_POOL.length)return setApp('<div class="card empty"><h2>Sorular yüklenemedi</h2><p>Bağlantını kontrol edip sayfayı yenile.</p></div>');
@@ -4019,7 +4032,7 @@ function route(){
   let h=(location.hash||'#/').slice(1);let arg='';
   const qi=h.indexOf('?');if(qi>=0){arg=h.slice(qi+1);h=h.slice(0,qi)}
   const p=h.split('/').filter(Boolean),r=p[0]||'home',a=p[1];
-  const map={home:()=>V.home(),gunluk:()=>V.gunluk(a),kesfet:()=>V.kesfet(arg),kategori:()=>V.kategori(a),quiz:()=>V.quiz(a),oyna:()=>V.oyna(a),mini:()=>a==='merge'?V.gunluk(a):V.nf(),modlar:()=>V.modlar(),sonsuz:()=>go('#/modlar'),sinav:()=>V.sinav(a),yolculuk:()=>V.yolculuk(),duello:()=>V.duello(),siralamalar:()=>V.siralamalar(arg),gorevler:()=>V.gorevler(),magaza:()=>V.magaza(arg),giris:()=>V.giris(),kayit:()=>V.kayit(),seviye:()=>V.seviye(),profil:()=>V.profil(a),u:()=>V.u(a),oner:()=>V.oner(),aktar:()=>V.aktar(),yonetim:()=>V.yonetim(a)};
+  const map={home:()=>V.home(),gunluk:()=>V.gunluk(a),kesfet:()=>V.kesfet(arg),kategori:()=>V.kategori(a),quiz:()=>V.quiz(a),oyna:()=>V.oyna(a),mini:()=>a==='merge'?V.gunluk(a):V.nf(),modlar:()=>V.modlar(),sonsuz:()=>go('#/modlar'),sinav:()=>V.sinav(a),alfabe:()=>V.alfabe(),yolculuk:()=>V.yolculuk(),duello:()=>V.duello(),siralamalar:()=>V.siralamalar(arg),gorevler:()=>V.gorevler(),magaza:()=>V.magaza(arg),giris:()=>V.giris(),kayit:()=>V.kayit(),seviye:()=>V.seviye(),profil:()=>V.profil(a),u:()=>V.u(a),oner:()=>V.oner(),aktar:()=>V.aktar(),yonetim:()=>V.yonetim(a)};
   chrome();
   (map[r]||V.nf)();
   if(r==='gorevler'){

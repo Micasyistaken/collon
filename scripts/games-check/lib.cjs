@@ -30,7 +30,7 @@ exports.run=async(name,fn)=>{
   const layout=async(page,tag)=>{
     await page.waitForTimeout(350);
     const info=await page.evaluate(()=>{
-      const host=document.querySelector('.daily-game-host'),small=[],low=[];
+      const host=document.querySelector('.daily-game-host,.abc-host'),small=[],low=[];
       const cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
       const rgba=c=>{cv.clearRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);const d=cv.getImageData(0,0,1,1).data;return [d[0],d[1],d[2],d[3]/255]};
       const lum=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
