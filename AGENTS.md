@@ -3,8 +3,6 @@
 Collon (eski Quizlora) günlük oyun ve quiz sitesidir. Canlı: collon.vercel.app.
 Kodda, veri anahtarlarında ve bot yolunda geçen `quizlora` adları uyumluluk için korunur; görünen ürün adı Collon'dur.
 
-Her ajan için zorunlu: işe başlamadan `docs/KREDI-TASARRUFU.md` kurallarını uygula (az okuma, yalnız ilgili test, tek yayın).
-
 ## Kaynak gerçekler
 - `PRODUCT.md`: ürün amacı, kitle, ürün iddiaları.
 - `DESIGN.md`: görsel sistemin tek otoritesi (renk, tipografi, boşluk, kontroller, iki tema).
