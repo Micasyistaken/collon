@@ -38,6 +38,7 @@ function settle(s){
 export function playSudoku(p,s,act){
   if(s.status!=='playing')return false;
   if(act.startsWith('s-')){s.picked=Number(act.slice(2));return true}
+  if(act==='ink'){s.pencil=false;return true}
   if(act==='pencil'){s.pencil=!s.pencil;return true}
   if(act==='restart'){Object.assign(s,sudokuInitial(p),{picked:s.picked,pencil:s.pencil});return true}
   const i=s.picked;if(i===null||p.givens[i])return false;
@@ -50,15 +51,15 @@ export function playSudoku(p,s,act){
   settle(s);return true;
 }
 const T={
- en:{board:'Sudoku grid',row:'row',col:'column',empty:'empty',given:'fixed',wrong:'repeats',notes:'Notes',on:'On',off:'Off',erase:'Erase',restart:'Start over',won:'Solved',left:'left',pick:'Pick a square, then a number.',keys:'Keyboard: arrows, 1–9, N for notes, Backspace to erase.'},
- tr:{board:'Sudoku tahtası',row:'satır',col:'sütun',empty:'boş',given:'sabit',wrong:'tekrar ediyor',notes:'Not',on:'Açık',off:'Kapalı',erase:'Sil',restart:'Baştan başla',won:'Çözdün',left:'kaldı',pick:'Bir kare seç, sonra rakama bas.',keys:'Klavye: ok tuşları, 1–9, not için N, silmek için Backspace.'}
+ en:{board:'Sudoku grid',row:'row',col:'column',empty:'empty',given:'fixed',wrong:'repeats',notes:'Notes',ink:'Answer',tip:'Choose possible numbers. Tap again to remove a note.',blank:'Select an empty square to add notes.',erase:'Erase',restart:'Start over',won:'Solved',left:'left',pick:'Pick a square, then a number.',keys:'Keyboard: arrows, 1–9, N for notes, Backspace to erase.'},
+ tr:{board:'Sudoku tahtası',row:'satır',col:'sütun',empty:'boş',given:'sabit',wrong:'tekrar ediyor',notes:'Notlar',ink:'Cevap',tip:'Olası rakamları seç. Notu kaldırmak için aynı rakama tekrar bas.',blank:'Not eklemek için boş bir kare seç.',erase:'Sil',restart:'Baştan başla',won:'Çözdün',left:'kaldı',pick:'Bir kare seç, sonra rakama bas.',keys:'Klavye: ok tuşları, 1–9, not için N, silmek için Backspace.'}
 };
 export function mountSudoku3(element){
   return mountKit(element,{id:'mini-sudoku',levels:['easy','medium','hard'],title:{en:'Daily Sudoku',tr:'Günlük Sudoku'},
     help:{en:'Fill every row, column and 3×3 box with the numbers 1 to 9, each once. Every grid has one answer and never needs a guess.',tr:'Her satırı, sütunu ve 3×3 kutuyu 1’den 9’a kadar rakamlarla, hiçbirini tekrar etmeden doldur. Her tahtanın tek çözümü var, tahmin gerekmez.'},
     key:(day,_,level)=>`collon-daily-d-v3:${day}:${level}:mini-sudoku`,make:(day,_,level)=>makeSudoku9(day,level),load:loadSudoku,act:playSudoku,
     keys:(p,s,e)=>{
-      if(s.status!=='playing'||e.target.closest?.('button:not(.sudoku9 button):not(.sudoku9-pad button)'))return null;
+      if(s.status!=='playing'||e.target.closest?.('button:not(.sudoku9-wrap button)'))return null;
       const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];
       if(d){const i=s.picked??40;if(s.picked===null)return 's-40';return d===-1&&i%9===0||d===1&&i%9===8||i+d<0||i+d>80?null:'s-'+(i+d)}
       if(/^[1-9]$/.test(e.key))return 'n-'+e.key;
@@ -68,9 +69,10 @@ export function mountSudoku3(element){
       const t=T[l],over=s.status!=='playing',bad=clashes(s.cells),pick=over?null:s.picked,value=pick===null?0:s.cells[pick],count=range(10).map(n=>s.cells.filter(v=>v===n).length);
       const cells=s.cells.map((v,i)=>{
         const given=!!p.givens[i],cls=[given?'is-given':'',i===pick?'is-pick':pick!==null&&sees(i,pick)?'is-near':'',value&&v===value&&i!==pick?'is-same':'',bad.has(i)?'is-bad':'',over?'is-done':''].filter(Boolean).join(' ');
-        const says=`${t.row} ${(i/9|0)+1}, ${t.col} ${i%9+1}, ${v||t.empty}${given?', '+t.given:''}${bad.has(i)?', '+t.wrong:''}`;
+        const candidates=range(9).map(n=>n+1).filter(n=>s.notes[i]&(1<<n));
+        const says=`${t.row} ${(i/9|0)+1}, ${t.col} ${i%9+1}, ${v||(candidates.length?t.notes+' '+candidates.join(', '):t.empty)}${given?', '+t.given:''}${bad.has(i)?', '+t.wrong:''}`;
         return `<button type="button" data-act="s-${i}" class="${cls}" aria-label="${says}" ${i===pick?'data-focus aria-current="true"':''} tabindex="${i===(pick??40)?0:-1}" style="--d:${(i/9|0)+i%9}">${v||(s.notes[i]?`<small aria-hidden="true">${range(9).map(n=>`<i>${s.notes[i]>>n+1&1?n+1:''}</i>`).join('')}</small>`:'')}</button>`}).join('');
-      const pad=range(9).map(n=>`<button type="button" data-act="n-${n+1}" ${count[n+1]>=9?'disabled':''} aria-label="${n+1}, ${9-count[n+1]} ${t.left}"><b>${n+1}</b><small>${Math.max(0,9-count[n+1])}</small></button>`).join('');
-      return `<div class="sudoku9-wrap"><div class="sudoku9" data-dense role="group" aria-label="${t.board}">${cells}</div>${over?`<div class="v3-result won" role="status"><strong>${t.won}</strong></div>`:`<div class="sudoku9-side"><div class="sudoku9-pad${s.pencil?' is-pencil':''}">${pad}</div><div class="sudoku9-tools"><button type="button" data-act="pencil" aria-pressed="${s.pencil}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16.500 3.500a2.100 2.100 0 0 1 3 0l1 1a2.100 2.100 0 0 1 0 3L9 19z"/></svg>${t.notes}: ${s.pencil?t.on:t.off}</button><button type="button" data-act="erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5m0-5l-5 5"/></svg>${t.erase}</button></div><p class="v3-tip">${t.pick}<span class="for-mouse"> ${t.keys}</span></p><div class="daily-e-row v3-center">${btn('restart',t.restart)}</div></div>`}</div>`;
+      const pad=range(9).map(n=>`<button type="button" data-act="n-${n+1}" ${count[n+1]>=9||s.pencil&&(pick===null||value)?'disabled':''} ${s.pencil?`aria-pressed="${!!(s.notes[pick]&(1<<(n+1)))}"`:''} aria-label="${n+1}, ${9-count[n+1]} ${t.left}"><b>${n+1}</b><small>${Math.max(0,9-count[n+1])}</small></button>`).join('');
+      return `<div class="sudoku9-wrap"><div class="sudoku9" data-dense role="group" aria-label="${t.board}">${cells}</div>${over?`<div class="v3-result won" role="status"><strong>${t.won}</strong></div>`:`<div class="sudoku9-side"><div class="sudoku9-tools"><button type="button" data-act="ink" aria-pressed="${!s.pencil}">${t.ink}</button><button type="button" data-act="pencil" aria-pressed="${s.pencil}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16.500 3.500a2.100 2.100 0 0 1 3 0l1 1a2.100 2.100 0 0 1 0 3L9 19z"/></svg>${t.notes}</button><button type="button" data-act="erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-6-6zM12 9.500l5 5m0-5l-5 5"/></svg>${t.erase}</button></div><div class="sudoku9-pad${s.pencil?' is-pencil':''}">${pad}</div><p class="v3-tip" role="status">${s.pencil?(pick===null||value?t.blank:t.tip):t.pick}<span class="for-mouse"> ${t.keys}</span></p><div class="daily-e-row v3-center">${btn('restart',t.restart)}</div></div>`}</div>`;
     }});
 }

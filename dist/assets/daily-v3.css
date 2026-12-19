@@ -554,3 +554,8 @@ html[data-theme=dark] :is(.intro,.intro-dialog){--demo:#93a4ff;--demo-text:#1624
 .daily-game .v2 .daily-e-panel .pop3-card :is(h2,p,b,.pop3-kind){color:inherit}
 .v2-moreless .pop3-dots,.v2-population .pop3-dots{justify-content:center}.v3-result+.pop3-dots{margin:14px 0 22px}
 @media(max-width:420px){.daily-retry-toolbar{gap:6px;flex-wrap:nowrap}.daily-retry-btn{padding:0 9px;font-size:.82rem;gap:5px;white-space:nowrap}.daily-retry-btn svg{display:none}}
+.sudoku9-side .sudoku9-tools{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px;gap:5px}
+.daily-e-panel .sudoku9-side .sudoku9-tools button{min-height:44px;padding:4px;gap:4px;font-size:.9rem}
+.daily-e-panel .sudoku9-pad.is-pencil button[aria-pressed=true]{background:var(--brand-soft);border:2px solid var(--brand-action)}
+.sudoku9-pad [aria-pressed=true] b{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:405px){.sudoku9-side .sudoku9-tools svg{display:none}}

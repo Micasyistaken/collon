@@ -6,11 +6,24 @@ Kodda, veri anahtarlarında ve bot yolunda geçen `quizlora` adları uyumluluk i
 ## Kaynak gerçekler
 - `PRODUCT.md`: ürün amacı, kitle, ürün iddiaları.
 - `DESIGN.md`: görsel sistemin tek otoritesi (renk, tipografi, boşluk, kontroller, iki tema).
-- `COLLON_GAME_BRIEF_TR.md`: tamamlanan işler ve kalan görevler. İşe başlamadan sonundaki gerçekleşme kaydını oku, bitince güncelle.
+- `COLLON_GAME_BRIEF_TR.md` tamamlanan işleri ve kalan görevleri tutar. Yalnız son gerçekleşme kaydını oku. Ürün veya oyun değiştiğinde bitiş kaydını kısaca güncelle.
 - Uygulama: `dist/index.html`, `dist/assets/` (oyun motorları `daily-*`), veri: `dist/question-pool.json`.
 
-## Çalışma ilkeleri
-- Tasarruflu çalış: yalnız görevin gerektirdiği dosyaları oku; büyük dosyaları (soru havuzu vb.) gerekmedikçe açma.
+## Kalıcı kredi tasarrufu protokolü
+Her görevde varsayılan olarak uygula. Tasarrufu gereksiz okumaları, tekrarları ve çıktıyı azaltarak sağla. Doğruluk, güvenlik, erişilebilirlik ve veri bütünlüğü kontrollerini zayıflatma.
+
+### Okuma
+- Önce `AGENTS.md` dosyasını oku. Ardından yalnız ilgili dosyaları ve bağımlılıkları incele. Depoyu baştan sona tarama. Aynı oturumda değişmeyen bilgiyi tekrar toplama.
+- `rg -n` veya `grep -n` ile ara, yalnız ilgili satırları ve gerekiyorsa eşleşmenin kısa çevresini oku. `dist/index.html` dosyasını asla bütünüyle okuma. Düzenlemeden önce rotanın hangi modülü yüklediğini, sürüm ve tarih koşullarını doğrula.
+- Şunları doğrudan açma veya bağlama dökme. Gerekirse yalnız hedefli arama yap, veri denetiminde mevcut doğrulayıcının özetini kullan.
+  - `data/`, `node_modules/`, `.git/`, `artifacts/`, `.playwright-cli/`, `.impeccable/`, kökteki `*.png`
+  - `dist/question-pool.json`, `dist/assets/i18n-en.js`, `dist/assets/daily-allowed-words.json`, `dist/assets/daily-atlas-detail.json`, `dist/assets/alphabet-tr.js`, `dist/assets/alphabet-en.js`, `dist/assets/daily-popular*.js`
+  - `scripts/popular3/all-time.jsonl`, `scripts/alphabet/raw-*.json`, `scripts/i18n-translation-cache.json`
+- Önce metin, DOM ve ölçümlerle kontrol et. Yalnız tasarım değiştiğinde ilgili ekranın güncel görüntüsünü incele.
+
+### Çalışma
+- Kullanıcı açıkça istemedikçe alt ajan, derin araştırma veya paralel oturum kullanma. Yalnız gerekli araç ve becerileri seç. Dış veri aktarımında önce küçük bir örneğin biçimini, kaynağını, lisansını ve doğruluğunu kontrol et.
+- İlgisiz dosyalara dokunma. Yetki kapsamındaki olağan adımlarda devam onayı isteme. Gerçek bir karar veya eksik yetki varsa sor.
 - Tamamlanmış işi ve çalışan özellikleri bozma. Eski istatistik ve kayıtları silme; tahta/sonuç şeması değişirse sürümle.
 - Küçük işte doğrudan uygula. Büyük, çok dosyalı işte önce kısa kabul kriterleri yaz, sonra bunlara göre doğrula.
 - Hata düzeltmede önce hatayı yeniden üret, kök nedeni bul, regresyon testi ekle.
@@ -44,12 +57,14 @@ Akış:
 
 Kaynaksız, süresi geçmiş volatile veya modelin kendi bilgisinden türetilen fact production'a girmez. Veri `data/quizlora-bot.json` (git dışı, `QUIZLORA_DATA_FILE` ile değişir). `questions.knowledge_item_id` silinmez/keyfi değişmez. Yeni kaynak `src/sources/base.js` arayüzünü uygular ve provenance döndürür. Yeni soru türü kendi üretici/validator'ını getirir; `multiple_choice` bozulmaz.
 
-## Doğrulama (bitirmeden önce)
-1. `npm test`, `npm run validate`, `npm run build`. Başarısız kontrolü gizleme.
-2. Oyun değişikliğinde: pozitif/negatif test, 365 günlük üretim testi (`test/daily-*.test.js`), UTC gece geçişi.
-3. UI değişikliğinde `docs/collon-ui-check.md` listesini uygula; gerçek tarayıcıda mobil (320–390 px) ve masaüstü (1280 px), iki tema, klavye/dokunma, console hataları.
-4. Hedef akışı baştan sona bir kez daha dene.
+## Değişikliğe göre doğrulama
+1. Geliştirme sırasında yalnız etkilenen testleri çalıştır (`node --test test/<dosya>.test.js`). Paylaşılan kod değiştiğinde doğrudan etkilenen akışları da kapsa. Yalnız belge değiştiğinde içerik ve diff kontrolü yeterlidir.
+2. Oyun değişikliğinde ilgili pozitif ve negatif senaryoları, 365 günlük üretimi ve UTC gece geçişini doğrula. Hedef akışın baştan sona kontrolünü ilgili teste dahil et.
+3. Yalnız arayüz veya kullanıcı etkileşimi değiştiğinde `docs/collon-ui-check.md` listesini uygula. Etkilenen oyun veya ekranı gerçek tarayıcıda mobil (320–390 px) ve masaüstünde (1280 px), iki temada, klavye, dokunma, odak ve konsol hataları açısından kontrol et.
+4. Oyuna özel tarayıcı testini tercih et. `v3.cjs` ve `all.cjs` asla filtresiz çalıştırılmaz. Önce oyun kimliğinin betikte desteklendiğini doğrula. PowerShell örneği: `$env:ONLY='mini-sudoku'; try { node scripts/games-check/v3.cjs } finally { Remove-Item Env:ONLY }`. Sıfır test çalışmasını başarı sayma.
+5. Aynı dosyalar, bağımlılıklar, veri ve ortam için geçerli başarılı kontrolü tekrarlama. Düzeltmeden sonra başarısız ve değişiklikten etkilenen kontrolleri yeniden çalıştır. Komutun çıkış kodunu ve test sayılarını koru. Çıktıyı son birkaç satır ve hata özetiyle sınırla, yalnız hata varsa ilgili ayrıntıyı incele.
 
 ## Yayın ve rapor
-- Git push ve Vercel yayını yalnız kullanıcı isteyince, doğrulanmış paket için yapılır; sonra canlı site kontrol edilir.
-- Son rapor kısa olur: değişen dosyalar, çalıştırılan kontroller ve sonuçları, kalan gerçek sınırlamalar.
+- Düzeltmeleri birleştir. Yalnız yayın öncesinde son paket için `npm test` ve `npm run build` komutlarını birer kez çalıştır. Build zaten `npm run validate` çalıştırıyor. Zincir değişirse doğrulamayı ayrıca bir kez çalıştır. Hata varsa yayını durdur, düzelt ve etkilenen kontrolleri yenile.
+- Git push ve Vercel yayını yalnız kullanıcı isteyince yapılır. Doğrulanmış paketi tek seferde yayınla ve canlıda değişen akışı kontrol et.
+- Kısaca neyin değiştiğini, hangi kontrollerin geçtiğini, başarısız veya doğrulanamayan noktaları ve kalan işi bildir. Ham log paylaşma.
