@@ -89,7 +89,7 @@ test('the color roles reach navigation, daily, discovery, quiz, modes and compet
   assert.match(html, /<linearGradient id="ag"[^>]*><stop offset="0" stop-color="currentColor"/);
   assert.match(html, /class="ln"[^>]*stroke="currentColor"/);
   assert.match(declarations('.docknav .dock-link.on'), /background:var\(--brand-action\)/);
-  assert.match(declarations('.hero-daily-cta'), /background:var\(--brand-action\)/);
+  assert.match(declarations('.hero-daily-cta',false), /background:var\(--brand-action\)/);
   assert.match(declarations('.daily-stage'), /--brand-mint/);
   assert.match(declarations('.kxh'), /--brand-feature/);
   assert.match(css, /\.mqlist \.mqb\s*\{background:var\(--brand-feature\)/);
@@ -106,7 +106,7 @@ test('the color roles reach navigation, daily, discovery, quiz, modes and compet
 test('sitewide decorative cards and category symbols use the four tone palette', () => {
   assert.match(html, /function paletteCategoryColor\(c\)/);
   assert.match(html, /--a:\$\{paletteCategoryColor\(m\)\}/);
-  assert.match(html, /--category-color:\$\{paletteCategoryColor\(m\)\}/);
+  assert.match(declarations('[data-theme=dark] #hero .hero-daily-cta'), /background:linear-gradient/);
   assert.match(html, /const FXCOL=\{[^\n]*var\(--collon-lime\)/);
   assert.match(html, /const DAILY_MODES=\[[\s\S]*?bg:'var\(--brand-feature/);
   assert.match(html, /const MQ=\[[\s\S]*?ac:'var\(--collon-lime\)'/);

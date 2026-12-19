@@ -1,7 +1,7 @@
 import {dailyStorage} from './daily-storage.js';
 import {readLedger,improves} from './daily-records.js?v=20261216b';
 const utc=()=>new Date().toISOString().slice(0,10);
-export function journey(root,modes,id,title,refresh){
+export function journey(root,modes,id,title,refresh,colors={}){
   const day=utc(),lang=window.collonI18n.current(),t=(en,tr)=>lang==='tr'?tr:en;
   const host=root.querySelector('.daily-game-host'),panel=document.createElement('section');
   const warning=document.createElement('aside');
@@ -39,6 +39,7 @@ export function journey(root,modes,id,title,refresh){
   const dayNo=Date.parse(day)/86400000;
   const ordered=modes.slice(dayNo%modes.length).concat(modes.slice(0,dayNo%modes.length));
   const unit=({rng:t('attempts','deneme'),history:t('checks','kontrol'),weave:t('swaps','hamle'),putt:t('strokes','vuruş'),gradient:t('lives left','kalan hak'),mines:t('safe cells','güvenli kare'),mystery:t('attempts','deneme'),mix:t('attempts','deneme'),five:t('attempts','deneme'),flag:t('attempts','deneme'),morse:t('attempts','deneme')})[id]||'';
+  let pending,disposeNext,finished=false,disposed=false;
   function draw(){
     if(!root.isConnected||day!==utc())return;
     // No history scan on each move, typed guess or drag.
@@ -64,6 +65,24 @@ export function journey(root,modes,id,title,refresh){
     }
     const remaining=ordered.filter(m=>m.id!==id&&(!today.has(m.id)||active.has(m.id)));
     const next=remaining.find(m=>active.has(m.id))||remaining[0];
+    if(host&&result&&!finished){
+      finished=true;
+      const picker=import('./daily-next.js');
+      const open=async()=>{
+        clearTimeout(pending);
+        const {nextGames,showNextGames}=await picker;
+        if(disposed||!root.isConnected||day!==utc()||host.dataset.dailyStatus==='playing')return;
+        disposeNext?.();
+        const latest=readLedger(dailyStorage,modes,day,lang,id,host.dataset.level);
+        const choices=nextGames(ordered,latest.today,latest.active,id);
+        disposeNext=showNextGames(root,choices,latest.active,label,lang,colors);
+      };
+      panel.addEventListener('click',event=>{
+        clearTimeout(pending);
+        if(event.target.closest('[data-next-games]'))open();
+      });
+      pending=setTimeout(open,2200);
+    }
     const count=today.size;
     const badges=[
       ['first',t('First finish','İlk oyun'),total,1,t('games finished','oyun tamamla')],
@@ -84,7 +103,7 @@ export function journey(root,modes,id,title,refresh){
       <p>${result?count+'/'+modes.length+' · ':''}${streak} ${t('day streak','günlük seri')} · ${t('Best','Rekor')} ${best} · ${t('Reset','Yenilenme')} 00:00 UTC</p></div>
       ${!host?'<div class="dj-week dj-preview">'+week+'</div>':''}
       ${result?'<button class="btn" type="button">'+t('Share result','Sonucu paylaş')+'</button>':''}
-      ${next?`<a class="btn pri" href="#/gunluk/${next.id}">${active.has(next.id)?t('Resume','Devam et'):t('Play','Oyna')} · ${label(next)} →</a>`:host?'<a class="btn pri" href="#/gunluk">'+t('Daily games','Günlük oyunlar')+'</a>':''}</div>
+      ${host&&result?`<button class="btn pri" type="button" data-next-games>${t("Next games","Sıradaki oyunlar")} →</button>`:next?`<a class="btn pri" href="#/gunluk/${next.id}">${active.has(next.id)?t('Resume','Devam et'):t('Play','Oyna')} · ${label(next)} →</a>`:host?'<a class="btn pri" href="#/gunluk">'+t('Daily games','Günlük oyunlar')+'</a>':''}</div>
       ${result?.marks?'<div class="dj-marks" aria-hidden="true">'+result.marks+'</div>':''}
       <progress aria-label="${t('Today','Bugün')}" value="${count}" max="${modes.length}"></progress>
       <details ${expanded?'open':''}><summary>${t('My week','Haftam')} · ${badges.filter(b=>b[2]>=b[3]).length}/${badges.length} ${t('achievements','başarım')}</summary>
@@ -98,14 +117,7 @@ export function journey(root,modes,id,title,refresh){
         try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e.name==='AbortError')return}
         try{await navigator.clipboard.writeText(text);out.textContent=t('Copied','Kopyalandı')}catch{const el=document.createElement('textarea');el.readOnly=true;el.value=text;el.setAttribute('aria-label',t('Copy result','Sonucu kopyala'));out.replaceChildren(el);el.select()}
       };
-    }else for(const tile of root.querySelectorAll('.daily-tile')){
-      const key=tile.hash.split('/').pop(),arrow=tile.querySelector('.daily-tile-arrow');
-      const done=today.has(key),started=active.has(key);
-      tile.querySelector('.daily-tile-top span').textContent=started?t('Resume','Devam et'):done?t('Finished','Tamamlandı'):tile.dataset.label;
-      arrow.textContent=started?'◐':done?'✓':'→';
-      tile.dataset.state=started?'resume':done?'done':'new';
-      tile.setAttribute('aria-label',tile.querySelector('h2').textContent+' · '+(started?t('Resume','Devam et'):done?t('Completed','Tamamlandı'):t('Play','Başlat')));
-    }
+    }else updateCards(root.querySelectorAll('.daily-tile'),today,active,t);
     if(!host){
       for(const key of ['resume','done']){
         const filter=root.querySelector('[data-daily-filter="'+key+'"]');
@@ -135,5 +147,24 @@ export function journey(root,modes,id,title,refresh){
   const timer=setInterval(tick,10000);
   window.addEventListener('storage',sync);document.addEventListener('visibilitychange',tick);
   if(!host||host.querySelector('h1'))draw();
-  return ()=>{document.title=previousTitle;observer.disconnect();clearInterval(timer);window.removeEventListener('storage',sync);window.removeEventListener('collon:daily-storage',showWarning);window.removeEventListener('collon:languagechange',translate);document.removeEventListener('visibilitychange',tick)};
+  return ()=>{disposed=true;clearTimeout(pending);disposeNext?.();document.title=previousTitle;observer.disconnect();clearInterval(timer);window.removeEventListener('storage',sync);window.removeEventListener('collon:daily-storage',showWarning);window.removeEventListener('collon:languagechange',translate);document.removeEventListener('visibilitychange',tick)};
+}
+
+function updateCards(tiles,today,active,t){
+  for(const tile of tiles){
+      const key=tile.hash.split('/').pop(),arrow=tile.querySelector('.daily-tile-arrow');
+      const done=today.has(key),started=active.has(key);
+      tile.querySelector('.daily-tile-top span').textContent=started?t('Resume','Devam et'):done?t('Finished','Tamamlandı'):tile.dataset.label;
+      arrow.textContent=started?'◐':done?'✓':'→';
+      tile.dataset.state=started?'resume':done?'done':'new';
+      const progress=started?t('In progress','Devam ediyor'):done?t('Completed','Tamamlandı'):t('Not played','Oynanmadı');
+      const badge=tile.querySelector('.game-progress');
+      if(badge)badge.textContent=progress;
+      tile.setAttribute('aria-label',tile.querySelector('h2').textContent+' · '+progress);
+    }
+
+}
+export function homeProgress(tiles,modes,tr){
+  const {today,active}=readLedger(dailyStorage,modes,utc(),tr?'tr':'en');
+  updateCards(tiles,today,active,(en,turkish)=>tr?turkish:en);
 }

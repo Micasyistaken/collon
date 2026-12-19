@@ -34,7 +34,7 @@ test('tilt effect is pointer-limited and motion-aware', () => {
   assert.match(html, /state\.tx=sensitivity\(\.5-y\);state\.ty=sensitivity\(x-\.5\)/);
   assert.match(html, /Math\.tanh\(v\*3\.2\)\/Math\.tanh\(1\.6\)\*11/);
   assert.match(html, /state\.frame=requestAnimationFrame\(animate\)/);
-  assert.match(html, /class="daily-tile-art">\$\{dailyArt\(mode\.art\)\}/);
+  assert.match(html, /intro\.playDemo\(tile\.querySelector\('\.intro-demo'\)/);
   assert.match(html, /\.daily-card\.is-tilting::after\{clip-path:circle\(110%/);
 });
 
