@@ -43,7 +43,7 @@ html[data-theme=dark] .abc-clock.is-low{color:#ffb3bd}
 .abc-answers span{font-weight:650;text-align:right;overflow-wrap:anywhere}
 .abc-answers p{grid-column:1/-1;margin:0;color:var(--brand-muted);font-size:.92rem;line-height:1.45}
 .abc-foot{margin:16px 0 0;color:var(--brand-muted);font-size:.86rem;line-height:1.5}
-.mqabc svg{display:block;width:100%;height:auto}
+.mqabc svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
 @media(max-width:800px){.abc-board{grid-template-columns:minmax(0,1fr);gap:16px}.abc-ring{max-width:330px}}
 @media(max-width:600px){.abc-clock{font-size:1.9rem}.abc-clue{min-height:4.4em;margin-bottom:12px;font-size:1.08rem}.abc-note{min-height:1.5em}.abc-do .btn{flex:1}.abc-end{flex-basis:100%;margin:0}}
 .abc.is-typing .abc-board{gap:6px;padding-block:10px}

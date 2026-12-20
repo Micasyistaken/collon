@@ -1489,7 +1489,7 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-studio.css?v=20261217f">
 <link rel="stylesheet" href="assets/daily-v2.css?v=20261217a">
 <link rel="stylesheet" href="assets/daily-v3.css?v=20261218a">
-<link rel="stylesheet" href="assets/alphabet-run.css?v=20261221">
+<link rel="stylesheet" href="assets/alphabet-run.css?v=20261222">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6F63FF"/><stop offset="1" stop-color="#4A3FE0"/></linearGradient><clipPath id="chc"><circle cx="50" cy="46" r="54"/></clipPath></defs></svg>
@@ -2601,8 +2601,9 @@ function mqDuel(){
    <div class="mqrounds">${rounds.map(([k,n])=>`<span><b class="mqri"><svg viewBox="0 0 100 100" width="34" height="34">${ART[k]}</svg></b><small>${n}</small></span>`).join('')}</div></div>`;
 }
 function mqAbc(){
-  const tile=(c,i)=>{const x=24+i%5*68,y=8+Math.floor(i/5)*74,done='ABCE'.includes(c),now=c==='F';return `<g><rect x="${x}" y="${y}" width="58" height="58" rx="10" fill="${now?'#fff':done?'#5DFBC2':'rgba(255,255,255,.14)'}" stroke="#fff" stroke-width="${done||now?0:2}"/><text x="${x+29}" y="${y+39}" text-anchor="middle" font-size="28" font-weight="800" fill="${now||done?'#292B3A':'#fff'}">${c}</text></g>`};
-  return `<div class="mqart mqabc" aria-hidden="true"><svg viewBox="0 0 380 226" width="380" height="226">${[...'ABCDEFGHIJKLMNO'].map(tile).join('')}</svg></div>`;
+  // The same ring as the game screen, with the letters both alphabets share.
+  const ring=[...'ABCDEFGHIJKLMNOPRSTUVYZ'],disc=(c,i)=>{const a=2*Math.PI*i/ring.length,x=(150+130*Math.sin(a)).toFixed(1),y=(150-130*Math.cos(a)).toFixed(1),done='ABCE'.includes(c),now=c==='F',pass=c==='D';return `<circle cx="${x}" cy="${y}" r="15" fill="${now?'#fff':done?'#5DFBC2':'rgba(255,255,255,.14)'}" stroke="#fff" stroke-width="${done||now?0:1.5}"${pass?' stroke-dasharray="4 3"':''}/><text x="${x}" y="${(+y+5.3).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="${now||done?'#292B3A':'#fff'}">${c}</text>`};
+  return `<div class="mqart mqabc" aria-hidden="true"><svg viewBox="0 0 300 300" width="300" height="300">${ring.map(disc).join('')}<text x="150" y="166" text-anchor="middle" font-size="92" font-weight="800" fill="#fff">F</text><text x="150" y="206" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">3:59</text></svg></div>`;
 }
 const MQ=[
  {id:'mq-alfabe',href:'#/alfabe',cta:'Tura başla',t:'Harf Harf',ic:'grid',ac:'var(--collon-lime)',bg:'var(--brand-feature)',art:mqAbc,
