@@ -1,48 +1,48 @@
 Aristotle|Greek philosopher who taught Alexander the Great.||alexander|1
-Amundsen|Surname of the Norwegian who led the first party to the South Pole.|Roald Amundsen|south pole|2
+Amundsen|Surname of the Norwegian who led the first party to the South Pole.|Roald Amundsen|south pole|3
 Aphrodite|Greek goddess of love and beauty.||beauty|1
 alibi|Proof that a suspect was somewhere else when the crime took place.||crime|1
 anagram|Word made by rearranging the letters of another word.||rearrang|1
-Achilles|Greek hero of the Trojan War whose heel was his only weak spot.||heel|1
+Achilles|Greek hero of the Trojan War whose heel was his only weak spot.||heel|2
 Athens|Capital city where the Parthenon stands.||parthenon|1
-Angola|African country whose capital is Luanda.||luanda|2
+Angola|African country whose capital is Luanda.||luanda|3
 Armstrong|Surname of the first person to walk on the Moon.|Neil Armstrong|first|1
-Austen|Surname of the author of Pride and Prejudice.|Jane Austen|pride and prejudice|1
+Austen|Surname of the author of Pride and Prejudice.|Jane Austen|pride and prejudice|2
 acrophobia|Extreme fear of heights.||height|2
 Avogadro|Surname of the Italian scientist whose number counts the particles in a mole.|Amedeo Avogadro|mole|3
 arsenic|Poisonous element with the symbol As.||poison|2
 Beethoven|Surname of the composer of the Moonlight Sonata.|Ludwig van Beethoven|moonlight|1
-Baikal|Siberian lake that is the deepest in the world.|Lake Baikal|deepest|2
+Baikal|Siberian lake that is the deepest in the world.|Lake Baikal|deepest|3
 Banksy|Anonymous street artist behind Girl with Balloon.||girl with balloon|1
-boycott|Refusal to buy or deal, named after an English land agent in Ireland.||ireland|2
-Budapest|European capital divided by the Danube into two historic halves.||danube|1
-Bolivia|Landlocked South American country named after Simón Bolívar.||landlocked|1
+boycott|Refusal to buy or deal, named after an English land agent in Ireland.||ireland|3
+Budapest|European capital divided by the Danube into two historic halves.||danube|2
+Bolivia|Landlocked South American country named after Simón Bolívar.||landlocked|2
 Bohr|Surname of the Danish physicist who won the 1922 Nobel Prize for his model of the atom.|Niels Bohr|1922|3
 bonsai|Japanese art of growing miniature trees in pots.||japan|1
 Brontë|Surname of the sisters who wrote Jane Eyre and Wuthering Heights.|Brontë family|wuthering heights|2
 barometer|Instrument that measures air pressure.||pressure|1
 bankrupt|Legally unable to pay one's debts.|Bankruptcy|debt|1
 Bach|Surname of the composer of the Brandenburg Concertos.|Johann Sebastian Bach|brandenburg|2
-Casablanca|1942 film starring Humphrey Bogart and Ingrid Bergman.|Casablanca (film)|bogart,1942|1
-Cervantes|Surname of the author of Don Quixote.|Miguel de Cervantes|don quixote|1
-Cleopatra|Egyptian queen linked with Julius Caesar and Mark Antony.||caesar,antony|1
+Casablanca|1942 film starring Humphrey Bogart and Ingrid Bergman.|Casablanca (film)|bogart,1942|2
+Cervantes|Surname of the author of Don Quixote.|Miguel de Cervantes|don quixote|2
+Cleopatra|Egyptian queen linked with Julius Caesar and Mark Antony.||caesar,antony|2
 Curie|Surname of the scientist who won Nobel Prizes in both physics and chemistry.|Marie Curie|chemistry,physics|1
 Canberra|Capital of Australia.||australia|1
 claustrophobia|Fear of being shut in a small space.||fear|1
-Copernicus|Astronomer who placed the Sun, not the Earth, at the centre.|Nicolaus Copernicus|sun|2
-Chernobyl|Nuclear power plant that exploded in 1986.|Chernobyl disaster|1986|1
-Chopin|Surname of the Polish composer known for his nocturnes.|Frédéric Chopin|nocturne|2
-Cuba|Island country at the centre of the 1962 Missile Crisis.||missile|1
+Copernicus|Astronomer who placed the Sun, not the Earth, at the centre.|Nicolaus Copernicus|sun|3
+Chernobyl|Nuclear power plant that exploded in 1986.|Chernobyl disaster|1986|2
+Chopin|Surname of the Polish composer known for his nocturnes.|Frédéric Chopin|nocturne|3
+Cuba|Island country at the centre of the 1962 Missile Crisis.||missile|2
 caffeine|Stimulant found in coffee and tea.||coffee|1
-Christie|Surname of the writer who created Hercule Poirot.|Agatha Christie|poirot|1
+Christie|Surname of the writer who created Hercule Poirot.|Agatha Christie|poirot|2
 Darwin|Surname of the author of On the Origin of Species.|Charles Darwin|origin of species|1
 Dickens|Surname of the author of Oliver Twist.|Charles Dickens|oliver twist|1
-Dublin|Irish capital where Ulysses is set.||ireland|1
+Dublin|Irish capital where Ulysses is set.||ireland|2
 democracy|System whose name comes from Greek words for "people" and "rule".||people,rule|1
-Denmark|Country where Lego was founded.|Lego|denmark|1
+Denmark|Country where Lego was founded.|Lego|denmark|2
 Dracula|Transylvanian count created by Bram Stoker.||stoker|1
 diaphragm|Dome-shaped muscle below the lungs that drives breathing.|Thoracic diaphragm|muscle|2
-Dali|Surname of the painter of melting clocks.|Salvador Dalí|persistence of memory|1
+Dali|Surname of the painter of melting clocks.|Salvador Dalí|persistence of memory|2
 Dostoevsky|Surname of the author of Crime and Punishment.|Fyodor Dostoevsky|crime and punishment|2
 deadlock|Situation in which neither side can make progress.|Deadlock (computer science)||2
 Delphi|Site of ancient Greece's most famous oracle.||oracle|2
@@ -51,272 +51,331 @@ Einstein|Surname of the physicist who published the theory of relativity.|Albert
 Everest|Mountain first climbed in 1953 by Hillary and Tenzing.|Mount Everest|1953,hillary|1
 Edison|Surname of the American who invented the phonograph.|Thomas Edison|phonograph|1
 empathy|Ability to understand and share what another person feels.||emotion|1
-Ecuador|Country that governs the Galápagos Islands.||gal|1
-Estonia|Baltic country whose capital is Tallinn.||tallinn|2
+Ecuador|Country that governs the Galápagos Islands.||gal|2
+Estonia|Baltic country whose capital is Tallinn.||tallinn|3
 endemic|Found naturally in only one place, as some species are.|Endemism|species|2
-Eiffel|Surname of the engineer whose company built a Paris landmark in 1889.|Gustave Eiffel|tower|1
+Eiffel|Surname of the engineer whose company built a Paris landmark in 1889.|Gustave Eiffel|tower|2
 Elba|Italian island where Napoleon was first exiled.||napoleon|2
 eclipse|Event in which one body in the sky passes into another's shadow.||shadow|1
-Escher|Surname of the Dutch artist of impossible staircases.|M. C. Escher|dutch|2
+Escher|Surname of the Dutch artist of impossible staircases.|M. C. Escher|dutch|3
 Excalibur|Legendary sword of King Arthur.||arthur|1
 Freud|Surname of the founder of psychoanalysis.|Sigmund Freud|psychoanalysis|1
-Fleming|Surname of the scientist who discovered penicillin.|Alexander Fleming|penicillin|1
-Fibonacci|Medieval mathematician whose sequence runs 1, 1, 2, 3, 5, 8.||sequence|1
+Fleming|Surname of the scientist who discovered penicillin.|Alexander Fleming|penicillin|2
+Fibonacci|Medieval mathematician whose sequence runs 1, 1, 2, 3, 5, 8.||sequence|2
 Finland|Nordic country whose capital is Helsinki.||helsinki|1
 Frankenstein|Mary Shelley's novel about a scientist and his creature.||shelley|1
 Fuji|Highest mountain in Japan.|Mount Fuji|highest|1
-Florence|Italian city where Michelangelo's David is displayed.||michelangelo|1
+Florence|Italian city where Michelangelo's David is displayed.||michelangelo|2
 fado|Melancholy Portuguese style of singing.||portug|3
 Faraday|Surname of the English scientist who discovered electromagnetic induction.|Michael Faraday|induction|2
 folklore|Traditional stories, customs and beliefs of a community.||custom|1
-Fellini|Surname of the Italian who directed La Dolce Vita.|Federico Fellini|la dolce vita|2
-filibuster|Very long speech made to delay a vote in a parliament.||vote|2
+Fellini|Surname of the Italian who directed La Dolce Vita.|Federico Fellini|la dolce vita|3
+filibuster|Very long speech made to delay a vote in a parliament.||vote|3
 Galileo|Italian astronomer who saw Jupiter's four largest moons.|Galileo Galilei|jupiter|1
 Gandhi|Surname of the leader of the 1930 Salt March.|Mahatma Gandhi|salt|1
-Guernica|Picasso's painting of a bombing in the Spanish Civil War.|Guernica (Picasso)|picasso|1
-Gutenberg|Surname of the German who brought movable-type printing to Europe.|Johannes Gutenberg|movable|1
+Guernica|Picasso's painting of a bombing in the Spanish Civil War.|Guernica (Picasso)|picasso|2
+Gutenberg|Surname of the German who brought movable-type printing to Europe.|Johannes Gutenberg|movable|2
 Greenland|Largest island in the world.||largest island|1
 Gagarin|Surname of the first person in space.|Yuri Gagarin|space|1
-Gaudi|Surname of the architect of the Sagrada Família.|Antoni Gaudí|sagrada|1
+Gaudi|Surname of the architect of the Sagrada Família.|Antoni Gaudí|sagrada|2
 Gobi|Desert shared by Mongolia and China.|Gobi Desert|mongolia|1
 gluten|Wheat protein that people with coeliac disease must avoid.||wheat|1
 Geneva|Swiss city where the Red Cross was founded.||red cross|2
-Gatsby|Millionaire party host in F. Scott Fitzgerald's 1925 novel.|The Great Gatsby|fitzgerald,1925|1
-Ghana|African country that gained independence in 1957, with Accra as its capital.||accra,1957|2
+Gatsby|Millionaire party host in F. Scott Fitzgerald's 1925 novel.|The Great Gatsby|fitzgerald,1925|2
+Ghana|African country that gained independence in 1957, with Accra as its capital.||accra,1957|3
 Hamlet|Danish prince who says "To be, or not to be".||denmark|1
-Hawking|Surname of the author of A Brief History of Time.|Stephen Hawking|brief history of time|1
-Hitchcock|Surname of the director of Psycho.|Alfred Hitchcock|psycho|1
+Hawking|Surname of the author of A Brief History of Time.|Stephen Hawking|brief history of time|2
+Hitchcock|Surname of the director of Psycho.|Alfred Hitchcock|psycho|2
 hieroglyphs|Egyptian writing decoded with the help of the Rosetta Stone.|Egyptian hieroglyphs|rosetta|1
-hypotenuse|Longest side of a right-angled triangle.||longest|1
-Houdini|Surname of the escape artist born Erik Weisz.|Harry Houdini|weisz|1
-Hemingway|Surname of the author of The Old Man and the Sea.|Ernest Hemingway|old man and the sea|1
-Helsinki|Capital that hosted the 1952 Summer Olympics.||1952|2
+hypotenuse|Longest side of a right-angled triangle.||longest|2
+Houdini|Surname of the escape artist born Erik Weisz.|Harry Houdini|weisz|2
+Hemingway|Surname of the author of The Old Man and the Sea.|Ernest Hemingway|old man and the sea|2
+Helsinki|Capital that hosted the 1952 Summer Olympics.||1952|3
 haiku|Japanese poem usually of 5, 7 and 5 syllables.||japan|1
 hydrogen|Lightest of all chemical elements.||lightest|1
-Hannibal|Carthaginian general who crossed the Alps with elephants.||alps,elephant|1
+Hannibal|Carthaginian general who crossed the Alps with elephants.||alps,elephant|2
 hypothesis|Proposed explanation that still has to be tested.||test|1
 Iceland|Island country whose capital is Reykjavík.||reykjav|1
-Iliad|Homer's epic about the Trojan War.||homer|1
-Icarus|Mythical youth who flew too close to the Sun.||sun|1
+Iliad|Homer's epic about the Trojan War.||homer|2
+Icarus|Mythical youth who flew too close to the Sun.||sun|2
 Istanbul|City formerly called Constantinople.||constantinople|1
 irony|Saying the opposite of what is meant, for effect.||opposite|1
-insulin|Hormone that people with type 1 diabetes must inject.||diabetes|1
+insulin|Hormone that people with type 1 diabetes must inject.||diabetes|2
 isobar|Line on a weather map joining places of equal pressure.|Contour line|isobar|3
 ibuprofen|Common painkiller sold under names such as Advil and Nurofen.||advil|2
-Ithaca|Island home of Odysseus.|Ithaca (island)|odysseus|2
+Ithaca|Island home of Odysseus.|Ithaca (island)|odysseus|3
 ivory|Material of elephant tusks whose international trade is banned.||elephant|1
 Ibsen|Surname of the Norwegian author of A Doll's House.|Henrik Ibsen|doll's house|3
 inflation|General rise in prices over time.||price|1
 Jupiter|Largest planet in the Solar System.||largest|1
-Joyce|Surname of the Irish author of Ulysses.|James Joyce|ulysses|2
+Joyce|Surname of the Irish author of Ulysses.|James Joyce|ulysses|3
 Jamaica|Home island of Usain Bolt and Bob Marley.||bolt,marley|1
 jargon|Special words used by one profession and hard for others to follow.||profession|1
-Jung|Surname of the Swiss psychiatrist who wrote of the collective unconscious.|Carl Jung|collective unconscious|2
-Jordan|Country where the rock-cut city of Petra stands.||petra|1
+Jung|Surname of the Swiss psychiatrist who wrote of the collective unconscious.|Carl Jung|collective unconscious|3
+Jordan|Country where the rock-cut city of Petra stands.||petra|2
 Jaws|Steven Spielberg's 1975 shark film.|Jaws (film)|spielberg,1975|1
-Janus|Roman god with two faces.||two faces|2
-Jakarta|Indonesian capital on the island of Java.||java|1
+Janus|Roman god with two faces.||two faces|3
+Jakarta|Indonesian capital on the island of Java.||java|2
 jazz|Music of New Orleans built on swing and improvisation.||new orleans|1
-Jenner|Surname of the doctor who pioneered the smallpox vaccine.|Edward Jenner|smallpox|2
+Jenner|Surname of the doctor who pioneered the smallpox vaccine.|Edward Jenner|smallpox|3
 Judas|Apostle who betrayed Jesus for thirty pieces of silver.|Judas Iscariot|thirty|1
 jigsaw|Puzzle of interlocking pieces that form a picture.|Jigsaw puzzle|interlock|1
-Kafka|Surname of the author of The Metamorphosis.|Franz Kafka|metamorphosis|1
+Kafka|Surname of the author of The Metamorphosis.|Franz Kafka|metamorphosis|2
 Kilimanjaro|Highest mountain in Africa.|Mount Kilimanjaro|highest|1
-Kubrick|Surname of the director of The Shining.|Stanley Kubrick|the shining|1
-Kenya|East African country whose capital is Nairobi.||nairobi|1
-Kyoto|Japan's capital for more than a thousand years before Tokyo.||capital|2
+Kubrick|Surname of the director of The Shining.|Stanley Kubrick|the shining|2
+Kenya|East African country whose capital is Nairobi.||nairobi|2
+Kyoto|Japan's capital for more than a thousand years before Tokyo.||capital|3
 karaoke|Singing along to backing tracks, from Japanese for "empty orchestra".||japan|1
-Krakatoa|Indonesian volcano whose 1883 eruption was heard thousands of kilometres away.||1883|2
-Kahlo|Surname of the Mexican painter known for self-portraits.|Frida Kahlo|self-portrait|1
+Krakatoa|Indonesian volcano whose 1883 eruption was heard thousands of kilometres away.||1883|3
+Kahlo|Surname of the Mexican painter known for self-portraits.|Frida Kahlo|self-portrait|2
 kleptomania|Compulsive urge to steal.||steal|2
 Kremlin|Moscow fortress used as the seat of Russia's president.|Moscow Kremlin|moscow|1
-Kepler|Surname of the astronomer who showed that planets move in ellipses.|Johannes Kepler|ellip|2
+Kepler|Surname of the astronomer who showed that planets move in ellipses.|Johannes Kepler|ellip|3
 kimono|Traditional Japanese robe tied with an obi.||obi|1
 Leonardo|First name of the painter of the Mona Lisa.|Leonardo da Vinci|mona lisa|1
-Lisbon|Capital ruined by an earthquake in 1755.||1755|1
+Lisbon|Capital ruined by an earthquake in 1755.||1755|2
 Louvre|Paris museum that displays the Mona Lisa.||mona lisa|1
-Lebanon|Country with a cedar tree on its flag.||cedar|1
-Luxembourg|Small European country ruled by a grand duke.||grand duke|1
-Lincoln|Surname of the US president who gave the Gettysburg Address.|Abraham Lincoln|gettysburg|1
+Lebanon|Country with a cedar tree on its flag.||cedar|2
+Luxembourg|Small European country ruled by a grand duke.||grand duke|2
+Lincoln|Surname of the US president who gave the Gettysburg Address.|Abraham Lincoln|gettysburg|2
 lactose|Sugar found in milk.||milk|1
-logarithm|Mathematical idea introduced by John Napier in 1614.||napier|2
-Lancelot|Knight of the Round Table who loved Guinevere.||guinevere|1
-labyrinth|Structure built by Daedalus to hold the Minotaur.||minotaur|1
-Lima|Capital of Peru.||peru|1
+logarithm|Mathematical idea introduced by John Napier in 1614.||napier|3
+Lancelot|Knight of the Round Table who loved Guinevere.||guinevere|2
+labyrinth|Structure built by Daedalus to hold the Minotaur.||minotaur|2
+Lima|Capital of Peru.||peru|2
 lobbyist|Person paid to influence lawmakers.|Lobbying|influence|2
 limerick|Humorous five-line poem named after an Irish place.|Limerick (poetry)|five|1
 Mozart|Surname of the composer of The Magic Flute.|Wolfgang Amadeus Mozart|magic flute|1
-Magellan|Surname of the explorer killed in the Philippines during the first voyage round the world.|Ferdinand Magellan|philippines|1
-Mendel|Surname of the monk who studied heredity with pea plants.|Gregor Mendel|pea|1
+Magellan|Surname of the explorer killed in the Philippines during the first voyage round the world.|Ferdinand Magellan|philippines|2
+Mendel|Surname of the monk who studied heredity with pea plants.|Gregor Mendel|pea|2
 Medusa|Gorgon whose gaze turned people to stone.||stone|1
-Madagascar|Island country where lemurs live in the wild.||lemur|1
-Mandela|Surname of the South African leader who spent 27 years in prison.|Nelson Mandela|27 years|1
+Madagascar|Island country where lemurs live in the wild.||lemur|2
+Mandela|Surname of the South African leader who spent 27 years in prison.|Nelson Mandela|27 years|2
 marathon|Race of 42.195 kilometres.||42.195|1
 Michelangelo|Painter of the Sistine Chapel ceiling.||sistine|1
 monologue|Long speech by one character.||speech|1
-Mongolia|Country of Genghis Khan whose capital is Ulaanbaatar.||ulaanbaatar|1
+Mongolia|Country of Genghis Khan whose capital is Ulaanbaatar.||ulaanbaatar|2
 migraine|Severe, often one-sided headache with nausea.||headache|1
 Macbeth|Scottish king in Shakespeare told to beware of Macduff.||macduff|1
 mercury|Metal that is liquid at room temperature.|Mercury (element)|liquid|1
 Newton|Surname of the scientist who set out the laws of motion.|Isaac Newton|laws of motion|1
 Nile|River that reaches the Mediterranean north of Cairo.||mediterranean|1
-Nobel|Surname of the Swedish inventor of dynamite.|Alfred Nobel|dynamite|1
+Nobel|Surname of the Swedish inventor of dynamite.|Alfred Nobel|dynamite|2
 Napoleon|French emperor beaten at Waterloo.||waterloo|1
 Norway|Country of fjords whose capital is Oslo.||oslo|1
-Nietzsche|Surname of the philosopher who wrote "God is dead".|Friedrich Nietzsche|god is dead|1
+Nietzsche|Surname of the philosopher who wrote "God is dead".|Friedrich Nietzsche|god is dead|2
 Neptune|Planet farthest from the Sun.||farthest|1
 nostalgia|Wistful longing for the past.||past|1
-Narcissus|Mythical youth who fell in love with his own reflection.|Narcissus (mythology)|reflection|1
-Nepal|Country whose national flag is not rectangular.||flag|2
+Narcissus|Mythical youth who fell in love with his own reflection.|Narcissus (mythology)|reflection|2
+Nepal|Country whose national flag is not rectangular.||flag|3
 Nebuchadnezzar|Babylonian king linked with the Hanging Gardens.|Nebuchadnezzar II|hanging gardens|3
-Nightingale|Surname of the nurse called the Lady with the Lamp.|Florence Nightingale|lady with the lamp|1
-nihilism|Belief that life has no meaning or value.||meaning|2
-Orwell|Surname of the author of Animal Farm.|George Orwell|animal farm|1
+Nightingale|Surname of the nurse called the Lady with the Lamp.|Florence Nightingale|lady with the lamp|2
+nihilism|Belief that life has no meaning or value.||meaning|3
+Orwell|Surname of the author of Animal Farm.|George Orwell|animal farm|2
 Oscar|Popular name of Hollywood's Academy Award.|Academy Awards|oscar|1
 Odysseus|King of Ithaca who took ten years to sail home from Troy.||ithaca|1
-Othello|Shakespeare's general who kills Desdemona.||desdemona|1
+Othello|Shakespeare's general who kills Desdemona.||desdemona|2
 Olympus|Greek mountain held to be the home of the gods.|Mount Olympus|gods|1
-Oslo|City where the Nobel Peace Prize is presented.||nobel|1
-oboe|Double-reed woodwind that an orchestra tunes to.||double reed|2
+Oslo|City where the Nobel Peace Prize is presented.||nobel|2
+oboe|Double-reed woodwind that an orchestra tunes to.||double reed|3
 ozone|Gas in the layer that filters the Sun's ultraviolet light.||ultraviolet|1
-Oppenheimer|Surname of the physicist who directed the Los Alamos Laboratory.|J. Robert Oppenheimer|los alamos|1
-oxymoron|Phrase that joins opposites, such as "deafening silence".||contradict|2
-oligarchy|Rule by a small group of people.||small|2
+Oppenheimer|Surname of the physicist who directed the Los Alamos Laboratory.|J. Robert Oppenheimer|los alamos|2
+oxymoron|Phrase that joins opposites, such as "deafening silence".||contradict|3
+oligarchy|Rule by a small group of people.||small|3
 Ottawa|Capital of Canada.||canada|1
 ombudsman|Official who looks into complaints against public bodies.||complaint|3
 Picasso|Surname of the co-founder of Cubism.|Pablo Picasso|cubis|1
 Pandora|Woman in Greek myth who opened a jar of evils.||jar|1
-Pythagoras|Greek thinker known for a theorem about right-angled triangles.||theorem|1
+Pythagoras|Greek thinker known for a theorem about right-angled triangles.||theorem|2
 paradox|Statement that seems to contradict itself.||contradict|1
-Pasteur|Surname of the French scientist who made a rabies vaccine.|Louis Pasteur|rabies|1
-Peru|Country where the Nazca Lines were drawn.||nazca|1
-Poe|Surname of the author of The Raven.|Edgar Allan Poe|the raven|1
+Pasteur|Surname of the French scientist who made a rabies vaccine.|Louis Pasteur|rabies|2
+Peru|Country where the Nazca Lines were drawn.||nazca|2
+Poe|Surname of the author of The Raven.|Edgar Allan Poe|the raven|2
 Pompeii|Roman town buried by Vesuvius in AD 79.||vesuvius|1
 placebo|Treatment with no active ingredient that may still seem to work.||treatment|1
-Prometheus|Titan who stole fire for humankind.||fire|1
+Prometheus|Titan who stole fire for humankind.||fire|2
 Pluto|Body reclassified as a dwarf planet in 2006.||2006|1
-palindrome|Word that reads the same backwards, such as "level".||backward|1
+palindrome|Word that reads the same backwards, such as "level".||backward|2
 plagiarism|Passing off another person's work as your own.||work|1
 Quito|Capital of Ecuador.||ecuador|2
-Qatar|Country that hosted the 2022 FIFA World Cup.||2022|1
-Quebec|Largest province of Canada by area, where French is official.||french|1
-Quasimodo|Bell-ringer of Notre-Dame in Victor Hugo's novel.||hugo|1
+Qatar|Country that hosted the 2022 FIFA World Cup.||2022|2
+Quebec|Largest province of Canada by area, where French is official.||french|2
+Quasimodo|Bell-ringer of Notre-Dame in Victor Hugo's novel.||hugo|2
 quartz|Common mineral that keeps time in many watches.||mineral|1
-quark|Particle that makes up protons and neutrons.||proton|2
-quarantine|Isolation to stop disease, from the Italian for "forty days".||forty|1
-quinine|Malaria drug from cinchona bark that makes tonic water bitter.||malaria,cinchona|2
-quorum|Smallest number of members needed for a valid meeting.||minimum|2
+quark|Particle that makes up protons and neutrons.||proton|3
+quarantine|Isolation to stop disease, from the Italian for "forty days".||forty|2
+quinine|Malaria drug from cinchona bark that makes tonic water bitter.||malaria,cinchona|3
+quorum|Smallest number of members needed for a valid meeting.||minimum|3
 quinoa|Andean seed crop cooked much like rice.||ande|1
 Queen|Rock band that recorded Bohemian Rhapsody.|Queen (band)|bohemian rhapsody|1
 Quixote|Don who mistakes windmills for giants.|Don Quixote|windmill|1
 Quetzalcoatl|Feathered serpent god of the Aztecs.||aztec|3
 quidditch|Sport that Harry Potter plays on a broomstick.||harry potter|1
 quiche|French open tart with eggs, cream and often bacon.||egg|1
-Rembrandt|Dutch painter of The Night Watch.||night watch|1
-Rodin|Surname of the sculptor of The Thinker.|Auguste Rodin|the thinker|1
+Rembrandt|Dutch painter of The Night Watch.||night watch|2
+Rodin|Surname of the sculptor of The Thinker.|Auguste Rodin|the thinker|2
 Renaissance|Period whose name means "rebirth" in French.||rebirth|1
 Romeo|Young Montague who loves a Capulet.||montague|1
-Ravel|Surname of the composer of Boléro.|Maurice Ravel|boléro|2
+Ravel|Surname of the composer of Boléro.|Maurice Ravel|boléro|3
 reggae|Jamaican music made famous by Bob Marley.||marley|1
-Rubik|Surname of the Hungarian who invented a coloured cube puzzle.|Ernő Rubik|cube|1
+Rubik|Surname of the Hungarian who invented a coloured cube puzzle.|Ernő Rubik|cube|2
 referendum|Direct vote by the people on a single question.||vote|1
 Rosetta|Stone in the British Museum that unlocked hieroglyphs.|Rosetta Stone|british museum|1
 Rowling|Surname of the creator of Harry Potter.|J. K. Rowling|harry potter|1
-Rwanda|African country whose capital is Kigali.||kigali|2
+Rwanda|African country whose capital is Kigali.||kigali|3
 Rapunzel|Fairy-tale girl who lets down her long hair from a tower.||hair|1
 reflex|Automatic response such as the knee jerk.||involuntary|1
 Shakespeare|Surname of the author of King Lear.|William Shakespeare|king lear|1
-Socrates|Athenian philosopher sentenced to drink hemlock.||hemlock|1
+Socrates|Athenian philosopher sentenced to drink hemlock.||hemlock|2
 Saturn|Planet best known for its rings.||ring|1
-Spartacus|Gladiator who led a slave revolt against Rome.||gladiator|1
-Stradivari|Surname of the Cremona maker of prized violins.|Antonio Stradivari|cremona|2
+Spartacus|Gladiator who led a slave revolt against Rome.||gladiator|2
+Stradivari|Surname of the Cremona maker of prized violins.|Antonio Stradivari|cremona|3
 symphony|Large orchestral work, often in four movements.||orchestra|1
-soprano|Highest female singing voice.||highest|1
-Singapore|City-state whose emblem is the Merlion.|Merlion|singapore|1
+soprano|Highest female singing voice.||highest|2
+Singapore|City-state whose emblem is the Merlion.|Merlion|singapore|2
 Sahara|Largest hot desert in the world.||largest hot desert|1
 Sherlock|First name of the detective at 221B Baker Street.|Sherlock Holmes|221b|1
 sarcasm|Cutting remark that mocks by saying the opposite.||iron|1
 synesthesia|Blending of senses, such as seeing colours when hearing music.||color|3|synaesthesia
-Stonehenge|Prehistoric ring of stones on Salisbury Plain.||salisbury|1
-Sisyphus|King doomed to roll a boulder uphill for ever.||boulder|2
-Tolstoy|Surname of the author of War and Peace.|Leo Tolstoy|war and peace|1
+Stonehenge|Prehistoric ring of stones on Salisbury Plain.||salisbury|2
+Sisyphus|King doomed to roll a boulder uphill for ever.||boulder|3
+Tolstoy|Surname of the author of War and Peace.|Leo Tolstoy|war and peace|2
 Tesla|Surname of the inventor who championed alternating current.|Nikola Tesla|alternating|1
 Titanic|Ship that hit an iceberg in 1912.||iceberg|1
 tsunami|Huge wave caused by an undersea earthquake.||earthquake|1
-Tibet|High plateau that is the homeland of the Dalai Lama.||dalai lama|1
-Turing|Surname of the mathematician who helped break Enigma.|Alan Turing|enigma|1
-tango|Dance born in Buenos Aires and Montevideo.||buenos aires|1
-tiramisu|Italian dessert of coffee, mascarpone and ladyfingers.||mascarpone|1
+Tibet|High plateau that is the homeland of the Dalai Lama.||dalai lama|2
+Turing|Surname of the mathematician who helped break Enigma.|Alan Turing|enigma|2
+tango|Dance born in Buenos Aires and Montevideo.||buenos aires|2
+tiramisu|Italian dessert of coffee, mascarpone and ladyfingers.||mascarpone|2
 Tutankhamun|Pharaoh whose tomb Howard Carter found in 1922.||carter,1922|1
 Tarantino|Surname of the director of Pulp Fiction.|Quentin Tarantino|pulp fiction|1
 Tolkien|Surname of the author of The Hobbit.|J. R. R. Tolkien|hobbit|1
 taxidermy|Art of stuffing dead animals for display.||animal|2
 Thor|Hammer-wielding Norse god of thunder.||hammer|1
 Uranus|Planet discovered by William Herschel in 1781.||herschel,1781|1
-Ukraine|Country of Kyiv and Odesa.||kyiv|1
-Uruguay|Host and winner of the first FIFA World Cup in 1930.||1930|2
-Ulysses|James Joyce novel set on a single day in Dublin.|Ulysses (novel)|dublin|2
-Uganda|African country whose capital is Kampala.||kampala|2
-ultimatum|Final demand backed by a threat.||threat|1
-Uluru|Huge red sandstone rock once called Ayers Rock.||ayers rock|1
-Uzbekistan|Country of Samarkand and Bukhara.||samarkand|2
+Ukraine|Country of Kyiv and Odesa.||kyiv|2
+Uruguay|Host and winner of the first FIFA World Cup in 1930.||1930|3
+Ulysses|James Joyce novel set on a single day in Dublin.|Ulysses (novel)|dublin|3
+Uganda|African country whose capital is Kampala.||kampala|3
+ultimatum|Final demand backed by a threat.||threat|2
+Uluru|Huge red sandstone rock once called Ayers Rock.||ayers rock|2
+Uzbekistan|Country of Samarkand and Bukhara.||samarkand|3
 ultrasound|Sound too high to hear, used to scan unborn babies.||hear|1
 Ural|Mountains on the border of Europe and Asia.|Ural Mountains|asia|2
 Usher|Surname of the family whose House falls in a Poe story.|The Fall of the House of Usher|poe|3
-Utah|US state whose capital is Salt Lake City.||salt lake city|1
+Utah|US state whose capital is Salt Lake City.||salt lake city|2
 Updike|Surname of the author of Rabbit, Run.|John Updike|rabbit, run|3
-Verdi|Surname of the composer of Aida.|Giuseppe Verdi|aida|1
+Verdi|Surname of the composer of Aida.|Giuseppe Verdi|aida|2
 Venice|Italian city of gondolas and the Rialto Bridge.||rialto|1
-Vivaldi|Surname of the composer of The Four Seasons.|Antonio Vivaldi|four seasons|1
+Vivaldi|Surname of the composer of The Four Seasons.|Antonio Vivaldi|four seasons|2
 Vatican|Smallest independent state in the world.|Vatican City|smallest|1
-Verne|Surname of the author of Twenty Thousand Leagues Under the Seas.|Jules Verne|twenty thousand leagues|1
+Verne|Surname of the author of Twenty Thousand Leagues Under the Seas.|Jules Verne|twenty thousand leagues|2
 Venus|Hottest planet in the Solar System.||hottest|1
 veto|Power to block a decision alone.||block|1
-Voltaire|French author of Candide.||candide|2
-Vesuvius|Volcano that buried Pompeii.|Mount Vesuvius|pompeii|1
+Voltaire|French author of Candide.||candide|3
+Vesuvius|Volcano that buried Pompeii.|Mount Vesuvius|pompeii|2
 Vikings|Norse seafarers who raided Europe in longships.||longship|1
 Vietnam|Country whose capital is Hanoi.||hanoi|1
-vertigo|Spinning feeling, and the title of a 1958 Hitchcock film.|Vertigo (film)|1958|1
+vertigo|Spinning feeling, and the title of a 1958 Hitchcock film.|Vertigo (film)|1958|2
 vaccine|Preparation whose name comes from the Latin for "cow".||cow|2
 Van Gogh|Surname of the painter of The Starry Night.|Vincent van Gogh|starry night|1
 Washington|Surname of the first president of the United States.|George Washington|first president|1
 Waterloo|Belgian site of Napoleon's last battle in 1815.|Battle of Waterloo|1815|1
-Wagner|Surname of the composer of the Ring cycle.|Richard Wagner|ring|1
-Wellington|Capital of New Zealand.||new zealand|1
-Warhol|Surname of the artist of Campbell's Soup Cans.|Andy Warhol|campbell|1
-Wilde|Surname of the author of The Picture of Dorian Gray.|Oscar Wilde|dorian gray|1
-Warsaw|Polish capital where Chopin's heart is kept.||chopin|2
-Woolf|Surname of the author of Mrs Dalloway.|Virginia Woolf|mrs dalloway|2
+Wagner|Surname of the composer of the Ring cycle.|Richard Wagner|ring|2
+Wellington|Capital of New Zealand.||new zealand|2
+Warhol|Surname of the artist of Campbell's Soup Cans.|Andy Warhol|campbell|2
+Wilde|Surname of the author of The Picture of Dorian Gray.|Oscar Wilde|dorian gray|2
+Warsaw|Polish capital where Chopin's heart is kept.||chopin|3
+Woolf|Surname of the author of Mrs Dalloway.|Virginia Woolf|mrs dalloway|3
 Watson|Doctor who narrates most Sherlock Holmes stories.|Dr. Watson|holmes|1
 wasabi|Hot green paste served with sushi.||sushi|1
-Watergate|Scandal that made Richard Nixon resign.|Watergate scandal|nixon|1
+Watergate|Scandal that made Richard Nixon resign.|Watergate scandal|nixon|2
 whistleblower|Person who exposes wrongdoing inside an organisation.|Whistleblowing|expos|1
 Wimbledon|Tennis championship played on grass in London.|Wimbledon Championships|grass|1
 waltz|Ballroom dance in triple time linked with Vienna.||triple,vienna|1
-Yemen|Country at the south-west tip of the Arabian Peninsula.||arabia|1
-Yellowstone|First national park in the United States, home of Old Faithful.|Yellowstone National Park|old faithful|1
+Yemen|Country at the south-west tip of the Arabian Peninsula.||arabia|2
+Yellowstone|First national park in the United States, home of Old Faithful.|Yellowstone National Park|old faithful|2
 yoga|Physical and mental practice that began in India.||india|1
-Yangtze|Longest river in Asia.||longest river|1
-Yeats|Surname of the Irish poet of The Second Coming.|W. B. Yeats|the second coming|2
-Yorick|Jester whose skull Hamlet holds.||skull|2
+Yangtze|Longest river in Asia.||longest river|2
+Yeats|Surname of the Irish poet of The Second Coming.|W. B. Yeats|the second coming|3
+Yorick|Jester whose skull Hamlet holds.||skull|3
 Yoda|Small green Jedi Master in Star Wars.||jedi|1
-Yokohama|Japanese port city just south of Tokyo.||tokyo|2
-Yugoslavia|Country led by Tito that broke up in the 1990s.||tito|1
+Yokohama|Japanese port city just south of Tokyo.||tokyo|3
+Yugoslavia|Country led by Tito that broke up in the 1990s.||tito|2
 yin|Dark half of the pair completed by yang.|Yin and yang|dark|1
-Yosemite|Californian park with the granite wall El Capitan.|Yosemite National Park|el capitan|1
-Yucatan|Mexican peninsula near the crater tied to the end of the dinosaurs.|Yucatán Peninsula|chicxulub|2
+Yosemite|Californian park with the granite wall El Capitan.|Yosemite National Park|el capitan|2
+Yucatan|Mexican peninsula near the crater tied to the end of the dinosaurs.|Yucatán Peninsula|chicxulub|3
 Yesterday|Beatles ballad recorded by McCartney with a string quartet.|Yesterday (song)|string quartet|1
 Zeus|King of the Greek gods.||king|1
-Zurich|Largest city in Switzerland.||largest city|1
-Zidane|Surname of the Frenchman who scored twice in the 1998 World Cup final.|Zinedine Zidane|1998|1
+Zurich|Largest city in Switzerland.||largest city|2
+Zidane|Surname of the Frenchman who scored twice in the 1998 World Cup final.|Zinedine Zidane|1998|2
 Zorro|Masked hero who leaves a letter Z with his sword.||mask|1
-Zambia|African country whose capital is Lusaka.||lusaka|2
+Zambia|African country whose capital is Lusaka.||lusaka|3
 Zimbabwe|Country formerly called Rhodesia.||rhodesia|1
-Zola|Surname of the author of Germinal and J'Accuse.|Émile Zola|germinal|2
-zygote|Cell formed when a sperm joins an egg.||sperm|2
+Zola|Surname of the author of Germinal and J'Accuse.|Émile Zola|germinal|3
+zygote|Cell formed when a sperm joins an egg.||sperm|3
 Zanzibar|Island group off Tanzania once famous for cloves.||clove|2
 Zuckerberg|Surname of a co-founder of Facebook.|Mark Zuckerberg|facebook|1
-Zeppelin|Rigid airship named after a German count.||airship|1
-Zen|Buddhist school known for meditation and kōans.||meditation|1
+Zeppelin|Rigid airship named after a German count.||airship|2
+Zen|Buddhist school known for meditation and kōans.||meditation|2
 zodiac|Belt of the sky divided into twelve signs.||twelve|1
 Ziggy|First name of David Bowie's alter ego Stardust.|Ziggy Stardust (character)|bowie|2
+Archimedes|Scholar of Syracuse who explained why bodies float.||syracuse|2
+Akhenaten|Pharaoh who replaced Egypt's gods with the worship of the Aten.||aten|3
+Aeneid|Virgil's epic about the Trojan who reached Italy.||virgil|3
+Borges|Surname of the Argentine author of The Aleph.|Jorge Luis Borges|aleph|3
+Bizet|Surname of the composer of Carmen.|Georges Bizet|carmen|3
+Brunelleschi|Surname of the architect of Florence Cathedral's dome.|Filippo Brunelleschi|dome|3
+Caravaggio|Italian painter known for dramatic light and dark.||chiaroscuro|3
+Canova|Surname of the sculptor of Psyche Revived by Cupid's Kiss.|Antonio Canova|psyche|3
+Descartes|Surname of the philosopher who wrote "I think, therefore I am".|René Descartes|i think, therefore i am|2
+Debussy|Surname of the composer of Clair de lune.|Claude Debussy|clair de lune|3
+Eratosthenes|Librarian of Alexandria who measured the size of the Earth.||circumference|3
+entropy|Measure of disorder in thermodynamics.||disorder|3
+Faulkner|Surname of the author of The Sound and the Fury.|William Faulkner|sound and the fury|3
+Feynman|Surname of the American physicist whose diagrams show particle interactions.|Richard Feynman|diagram|3
+Goya|Surname of the painter of The Third of May 1808.|Francisco Goya|third of may|3
+Galois|Surname of the French mathematician who died in a duel at 20.|Évariste Galois|duel|3
+Gogol|Surname of the author of Dead Souls.|Nikolai Gogol|dead souls|3
+Herodotus|Ancient writer called the father of history.||father of history|2
+Hopper|Surname of the painter of Nighthawks.|Edward Hopper|nighthawks|3
+Handel|Surname of the composer of Messiah.|George Frideric Handel|messiah|2
+Ivanhoe|Walter Scott's novel about a Saxon knight.||walter scott|3
+Jutland|Danish peninsula that gave its name to a 1916 naval battle.|Battle of Jutland|1916|3
+Kierkegaard|Surname of the Danish author of Fear and Trembling.|Søren Kierkegaard|fear and trembling|3
+Klimt|Surname of the painter of The Kiss.|Gustav Klimt|the kiss|2
+Kurosawa|Surname of the director of Seven Samurai.|Akira Kurosawa|seven samurai|3
+Liszt|Surname of the composer of the Hungarian Rhapsodies.|Franz Liszt|hungarian rhapsodies|3
+Leviathan|Thomas Hobbes's 1651 book on the state.|Leviathan (Hobbes book)|1651|3
+Lascaux|French cave known for prehistoric paintings.||painting|3
+Munch|Surname of the painter of The Scream.|Edvard Munch|the scream|2
+Monet|Surname of the painter of Impression, Sunrise.|Claude Monet|impression, sunrise|2
+Machiavelli|Surname of the author of The Prince.|Niccolò Machiavelli|the prince|2
+Nabokov|Surname of the author of Lolita.|Vladimir Nabokov|lolita|2
+Nefertiti|Egyptian queen whose painted bust is in Berlin.||bust,berlin|2
+Orff|Surname of the composer of Carmina Burana.|Carl Orff|carmina burana|3
+Ockham|Surname of the friar whose razor favours simple explanations.|William of Ockham|razor|3
+Proust|Surname of the author of In Search of Lost Time.|Marcel Proust|in search of lost time|2
+Puccini|Surname of the composer of Madama Butterfly.|Giacomo Puccini|butterfly|3
+Parmenides|Philosopher of Elea who held that change is an illusion.||elea|3
+Rothko|Surname of the American painter of large blocks of colour.|Mark Rothko|color|3
+Rutherford|Surname of the New Zealander who discovered the atomic nucleus.|Ernest Rutherford|nucleus|3
+Sartre|Surname of the existentialist author of Nausea.|Jean-Paul Sartre|nausea|2
+Sibelius|Surname of the composer of Finlandia.|Jean Sibelius|finlandia|3
+Schubert|Surname of the composer of the Unfinished Symphony.|Franz Schubert|unfinished|3
+Tagore|Surname of the Bengali poet of Gitanjali.|Rabindranath Tagore|gitanjali|3
+Tarkovsky|Surname of the director of Solaris and Stalker.|Andrei Tarkovsky|stalker|3
+Turner|Surname of the painter of The Fighting Temeraire.|J. M. W. Turner|fighting temeraire|3
+Utrecht|Dutch city of the 1713 peace treaties.|Peace of Utrecht|1713|3
+Uppsala|Swedish city with the oldest university in the Nordic countries.||university|3
+Vermeer|Surname of the painter of Girl with a Pearl Earring.|Johannes Vermeer|pearl earring|2
+Vesalius|Surname of the founder of modern human anatomy.|Andreas Vesalius|anatomy|3
+Velazquez|Surname of the painter of Las Meninas.|Diego Velázquez|las meninas|3
+Wittgenstein|Surname of the author of the Tractatus Logico-Philosophicus.|Ludwig Wittgenstein|tractatus|3
+Westphalia|Region that names the 1648 peace ending the Thirty Years' War.|Peace of Westphalia|1648|3
+Wren|Surname of the architect of St Paul's Cathedral.|Christopher Wren|st paul|3
+Yalta|Crimean resort where Roosevelt, Churchill and Stalin met in 1945.|Yalta Conference|1945|2
+Yourcenar|Surname of the author of Memoirs of Hadrian.|Marguerite Yourcenar|hadrian|3
+Zeno|Philosopher who set Achilles racing a tortoise.|Zeno of Elea|paradox|3
+Zweig|Surname of the author of The World of Yesterday.|Stefan Zweig|world of yesterday|3
+Zama|Battle of 202 BC in which Scipio beat Hannibal.|Battle of Zama|scipio|3
