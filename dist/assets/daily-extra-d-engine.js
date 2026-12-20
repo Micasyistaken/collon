@@ -59,17 +59,32 @@ export function makeSudoku(day,level){
   return {solution,givens};
 }
 
-export function makeMerge(day){
-  return distinctDaily(day,mergeCandidate,p=>p.tiles);
+// Build a repeatable rotation of distinct, solvable starting positions per difficulty.
+const mergeDecks=new Map();
+export function makeMerge(day,level='easy'){
+  const steps=({easy:5,medium:8,hard:11})[level]||5;
+  const index=((Math.floor(Date.parse(day)/86400000)%400)+400)%400;
+  if(!Number.isInteger(index))throw new RangeError('Invalid merge date');
+  if(!mergeDecks.has(steps))mergeDecks.set(steps,{seen:new Set(),boards:[],seed:0});
+  const deck=mergeDecks.get(steps);
+  while(deck.boards.length<=index){
+    const board=mergeCandidate('2026-12-20',steps,'merge-'+steps+'-'+(deck.seed++)+'-');
+    const key=board.tiles.join(',');
+    if(board.solution.length!==steps||deck.seen.has(key))continue;
+    deck.seen.add(key);
+    deck.boards.push(board);
+  }
+  const board=deck.boards[index];
+  return {...board,tiles:board.tiles.slice(),solution:board.solution.map(pair=>pair.slice())};
 }
-function mergeCandidate(day){
-  const tiles=range(16).map(()=>0),start=dailyIndex(day,'collon-merge-start',16);tiles[start]=16;
+function mergeCandidate(day,steps,seed){
+  const tiles=range(16).map(()=>0),start=dailyIndex(day,seed+'collon-merge-start',16);tiles[start]=16;
   const reverse=[];
-  for(let step=0;step<5;step++){
+  for(let step=0;step<steps;step++){
     const candidates=[];
     for(let i=0;i<16;i++)if(tiles[i]>=2)for(const j of [i-4,i+4,i-1,i+1])if(j>=0&&j<16&&!tiles[j]&&(Math.abs(Math.floor(i/4)-Math.floor(j/4))+Math.abs(i%4-j%4)===1))candidates.push([i,j]);
     if(!candidates.length)break;
-    const [from,to]=day<'2026-12-14'?candidates[dailyIndex(day,`collon-merge-split-${step}`,candidates.length)]:dailySample(candidates,day,'split'+step,1)[0],half=tiles[from]/2;
+    const [from,to]=day<'2026-12-14'?candidates[dailyIndex(day,seed+`collon-merge-split-${step}`,candidates.length)]:dailySample(candidates,day,seed+'split'+step,1)[0],half=tiles[from]/2;
     tiles[from]=half;tiles[to]=half;reverse.unshift([to,from]);
   }
   return {tiles,total:16,solution:reverse};

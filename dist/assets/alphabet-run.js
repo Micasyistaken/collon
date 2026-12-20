@@ -7,14 +7,31 @@ const LETTERS={tr:[...'ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ'],en:[...'ABCDEFGHIJKLM
 export const lettersOf=lang=>LETTERS[lang];
 const row=(letter,[word,clue,rev])=>({letter,word,clue,rev});
 /** The day's run: the same clues for everyone, and a word rests until most words of its letter have been used. */
-export const dailyRun=(words,lang,day)=>LETTERS[lang].map(k=>row(k,deal(words[k],day,'alphabet:'+lang+k,1,RUN_START)[0]));
-export const freeRun=(words,lang,random=Math.random)=>LETTERS[lang].map(k=>row(k,words[k][Math.floor(random()*words[k].length)]));
+// Exclude the most everyday Turkish choices per letter. Keep the seeded deck and its cooldown.
+const common=new Set((
+  'anahtar ayna ayakkabı ağaç ateş asansör ayran altın ayı ada balık bardak bıçak bebek buz bahçe burun boya '+
+  'cam ceket cevap ceviz cami cüzdan ceza çanta çay çatal çocuk çiçek çorap çorba çikolata çatı çamur '+
+  'deniz diş defter dolap dede dil diz düğün dudak dağ ekmek el elbise etek ekran eczane fare fırın fotoğraf fil fatura fabrika fincan fren '+
+  'güneş gece gömlek gemi gitar garaj havlu halı hayvan hamur hırka hırsız hatıra ışık ısı ısıtıcı ıspanak ızgara '+
+  'ilaç izin işaret iğne imza istasyon iplik jet jeton jöle joker jilet jüri kalem kapı kitap kar kalp koyun '+
+  'lamba lise litre lokanta lezzet liman lokum masa meyve mutfak makarna merdiven maske nota nisan nine nokta neşe namaz '+
+  'okul oda otobüs otel omuz orman orta oy ödev ödül öykü öfke önlük örgü para pantolon peynir perde pasta polis parmak pil '+
+  'resim renk radyo randevu rapor rakam su süt saat sabun sandalye sinema salata simit şarkı şapka şişe şubat şoför şampuan şirket şurup '+
+  'telefon televizyon tabak top tuz tavuk tencere tren tırnak uçak un uzay usta uyarı üst üzüm ütü üye üzüntü '+
+  'vücut valiz vapur vişne veda vida vali yol yumurta yatak yastık yoğurt yağmur yaprak yıldız zaman zeytin zebra zarf zürafa'
+).split(' '));
+function pool(words,k,lang){
+  let limit=lang==='tr'?Math.floor(words[k].length*.4):0;
+  return words[k].filter(([word])=>!common.has(word)||limit--<=0);
+}
+export const dailyRun=(words,lang,day)=>LETTERS[lang].map(k=>row(k,deal(pool(words,k,lang),day,'alphabet:'+lang+k,1,RUN_START)[0]));
+export const freeRun=(words,lang,random=Math.random)=>LETTERS[lang].map(k=>{const list=pool(words,k,lang);return row(k,list[Math.floor(random()*list.length)])});
 /** Case, accents and spaces do not matter, so a keyboard without Turkish letters works too. */
 export const bare=(text,lang)=>String(text).toLocaleLowerCase(lang).replaceAll('ı','i').normalize('NFD').replace(/[^a-z]/g,'');
-export const fresh=()=>({version:1,status:'ready',left:SECONDS,at:0,marks:{},said:{}});
+export const fresh=()=>({version:1,status:'ready',left:SECONDS,at:0,marks:{},passed:{},said:{}});
 export function load(run,raw){
   const s=fresh(),n=run.length;if(raw?.version!==1||!['ready','playing','done'].includes(raw.status)||!Number.isFinite(raw.left)||raw.left<0||raw.left>SECONDS||!Number.isInteger(raw.at)||raw.at<0||raw.at>=n)return s;
-  for(const {letter} of run){const m=raw.marks?.[letter];if(m==='ok'||m==='no'){s.marks[letter]=m;if(m==='no')s.said[letter]=String(raw.said?.[letter]??'').slice(0,40)}}
+  for(const {letter} of run){const m=raw.marks?.[letter];if(!m&&raw.passed?.[letter]===true)s.passed[letter]=true;if(m==='ok'||m==='no'){s.marks[letter]=m;if(m==='no')s.said[letter]=String(raw.said?.[letter]??'').slice(0,40)}}
   s.status=raw.status;s.left=raw.left;s.at=raw.at;
   if(s.status==='playing'&&s.marks[run[s.at].letter])move(run,s);
   return s;
@@ -26,17 +43,17 @@ function move(run,s){
 export const start=s=>s.status==='ready'&&(s.status='playing',true);
 export function answer(run,s,text,lang){
   const given=bare(text,lang);if(s.status!=='playing'||!given)return null;
-  const q=run[s.at],good=given===bare(q.word,lang);s.marks[q.letter]=good?'ok':'no';if(!good)s.said[q.letter]=String(text).trim().slice(0,40);
+  const q=run[s.at],good=given===bare(q.word,lang);delete s.passed[q.letter];s.marks[q.letter]=good?'ok':'no';if(!good)s.said[q.letter]=String(text).trim().slice(0,40);
   move(run,s);return good;
 }
-export const pass=(run,s)=>s.status==='playing'&&(move(run,s),true);
+export const pass=(run,s)=>s.status==='playing'&&(s.passed[run[s.at].letter]=true,move(run,s),true);
 export function tick(s,seconds){if(s.status!=='playing')return false;s.left=Math.max(0,s.left-seconds);if(!s.left)s.status='done';return s.status==='done'}
 export const score=s=>Object.values(s.marks).filter(m=>m==='ok').length;
 export const saveKey=(day,lang)=>`collon-alphabet-v1:${day}:${lang}`;
 
 const T={
- en:{title:'Alphabet Run',lead:n=>`${n} letters, five minutes. Each answer starts with its letter.`,rules:['Read the definition and type the word.','Not sure? Pass: the letter comes back after the others.','A wrong answer closes the letter.'],today:'Today’s run',free:'Free run',start:'Start',resume:'Carry on',paused:'Your run is waiting. The clock starts when you carry on.',label:(k,n)=>`Word starting with ${k}, ${n} letters`,letters:n=>`${n} letters`,send:'Answer',pass:'Pass',end:'Finish',yes:w=>`Correct: ${w}`,no:(g,w)=>`“${g}” is wrong. It was ${w}.`,passed:k=>`${k} passed, it will come back.`,left:'Time left',done:(a,n)=>`${a} of ${n}`,all:'Every letter found!',spare:t=>`with ${t} to spare`,again:'New free run',daily:'Go to today’s run',copy:'Copy result',copied:'Copied',answers:'All answers',you:'you',open:'not answered',source:'Definitions: English Wiktionary, CC BY-SA 4.0. Some are shortened.',modes:'Modes',tomorrow:'A new run opens at 00:00 UTC. Free runs have no limit and are not saved.',state:{ok:'correct',no:'wrong',now:'current',wait:'open'},fail:'The game could not load. Please try again.'},
- tr:{title:'Alfabe Turu',lead:n=>`${n} harf, beş dakika. Her cevap kendi harfiyle başlar.`,rules:['Tanımı oku, kelimeyi yaz.','Emin değilsen pas geç; harf diğerlerinden sonra geri gelir.','Yanlış cevap harfi kapatır.'],today:'Bugünün turu',free:'Serbest tur',start:'Başla',resume:'Devam et',paused:'Turun seni bekliyor. Devam edince süre yeniden işler.',label:(k,n)=>`${k} ile başlayan ${n} harfli kelime`,letters:n=>`${n} harfli`,send:'Cevapla',pass:'Pas',end:'Bitir',yes:w=>`Doğru: ${w}`,no:(g,w)=>`“${g}” yanlış. Cevap: ${w}.`,passed:k=>`${k} pas geçildi, sonra geri gelecek.`,left:'Kalan süre',done:(a,n)=>`${n} harfte ${a} doğru`,all:'Bütün harfleri bildin!',spare:t=>`${t} süre kaldı`,again:'Yeni serbest tur',daily:'Bugünün turuna git',copy:'Sonucu kopyala',copied:'Kopyalandı',answers:'Bütün cevaplar',you:'sen',open:'cevaplanmadı',source:'Tanımlar: Vikisözlük, CC BY-SA 4.0. Bazıları kısaltıldı.',modes:'Modlar',tomorrow:'Yeni tur 00.00 UTC’de açılır. Serbest turlar sınırsızdır ve kaydedilmez.',state:{ok:'doğru',no:'yanlış',now:'sıradaki',wait:'açık'},fail:'Oyun yüklenemedi. Lütfen tekrar dene.'}
+ en:{title:'Alphabet Run',lead:n=>`${n} letters, five minutes. Each answer starts with its letter.`,rules:['Read the definition and type the word.','Not sure? Pass: the letter comes back after the others.','A wrong answer closes the letter.'],today:'Today’s run',free:'Free run',start:'Start',resume:'Carry on',paused:'Your run is waiting. The clock starts when you carry on.',yes:w=>`Correct: ${w}`,no:(g,w)=>`“${g}” is wrong. It was ${w}.`,left:'Time left',done:(a,n)=>`${a} of ${n}`,all:'Every letter found!',spare:t=>`with ${t} to spare`,again:'New free run',daily:'Go to today’s run',copy:'Copy result',copied:'Copied',answers:'All answers',you:'you',open:'not answered',source:'Definitions: English Wiktionary, CC BY-SA 4.0. Some are shortened.',modes:'Modes',tomorrow:'A new run opens at 00:00 UTC. Free runs have no limit and are not saved.',state:{pass:'passed',ok:'correct',no:'wrong',now:'current',wait:'open'},fail:'The game could not load. Please try again.'},
+ tr:{title:'Alfabe Turu',lead:n=>`${n} harf, beş dakika. Her cevap kendi harfiyle başlar.`,rules:['Tanımı oku, kelimeyi yaz.','Emin değilsen pas geç; harf diğerlerinden sonra geri gelir.','Yanlış cevap harfi kapatır.'],today:'Bugünün turu',free:'Serbest tur',start:'Başla',resume:'Devam et',paused:'Turun seni bekliyor. Devam edince süre yeniden işler.',yes:w=>`Doğru: ${w}`,no:(g,w)=>`“${g}” yanlış. Cevap: ${w}.`,left:'Kalan süre',done:(a,n)=>`${n} harfte ${a} doğru`,all:'Bütün harfleri bildin!',spare:t=>`${t} süre kaldı`,again:'Yeni serbest tur',daily:'Bugünün turuna git',copy:'Sonucu kopyala',copied:'Kopyalandı',answers:'Bütün cevaplar',you:'sen',open:'cevaplanmadı',source:'Tanımlar: Vikisözlük, CC BY-SA 4.0. Bazıları kısaltıldı.',modes:'Modlar',tomorrow:'Yeni tur 00.00 UTC’de açılır. Serbest turlar sınırsızdır ve kaydedilmez.',state:{pass:'pas',ok:'doğru',no:'yanlış',now:'sıradaki',wait:'açık'},fail:'Oyun yüklenemedi. Lütfen tekrar dene.'}
 };
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const clock=s=>{const n=Math.ceil(s);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
@@ -57,20 +74,31 @@ export async function mountAlphabet(host){
   const save=()=>{if(!free)dailyStorage.setItem(saveKey(day,lang),JSON.stringify(s))};
   const openDaily=async()=>{const l=lang,words=await bank(l);if(gone||l!==lang)return;free=false;day=utcDayKey();run=dailyRun(words,lang,day);let raw=null;try{raw=JSON.parse(dailyStorage.getItem(saveKey(day,lang)))}catch{}s=load(run,raw);held=s.status==='playing';note='';render()};
   const openFree=async()=>{const l=lang,words=await bank(l);if(gone||l!==lang)return;free=true;run=freeRun(words,lang);s=fresh();start(s);held=false;note='';render(true)};
-  const strip=()=>`<ol class="abc-strip">${run.map((q,i)=>{const now=s.status==='playing'&&i===s.at,m=s.marks[q.letter]||(now?'now':'wait');return `<li class="is-${m}"${now?' aria-current="step"':''}><span aria-hidden="true">${q.letter}</span><span class="visually-hidden">${q.letter}: ${T[lang].state[m]}</span></li>`}).join('')}</ol>`;
+  const strip=()=>{
+    const live=s.status==='playing'&&!held;
+    const items=live?Array.from({length:17},(_,i)=>run[(s.at+i-8+run.length)%run.length]):run;
+    return `<ol class="abc-strip">${items.map(q=>{const now=s.status==='playing'&&q===run[s.at],m=s.marks[q.letter]||(now?'now':s.passed[q.letter]?'pass':'wait');return `<li class="is-${m}"${now?' aria-current="step"':''}><span aria-hidden="true">${q.letter}</span><span class="visually-hidden">${q.letter}: ${T[lang].state[m]}</span></li>`}).join('')}</ol>`;
+  };
   const render=focus=>{
     if(gone||!host.isConnected)return;stop();const t=T[lang],n=run.length,q=run[s.at],playing=s.status==='playing'&&!held;
     const tabs=`<div class="abc-tabs" role="group" aria-label="${t.title}"><button type="button" data-abc="daily" aria-pressed="${!free}">${t.today}</button><button type="button" data-abc="free" aria-pressed="${free}">${t.free}</button></div>`;
     const head=`<header class="abc-head"><h1>${t.title}</h1>${playing?'':`<p>${t.lead(n)}</p>`}</header>${playing?'':tabs}`;
     let body;
-    if(playing)body=`<div class="abc-line"><b>${t.done(score(s),n)}</b><span class="abc-clock" role="timer" aria-label="${t.left}"></span></div>${strip()}<p class="abc-note" role="status">${esc(note)}</p>
-      <form class="abc-form" autocomplete="off"><p class="abc-clue" id="abc-clue"><strong aria-hidden="true">${q.letter}</strong><span>${esc(q.clue)}</span></p><label for="abc-word">${t.label(q.letter,[...q.word].length)}</label><input id="abc-word" type="text" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-describedby="abc-clue"><div class="abc-do"><button class="btn pri">${t.send}</button><button type="button" class="btn out" data-abc="pass">${t.pass}</button><button type="button" class="abc-end" data-abc="end">${t.end}</button></div></form>`;
-    else if(s.status==='done'){const good=score(s),text=`${t.title} ${free?t.free:day} · ${good}/${n} · ${clock(s.left)}\n${run.map(x=>s.marks[x.letter]==='ok'?'🟩':s.marks[x.letter]==='no'?'🟥':'⬜').join('')}`;
+    if(playing)body=`<div class="abc-line"><div><small>${lang==="tr"?"Doğru":"Correct"}</small><b>${score(s)} / ${n}</b></div><div><small>${lang==="tr"?"Tur süresi":"Round time"}</small><span class="abc-clock" role="timer" aria-label="${t.left}"></span></div></div>${strip()}<p class="abc-note" role="status">${esc(note)}</p>
+      <form class="abc-form" autocomplete="off"><p class="abc-clue" id="abc-clue"><span>${esc(q.clue)}</span></p><input id="abc-word" aria-label="${lang==='tr'?'Cevabın':'Answer'}" placeholder="${lang==='tr'?'Cevabını yaz':'Type your answer'}" type="text" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-describedby="abc-clue"><p class="abc-help">${lang==='tr'?'Enter ile gönder  ·  “pas” ile geç  ·  “bitir” ile turu kapat':'Press Enter to submit · Type “pass” to skip or “finish” to end.'}</p></form>`;
+    else if(s.status==='done'){const good=score(s),text=`${t.title} ${free?t.free:day} · ${good}/${n} · ${clock(s.left)}\n${run.map(x=>s.marks[x.letter]==='ok'?'🟩':s.marks[x.letter]==='no'?'🟥':s.passed[x.letter]?'🟨':'⬜').join('')}`;
       body=`<div class="abc-result" role="status" tabindex="-1" data-abc-focus><strong>${good===n?t.all:t.done(good,n)}</strong>${s.left>0?`<span>${t.spare(clock(s.left))}</span>`:''}</div>${strip()}<div class="abc-do"><button type="button" class="btn pri" data-abc="free">${t.again}</button><button type="button" class="btn out" data-abc="copy" data-text="${esc(text)}">${t.copy}</button></div>
-      <h2>${t.answers}</h2><ol class="abc-answers">${run.map(x=>{const m=s.marks[x.letter];return `<li class="is-${m||'wait'}"><b><a href="https://${lang}.wiktionary.org/w/index.php?oldid=${x.rev}" target="_blank" rel="noopener noreferrer">${esc(x.word)}</a></b><span>${m==='ok'?'✓ '+t.state.ok:m==='no'?`× ${t.you}: ${esc(s.said[x.letter])}`:'– '+t.open}</span><p>${esc(x.clue)}</p></li>`}).join('')}</ol>`}
+      <h2>${t.answers}</h2><ol class="abc-answers">${run.map(x=>{const m=s.marks[x.letter];return `<li class="is-${m||'wait'}"><b><a href="https://${lang}.wiktionary.org/w/index.php?oldid=${x.rev}" target="_blank" rel="noopener noreferrer">${esc(x.word)}</a></b><span class="visually-hidden">${m==='ok'?'✓ '+t.state.ok:m==='no'?`× ${t.you}: ${esc(s.said[x.letter])}`:'– '+t.open}</span><p>${esc(x.clue)}</p></li>`}).join('')}</ol>`}
     else body=`${held?`<p class="abc-note">${t.paused}</p>${strip()}`:`<ul class="abc-rules">${t.rules.map(x=>`<li>${x}</li>`).join('')}</ul>${strip()}`}<div class="abc-do"><button type="button" class="btn pri" data-abc="start">${held?t.resume:t.start}</button></div>`;
+    const previous=host.querySelector(".abc-strip .is-now")?.textContent;
     host.innerHTML=`<section class="abc" data-i18n-ignore data-abc-status="${held?'held':s.status}">${head}<div class="abc-board">${body}</div><p class="abc-foot">${t.tomorrow} ${t.source}</p></section>`;
-    if(playing){showClock(host.querySelector('.abc-clock'),clock(s.left));last=performance.now();timer=setInterval(beat,200)}
+    if(playing){
+      const rail=host.querySelector('.abc-strip'),current=rail.querySelector('.is-now');
+      if(previous&&previous!==current.textContent&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const step=current.nextElementSibling.offsetLeft-current.offsetLeft;
+        for(const tile of rail.children)tile.animate([{transform:'translateX('+step+'px)'},{transform:'none'}],{duration:360,easing:'ease-out'});
+      }
+      showClock(host.querySelector('.abc-clock'),clock(s.left));last=performance.now();timer=setInterval(beat,200)}
     if(focus)host.querySelector(playing?'#abc-word':'[data-abc-focus],[data-abc=start]')?.focus({preventScroll:!playing&&s.status!=='done'});
   };
   const stop=()=>{clearInterval(timer);timer=0};
@@ -80,10 +108,15 @@ export async function mountAlphabet(host){
     if(act==='daily')openDaily().then(()=>host.querySelector('[data-abc=daily]')?.focus({preventScroll:true}));
     else if(act==='free')openFree();
     else if(act==='start'){if(!held&&!free&&day!==utcDayKey()){openDaily();return}start(s);held=false;go()}
-    else if(act==='pass'){const k=run[s.at].letter;if(pass(run,s)){note=T[lang].passed(k);go()}}
-    else if(act==='end'){s.status='done';go()}
+
     else if(act==='copy')navigator.clipboard?.writeText(b.dataset.text).then(()=>{b.textContent=T[lang].copied}).catch(()=>{})};
-  const onSubmit=e=>{e.preventDefault();const input=host.querySelector('#abc-word'),q=run[s.at],good=answer(run,s,input.value,lang);if(good===null){input.focus();return}note=good?T[lang].yes(q.word):T[lang].no(input.value.trim(),q.word);go()};
+  const onSubmit=e=>{e.preventDefault();const input=host.querySelector('#abc-word'),q=run[s.at];
+    if(!input||s.status!=='playing')return;
+    beat();if(s.status==='done')return;
+    const command=input.value.trim().toLowerCase().replaceAll('ı','i').replaceAll('\u0307','');
+    if(command===(lang==='tr'?'pas':'pass')){pass(run,s);note='';go();return}
+    if(command===(lang==='tr'?'bitir':'finish')){s.status='done';go();return}
+    const good=answer(run,s,input.value,lang);if(good===null){input.focus();return}note=good?T[lang].yes(q.word):T[lang].no(input.value.trim(),q.word);go()};
   // Another language means other words: a daily run is kept and waits, a free run ends.
   const onLang=()=>{const next=langNow();if(next===lang)return;stop();if(s?.status==='playing')save();lang=next;openDaily().catch(fail)};
   const roll=setInterval(()=>{if(run&&!free&&s.status!=='playing'&&day!==utcDayKey())openDaily().catch(fail)},5000);

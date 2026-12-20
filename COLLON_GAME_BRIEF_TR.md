@@ -65,3 +65,23 @@ Collon deposunda AGENTS.md, PRODUCT.md, DESIGN.md ve git durumunu oku. Önce git
 - Günlük oyun dizininde tarih, günlük ilerleme, hafta takvimi ve başarımlar ortalanmış mavi banner içinde gösteriliyor.
 - Günlük oyunlar karttan genişleyerek açılır. Oyun rengi kart çizgisinden gelir. Logo ve saydam menü korunur, genel altbilgi ve diğer site araçları gizlenir.
 Günlük oyun sonucundan 2,2 saniye sonra en fazla üç bitmemiş oyun, kendi renkleri ve hareketli tanıtımlarıyla yatay şeritlerde sunulur. Yarım kalanlar önceliklidir.
+Kategori adresleri Keşfet tadilat görünümünü kullanır. 21 günlük oyun için ayrı zemin ve vurgu renkleri tanımlandı.
+Alfabe Turu beş dakika kalır. Türkçe havuzda yaygın sözcükler azaltıldı. Harfler tek satırda kayar, pas ve bitir Enter ile gönderilir.
+Alfabe Turu aktif harfi merkeze alır. Tüm harfler 300 saniyelik tek sayacı paylaşır.
+Alfabe Turu şeridinde doğru yeşil, pas sarı ve yanlış kırmızı görünür. Pas mesajı kaldırıldı.
+Alfabe sonuçları tek sütunda renkli satırlar halinde gösterilir. Durum açıklamaları ekran okuyucular için saklanır.
+Süreli sınav tam ekran giriş ve soru görünümüne geçti. Görseller kaldırıldı, soru gezgini tek satırda kayar.
+Yolculuk, Alfabe Turu ve Düello tam ekran açılır. Yolculukta animasyonlu vadi rotası, düelloda iki taraflı puan tablosu kullanılır.
+Koyu temadaki ana sayfa kartlarında geniş Unbounded Black başlık ve sıkı satır aralığı kullanılır.
+Yolculukta mavi dokulu görselin yoluna taşlar hizalandı. Ana sayfa kart başlıkları tek ölçüde ve günlük seçim ikonları dolu.
+Yolculuk haritası üstünde seviye, beş taş göstergesi ve geri sayım yer alır. Kurallar ve alanlar soru işaretiyle açılır.
+Yolculukta 2:2 jokeri taş başına beş sorudan yalnız birinde iki yanlış şıkkı eler. Kullanım aynı taşın tekrarlarında korunur, taş geçildiğinde yenilenir.
+Sayı Birleştir günlük listede 6/9/12 taşlı üç zorluk sunar. Mini Oyunlar kaldırıldı, dört modun metinleri ve renkleri güncellendi.
+Modlar kartlarında koyu zemin, hafif renk geçişi ve her mod için üç kısa kural kullanılır.
+Açık tema ana sayfa kartlarında koyu temayla ortak yerleşimi kullanır. Açık zemin, lacivert metin, elektrik mavisi vurgu ve oyunlara özel açık tonlar uygulandı.
+Açık temada günlük kartlar koyu temayla aynı renkleri kullanır. Mod çizimlerinin arkası koyulaştırıldı, görev rozetlerinin açıklamaları ve sayaçları belirginleştirildi.
+Profil sekmeleri genişliğe göre 8, 4 veya 2 eşit sütuna oturur. Açık profilde beyaz ve buz mavisi, koyu profilde mavi vurgular kullanılır. Mağaza kategorilerinin kontrastı artırıldı.
+Açık temadaki Modlar sayfası iki sütunlu beyaz kartlara geçti. Her modun renkli önizlemesi, üç maddesi ve kendi renginde başlat düğmesi var. Dar ekranlarda tek sütun kullanılır.
+Açık ana sayfada kartların altındaki beyaz sis yerine kısa temas gölgesi ve arkadan mavi ışık kullanılır.
+Açık Modlar sayfasında iki sütunlu galeri yerine koyu temayla ortak satır düzeni, doygun mavi, turuncu, turkuaz ve pembe geçişler kullanılır.
+Açık Düello kartının kategori ikonlarında beyaz zemin üzerinde koyu vişne tonları kullanılır.

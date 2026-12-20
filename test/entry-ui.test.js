@@ -5,7 +5,8 @@ import test from 'node:test';
 const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 
 test('category entrance distinguishes available quizzes from play modes without placeholder taxonomy',()=>{
-  const category=html.match(/V\.kategori=id=>\{([\s\S]*?)\n\};/)?.[1]||'';
+  assert.ok(html.includes('V.kategori=()=>V.kesfet();'));
+  const category=html.match(/V\.categoryDetail=id=>\{([\s\S]*?)\n\};/)?.[1]||'';
   assert.match(category,/scene-actions/);
   assert.match(category,/qs\.length\?/);
   assert.doesNotMatch(category,/Özel konu/);

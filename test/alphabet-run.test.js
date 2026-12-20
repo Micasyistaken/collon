@@ -33,3 +33,13 @@ test('alphabet run: saves come back, broken ones start over',()=>{
   for(const bad of [null,{},{...s,version:2},{...s,left:-1},{...s,left:301},{...s,at:99},{...s,status:'won'}])assert.deepEqual(load(run,bad),fresh());
   const all={...s,marks:Object.fromEntries(run.map(q=>[q.letter,'ok']))};assert.equal(load(run,all).status,'done');
 });
+
+test('passed letters survive reload and clear when answered',()=>{
+  const run=dailyRun(tr,'tr',days[0]),s=fresh();start(s);pass(run,s);
+  const resumed=load(run,JSON.parse(JSON.stringify(s)));
+  assert.equal(resumed.passed.A,true);
+  for(let i=1;i<run.length;i++)pass(run,resumed);
+  assert.equal(resumed.at,0);
+  answer(run,resumed,run[0].word,'tr');
+  assert.equal(resumed.marks.A,'ok');assert.equal(resumed.passed.A,undefined);
+});

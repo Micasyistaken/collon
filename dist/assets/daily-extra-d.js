@@ -3,7 +3,7 @@ import {loadTrivia,walk} from './daily-trivia.js?v=20261216';
 import {localText} from './daily-factory.js';
 import {lexicon} from './daily-lexicon-v1.js';
 import {utcDayKey,dailyIndex,dailySample,normalizeWord} from './daily-core.js';
-import {makeMines,revealMine,makeSudoku,validSudoku,makeMerge,mergeTiles,makeWeave,makePatches,placePatch,makeDomino,checkDomino,makeCaptures,legalCapture,CAPTURES2_START,makeLawn,moveLawn,oneLetterApart} from './daily-extra-d-engine.js?v=20261216y';
+import {makeMines,revealMine,makeSudoku,validSudoku,makeMerge,mergeTiles,makeWeave,makePatches,placePatch,makeDomino,checkDomino,makeCaptures,legalCapture,CAPTURES2_START,makeLawn,moveLawn,oneLetterApart} from './daily-extra-d-engine.js?v=merge1';
 import {PATCH2_START,makePatchwork,patchworkHelp,patchworkInitial,patchworkState,renderPatchwork,playPatchwork} from './daily-patchwork-v2.js?v=20261216';
 
 const ids=['mines','ladder','mini-sudoku','merge','weave','patches','domino','captures','lawn','trivia-walk'];
@@ -43,7 +43,7 @@ function puzzleFor(id,date,lang,questions,dictionary,level){
   if(id==='mines')return null;
   if(id==='ladder'){const third=date>=LADDER3_START,long=!third&&Math.floor(Date.parse(date)/86400000)%2===1,paths=long?longLadders(lang):date>="2026-12-14"?lexicon[lang].ladder:ladderPaths[lang],path=third?makeLadder3(date,lang):paths[Math.floor(Date.parse(date)/172800000)%paths.length];return {start:path[0],target:path.at(-1),words:new Set((dictionary?.[lang]||[]).map(word=>normalizeWord(word,lang)).concat(extraWords[lang].split(' '),path))}}
   if(id==='mini-sudoku')return makeSudoku(date,level);
-  if(id==='merge')return makeMerge(date);
+  if(id==='merge')return makeMerge(date,level);
   if(id==='weave')return makeWeave(date,lang);
   if(id==='patches')return date>=PATCH2_START?makePatchwork(date):makePatches(date);
   if(id==='domino')return makeDomino(date);
@@ -158,16 +158,10 @@ function renderBody(id,p,s,t,count){
 export async function mountGroupD(id,element){
   if(!ids.includes(id))throw Error(`Unknown daily game: ${id}`);
   let date=utcDayKey(),lang=locale(),questions=[],dictionary=null;
-  const practiceKey='collon-practice:merge';
-  if(id==='merge'){
-    const seed=dailyStorage.getItem(practiceKey);
-    if(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(seed||'')&&Number.isFinite(Date.parse(seed)))date=seed;
-    else dailyStorage.setItem(practiceKey,date);
-  }
   if(id==='ladder'){const response=await fetch(date<LADDER3_START&&Math.floor(Date.parse(date)/86400000)%2?'./assets/daily-allowed-words.json':'./assets/daily-ladder-words.json');if(!response.ok)throw Error('Word dictionary unavailable');dictionary=await response.json()}
   if(id==='trivia-walk')questions=await loadTrivia();
   const levels=['easy','medium','hard'];
-  const graded=['mines','mini-sudoku'].includes(id);
+  const graded=['mines','mini-sudoku','merge'].includes(id);
   let level='';
   const preference=()=> 'collon-level:'+date+':'+id;
   function restoreLevel(){
@@ -182,11 +176,11 @@ export async function mountGroupD(id,element){
     const done=dailyStorage.getItem('collon-daily-d-v2:'+date+':'+x+':'+id)?.includes('"status":"won"');
     return `<button data-act="grade-${x}" aria-pressed="${x===level}">${label}${done?' ✓':''}</button>`;
   }).join('');
-  const stateKey=()=>id==='merge'?practiceKey+':board':id==='ladder'&&date>=LADDER3_START?`collon-daily-d-v3:${date}:${lang}:ladder`:graded?'collon-daily-d-v2:'+date+':'+level+':'+id:`collon-daily-d-${['trivia-walk','ladder'].includes(id)||id==='patches'&&date>=PATCH2_START||id==='captures'&&date>=CAPTURES2_START?'v2':'v1'}:${date}:${id==='ladder'||id==='weave'?lang:'shared'}:${id}`;
+  const stateKey=()=>id==='ladder'&&date>=LADDER3_START?`collon-daily-d-v3:${date}:${lang}:ladder`:graded?'collon-daily-d-v2:'+date+':'+level+':'+id:`collon-daily-d-${['trivia-walk','ladder'].includes(id)||id==='patches'&&date>=PATCH2_START||id==='captures'&&date>=CAPTURES2_START?'v2':'v1'}:${date}:${id==='ladder'||id==='weave'?lang:'shared'}:${id}`;
   let puzzle=puzzleFor(id,date,lang,questions,dictionary,level),key=stateKey(),state=safeState(id,puzzle,key),disposed=false;
   const t=()=>TEXT[lang];
   const save=()=>{try{dailyStorage.setItem(key,JSON.stringify(state))}catch{}};
-  const render=()=>{if(disposed||!element.isConnected)return;element.dataset.level=level;element.dataset.dailyGame=id;element.dataset.dailyStatus=state.status;const labels=t(),name=names[id][lang==='tr'?0:1];element.innerHTML=`<div class="daily-d-shell"><a class="daily-d-back" href="${id==='merge'?'#/modlar':'#/gunluk'}">← ${id==='merge'?(lang==='tr'?'Modlar':'Modes'):labels.back}</a><header class="daily-d-header"><span>${id==='merge'?(lang==='tr'?'Mini Oyunlar':'Mini Games'):labels.today+' · '+date}</span><h1>${esc(name)}</h1><p>${esc(id==='weave'&&puzzle?.size===7?labels.weave7:id==='patches'&&puzzle?.version===2?patchworkHelp(lang):labels.help[id])}</p></header><div class="daily-d-panel">${id==='merge'?button('new-board',lang==='tr'?'Yeni tahta':'New board'):''}${graded?`<div class="grade-tabs">${tabs()}</div>`:""}${renderBody(id,id==='mines'&&state.first!==null?makeMines(date,state.first,mineCount()):puzzle,state,labels,mineCount())}${state.notice?`<p class="daily-d-notice" role="status">${esc(state.notice)}</p>`:''}${complete(state,labels)}</div><p class="daily-d-foot">${labels.saved} ${id==='merge'?'':labels.tomorrow}</p></div>`};
+  const render=()=>{if(disposed||!element.isConnected)return;element.dataset.level=level;element.dataset.dailyGame=id;element.dataset.dailyStatus=state.status;const labels=t(),name=names[id][lang==='tr'?0:1];element.innerHTML=`<div class="daily-d-shell"><a class="daily-d-back" href="#/gunluk">← ${labels.back}</a><header class="daily-d-header"><span>${labels.today+' · '+date}</span><h1>${esc(name)}</h1><p>${esc(id==='weave'&&puzzle?.size===7?labels.weave7:id==='patches'&&puzzle?.version===2?patchworkHelp(lang):labels.help[id])}</p></header><div class="daily-d-panel">${graded?`<div class="grade-tabs">${tabs()}</div>`:""}${renderBody(id,id==='mines'&&state.first!==null?makeMines(date,state.first,mineCount()):puzzle,state,labels,mineCount())}${state.notice?`<p class="daily-d-notice" role="status">${esc(state.notice)}</p>`:''}${complete(state,labels)}</div><p class="daily-d-foot">${labels.saved} ${id==='merge'?'':labels.tomorrow}</p></div>`};
   const update=()=>{
     const active=element.contains(document.activeElement)?document.activeElement:null;
     const cellIndex=active?.getAttribute('data-cell'),action=active?.getAttribute('data-act'),piece=active?.getAttribute('data-piece'),wordInput=active?.id==='daily-d-word';
@@ -225,11 +219,7 @@ export async function mountGroupD(id,element){
   };
   const onClick=event=>{
     const act=event.target.closest('[data-act]')?.dataset.act,piece=event.target.closest('[data-piece]')?.dataset.piece,answerIndex=event.target.closest('[data-answer]')?.dataset.answer,rawCell=event.target.closest('[data-cell]')?.dataset.cell;
-    if(id==='merge'&&act==='new-board'){
-      date=new Date(Date.parse(date)+86400000).toISOString().slice(0,10);
-      dailyStorage.setItem(practiceKey,date);
-      puzzle=makeMerge(date);reset();return;
-    }
+
     if(graded&&act?.startsWith('grade-')&&levels.includes(act.slice(6))){
       level=act.slice(6);dailyStorage.setItem(preference(),level);
       puzzle=puzzleFor(id,date,lang,questions,dictionary,level);
@@ -317,7 +307,7 @@ export async function mountGroupD(id,element){
   const checkLawnFinish=()=>{if(state.path.at(-1)===puzzle.shed&&puzzle.grass.every(x=>state.path.includes(x)))state.status='won'};
   const onLanguage=()=>{lang=locale();puzzle=puzzleFor(id,date,lang,questions,dictionary,level);key=stateKey();state=safeState(id,puzzle,key);render()};
   element.addEventListener('click',onClick);element.addEventListener('submit',onSubmit);document.addEventListener('keydown',onKey);window.addEventListener('collon:languagechange',onLanguage);
-  const ticker=setInterval(()=>{if(disposed||!element.isConnected)return;const now=utcDayKey();if(now!==date&&id!=='merge'){if(id==='ladder'){disposed=true;location.reload();return}date=now;restoreLevel();puzzle=puzzleFor(id,date,lang,questions,dictionary,level);key=stateKey();state=safeState(id,puzzle,key);render();return}if(id==='trivia-walk'&&state.status==='playing'&&state.answered===null){if(Date.now()>=state.deadline)answer(-1);else{const holder=element.querySelector('.daily-d-digits');if(holder){const value=String(Math.ceil((state.deadline-Date.now())/1000)).padStart(2,'0');holder.setAttribute('aria-label',`${value} ${locale()==="tr"?"saniye":"seconds"}`);holder.querySelectorAll('[data-digit]').forEach((digit,i)=>{if(digit.textContent!==value[i]){if(matchMedia('(prefers-reduced-motion: reduce)').matches)digit.textContent=value[i];else{digit.classList.remove('tick');digit.textContent=value[i];void digit.offsetWidth;digit.classList.add('tick')}}})}}}},500);
+  const ticker=setInterval(()=>{if(disposed||!element.isConnected)return;const now=utcDayKey();if(now!==date){if(id==='ladder'){disposed=true;location.reload();return}date=now;restoreLevel();puzzle=puzzleFor(id,date,lang,questions,dictionary,level);key=stateKey();state=safeState(id,puzzle,key);render();return}if(id==='trivia-walk'&&state.status==='playing'&&state.answered===null){if(Date.now()>=state.deadline)answer(-1);else{const holder=element.querySelector('.daily-d-digits');if(holder){const value=String(Math.ceil((state.deadline-Date.now())/1000)).padStart(2,'0');holder.setAttribute('aria-label',`${value} ${locale()==="tr"?"saniye":"seconds"}`);holder.querySelectorAll('[data-digit]').forEach((digit,i)=>{if(digit.textContent!==value[i]){if(matchMedia('(prefers-reduced-motion: reduce)').matches)digit.textContent=value[i];else{digit.classList.remove('tick');digit.textContent=value[i];void digit.offsetWidth;digit.classList.add('tick')}}})}}}},500);
   if(id==='trivia-walk'){try{if(!dailyStorage.getItem(key))save()}catch{}}
   render();return ()=>{disposed=true;clearInterval(ticker);element.removeEventListener('click',onClick);element.removeEventListener('submit',onSubmit);document.removeEventListener('keydown',onKey);window.removeEventListener('collon:languagechange',onLanguage)};
 }
