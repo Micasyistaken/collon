@@ -1,7 +1,7 @@
-// Alfabe Turu: kart, cevap, pas, yanlış, süre, yenileme, bitiş, serbest tur, dil değişimi.
+// Harf Harf: kart, cevap, pas, yanlış, süre, yenileme, bitiş, serbest tur, dil değişimi.
 const {run,DAY}=require('./lib.cjs');
-run('alphabet',({ok,layout,matrix,open})=>matrix({id:'',route:'alfabe',ready:'.abc',date:'2026-12-18'},async({page,tag,shot,errors},{lang,width})=>{
-  const words=await page.evaluate(async([d,l])=>{const at=f=>new URL('./assets/'+f,document.baseURI).href;return (await import(at('alphabet-run.js'))).dailyRun((await import(at('alphabet-'+l+'.js'))).words,l,d).map(q=>q.word)},['2026-12-18',lang]);
+run('alphabet',({ok,layout,matrix,open})=>matrix({id:'',route:'alfabe',ready:'.abc',date:'2026-12-21'},async({page,tag,shot,errors},{lang,width})=>{
+  const words=await page.evaluate(async([d,l])=>{const at=f=>new URL('./assets/'+f,document.baseURI).href;return (await import(at('alphabet-run.js'))).dailyRun((await import(at('alphabet-'+l+'.js'))).words,l,d).map(q=>q.word)},['2026-12-21',lang]);
   const n=words.length,type=async w=>{await page.locator('#abc-word').fill(w);await page.locator('#abc-word').press('Enter')},box=()=>page.locator('.abc').getAttribute('data-abc-status');
   await layout(page,tag+' başlangıç');await shot('basla');await page.locator('[data-abc=start]').click();
   ok(tag+' odak kutuda',await page.evaluate(()=>document.activeElement.id)==='abc-word');
@@ -18,7 +18,7 @@ run('alphabet',({ok,layout,matrix,open})=>matrix({id:'',route:'alfabe',ready:'.a
   await page.locator('[data-abc=daily]').click();await page.locator('.abc-result').waitFor();ok(tag+' günlük sonuç durur',(await page.locator('.abc-result').textContent()).includes(String(n-1)));
   await page.evaluate(l=>window.collonI18n.setLocale(l),lang==='tr'?'en':'tr');await page.locator('.abc-rules').waitFor();ok(tag+' diğer dil ayrı tur',await page.locator('.abc-strip li').count()===(lang==='tr'?25:28));
   await page.evaluate(l=>window.collonI18n.setLocale(l),lang);
-  await page.goto(page.url().replace(/#.*/,'#/modlar'));const card=page.locator('#mq-alfabe');await card.waitFor();const text=await card.textContent();ok(tag+' mod kartı',text.includes(lang==='tr'?'Alfabe Turu':'Alphabet Run')&&(lang==='tr'||!/[ğışĞİŞ]/.test(text)),text.slice(0,80));
+  await page.goto(page.url().replace(/#.*/,'#/modlar'));const card=page.locator('#mq-alfabe');await card.waitFor();const text=await card.textContent();ok(tag+' mod kartı',text.includes(lang==='tr'?'Harf Harf':'Letter by Letter')&&(lang==='tr'||!/[ğışĞİŞ]/.test(text)),text.slice(0,80));
   await card.screenshot({path:`artifacts/alphabet/kart-${lang}-${width}-${await page.locator('html').getAttribute('data-theme')}.png`});
   ok(tag+' modlar taşma yok',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 }));

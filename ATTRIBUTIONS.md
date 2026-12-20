@@ -59,9 +59,9 @@ Yemeklerin köken ülkesi Wikidata P495 kayıtlarından (CC0) gelir; yalnız tek
 
 `dist/assets/daily-dishes/` ve `dist/assets/daily-recipes/` fotoğrafları Wikimedia Commons'tandır, en fazla 480 px WebP'ye çevrilmiştir. Yazar, kaynak ve lisans veri dosyalarında ve oyunda yer alır. Yalnız CC0, kamu malı, CC BY ve CC BY-SA kullanılır.
 
-## Alfabe Turu / Alphabet Run
+## Harf Harf / Letter by Letter (eski adı Alfabe Turu)
 
-Tanımlar Vikisözlük ve English Wiktionary kayıtlarından alınmıştır (CC BY-SA 4.0, 17.12.2026'da okundu). Her kelimenin sürüm numarası veri dosyasında tutulur ve sonuç ekranından o sürüme bağlantı verilir. Bazı tanımlar kısaltıldı, birkaç yazım hatası düzeltildi (`scripts/alphabet/build.mjs`, `FIX`). `dist/assets/alphabet-tr.js` ve `dist/assets/alphabet-en.js` aynı lisansla paylaşılır. Kelime seçimi Collon'a aittir; başka bir oyunun soru veya kelime listesi kullanılmamıştır.
+İpuçlarının çoğu Collon için yazıldı (`scripts/alphabet/clues-*.txt`). Her biri Vikipedi maddesinin belirli bir sürümüyle karşılaştırıldı (`check.mjs`, 20.12.2026); birkaçı Vikisözlük kaydına dayanır. Kalan kısa tanımlar Vikisözlük ve English Wiktionary kayıtlarından alınıp kısaltıldı (CC BY-SA 4.0) ve aynı lisansla paylaşılır. Sonuç ekranı her cevabı kullanılan sürüme bağlar. Parolla'nın, kelimeler.net'in veya başka bir oyunun soruları kullanılmadı.
 
 ## More or Less: tüm zamanlar popülerliği
 

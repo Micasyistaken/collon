@@ -6,7 +6,7 @@ import {dailyRun,freeRun,lettersOf,fresh,load,start,answer,pass,tick,score,bare,
 const banks={tr,en},days=Array.from({length:365},(_,n)=>new Date(Date.parse(RUN_START)+n*864e5).toISOString().slice(0,10));
 test('alphabet run: every word fits its letter and its clue does not say it',()=>{
   for(const l of ['tr','en']){assert.deepEqual(Object.keys(banks[l]).sort(),[...lettersOf(l)].sort());const seen=new Set();
-    for(const [k,list] of Object.entries(banks[l])){assert.ok(list.length>=9,l+k);for(const [word,clue,rev] of list){
+    for(const [k,list] of Object.entries(banks[l])){assert.ok(list.length>=12,l+k);for(const [word,clue,rev,site,level] of list){assert.ok('pk'.includes(site)&&[1,2,3].includes(level),word);
       assert.equal(word[0].toLocaleUpperCase(l),k,word);assert.ok(!seen.has(word),word);seen.add(word);assert.ok(Number.isInteger(rev));
       assert.ok(clue.length>=12&&clue.length<=135&&/\.$/.test(clue)&&!/[{}[\]|<>]|''|\s{2}/.test(clue),word+': '+clue);
       assert.ok(!clue.toLocaleLowerCase(l).split(/[^\p{L}]+/u).includes(word),word+': '+clue)}}}
@@ -32,4 +32,10 @@ test('alphabet run: saves come back, broken ones start over',()=>{
   assert.deepEqual(load(run,JSON.parse(JSON.stringify(s))),s);
   for(const bad of [null,{},{...s,version:2},{...s,left:-1},{...s,left:301},{...s,at:99},{...s,status:'won'}])assert.deepEqual(load(run,bad),fresh());
   const all={...s,marks:Object.fromEntries(run.map(q=>[q.letter,'ok']))};assert.equal(load(run,all).status,'done');
+});
+test('letter by letter: most clues are written facts, object definitions are few, other spellings count',()=>{
+  for(const l of ['tr','en']){const all=Object.values(banks[l]).flat();assert.ok(all.filter(x=>x[3]==='p').length>=all.length*.7,l);
+    for(const day of days.slice(0,60))assert.ok(dailyRun(banks[l],l,day).filter(q=>q.site==='p').length>=12,l+day)}
+  for(const w of ['bardak','masa','kapı','silgi'])assert.ok(!Object.values(tr).flat().some(x=>x[0]===w),w);
+  const run=[{letter:'G',word:'Gandi',clue:'',rev:1,site:'p',also:['Gandhi']}],s=fresh();start(s);assert.equal(answer(run,s,'gandhi','tr'),true);
 });
