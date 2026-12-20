@@ -33,9 +33,9 @@ test('alphabet run: saves come back, broken ones start over',()=>{
   for(const bad of [null,{},{...s,version:2},{...s,left:-1},{...s,left:301},{...s,at:99},{...s,status:'won'}])assert.deepEqual(load(run,bad),fresh());
   const all={...s,marks:Object.fromEntries(run.map(q=>[q.letter,'ok']))};assert.equal(load(run,all).status,'done');
 });
-test('letter by letter: most clues are written facts, object definitions are few, other spellings count',()=>{
-  for(const l of ['tr','en']){const all=Object.values(banks[l]).flat();assert.ok(all.filter(x=>x[3]==='p').length>=all.length*.7,l);
-    for(const day of days.slice(0,60))assert.ok(dailyRun(banks[l],l,day).filter(q=>q.site==='p').length>=12,l+day)}
+test('letter by letter: names and facts stay at least half, plain objects are out, other spellings count',()=>{
+  for(const l of ['tr','en']){const all=Object.values(banks[l]).flat();assert.ok(all.filter(x=>x[3]==='p').length>=all.length*.5,l);
+    for(const day of days.slice(0,60))assert.ok(dailyRun(banks[l],l,day).filter(q=>q.site==='p').length>=10,l+day)}
   for(const w of ['bardak','masa','kapı','silgi'])assert.ok(!Object.values(tr).flat().some(x=>x[0]===w),w);
   const run=[{letter:'G',word:'Gandi',clue:'',rev:1,site:'p',also:['Gandhi']}],s=fresh();start(s);assert.equal(answer(run,s,'gandhi','tr'),true);
 });

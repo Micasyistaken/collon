@@ -392,3 +392,184 @@ Zimbabve|Eski adı Rodezya olan ülke.||rodezya|2
 Zuckerberg|Facebook'un kurucularından olan, 1984 doğumlu girişimcinin soyadı.|Mark Zuckerberg|facebook,1984|1
 Ziya Gökalp|Türkçülüğün Esasları'nın yazarı.||türkçülüğün esasları|2
 Zümrüdüanka|Kaf Dağı'nda yaşadığına inanılan efsanevi kuş.|Simurg|kaf|1
+acemi|Bir işe yeni başlamış, eli henüz alışmamış kimse.|w:|yeni|1
+alaturka|Türk ve Doğu usulüne uygun olan; alafranganın karşıtı.|w:|türk|2
+arife|Bayramdan bir önceki gün.|w:|gün|1
+asimetri|İki yanın birbirine eş olmaması durumu.|w:|simetri|2
+aidat|Dernek veya apartman için düzenli ödenen para.|w:|para|1
+abartı|Bir şeyi olduğundan büyük gösterme, mübalağa.|w:||1
+ahenk|Sesler, renkler veya kişiler arasındaki uyum.|w:|uyum|2
+ambargo|Bir ülkeye mal satışını yasaklama kararı.|w:||2
+amatör|Bir işi para için değil, zevk için yapan kimse.|w:|zevk|1
+antika|Eski çağlardan kalmış, değerli eser veya eşya.|w:|eski|1
+ayrıcalık|Başkalarından farklı tanınan üstün hak, imtiyaz.|w:|imtiyaz|2
+bereket|Bolluk, gürlük; "Allah ... versin" sözünde geçer.|w:|bolluk|1
+bahane|Gerçek nedeni gizlemek için öne sürülen uydurma sebep.|w:|sebep|1
+bilirkişi|Mahkemenin uzmanlığına başvurduğu kişi, ehlivukuf.|w:|ehlivukuf|2
+biyografi|Bir kişinin yaşamını anlatan eser, öz geçmişten farklı olarak başkası yazar.||yaşam|1
+bulmaca|Soldan sağa ve yukarıdan aşağıya çözülen oyun.|w:||1
+bonkör|Parasını esirgemeyen, eli açık kimse.|w:|cömert|2
+bedava|Karşılığında para ödenmeden alınan, parasız.|w:|para|1
+bağnaz|Bir düşünceye körü körüne bağlı olan, mutaassıp.|w:|düşünce|2
+büst|Başı ve göğsün üst bölümünü gösteren heykel.|w:|heykel|2
+boyunduruk|Çifte koşulan öküzlerin boynuna geçirilen ağaç; mecazen baskı.|w:|öküz|2
+burs|Öğrenciye öğrenimi için verilen para yardımı.|w:|para|1
+cehalet|Bilgisizlik, bilmezlik.|w:|bilgi|1
+cömert|Elindekini esirgemeden veren, eli açık.|w:|eli açık|1
+cimri|Para harcamaktan kaçınan, eli sıkı kimse.|w:|para|1
+cazibe|Çekicilik, alımlılık.|w:|çekici|1
+casus|Bir ülkenin sırlarını başka bir ülkeye gizlice aktaran kişi.|w:|giz|1
+cereyan|Elektrik akımı; kapı ile pencere arasında oluşan hava akıntısı.|w:|akım|2
+cesaret|Güç veya tehlikeli bir işe girişirken duyulan güven, yüreklilik.|w:|güven|1
+ciro|Bir işletmenin belli bir dönemdeki toplam satış tutarı.|w:||2
+çelişki|Birbirini tutmayan iki düşünce arasındaki karşıtlık.|w:||2
+çaylak|Küçük bir yırtıcı kuş; mecazen işinde toy kimse.|w:|kuş|2
+çeviri|Bir metni bir dilden başka bir dile aktarma.|w:|dil|1
+çeyiz|Gelin için hazırlanan ev eşyası ve giyecek.|w:|gelin|1
+çömez|Bir ustanın yanında yetişen, işe yeni başlamış kimse.|w:||2
+çarmıh|Suçluların çivilenerek öldürüldüğü haç biçimindeki direk.|w:||2
+çıkmaz|Sonu kapalı sokak; mecazen çözümü bulunmayan durum.|w:|kapalı|1
+çıban|Deride oluşan irinli şişlik.|w:|irin|1
+dedikodu|Başkalarını çekiştirmek üzere yapılan konuşma.|w:|konuş|1
+despot|Ülkesini baskıyla, keyfince yöneten hükümdar.|w:|baskı|2
+diploma|Bir okulu bitirene verilen resmî belge.|w:|belge|1
+deneme|Montaigne'in öncüsü olduğu, kişisel görüşlerin serbestçe anlatıldığı yazı türü.|w:|yazı|1
+dublör|Tehlikeli sahnelerde oyuncunun yerine geçen kişi.||sahne|1
+dinamo|Hareket enerjisini elektriğe çeviren aygıt.|w:|elektrik|2
+dalkavuk|Çıkar uğruna güçlülere aşırı övgüler düzen kimse.|w:|çıkar|2
+deyim|"Gözden düşmek" gibi kalıplaşmış, mecaz anlamlı söz öbeği.|w:|anlam|1
+dürbün|Uzaktaki nesneleri yakın gösteren çift mercekli araç.|w:|uzak|1
+ekol|Bilim veya sanatta ortak anlayışı paylaşanların oluşturduğu okul, çığır.|w:||2
+emanet|Geri alınmak üzere birine bırakılan şey.|w:|bırak|1
+emekli|Belli bir süre çalıştıktan sonra aylık bağlanan kimse.|w:|aylık|1
+efsane|Kuşaktan kuşağa anlatılan olağanüstü halk hikâyesi.|w:|olağanüstü|1
+ezber|Bir metni olduğu gibi akılda tutma.|w:|akıl|1
+engebe|Yer yüzeyindeki iniş ve çıkışlar.|w:||2
+enkaz|Yıkılan yapıdan veya batan gemiden geriye kalan parçalar.|w:|yık|1
+estetik|Güzelliği konu edinen felsefe dalı.|w:|güzel|2
+etiket|Malın fiyatını gösteren kâğıt; ayrıca görgü kuralları.|w:|fiyat|1
+eyalet|ABD ve Almanya gibi federal ülkeleri oluşturan yönetim birimi.|w:|yönet|1
+ekvator|Dünya'yı iki eşit yarım küreye bölen hayalî çember.||yarım|1
+ergen|Çocukluktan yetişkinliğe geçiş dönemindeki genç.|w:||1
+fedakâr|Başkaları için kendi çıkarından vazgeçen, özverili.|w:|özveri|1
+fani|Ölümlü, gelip geçici.|w:|ölümlü|2
+fırsat|Bir işi yapmak için uygun an; "... bu ..." sözünde geçer.|w:|uygun|1
+fragman|Bir filmi tanıtmak için hazırlanan kısa görüntüler.|w:|film|1
+fason|Siparişi veren firma adına, onun modeliyle yapılan üretim.|w:||3
+figüran|Filmde küçük ve konuşmasız rollere çıkan kimse.|w:|rol|1
+fütursuz|Hiçbir şeyden çekinmeyen, aldırışsız.|w:|çekin|3
+gaf|Farkında olmadan yapılan yersiz söz veya davranış, pot.|w:|yersiz|2
+garanti|Alınan malın belli süre ücretsiz onarılacağına dair güvence.|w:|güvence|1
+gensoru|Mecliste bakanlar hakkında verilen, güven oylamasına gidebilen önerge.|w:||3
+girdap|Suyun dönerek dibe çektiği yer.|w:|su|1
+gurbet|Doğup büyüdüğü yerden uzakta olunan yer.|w:|uzak|1
+güfte|Bir müzik eserinin sözleri; bestenin eşi.|w:|söz|2
+güveç|Toprak kapta pişirilen yemek ve bu kabın adı.|w:|toprak|1
+güz|Sonbaharın öbür adı.|w:|sonbahar|1
+hacamat|Deriden vakumla kan alma yöntemi.|w:|kan|2
+haraç|Güçlünün zorla aldığı para; Osmanlı'da gayrimüslimlerden alınan vergi.|w:|vergi|2
+hasret|Özlem; kavuşulamayan kişiye veya yere duyulan istek.|w:|özle|1
+heybe|Eşeğin veya atın sırtına atılan iki gözlü torba.|w:|göz|2
+hoşgörü|Farklı düşünceleri anlayışla karşılama, tolerans.|w:|anlayış|1
+huzur|İç rahatlığı, dirlik; Ahmet Hamdi Tanpınar'ın bir romanı.|w:|rahat|1
+ısmarlama|Hazır alınmayıp ölçüye göre yaptırılan.|w:||1
+ıraksak|Birbirinden gitgide uzaklaşan ışınlar veya diziler için kullanılan sıfat.|w:||3
+ıskarta|Bozuk olduğu için ayrılan mal.|w:||2
+ıtır|Güzel koku; yaprakları kokulu bir süs bitkisi.|w:|koku|2
+ılıca|Yerden doğal olarak sıcak çıkan su, kaplıca.|w:|sıcak|1
+iade|Alınan bir şeyi geri verme.|w:|geri|1
+iflas|Borçlarını ödeyemeyen iş yerinin düştüğü durum.||borç|1
+ihbar|Bir suçu yetkililere bildirme.|w:|bildir|1
+iltifat|Birine güzel sözler söyleyerek gönlünü okşama.|w:|söz|1
+imbat|İzmir'de yazın denizden karaya esen serin rüzgâr.|w:|rüzgar|2
+imla|Yazım kurallarına uygun yazma.|w:|yazım|1
+inat|Bir düşüncede ayak direme.|w:|diren|1
+jeneratör|Elektrik kesilince devreye giren üreteç.|w:|elektrik|1
+kehanet|Geleceği önceden bildirme işi.|w:|önceden|1
+kanaat|Elindekiyle yetinme; ayrıca kanı, görüş.|w:|yetin|2
+kafiye|Dize sonlarındaki ses benzerliği, uyak.|w:|uyak|1
+kaos|Düzenden önceki karışıklık, kargaşa.|w:|karışık|1
+kurultay|Bir kuruluşun geniş katılımlı büyük toplantısı.|w:|toplan|2
+kıvılcım|Yanan maddeden sıçrayan küçük ateş parçası.|w:|ateş|1
+konfeti|Kutlamada havaya serpilen renkli kâğıt parçaları.|w:|kağıt|1
+küstah|Saygısız ve kaba davranan, terbiyesiz.|w:|saygı|1
+kılavuz|Yol gösteren kişi; "... karga olanın burnu ..." atasözünde geçer.|w:|yol|1
+kapitülasyon|Osmanlı'nın yabancılara tanıdığı, Lozan'da kaldırılan ticari ayrıcalık.|w:||2
+lehçe|Bir dilin, tarihî ve bölgesel nedenlerle ayrılmış kolu.|w:|dil|2
+levent|Osmanlı donanmasında görevli asker; ayrıca uzun boylu, yakışıklı.|w:|asker|2
+lonca|Aynı işi yapan esnafın kurduğu eski meslek örgütü.|w:|meslek|2
+lüks|Gereğinden fazla gösterişli ve pahalı olan.|w:||1
+lirik|Duyguları coşkuyla anlatan şiir türü.|Lirik şiir|duygu|1
+levha|Bir yere asılan, üzerinde yazı veya işaret bulunan plaka.|w:|yazı|1
+mahcup|Utanan, sıkılgan.|w:|utan|1
+manşet|Gazetenin ilk sayfasındaki iri puntolu başlık.|w:|gazete|1
+matem|Ölüm nedeniyle tutulan yas.|w:|yas|1
+mecaz|Bir sözcüğün gerçek anlamı dışında kullanılması.|w:|anlam|1
+mola|Yolculukta veya işte verilen kısa dinlenme arası.|w:|dinlen|1
+mübalağa|Abartma sanatının eski adı.|w:|abart|2
+müzakere|Anlaşmaya varmak için yapılan karşılıklı görüşme.|w:|fikir|2
+nafaka|Boşanan eşe geçimi için ödenen para.|w:|geçim|1
+nankör|Gördüğü iyiliğin değerini bilmeyen.|w:|iyilik|1
+nutuk|Kalabalığa yapılan coşkulu konuşma; Atatürk'ün 1927'de okuduğu eser.|w:|konuşma|1
+onur|İnsanın kendine duyduğu saygı, şeref.|w:|saygı|1
+ortanca|Kardeşlerin yaşça ikisi arasındaki; ayrıca iri çiçek kümeli süs bitkisi.|w:|yaş|1
+ozan|Halk şairi, saz şairi.|w:|şair|1
+olgu|Varlığı deneyle kanıtlanmış gerçek.|w:|deney|2
+otorite|Yaptırma ve buyurma gücü, yetke.|w:|yetke|1
+popüler|Halk arasında tutulan, herkesçe sevilen.|w:|halk|1
+parodi|Ciddi bir eserin gülünç taklidi.|w:|gülünç|2
+panayır|Belli zamanlarda kurulan, eğlenceli büyük pazar.|w:|pazar|2
+panzehir|Zehrin etkisini yok eden madde.|w:|zehir|1
+peyzaj|Doğa görünümünü konu alan resim; ayrıca bahçe düzenleme.|w:||2
+portre|Bir kişinin yüzünü gösteren resim.|w:|resim|1
+provokatör|Kalabalığı suça kışkırtan kimse.|w:|kışkırt|2
+pragmatizm|Doğruluğun ölçüsünü yararda gören felsefe akımı.|w:|yarar|3
+peruk|Takma saç; İngiliz yargıçlarının geleneksel başlığı.|w:|saç|1
+rehine|İstekler yerine getirilsin diye zorla tutulan kişi.|w:|tut|1
+rekabet|Aynı amacı güdenler arasındaki yarışma.|w:|yarış|1
+rötar|Uçağın veya trenin gecikmesi.|w:|gecik|1
+ruhsat|Bir işi yapmak için alınan resmî izin belgesi.|w:|izin|1
+rüşvet|Yetkiliye işini yasa dışı yaptırmak için verilen para.||para|1
+safra|Karaciğerin salgıladığı, yağ sindiriminde görevli acı sıvı.|w:|karaciğer|2
+sadaka|Yoksula gönülden verilen para veya yardım.|w:|fakir|1
+sefalet|Aşırı yoksulluk.|w:|yoksul|1
+sansür|Yayının önceden denetlenip kısıtlanması.|w:|denet|1
+siluet|Bir nesnenin yalnız dış çizgileriyle beliren karaltısı.|||2
+sendika|İşçi haklarını savunmak için kurulan birlik.|w:|işçi|1
+serap|Çölde sıcaktan görülen yanıltıcı su görüntüsü.|w:|çöl|1
+sır|Gizli tutulan bilgi; seramiğin üzerindeki parlak tabaka.|w:|giz|1
+suskun|Çok az konuşan, sessiz.|w:|konuş|1
+şeffaf|Işığı geçiren, arkası görünen; saydam.|w:|saydam|1
+şöhret|Ün, herkesçe tanınma.|w:|ün|1
+şüphe|Bir şeyin doğruluğundan emin olamama, kuşku.|w:|kuşku|1
+şive|Bir dilin bölgelere göre değişen söyleyiş özelliği.|w:|söyle|2
+şölen|Çok kişinin katıldığı yemekli eğlence.|w:|yemek|1
+şükran|Görülen iyiliğe duyulan minnet, gönül borcu.|w:|iyilik|1
+taklit|Birine veya bir şeye benzemeye çalışma, öykünme.|w:|benze|1
+tabu|Dokunulması veya konuşulması yasak sayılan şey.|w:|yasak|1
+tefeci|Yüksek faizle borç veren kimse.|w:|faiz|1
+terminoloji|Bir bilim dalına özgü terimlerin tümü.|w:|terim|2
+tevazu|Alçak gönüllülük.|w:|alçak|2
+turfanda|Mevsiminden önce yetişen ilk sebze ve meyve.|w:|mevsim|2
+tutanak|Bir toplantıda söylenenlerin yazıya geçirildiği belge, zabıt.|w:|yazı|2
+tasarruf|Parayı idareli kullanıp biriktirme.|w:|para|1
+tufan|Nuh'un gemisiyle kurtulduğu büyük su baskını.|w:|nuh|1
+tümör|Dokuda oluşan anormal şişlik, ur.|w:|ur|1
+ukala|Her şeyi bildiğini sanan, bilgiçlik taslayan.|w:|bil|1
+ütopik|Gerçekleşmesi olanaksız düşünceler için kullanılan sıfat.|w:||2
+ücra|Çok uzakta, kenarda kalmış.|w:|kenar|1
+vakıf|Bir malın hayır işi için bağışlanmasıyla kurulan kuruluş.|w:|hayır|2
+vasiyet|Kişinin ölümünden sonra yapılmasını istedikleri.|w:|ölüm|1
+veresiye|Parası sonra ödenmek üzere yapılan alışveriş.|w:|sonra|1
+yadigâr|Birini hatırlatan, ondan kalan değerli nesne.|w:|hatır|1
+yemin|Doğru söylediğine kutsal bir şeyi tanık göstererek söz verme, ant.|w:|ant|1
+yetim|Babası ölmüş çocuk.|w:|baba|1
+yobaz|Dinde bağnazlığı aşırıya vardıran kimse.|w:|bağnaz|1
+yöntem|Bir amaca ulaşmak için izlenen yol, metot.|w:|yol|1
+yergi|Birini veya bir durumu iğneleyici dille eleştiren yazı, hiciv.|w:|hiciv|2
+yağma|Zor kullanarak malları kapıp kaçırma, talan.|w:|zor|1
+zarafet|İncelik, hoş ve ölçülü güzellik.|w:|zarif|1
+zanaat|El ustalığı isteyen iş; çömlekçilik ve bakırcılık gibi.|w:|el|1
+zaruret|Zorunluluk, gereklilik; ayrıca yoksulluk.|w:|gereklilik|2
+zirve|Dağın en yüksek noktası; devlet başkanlarının toplantısı.|w:|dağ|1
+züppe|Giyim ve davranışta gösterişe özenip toplumu küçümseyen kimse.|w:||2
