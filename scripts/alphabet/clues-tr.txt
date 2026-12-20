@@ -652,3 +652,313 @@ Yalta|1945'te Roosevelt, Churchill ve Stalin'in buluştuğu Kırım kenti.|Yalta
 Zweig|Satranç'ın Avusturyalı yazarının soyadı.|Stefan Zweig|satranç|2
 Zenon|Aşil ile kaplumbağa paradoksunu ortaya atan Elealı filozof.|Elealı Zenon|paradoks|3
 Zaha Hadid|Haydar Aliyev Merkezi'nin Irak asıllı kadın mimarı.||haydar aliyev|2
+abaküs|Boncukları tellerde kaydırarak hesap yapmaya yarayan eski araç.|w:|hesap|2
+abluka|Bir limanın veya ülkenin dışarıyla bağlantısını kuvvet kullanarak kesme.|w:|bağlantı|2
+absürt|Saçma, akla aykırı; Beckett'in tiyatrosu da bu adla anılır.|w:|saçma|2
+abuzambak|Anlamsız, saçma sapan söz veya kişi için kullanılan sıfat.|w:|garip|3
+açelya|Fundagillerden, baharda bol çiçek açan süs bitkisi.|w:|bitki|2
+açıortay|Bir açıyı iki eş parçaya bölen ışın.|w:|açı|2
+aberasyon|Mercekteki kusur yüzünden görüntünün bozulması, sapınç.|w:|sapınç|3
+abıhayat|Efsanelerde içene ölümsüzlük verdiğine inanılan su.|w:|su|2
+acente|Bir şirketin adına, komisyonla iş yapan kuruluş.|w:|kuruluş|2
+aborjin|Avustralya'nın yerli halkından olan kimse.|w:|avustralya|2
+balans|Araba tekerleğinin titremeden dönmesi için yapılan denge ayarı.|w:|denge|2
+balayı|Yeni evlilerin düğünden sonraki ilk günleri.|w:|evli|1
+balbal|Göktürk mezarlarının çevresine dikilen taş.|w:|mezar|3
+bağlaç|"Ve", "ama", "çünkü" gibi sözcüklerin dil bilgisindeki adı.|w:|bağla|1
+bakiye|Hesapta geriye kalan tutar.|w:|kalan|1
+badire|Birden ortaya çıkan tehlikeli durum.|w:|tehlike|2
+babayiğit|Yürekli, güçlü erkek.|w:|yiğit|1
+bağlam|Bir sözün anlamını belirleyen, çevresindeki sözlerin bütünü.|w:||3
+baharat|Karabiber, kimyon ve tarçın gibi tat vericilerin ortak adı.|w:|koku|1
+badana|Duvara sürülen sulandırılmış kireç veya boya.|w:|duvar|1
+cafcaf|Göz alıcı, boş gösteriş.|w:|gösteriş|2
+cambaz|Gergin ip üzerinde yürüyen sirk sanatçısı.|w:|ip|1
+cariye|Osmanlı sarayında hizmet eden veya alınıp satılan kadın köle.|w:|köle|1
+cazgır|Yağlı güreşte pehlivanları seyirciye dualarla tanıtan kişi.|w:|pehlivan|3
+cadaloz|Huysuz, şirret yaşlı kadın.|w:|ağız kalabalığı|2
+camekan|Dükkânda malların sergilendiği camlı bölme.|w:|cam|1
+canhıraş|Yürek parçalayan; çoğu kez "feryat" sözünün önünde kullanılır.|w:||3
+cangıl|Sıcak ülkelerde geçit vermeyen sık orman.|w:|orman|2
+celep|Koyun, sığır gibi kesimlik hayvanların ticaretini yapan kimse.|w:|hayvan|3
+celadet|Kahramanlık, yiğitlik anlamında eski söz.|w:|yiğit|3
+ceberut|Acımasız, zorba; özellikle devlet için kullanılır.|w:|zorba|3
+çağrışım|Bir düşüncenin başka bir düşünceyi akla getirmesi.|w:|düşünce|2
+çakırkeyif|Yarı sarhoş.|w:|sarhoş|1
+çalıştay|Uzmanların belli bir konuyu birlikte çalıştığı toplantı, "workshop".|w:|çalış|2
+çağanoz|Küçük bir yengeç türü.|w:|kabuklu|3
+çapraz|Bir köşeden karşı köşeye uzanan, verev.|w:||1
+çardak|Üstü dallarla veya asmayla örtülü gölgelik.|w:|dal|1
+çalakalem|Üzerinde düşünmeden, hızlıca yazarak.|w:|yaz|2
+çaçaron|Çok ve yüksekten konuşan, ağzı kalabalık.|w:|konuş|3
+çağdaş|Aynı dönemde yaşayan; modern.|w:|modern|1
+çarçur|Parayı gereksiz yere harcayıp tüketme.|w:||2
+çapari|Çok sayıda iğne bağlı, balık tutmaya yarayan olta takımı.|w:|iğne|3
+dadaizm|1916'da Zürih'te Cabaret Voltaire'de doğan, mantığı reddeden sanat akımı.||zürih,1916|3
+daktilo|Bilgisayardan önce ofislerde tuşlara basarak yazı yazılan makine.|w:|yazı|1
+dalgakıran|Limanı açık denizin kabarmasından koruyan set.|w:|liman|2
+daltonizm|Bazı renkleri ayırt edememe, renk körlüğü.|w:|renk|2
+dalavere|Gizlice çevrilen yolsuz iş, dolap.|w:||2
+dağarcık|Çobanın deri torbası; "söz ...", bilinen kelimelerin tümü.|w:|torba|3
+daltaban|Ayağı çıplak; mecazen aşağılık kimse.|w:|ayak|3
+dansör|Mesleği dans etmek olan erkek.|w:|dans|2
+ebeveyn|Anne ile babanın ikisine birden verilen ad.|w:|anne|1
+ebemkuşağı|Yağmurdan sonra gökte beliren yedi renkli yay.|w:|gök|1
+ecnebi|Yabancı, başka ülkeden olan.|w:|yabancı|2
+edilgen|"Yazıldı", "kırıldı" gibi öznesi işten etkilenen eylem çatısı.|w:|etkilenen|2
+editör|Yayımlanacak metni düzenleyip baskıya hazırlayan kişi.|w:|yayı|1
+efemine|Kadınsı davranışları olan erkek için kullanılan sıfat.|w:|kadın|2
+eflatun|Açık mor; ayrıca Platon'un Doğu'daki adı.|w:|mor|2
+eküri|Aynı ahırdan yarışa giren atların tümü.|w:|ahır|3
+elektromıknatıs|Üzerinden akım geçince çekim gücü kazanan demir çekirdekli bobin.|w:|akım|2
+enternasyonal|Uluslararası; ayrıca Eugène Pottier'nin sözlerini yazdığı işçi marşı.|w:|uluslararası|3
+endoskopi|Vücut içinin ucunda kamera bulunan ince boruyla incelenmesi.|w:||2
+fagosit|Mikropları içine alarak yok eden kan hücresi.|w:|hücre|3
+falaka|Ayak tabanına sopayla vurulan eski ceza.|w:|ayak|2
+fanatik|Bir takıma veya düşünceye aşırı tutkuyla bağlı.|w:|bağnaz|1
+farenjit|Yutak iltihabı.|w:|yutak|2
+fasikül|Parça parça yayımlanan kitabın her bir bölümü.|w:|bölüm|2
+fanfar|Bakır üflemeli çalgılardan oluşan topluluk.|w:|çalgı|3
+fahrenhayt|Suyun 32 derecede donduğu sıcaklık ölçeği.|w:|32|2
+fatalizm|Her şeyin alın yazısı olduğunu savunan görüş, kadercilik.|w:|kader|3
+fazilet|Ahlaki erdem.|w:|erdem|2
+federasyon|Birkaç devletin veya kulübün üst birlikte toplanması.|w:|birlik|1
+faksimile|Bir yazmanın veya imzanın tıpkıbasımı.|w:|tıpkı|3
+familya|Canlıların sınıflandırılmasında takım ile cins arasındaki basamak.|w:|aile|2
+gaddar|Acıması olmayan, zalim.|w:|acıma|1
+galaksi|Samanyolu gibi milyarlarca yıldızdan oluşan gök ada.|w:|gök ada|1
+galebe|Üstün gelme, yengi.|w:|yengi|3
+galibiyet|Maçta veya savaşta yenme durumu.|w:|yen|1
+galvaniz|Demirin paslanmasın diye kaplandığı çinko tabakası.|w:|çinko|3
+gammaz|Başkasının suçunu yetiştiren, ispiyoncu.|w:||2
+ganimet|Savaşta düşmandan ele geçirilen mal.|w:|düşman|1
+garabet|Tuhaflık, yadırganacak durum.|w:|tuhaf|3
+gargara|Boğazı temizlemek için suyu ağızda çalkalama.|w:|çalkalama|1
+gastronomi|İyi yemek pişirme ve yeme sanatı.|w:|yeme|2
+gastrit|Mide iç yüzeyinin iltihabı.|w:|mide|2
+gayzer|Belirli aralıklarla sıcak su fışkırtan kaynak; İzlanda'da boldur.|w:|sıcak|2
+habitat|Bir canlının doğal olarak yaşadığı ortam.|w:|yaşa|2
+hacker|Bilgisayar sistemlerine izinsiz giren kişi.|Hacker|bilgisayar|1
+hacıyatmaz|Dibi ağır olduğundan yatırılınca doğrulan oyuncak.|w:|oyuncak|1
+hafriyat|İnşaat için yapılan kazı.|w:|kazı|1
+halüsinasyon|Gerçekte olmayan şeyleri görme, sanrı.|w:|sanrı|2
+hamasi|Kahramanlık duygularını coşturan; şiir için kullanılır.|w:|yiğit|3
+hançer|Ucu sivri, iki yanı keskin kısa bıçak.|w:|bıçak|1
+handikap|Yarışta veya işte karşılaşılan engel, dezavantaj.|w:|engel|2
+hangar|Uçakların barındığı büyük kapalı yapı.|w:|uçak|1
+hakkaniyet|Adalete ve doğruluğa uygunluk, nasfet.|w:|adalet|3
+hamsin|Kışın erbainden sonra gelen elli günlük dönemi.|w:|elli|3
+halita|Alaşım anlamındaki eski söz.|w:|alaşım|3
+ısıölçer|Kalorimetrenin Türkçe karşılığı.|w:|kalorimetre|3
+ışıldak|Karanlıkta uzağı aydınlatan güçlü lamba, projektör.|w:|projektör|2
+ırakgörür|Teleskobun Türkçe karşılığı olarak önerilmiş söz.|w:|teleskop|3
+ırmak|Denize veya göle dökülen büyük akarsu.|w:|akarsu|1
+ışıltı|Titrek parlama.|w:|ışık|1
+ideoloji|Bir partinin veya toplumun davranışına yön veren düşünceler bütünü.|w:|düşünce|2
+iguana|Amerika'nın sıcak bölgelerinde yaşayan iri kertenkele.|w:|kertenkele|1
+içgüdü|Kuşların yuva yapması gibi, öğrenilmeden yapılan davranışı yöneten dürtü.|w:|davranış|1
+içtihat|Yargıçların benzer davalara yol gösteren yorumu.||hukuk|3
+iftira|Birine işlemediği bir suçu yükleme, kara çalma.|w:|suç|1
+ikilem|İkisi de sakıncalı iki seçenek arasında kalma, dilemma.|w:|iki|2
+imtiyaz|Başkalarına tanınmayan özel hak.|w:|ayrıcalık|2
+inkılap|Harf ve şapka değişikliği gibi köklü yenileşmelere verilen ad.|w:|değiş|1
+istihbarat|Gizli bilgi toplama işi; MİT'in çalışma alanı.|w:|bilgi|1
+istiridye|Kabuğunda inci bulunabilen deniz canlısı.|w:|kabuk|1
+izdiham|Aşırı kalabalıktan doğan sıkışıklık.|w:|kalabalık|2
+jambon|Tuzlanmış veya tütsülenmiş domuz budu.|w:|domuz|1
+jaluzi|Şeritleri iple açılıp kapanan pencere perdesi.|w:|perde|2
+jartiyer|Kadın çorabını tutan askı.|w:|çorap|2
+jelatin|Hayvan kemiğinden elde edilen, jöleyi katılaştıran madde.|w:|kemik|2
+jeodezi|Dünya'nın biçimini ve boyutlarını ölçen bilim.|w:|ölç|3
+jeopolitik|Coğrafyanın devletlerin siyasetine etkisini inceleyen alan.|w:|coğrafya|2
+jinekoloji|Kadın hastalıklarıyla ilgilenen tıp dalı.|w:|kadın|1
+jokey|Hipodromda yarış atına binen kişi.|w:|at|1
+jonglör|Topları veya labutları havaya atıp tutarak gösteri yapan kişi.|w:|top|2
+jülyen|Sebzeyi ince uzun çubuklar hâlinde doğrama biçimi.|||3
+jurnal|II. Abdülhamid döneminde saraya verilen ihbar yazısı.|w:|ihbar|3
+kabare|Güncel olayları taşlayan, müzikli küçük tiyatro.|w:|tiyatro|2
+kabotaj|Bir ülkenin kendi limanları arasında gemi işletme hakkı.|w:|liman|3
+kabile|Ortak soydan gelen, bir başkana bağlı topluluk.|w:|oymak|1
+kabahat|Uygunsuz davranış, küçük suç.|w:|suç|1
+kadavra|Tıp öğrencilerinin anatomi dersinde incelediği ölü beden.|w:|ölü|2
+kadraj|Fotoğrafta görüntünün çerçeveye yerleştirilişi.|w:|çerçeve|2
+kafein|Kahve ve çayda bulunan uyarıcı madde.|w:|kahve|1
+kadastro|Arazilerin sınırlarını ve sahiplerini belirleyip kütüğe geçirme işi.|w:|arazi|3
+kaktüs|Çölde yetişen, gövdesinde su depolayan dikenli bitki.|w:|diken|1
+kakule|Türk kahvesine de katılan, zencefilgillerden kokulu tohum.|w:|bahar|3
+kadran|Saatin rakamlarının bulunduğu yüz.|w:|saat|2
+kadirşinas|Yapılan iyiliğin ve insanın değerini bilen.|w:|değer|3
+laboratuvar|Bilimsel deneylerin yapıldığı yer.|w:|deney|1
+labirent|Çıkışı zor bulunan karışık yollar; Minotor da birinde yaşardı.|w:|çık|1
+laiklik|Din ile devlet işlerinin ayrılması ilkesi.|w:|din|1
+lakerda|Torik veya palamuttan yapılan tuzlu balık.|w:|balık|2
+lakonik|Spartalılar gibi kısa ve özlü anlatım için kullanılan sıfat.|w:|veciz|3
+lansman|Yeni bir ürünün tanıtım etkinliği.|w:|tanıt|2
+laytmotif|Wagner operalarıyla özdeşleşen, yinelenen ana motif.|w:|motif|3
+lejant|Haritadaki renk ve işaretleri açıklayan bölüm.|||2
+lejyon|Roma ordusunun binlerce askerden oluşan birliği.|w:|roma|2
+lavman|Bağırsağı boşaltmak için makattan sıvı verme.|w:|anüs|2
+larenjit|Gırtlak iltihabı.|w:|gırtlak|2
+lüfer|Küçüğüne çinekop, büyüğüne kofana denen balık.|w:|balık|2
+mabet|İbadet edilen yapı, tapınak.|w:|tapınak|1
+macera|Baştan geçen heyecanlı olay, serüven.|w:|serüven|1
+madalyon|Boyna asılan, içine resim konabilen yuvarlak takı.|w:|boyna|2
+mafsal|Eklem; bedenin veya makinenin bükülen yeri.|w:|eklem|2
+mağdur|Haksızlığa uğramış kimse.|w:|kıygın|1
+mağlup|Savaşta veya maçta yenilmiş.|w:|yenik|1
+mahlas|Divan şairinin son beyitte kullandığı takma ad.|w:|ad|2
+mahya|Ramazanda minareler arasına ışıkla yazılan yazı.|w:|minare|2
+maharet|Bir işi ustaca yapma, hüner.|w:|beceri|1
+magma|Yerin derinliklerindeki erimiş kızgın kütle.|w:|yer|1
+maganda|Görgüsüz ve kaba erkek için kullanılan argo söz.|w:|kaba|1
+madrabaz|Eskiden balık veya sebzeyi toptan alıp satan; bugün hilebaz.|w:|hile|3
+mahdum|Erkek evlat anlamındaki eski söz.|w:|oğul|3
+nadide|Ender bulunan, çok değerli.|w:|değer|2
+nafile|Boşuna; ayrıca farz olmayan ibadet.|w:|boş|2
+nakarat|Şarkıda kıtalardan sonra yinelenen bölüm.|w:|tekrar|1
+nakavt|Boksta rakibi on sayı içinde kalkamayacak biçimde yere serme.|w:|boks|1
+narkoz|Ameliyattan önce ilaçla uyutma.|w:|uyku|1
+narsist|Kendine hayran kişi; adı suda yansımasına âşık olan gençten gelir.|w:|kendi|2
+natürmort|Meyve, vazo gibi cansız nesneleri gösteren resim.|w:|cansız|2
+navlun|Gemiyle taşınan yük için ödenen ücret.|w:|gemi|3
+nazariye|Teori, kuram.|w:|kuram|2
+navigasyon|Sürücüye gideceği yolu gösteren uydu destekli sistem.|w:||1
+narteks|Bizans kilisesinin girişindeki enine bölüm.|w:|kilise|3
+narval|Uzun dişi boynuza benzeyen, kutup denizlerinde yaşayan balina.|w:|balina|3
+namağlup|Hiç yenilmemiş takım veya sporcu için kullanılan sıfat.|w:|yenil|2
+obelisk|Tek parça taştan yapılmış Mısır dikilitaşı.|w:|dikili taş|2
+obezite|Sağlığı bozacak düzeyde aşırı şişmanlık.|w:|şişman|1
+objektif|Fotoğraf makinesinin merceği; ayrıca nesnel.|w:|mercek|1
+obsesyon|İnsanın aklından atamadığı takıntı, saplantı.|w:|saplantı|2
+odometre|Arabanın gittiği kilometreyi ölçen araç.|||3
+ofsayt|Futbolda hücumcunun son savunmacının önünde top almasıyla oluşan ihlal.|w:|futbol|1
+okaliptüs|Koalaların yapraklarıyla beslendiği Avustralya ağacı.|Okaliptüs|avustralya|2
+okarina|Yumurta biçiminde, pişmiş topraktan üflemeli çalgı.|w:|çalgı|3
+oksimoron|"Sessiz çığlık" gibi çelişen sözcüklerin yan yana gelmesi.|w:||3
+oligopol|Az sayıda satıcının egemen olduğu piyasa.|w:|piyasa|3
+obsidyen|Yanardağ camı; tarih öncesinde bıçak yapımında kullanılırdı.|Obsidiyen|cam|3
+oditoryum|Konser veya konferans için büyük dinleyici salonu.|w:|salon|2
+odun|Yakmak için kesilmiş ağaç; mecazen kaba insan.|w:|ağaç|1
+ödenek|Bir iş için bütçeden ayrılan para.|w:|para|2
+öngörü|Olacakları önceden kestirebilme.|w:|önce|1
+özdeyiş|Bir düşünceyi kısaca anlatan söz, vecize.|w:|söz|2
+özerk|Kendi kendini yönetme hakkı olan, otonom.|w:|yönet|2
+ötenazi|İyileşmez hastanın yaşamına kendi isteğiyle son verilmesi.||yaşam|2
+örf|Yasayla yazılmamış, halkın benimsediği gelenek.|w:|gelenek|3
+pagoda|Uzak Doğu'da çok katlı, saçakları kıvrık Buda tapınağı.|w:|tapınak|2
+pandemi|Covid-19 gibi dünya geneline yayılan hastalık.|w:|epidemi|1
+pankreas|İnsülin salgılayan organ.||insülin|2
+panorama|Geniş bir alanın yüksekten görünüşü.|w:|görün|2
+panteon|Bir dindeki tanrıların tümü; Roma'daki kubbeli tapınak.|w:|tanrı|3
+papirüs|Eski Mısırlıların üzerine yazı yazdığı bitkiden levha.|w:|nil|2
+paragraf|Yazıda satır başıyla başlayan bölüm.|w:|satır|1
+parametre|Denklemde farklı değerler alabilen değişken.|w:|değişken|3
+paranoya|Herkesin kendisine kötülük edeceği kuruntusu.|w:|kuşku|2
+parite|İki ülke parasının birbirine göre değeri.|w:|değer|3
+parola|Nöbetçinin sorduğu, yalnız bilenin geçtiği gizli söz.|w:|giz|1
+paganizm|Çok tanrılı dinlere verilen ortak ad.|w:|tanrı|2
+rasathane|Gök cisimlerinin gözlendiği yer; Kandilli'deki ünlüdür.|w:|gözlem|1
+radar|Uçakların yerini radyo dalgalarıyla bulan aygıt.|w:|radyo|1
+radyoaktif|Uranyum gibi kendiliğinden ışın yayan.|w:|ışın|2
+rağbet|İstekle karşılanma, çok ilgi görme.|w:|istek|2
+rahibe|Manastırda yaşayan Hristiyan kadın.|w:|kadın|1
+rahvan|Atın biniciyi sarsmayan özel yürüyüşü.|w:|at|3
+rakkas|Saatin sarkacı anlamındaki eski söz.|w:|sarkaç|3
+rastlantı|Önceden tasarlanmadan karşılaşma, tesadüf.|w:|tesadüf|1
+rasyonel|Akla uygun; matematikte kesirle yazılabilen sayı.|w:|akla|2
+reform|Luther'in 1517'de başlattığı dinde yenileşme hareketi.|w:|inkılap|2
+rehavet|Yemekten sonra çöken gevşeklik.|w:|gevşek|2
+rapsodi|Halk ezgilerinden esinlenen serbest biçimli müzik eseri.|w:|müzik|3
+refüj|Yolun ortasında, yayaların durabileceği yükseltilmiş bölüm.|w:|yol|3
+redaksiyon|Metni yayıma hazır duruma getirme işi.|w:|yaz|3
+sadrazam|Osmanlı'da padişahtan sonra gelen en yetkili devlet adamı.|w:|başbakan|1
+safari|Afrika'da yabani hayvanları görmek için yapılan gezi.|w:|afrika|1
+sadist|Başkasına acı vermekten zevk alan kimse.|w:|acı|1
+safsata|İlk bakışta doğru görünen, aslı olmayan boş söz.|w:|boş|2
+safran|Çiçeğinin tepeciklerinden elde edilen, en pahalı baharat.|w:|bitki|2
+sağanak|Birden başlayan ve çabuk geçen şiddetli yağmur.|w:|yağ|1
+sağdıç|Düğünde damada eşlik eden yakını.|w:|güvey|1
+sahabe|Hz. Muhammed'i görmüş ve ona inanmış kimseler.|w:|muhammed|2
+saltanat|1 Kasım 1922'de kaldırılan padişahlık yönetimi.|w:|padişah|2
+sagu|İslam öncesi Türk şiirinde ağıt.|w:|ağıt|3
+semaver|Rusça "kendi kaynar" anlamına gelen çay aygıtı.|w:|çay|2
+serenat|Sevgilinin penceresi altında geceleyin söylenen şarkı.|w:|gece|2
+şablon|Aynı biçimi çoğaltmaya yarayan kalıp.|w:|kalıp|2
+şaheser|Alanında en üstün sayılan yapıt, başyapıt.|w:|yapıt|1
+şakşakçı|Çıkarı için birini alkışlayıp öven kimse.|w:||2
+şamanizm|Kopuz ve davulla ruhlara ulaşan kamların inancı.||ruh|2
+şampiyon|Lig veya turnuvayı birinci bitiren.|w:|birinci|1
+şadırvan|Cami avlusunda abdest alınan çok musluklu yapı.|w:|cami|2
+şarküteri|Peynir, salam ve sucuk satılan dükkân.|w:|salam|1
+şahika|Doruk, zirve anlamındaki eski söz.|w:|doruk|3
+şahnişin|Eski evlerde sokağa doğru çıkma yapan oda bölümü.|w:||3
+şaklaban|Şakalarıyla çevresini güldüren kimse.|w:|güldür|2
+şato|Avrupa'da derebeylerin oturduğu kale gibi konak.|w:|soylu|1
+şovenizm|Kendi ulusunu üstün görüp ötekileri aşağılayan aşırı milliyetçilik.|w:|aşırı|2
+şizofreni|Gerçekle bağın koptuğu ağır ruh hastalığı.|w:|hastalık|2
+tabure|Arkalığı olmayan iskemle.|w:|iskemle|1
+taassup|Bir inanca körü körüne bağlılık, bağnazlık.|w:|bağnaz|3
+taarruz|Saldırı; 26 Ağustos 1922'de başlayanına "Büyük" denir.|w:|saldırı|2
+tahammül|Güç duruma dayanma, katlanma.|w:|dayan|1
+tahkim|Anlaşmazlığın mahkeme yerine hakemle çözülmesi.|w:|hakem|3
+tahliye|Tutuklunun serbest bırakılması; binanın boşaltılması.|w:|boşalt|1
+tahmin|Kesin bilgi olmadan yaklaşık kestirme.|w:|yaklaşık|1
+tahrif|Bir belgenin aslını bozma, değiştirme.|w:|boz|3
+tahtırevan|İnsanların veya hayvanların omuzda taşıdığı kapalı oturak.|w:|taşı|3
+taksonomi|Canlıları sınıflandırma bilimi.|w:|sınıf|3
+tahvil|Devletin veya şirketin faizle borçlanırken verdiği senet.|w:|borç|2
+takometre|Motorun devir sayısını gösteren aygıt.||devir|3
+telepati|Duyular olmadan, uzaktan düşünce aktarma.||düşünce|2
+ufuk|Gökle yerin birleşir gibi göründüğü çizgi.|w:|gök|1
+uğultu|Rüzgârın çıkardığı sürekli, boğuk ses.|w:|ses|1
+uhrevi|Öbür dünyayla ilgili; dünyevinin karşıtı.|w:|ahiret|3
+ukde|İçte dert olarak kalan şey, düğüm.|w:|düğüm|3
+ulema|Osmanlı'da din bilginleri sınıfı.|w:|bilgin|2
+ultrason|Anne karnındaki bebeği görüntülemekte kullanılan ses dalgaları.|w:|ses|2
+ulufe|Yeniçerilere üç ayda bir ödenen maaş.|w:|yeniçeri|2
+umman|Okyanus anlamında eski söz; ayrıca başkenti Maskat olan ülke.|w:|okyanus|3
+uydu|Bir gezegenin çevresinde dolanan gök cismi.|w:|gezegen|1
+uyruk|Bir devlete yurttaşlık bağıyla bağlı olma, tabiiyet.|w:|devlet|2
+ünlem|Sevinç veya korku bildiren sözlerden sonra konan işaret.|w:|duygu|1
+üreteç|Mekanik gücü elektriğe çeviren makine, jeneratör.|w:|elektrik|2
+üroloji|Böbrek ve idrar yolları hastalıklarıyla ilgilenen tıp dalı.|w:|idrar|2
+üslup|Bir sanatçının kendine özgü anlatım biçimi.|w:|anlat|2
+üstünkörü|Özen göstermeden, baştan savma.|w:|özen|2
+üryan|Çıplak anlamındaki eski söz.|w:|çıplak|3
+ünsiyet|Alışkanlık, yakın dostluk anlamındaki eski söz.|w:|alış|3
+vahşet|Yabanilik, insanlık dışı acımasızlık.|w:|yabani|1
+vaftiz|Hristiyanlıkta bebeği kutsal suyla yıkama töreni.|w:|hristiyan|1
+vandal|Çevredeki eşyaya bilerek zarar veren; adı Roma'yı yağmalayan kavimden gelir.|Vandallar|roma|2
+vantrilok|Dudaklarını oynatmadan kuklasını konuşturan sanatçı.|w:|konuş|2
+vardiya|Fabrikada işçilerin sırayla çalıştığı nöbet.|w:|çalış|1
+varyasyon|Müzikte bir temanın değiştirilerek yinelenmesi, çeşitleme.|w:|çeşit|2
+vecize|Az sözle derin anlam taşıyan söz, özdeyiş.|w:|özdeyiş|2
+varsağı|Güney Anadolu'ya özgü, Karacaoğlan'ın da söylediği yiğitçe halk şiiri.|w:|güney anadolu|3
+vakanüvis|Osmanlı'da devlet olaylarını yazan resmî tarihçi.|w:|olay|3
+vagonet|Madenlerde yük taşınan küçük araba.|w:|küçük|3
+vasıta|Aracı; ayrıca taşıt.|w:|araç|1
+vahdet|Birlik, teklik; tasavvufta "...-i vücut" öğretisinde geçer.|w:|birlik|3
+volan|Motorun düzgün dönmesini sağlayan ağır çark.|w:|dön|3
+yabani|Evcil olmayan, doğada kendi başına yetişen.|w:|evcil|1
+yamyam|İnsan eti yiyen kimse.|w:|insan|1
+yalvaç|Peygamber; ayrıca Isparta'nın Antiokheia kentiyle ünlü ilçesi.|w:|peygamber|3
+yandaş|Bir görüşten veya kişiden yana olan.|w:|yana|1
+yanardöner|Işığın yönüne göre rengi değişen kumaş, şanjan.|w:|renk|2
+yatır|Adak adanan, ermiş kişinin mezarı.|w:|mezar|2
+yeğen|Kardeş çocuğu.|w:|kardeş|1
+yelkovan|Saatin dakikaları gösteren kolu.|w:|dakika|1
+yuğ|Eski Türklerde cenaze töreni.|w:|ağla|3
+yakut|Kırmızı değerli taş; ayrıca Sibirya'da bir Türk halkı.|w:|kırmızı|2
+zaviye|Küçük tekke; ayrıca açı anlamındaki eski söz.|w:|tekke|3
+zampara|Kadın peşinde koşan erkek.|w:|kadın|2
+zatürre|Akciğer iltihabı.|w:|akciğer|1
+zayiat|Savaşta verilen kayıplar.|w:|kayıp|2
+zehap|Yanlış sanı; "...a kapılmak" sözünde geçer.|w:|san|3
+zemheri|Kışın en soğuk günleri.|w:|kış|2
+zemzem|Kâbe yakınındaki kuyudan çıkan kutsal su.|w:|su|1
+zangoç|Kilisede çan çalan görevli.|w:|kilise|2
+zeamet|Osmanlı'da tımardan büyük, hastan küçük dirlik.||osmanlı|3
+zevzek|Yersiz şakalar yapan, geveze kimse.|w:|geveze|1
+zelzele|Yer sarsıntısı, deprem.|w:|deprem|1
+zerdali|Küçük ve acı çekirdekli kayısı türü.|w:|kayısı|2
+zenit|Gözlemcinin tam tepesindeki gök noktası, başucu.|w:|gök|3

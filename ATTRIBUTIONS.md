@@ -61,7 +61,7 @@ Yemeklerin köken ülkesi Wikidata P495 kayıtlarından (CC0) gelir; yalnız tek
 
 ## Harf Harf / Letter by Letter (eski adı Alfabe Turu)
 
-İpuçlarının çoğu Collon için yazıldı (`scripts/alphabet/clues-*.txt`). Her biri Vikipedi maddesinin belirli bir sürümüyle karşılaştırıldı (`check.mjs`, 20.12.2026); birkaçı Vikisözlük kaydına dayanır. Kalan kısa tanımlar Vikisözlük ve English Wiktionary kayıtlarından alınıp kısaltıldı (CC BY-SA 4.0) ve aynı lisansla paylaşılır. Sonuç ekranı her cevabı kullanılan sürüme bağlar. Parolla'nın, kelimeler.net'in veya başka bir oyunun soruları kullanılmadı.
+İpuçlarının çoğu Collon için yazıldı (`scripts/alphabet/clues-*.txt`). Her biri Vikipedi maddesinin belirli bir sürümüyle karşılaştırıldı (`check.mjs`, 20.12.2026); birkaçı Vikisözlük kaydına dayanır. Kalan kısa tanımlar Vikisözlük ve English Wiktionary kayıtlarından alınıp kısaltıldı (CC BY-SA 4.0) ve aynı lisansla paylaşılır. Sonuç ekranı her cevabı kullanılan sürüme bağlar. Bazı kelimeler kelimeler.net listelerinden seçildi; oradaki tanım metinleri, Parolla'nın veya başka bir oyunun soruları kullanılmadı.
 
 ## More or Less: tüm zamanlar popülerliği
 
