@@ -1,5 +1,4 @@
 // Harf Harf / Letter by Letter: one clue for every letter, five minutes for all of them. A passed letter comes round again.
-import {rested} from './daily-deck.js?v=20261216';
 import {utcDayKey,dailySample} from './daily-core.js';
 import {dailyStorage} from './daily-storage.js';
 export const SECONDS=300,RUN_START='2026-12-20';
@@ -11,11 +10,32 @@ const size=word=>[...word].filter(c=>c!==' ').length;
 export const mix=n=>{const easy=Math.round(n*9/28),hard=Math.round(n*6/28);return [easy,n-easy-hard,hard]};
 /** Which level each letter asks for: the letters are shuffled, the first ones are easy, the last ones hard. */
 export function levels(lang,order){const [easy,,hard]=mix(order.length),out={};order.forEach((k,i)=>out[k]=i<easy?1:i>=order.length-hard?3:2);return out}
-const near={1:[1,2,3],2:[2,1,3],3:[3,2,1]};
-// Only clues that have rested for most of their letter's round are allowed, so nothing comes back within days.
-const pick=(order,want)=>{const ready=order.slice(0,Math.ceil(order.length*.6));for(const l of near[want]){const x=ready.find(q=>q[4]===l);if(x)return x}return ready[0]};
-/** The day's run: the same clues for everyone. A letter's level changes by day; inside it the longest-rested clue comes first. */
-export const dailyRun=(words,lang,day)=>{return LETTERS[lang].map(k=>row(k,rested(words[k],day,'alphabet3:'+lang+k,1,(order,today)=>[pick(order,levels(lang,dailySample(LETTERS[lang],today,'alphabet-level:'+lang,LETTERS[lang].length))[k])],RUN_START)[0]))};
+const DAY=864e5,ordinal=d=>Math.round(Date.parse(d)/DAY),plans=new Map();
+/**
+ * The day's run is replayed from RUN_START, so every browser agrees. Each letter first takes the clue that has rested longest;
+ * when that gives too many or too few easy and hard clues, letters switch to another level, but only to a clue from the
+ * longest-rested part of their letter, and the switch that costs the least rest goes first.
+ */
+function plan(words,lang,day){
+  const letters=LETTERS[lang],n=ordinal(day)-ordinal(RUN_START);if(!(n>=0))throw new RangeError('Deck has not started');
+  let p=plans.get(lang);if(!p||p.words!==words){p={words,last:new Map(),days:[]};plans.set(lang,p)}
+  const target=mix(letters.length);
+  while(p.days.length<=n){
+    const at=p.days.length,today=new Date((ordinal(RUN_START)+at)*DAY).toISOString().slice(0,10);
+    const orders=letters.map(k=>{const list=words[k],cycle=list.length,noise=new Map(dailySample(list,today,'alphabet3:'+lang+k,list.length).map((q,i)=>[q,i/cycle]));
+      const due=q=>p.last.has(q)?p.last.get(q)+noise.get(q)*cycle/4:noise.get(q)*cycle-cycle;return list.slice().sort((x,y)=>due(x)-due(y)).slice(0,Math.ceil(cycle*.4))});
+    const pick=orders.map(()=>0),count=()=>[1,2,3].map(v=>orders.filter((o,i)=>o[pick[i]][4]===v).length);
+    for(let step=0;step<40;step++){const c=count(),over=[1,2,3].filter(v=>c[v-1]>target[v-1]),under=[1,2,3].filter(v=>c[v-1]<target[v-1]);if(!over.length)break;
+      let best=null;orders.forEach((o,i)=>{if(!over.includes(o[pick[i]][4]))return;o.forEach((q,r)=>{if(under.includes(q[4])&&(!best||r-pick[i]<best.cost))best={i,r,cost:r-pick[i]}})});
+      if(!best)break;pick[best.i]=best.r}
+    // Keep at least six names, places and facts a day: swap a plain word for a fact clue of the same level.
+    while(orders.filter((o,i)=>o[pick[i]][3]==='p').length<6){let best=null;orders.forEach((o,i)=>{const now=o[pick[i]];if(now[3]==='p')return;o.forEach((q,r)=>{if(q[3]==='p'&&q[4]===now[4]&&(!best||Math.abs(r-pick[i])<best.cost))best={i,r,cost:Math.abs(r-pick[i])}})});if(!best)break;pick[best.i]=best.r}
+    const chosen=orders.map((o,i)=>o[pick[i]]);chosen.forEach(q=>p.last.set(q,at));p.days.push(chosen);
+  }
+  return p.days[n];
+}
+/** The day's run: the same clues for everyone, about 9 easy, 13 medium and 6 hard of 28, nothing back before it has rested. */
+export const dailyRun=(words,lang,day)=>{const chosen=plan(words,lang,day);return LETTERS[lang].map((k,i)=>row(k,chosen[i]))};
 export const freeRun=(words,lang,random=Math.random)=>{const order=LETTERS[lang].slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}const want=levels(lang,order);
   return LETTERS[lang].map(k=>{const list=words[k].filter(q=>q[4]===want[k]),from=list.length?list:words[k];return row(k,from[Math.floor(random()*from.length)])})};
 /** Case, accents and spaces do not matter, so a keyboard without Turkish letters works too. */

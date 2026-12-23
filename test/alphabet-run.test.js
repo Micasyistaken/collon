@@ -56,9 +56,9 @@ test('letter by letter: everyday words stay out, a round mixes about 9 easy, 13 
   for(const w of everyday)assert.ok(!Object.values(tr).flat().some(x=>x[0].toLocaleLowerCase('tr')===w),w);
   for(const l of ['tr','en']){const n=lettersOf(l).length,[e,,h]=mix(n),last={};let exact=0;
     for(let i=0;i<365;i++){const day=new Date(Date.UTC(2026,11,20+i)).toISOString().slice(0,10),run=dailyRun(banks[l],l,day),c=[1,2,3].map(v=>run.filter(q=>q.level===v).length);
-      assert.ok(Math.abs(c[0]-e)<=3&&Math.abs(c[2]-h)<=3,l+day+' '+c);if(c[0]===e&&c[2]===h)exact++;
-      for(const q of run){if(q.word in last)assert.ok(i-last[q.word]>=(l==='tr'?7:3),l+day+' '+q.word);last[q.word]=i}}
-    assert.ok(exact>=365*.4,l+' exact '+exact);
+      assert.ok(Math.abs(c[0]-e)<=2&&Math.abs(c[2]-h)<=2,l+day+' '+c);if(c[0]===e&&c[2]===h)exact++;
+      for(const q of run){if(q.word in last)assert.ok(i-last[q.word]>=(l==='tr'?14:5),l+day+' '+q.word);last[q.word]=i}}
+    assert.ok(exact>=365*(l==='tr'?.95:.8),l+' exact '+exact);
     const easy=new Set(Array.from({length:30},(_,i)=>dailyRun(banks[l],l,days[i]).filter(q=>q.level===1).map(q=>q.letter).join()));assert.ok(easy.size>25,l+' easy letters vary');
     const free=freeRun(banks[l],l,()=>.42).map(q=>q.level);assert.deepEqual([1,2,3].map(v=>free.filter(x=>x===v).length),mix(n))}
 });
