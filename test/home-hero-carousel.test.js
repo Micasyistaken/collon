@@ -30,13 +30,13 @@ test('hero card carousel keeps its dimensions and uses timed and explicit contro
   console.log('hero carousel behavior passed');
 });
 
-test('homepage discovery provides a daily pick, switchable quiz list and complete category access', () => {
+test('homepage discovery provides a daily pick, two rows of daily games and a link to the directory', () => {
   const home = html.slice(html.indexOf('V.home=()=>{'), html.indexOf('function searchHtml(q){'));
   assert.match(home, /const utcDay=new Date\(\)\.toISOString\(\)\.slice\(0,10\)/);
   assert.match(home, /data-a="homepick"/);
-  assert.match(home, /data-a="homefeed" data-feed="popular"/);
-  assert.match(home, /data-a="homefeed" data-feed="new"/);
-  assert.match(home, /leads\.map\(exCard\)/);
-  assert.match(home, /others\.map\(m=>`<a href="#\/kategori\/\$\{m\.id\}"/);
+  assert.doesNotMatch(home, /Bu hafta öne çıkanlar|İlgi alanından başla|home-feed-list/);
+  assert.match(home, /mountGameGrid\(grid,tr,2\)/);
+  assert.match(home, /games-more.*href="#\/gunluk"/);
+  assert.match(home, /class="cta join-banner"/);
   assert.match(html, /brain:`<path/, 'Logic category artwork should not degrade to a missing symbol.');
 });

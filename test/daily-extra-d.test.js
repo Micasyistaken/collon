@@ -49,3 +49,19 @@ test('lawn and capture boards vary across the month',()=>{
   }
   assert.equal(lawns.size,31);assert.equal(captures.size,31);
 });
+
+test('daily merge: three solvable grades with 400 unique boards each',()=>{
+  for(const [grade,count] of [['easy',6],['medium',9],['hard',12]]){
+    const seen=new Set();
+    for(let i=0;i<400;i++){
+      const date=new Date(Date.UTC(2026,11,20+i)).toISOString().slice(0,10);
+      const board=makeMerge(date,grade);
+      let tiles=board.tiles;
+      assert.equal(tiles.filter(Boolean).length,count);
+      seen.add(tiles.join(','));
+      for(const pair of board.solution)tiles=mergeTiles(tiles,...pair);
+      assert.equal(tiles.filter(Boolean).length,1);
+    }
+    assert.equal(seen.size,400);
+  }
+});

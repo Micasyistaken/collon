@@ -49,12 +49,12 @@ test('cool white, sampled charcoal, RGB lime and ocean blue expose readable them
   assert.equal(token(dark, '--brand-action-text'), '#16242E');
   assert.equal(token(dark, '--brand-secondary'), '#3B1EFF');
   assert.equal(token(dark, '--brand-display-accent'), '#5DFBC2');
-  assert.equal(token(light, '--brand-page'), '#D7E8FA');
-  assert.equal(token(light, '--brand-text'), '#292B3A');
-  assert.equal(token(light, '--brand-action'), '#3B1EFF');
-  assert.equal(token(light, '--brand-action-text'), '#F0F7FF');
-  assert.equal(token(light, '--brand-secondary'), '#5DFBC2');
-  assert.equal(token(light, '--brand-display-accent'), '#3B1EFF');
+  assert.equal(token(light, '--brand-page'), '#F6F8FC');
+  assert.equal(token(light, '--brand-text'), '#15213B');
+  assert.equal(token(light, '--brand-action'), '#1957DE');
+  assert.equal(token(light, '--brand-action-text'), '#FFFFFF');
+  assert.equal(token(light, '--brand-secondary'), '#E0EAFF');
+  assert.equal(token(light, '--brand-display-accent'), '#1957DE');
   for (const block of [dark, light]) {
     const page = token(block, '--brand-page');
     const surface = token(block, '--brand-surface');
@@ -89,7 +89,7 @@ test('the color roles reach navigation, daily, discovery, quiz, modes and compet
   assert.match(html, /<linearGradient id="ag"[^>]*><stop offset="0" stop-color="currentColor"/);
   assert.match(html, /class="ln"[^>]*stroke="currentColor"/);
   assert.match(declarations('.docknav .dock-link.on'), /background:var\(--brand-action\)/);
-  assert.match(declarations('.hero-daily-cta'), /background:var\(--brand-action\)/);
+  assert.match(declarations('.hero-daily-cta',false), /background:var\(--brand-action\)/);
   assert.match(declarations('.daily-stage'), /--brand-mint/);
   assert.match(declarations('.kxh'), /--brand-feature/);
   assert.match(css, /\.mqlist \.mqb\s*\{background:var\(--brand-feature\)/);
@@ -106,7 +106,7 @@ test('the color roles reach navigation, daily, discovery, quiz, modes and compet
 test('sitewide decorative cards and category symbols use the four tone palette', () => {
   assert.match(html, /function paletteCategoryColor\(c\)/);
   assert.match(html, /--a:\$\{paletteCategoryColor\(m\)\}/);
-  assert.match(html, /--category-color:\$\{paletteCategoryColor\(m\)\}/);
+  assert.match(declarations('[data-theme] #hero .hero-daily-cta'), /background:linear-gradient/);
   assert.match(html, /const FXCOL=\{[^\n]*var\(--collon-lime\)/);
   assert.match(html, /const DAILY_MODES=\[[\s\S]*?bg:'var\(--brand-feature/);
   assert.match(html, /const MQ=\[[\s\S]*?ac:'var\(--collon-lime\)'/);

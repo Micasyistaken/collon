@@ -18,15 +18,15 @@ test('every catalog main category has a local photographic scene',()=>{
   assert.match(html,/CATEGORY_SCENES\[\(c&&c\.p\?mainOf\(c\.id\):c\)\?\.n\]\|\|'general-culture'/);
 });
 
-test('category and quiz entrances use the centered information strip',()=>{
-  assert.match(html,/V\.kategori=id=>\{[\s\S]*?<section class="scene-entry"/);
+test('categories open maintenance and quiz entrances use the centered information strip',()=>{
+  assert.match(html,/V\.kategori=\(\)=>V\.kesfet\(\);/);
   assert.match(html,/V\.quiz=id=>\{[\s\S]*?<section class="scene-entry"/);
   assert.match(html,/\.scene-info\{[^}]*width:min\(100%,1000px\);margin:0 auto/);
   assert.match(html,/\.scene-entry>img,\.quiz-scene>img/);
 });
 
 test('choice click records the answer without a send button',()=>{
-  assert.match(html,/pick\(k\)\{if\(S\.fb\)return;if\(c\.back\)[\s\S]*?else\{S\.sel=k;this\.send\(\)\}/);
+  assert.match(html,/pick\(k\)\{if\(S\.fb\|\|S\.eliminated\?\.includes\(k\)\)return;if\(c\.back\)[\s\S]*?else\{S\.sel=k;this\.send\(\)\}/);
   assert.doesNotMatch(html,/>Cevabı gönder<\/button>/);
   assert.match(html,/if\(c\.typed\)\{\s*h\+=`<button class="btn pri grow" data-a="send">Yanıtı onayla/);
 });

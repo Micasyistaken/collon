@@ -119,7 +119,6 @@ Jakarta|Indonesian capital on the island of Java.||java|2
 jazz|Music of New Orleans built on swing and improvisation.||new orleans|1
 Jenner|Surname of the doctor who pioneered the smallpox vaccine.|Edward Jenner|smallpox|3
 Judas|Apostle who betrayed Jesus for thirty pieces of silver.|Judas Iscariot|thirty|1
-jigsaw|Puzzle of interlocking pieces that form a picture.|Jigsaw puzzle|interlock|1
 Kafka|Surname of the author of The Metamorphosis.|Franz Kafka|metamorphosis|2
 Kilimanjaro|Highest mountain in Africa.|Mount Kilimanjaro|highest|1
 Kubrick|Surname of the director of The Shining.|Stanley Kubrick|the shining|2
@@ -210,7 +209,6 @@ quinoa|Andean seed crop cooked much like rice.||ande|1
 Queen|Rock band that recorded Bohemian Rhapsody.|Queen (band)|bohemian rhapsody|1
 Quixote|Don who mistakes windmills for giants.|Don Quixote|windmill|1
 Quetzalcoatl|Feathered serpent god of the Aztecs.||aztec|3
-quidditch|Sport that Harry Potter plays on a broomstick.||harry potter|1
 quiche|French open tart with eggs, cream and often bacon.||egg|1
 Rembrandt|Dutch painter of The Night Watch.||night watch|2
 Rodin|Surname of the sculptor of The Thinker.|Auguste Rodin|the thinker|2
@@ -223,11 +221,10 @@ referendum|Direct vote by the people on a single question.||vote|1
 Rosetta|Stone in the British Museum that unlocked hieroglyphs.|Rosetta Stone|british museum|1
 Rowling|Surname of the creator of Harry Potter.|J. K. Rowling|harry potter|1
 Rwanda|African country whose capital is Kigali.||kigali|3
-Rapunzel|Fairy-tale girl who lets down her long hair from a tower.||hair|1
 reflex|Automatic response such as the knee jerk.||involuntary|1
 Shakespeare|Surname of the author of King Lear.|William Shakespeare|king lear|1
 Socrates|Athenian philosopher sentenced to drink hemlock.||hemlock|2
-Saturn|Planet best known for its rings.||ring|1
+Saturn|Planet whose largest moon is Titan.||ring|1
 Spartacus|Gladiator who led a slave revolt against Rome.||gladiator|2
 Stradivari|Surname of the Cremona maker of prized violins.|Antonio Stradivari|cremona|3
 symphony|Large orchestral work, often in four movements.||orchestra|1
@@ -251,7 +248,6 @@ Tutankhamun|Pharaoh whose tomb Howard Carter found in 1922.||carter,1922|1
 Tarantino|Surname of the director of Pulp Fiction.|Quentin Tarantino|pulp fiction|1
 Tolkien|Surname of the author of The Hobbit.|J. R. R. Tolkien|hobbit|1
 taxidermy|Art of stuffing dead animals for display.||animal|2
-Thor|Hammer-wielding Norse god of thunder.||hammer|1
 Uranus|Planet discovered by William Herschel in 1781.||herschel,1781|1
 Ukraine|Country of Kyiv and Odesa.||kyiv|2
 Uruguay|Host and winner of the first FIFA World Cup in 1930.||1930|3
@@ -299,7 +295,6 @@ yoga|Physical and mental practice that began in India.||india|1
 Yangtze|Longest river in Asia.||longest river|2
 Yeats|Surname of the Irish poet of The Second Coming.|W. B. Yeats|the second coming|3
 Yorick|Jester whose skull Hamlet holds.||skull|3
-Yoda|Small green Jedi Master in Star Wars.||jedi|1
 Yokohama|Japanese port city just south of Tokyo.||tokyo|3
 Yugoslavia|Country led by Tito that broke up in the 1990s.||tito|2
 yin|Dark half of the pair completed by yang.|Yin and yang|dark|1
@@ -379,3 +374,49 @@ Yourcenar|Surname of the author of Memoirs of Hadrian.|Marguerite Yourcenar|hadr
 Zeno|Philosopher who set Achilles racing a tortoise.|Zeno of Elea|paradox|3
 Zweig|Surname of the author of The World of Yesterday.|Stefan Zweig|world of yesterday|3
 Zama|Battle of 202 BC in which Scipio beat Hannibal.|Battle of Zama|scipio|3
+Dürer|Surname of the German artist of the 1515 Rhinoceros woodcut.|Albrecht Dürer|rhinoceros|3|Durer
+Delacroix|Surname of the painter of Liberty Leading the People.|Eugène Delacroix|liberty leading the people|3
+Dvorak|Surname of the composer of the New World Symphony.|Antonín Dvořák|new world|3|Dvořák
+Dante|Florentine poet of the Divine Comedy.|Dante Alighieri|divine comedy|1
+Dubai|Emirate home to the Burj Khalifa.||burj khalifa|1
+Haydn|Surname of the composer called the father of the symphony.|Joseph Haydn|father of the symphony|3
+Hokusai|Japanese artist of The Great Wave off Kanagawa.||great wave|3
+Hammurabi|Babylonian king known for an early code of laws.||code|2
+Hiroshima|City hit by an atomic bomb on 6 August 1945.||1945|1
+Mahler|Surname of the composer of the Symphony of a Thousand.|Gustav Mahler|thousand|3
+Magritte|Surname of the Belgian painter of The Treachery of Images.|René Magritte|treachery of images|3
+Mesopotamia|Ancient land between the Tigris and the Euphrates.||tigris|2
+Mendeleev|Surname of the chemist who drew up the periodic table.|Dmitri Mendeleev|periodic|2
+Petrarch|Italian poet whose sonnets to Laura shaped the sonnet form.||laura|3
+Pascal|Surname of the French thinker known for a wager on God's existence.|Blaise Pascal|wager|3
+Tchaikovsky|Surname of the composer of Swan Lake.|Pyotr Ilyich Tchaikovsky|swan lake|2
+Thucydides|Athenian historian of the Peloponnesian War.||peloponnesian|3
+Troy|City besieged by the Greeks in Homer's Iliad.||iliad|1
+Nostradamus|French seer whose quatrains are said to foretell the future.||quatrain|2
+UNESCO|UN agency that keeps the World Heritage List.||world heritage|1
+unicorn|Horse-like creature of legend with a single horn.||horn|1
+Indonesia|Country with the world's largest Muslim population, capital Jakarta.||jakarta|1
+Brazil|Country that has won the men's World Cup five times.||world cup|1
+Bastille|Paris fortress stormed on 14 July 1789.|Storming of the Bastille|1789|1
+Byzantium|Greek city refounded as Constantinople in 330.||constantinople|2
+Chaplin|Surname of the actor who played the Tramp.|Charlie Chaplin|tramp|1
+Cairo|Egyptian capital across the Nile from the Giza pyramids.||giza|1
+Chekhov|Surname of the author of The Cherry Orchard.|Anton Chekhov|cherry orchard|2
+Cyrillic|Script used to write Russian and Bulgarian.|Cyrillic script|bulgarian|2
+Kabuki|Stylised Japanese theatre with bold make-up.||theatre|2
+Kandinsky|Surname of a Russian pioneer of abstract painting.|Wassily Kandinsky|abstract|2
+Kazakhstan|Largest landlocked country in the world.||landlocked|2
+Lagos|Most populous city of Nigeria.||nigeria|2
+Lenin|Surname of the Bolshevik leader of the 1917 October Revolution.|Vladimir Lenin|bolshevik|1
+Leibniz|Surname of the German who developed calculus alongside Newton.|Gottfried Wilhelm Leibniz|calculus|3
+Sappho|Poet of Lesbos admired in antiquity as the tenth Muse.||lesbos|3
+Stravinsky|Surname of the composer of The Rite of Spring.|Igor Stravinsky|rite of spring|3
+Sputnik|First artificial satellite, launched in 1957.|Sputnik 1|1957|1
+Wright|Surname of the brothers who made the first powered flight in 1903.|Wright brothers|1903|1
+Yeltsin|Surname of the first president of the Russian Federation.|Boris Yeltsin|president|2
+Euclid|Greek mathematician whose Elements founded geometry.||elements|2
+Esperanto|Language created by Zamenhof in 1887.||zamenhof|2
+Fermat|Surname of the mathematician whose last theorem was proved in 1994.|Pierre de Fermat|last theorem|3
+Goethe|Surname of the author of Faust.|Johann Wolfgang von Goethe|faust|2
+Orpheus|Musician of Greek myth who went into the underworld for Eurydice.||eurydice|2
+Rumi|Persian poet buried in Konya.||konya|2

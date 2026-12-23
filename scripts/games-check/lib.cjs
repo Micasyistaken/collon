@@ -21,7 +21,8 @@ exports.run=async(name,fn)=>{
     await page.evaluate(l=>window.collonI18n.setLocale(l),lang);
     await page.locator(ready||'.daily-game-host h1').first().waitFor({timeout:20000});
     const current=()=>page.locator('html').getAttribute('data-theme');
-    for(let n=0;n<3&&await current()!==theme;n++){await page.locator('#theme-switch').click();await page.waitForTimeout(400);await page.reload();await page.locator(ready||'.daily-game-host h1').first().waitFor({timeout:20000})}
+    for(let n=0;n<3&&await current()!==theme;n++){// Full-screen daily games hide the site tools, so the theme can also be set directly.
+      const sw=page.locator('#theme-switch');if(await sw.isVisible())await sw.click();else await page.evaluate(t=>{DB.theme=t;save();applyTheme()},theme);await page.waitForTimeout(400);await page.reload();await page.locator(ready||'.daily-game-host h1').first().waitFor({timeout:20000})}
     await page.reload();await page.locator(ready||'.daily-game-host h1').first().waitFor({timeout:20000});
     if(await current()!==theme)throw Error('tema '+theme+' uygulanmadı');
     return {ctx,page,errors,tag:`${id} ${lang}-${width}-${theme}`,shot:s=>page.screenshot({path:path.join(out,`${id}-${lang}-${width}-${theme}${s?'-'+s:''}.png`),fullPage:true})};

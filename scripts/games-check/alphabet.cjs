@@ -17,7 +17,7 @@ run('alphabet',({ok,layout,matrix,open})=>matrix({id:'',route:'alfabe',ready:'.a
   await page.locator('[data-abc=start]').click();for(let i=3;i<n;i++)await type(words[i]);
   ok(tag+' pas geri gelir',await page.locator('.abc-strip li').nth(1).getAttribute('aria-current')==='step');await type(words[1]);
   ok(tag+' biter',await box()==='done'&&(await page.locator('.abc-result').textContent()).includes(String(n-1)));await layout(page,tag+' sonuç');await shot('sonuc');
-  await page.reload();await page.locator('.abc-result').waitFor();ok(tag+' sonuç kalır',await page.locator('.abc-answers li').count()===n);
+  await page.reload();await page.locator('.abc-result').waitFor();await page.waitForFunction(n=>document.querySelectorAll('.abc-answers li').length===n,n,{timeout:5000}).catch(()=>{});{const c=await page.locator('.abc-answers li').count(),st=await box();ok(tag+' sonuç kalır',c===n,c+'/'+n+' '+st+' '+(await page.locator('.abc-result').textContent()))}
   await page.locator('.abc-tabs [data-abc=free]').click();await page.locator('#abc-word').waitFor();await page.clock.runFor(301000);ok(tag+' süre bitince biter',await box()==='done');
   await page.locator('[data-abc=daily]').click();await page.locator('.abc-result').waitFor();ok(tag+' günlük sonuç durur',(await page.locator('.abc-result').textContent()).includes(String(n-1)));
   await page.evaluate(l=>window.collonI18n.setLocale(l),lang==='tr'?'en':'tr');await page.locator('.abc-rules').waitFor();ok(tag+' diğer dil ayrı tur',await page.locator('.abc-strip li').count()===(lang==='tr'?25:28));

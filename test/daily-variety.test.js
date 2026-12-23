@@ -8,7 +8,7 @@ const CEILING={border:200};
 // Shortest rest, in days, of a single event, country or card.
 const REST={map:24,history:18,flag:40,orbs:40};
 // Retired games, and the practice game that has no daily board.
-const OFF=new Set('path queens domino nodes estimate districts lawn merge'.split(' '));
+const OFF=new Set('path queens domino nodes estimate districts lawn'.split(' '));
 const addDays=n=>new Date(Date.parse(DECK_START)+n*864e5).toISOString().slice(0,10);
 
 test('no daily game repeats a whole day within a year',()=>{

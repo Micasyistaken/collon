@@ -239,7 +239,6 @@ oligarşi|İktidarın küçük bir grubun elinde olduğu yönetim.||küçük|2
 özgeçmiş|İş başvurusunda sunulan, eğitim ve deneyimi özetleyen belge.||iş|1
 Özdemir Asaf|Lavinia'nın şairi.||lavinia|3
 önyargı|Yeterli bilgi olmadan edinilmiş peşin hüküm.||yargı|1
-örümcek|Sekiz bacaklı, çoğu ağ kuran hayvan.||sekiz|1
 özerklik|Bir bölgenin veya kurumun kendi kendini yönetme hakkı.||yönet|2
 öşür|Osmanlı'da tarım ürününden alınan onda birlik vergi.||vergi|3
 önerme|Mantıkta doğru ya da yanlış olabilen ifade.||doğru,yanlış|2
@@ -277,7 +276,7 @@ Rosetta|Hiyeroglifin çözülmesini sağlayan, British Museum'daki taşın adı.
 Romanya|Drakula efsanesiyle anılan Transilvanya'nın bulunduğu ülke.|Transilvanya|romanya|2
 Sokrates|Baldıran zehri içerek ölen Atinalı filozof.||baldıran|2
 Shakespeare|Macbeth ve Kral Lear'ın yazarının soyadı.|William Shakespeare|macbeth|1
-Satürn|Halkalarıyla tanınan gezegen.||halka|1
+Satürn|En büyük uydusu Titan olan gezegen.||halka|1
 Spartaküs|Roma'ya karşı köle ayaklanmasını yöneten gladyatör.||köle,gladyatör|2
 Selimiye|Mimar Sinan'ın "ustalık eserim" dediği Edirne camisi.|Selimiye Camii|edirne,sinan|2
 Sümerler|Çivi yazısını geliştiren Mezopotamya uygarlığı.||çivi yazısı|2
@@ -359,7 +358,7 @@ Vezüv|Pompei'yi küle gömen yanardağ.||pompei|2
 Vikingler|Uzun gemileriyle Avrupa kıyılarına akınlar düzenleyen İskandinav denizciler.||iskandinav|1
 Vietnam|Hanoi'nin başkent olduğu ülke.||hanoi|1
 viyolonsel|Çello da denen, oturularak çalınan yaylı çalgı.||çello|2
-vejetaryen|Et yemeyen kimse.|Vejetaryenlik|et|1
+vejetaryen|Et yemeyen ama süt ve yumurta tüketebilen kimse; veganla sık karıştırılır.|Vejetaryenlik|et|1
 Varşova|Chopin'in kalbinin saklandığı Polonya başkenti.||polonya|2
 Yunus Emre|Risâletü'n-Nushiyye'nin yazarı olan tasavvuf şairi.||nushiyye|3
 Yemen|Arap Yarımadası'nın güneybatısında, başkenti Sana olan ülke.||arap yarımadası|1
@@ -371,7 +370,7 @@ yoga|Hindistan kökenli beden ve zihin disiplini.||hin|1
 Yeşilçam|Türk sinemasının, adını Beyoğlu'ndaki bir sokaktan alan dönemi.||beyoğlu,sokak|2
 Yalova|Atatürk'ün bir çınar için kaydırılan Yürüyen Köşk'ünün bulunduğu il.|Yürüyen Köşk|yalova,çınar|2
 yakamoz|Geceleyin deniz canlılarının yaydığı parıltı.||ışı|1
-yankı|Sesin bir engele çarpıp geri dönmesi.||ses|1
+yankı|Yunan mitolojisinde sesi yalnız başkalarının son sözlerini yineleyebilen peri Ekho'nun adını verdiği ses olayı.||ses|2
 Yaban|Yakup Kadri Karaosmanoğlu'nun bir aydınla köylüleri anlattığı romanı.|Yaban (roman)|karaosmanoğlu|2
 Yaşar Kemal|Yer Demir Gök Bakır'ın yazarı.||yer demir gök bakır|3
 Yeni Zelanda|Kivi kuşunun ve Maorilerin ülkesi.||maori|1
@@ -504,7 +503,6 @@ mahcup|Utanan, sıkılgan.|w:|utan|1
 manşet|Gazetenin ilk sayfasındaki iri puntolu başlık.|w:|gazete|1
 matem|Ölüm nedeniyle tutulan yas.|w:|yas|1
 mecaz|Bir sözcüğün gerçek anlamı dışında kullanılması.|w:|anlam|1
-mola|Yolculukta veya işte verilen kısa dinlenme arası.|w:|dinlen|1
 mübalağa|Abartma sanatının eski adı.|w:|abart|2
 müzakere|Anlaşmaya varmak için yapılan karşılıklı görüşme.|w:|fikir|2
 nafaka|Boşanan eşe geçimi için ödenen para.|w:|geçim|1
@@ -538,7 +536,7 @@ sendika|İşçi haklarını savunmak için kurulan birlik.|w:|işçi|1
 serap|Çölde sıcaktan görülen yanıltıcı su görüntüsü.|w:|çöl|1
 sır|Gizli tutulan bilgi; seramiğin üzerindeki parlak tabaka.|w:|giz|1
 suskun|Çok az konuşan, sessiz.|w:|konuş|1
-şeffaf|Işığı geçiren, arkası görünen; saydam.|w:|saydam|1
+şeffaf|Işığı tümüyle geçiren; yönetimde hesap verebilirliği anlatan sıfat.|w:|saydam|1
 şöhret|Ün, herkesçe tanınma.|w:|ün|1
 şüphe|Bir şeyin doğruluğundan emin olamama, kuşku.|w:|kuşku|1
 şive|Bir dilin bölgelere göre değişen söyleyiş özelliği.|w:|söyle|2
@@ -562,7 +560,6 @@ vasiyet|Kişinin ölümünden sonra yapılmasını istedikleri.|w:|ölüm|1
 veresiye|Parası sonra ödenmek üzere yapılan alışveriş.|w:|sonra|1
 yadigâr|Birini hatırlatan, ondan kalan değerli nesne.|w:|hatır|1
 yemin|Doğru söylediğine kutsal bir şeyi tanık göstererek söz verme, ant.|w:|ant|1
-yetim|Babası ölmüş çocuk.|w:|baba|1
 yobaz|Dinde bağnazlığı aşırıya vardıran kimse.|w:|bağnaz|1
 yöntem|Bir amaca ulaşmak için izlenen yol, metot.|w:|yol|1
 yergi|Birini veya bir durumu iğneleyici dille eleştiren yazı, hiciv.|w:|hiciv|2
@@ -752,7 +749,6 @@ halita|Alaşım anlamındaki eski söz.|w:|alaşım|3
 ısıölçer|Kalorimetrenin Türkçe karşılığı.|w:|kalorimetre|3
 ışıldak|Karanlıkta uzağı aydınlatan güçlü lamba, projektör.|w:|projektör|2
 ırakgörür|Teleskobun Türkçe karşılığı olarak önerilmiş söz.|w:|teleskop|3
-ırmak|Denize veya göle dökülen büyük akarsu.|w:|akarsu|1
 ışıltı|Titrek parlama.|w:|ışık|1
 ideoloji|Bir partinin veya toplumun davranışına yön veren düşünceler bütünü.|w:|düşünce|2
 iguana|Amerika'nın sıcak bölgelerinde yaşayan iri kertenkele.|w:|kertenkele|1
@@ -784,11 +780,9 @@ kadavra|Tıp öğrencilerinin anatomi dersinde incelediği ölü beden.|w:|ölü
 kadraj|Fotoğrafta görüntünün çerçeveye yerleştirilişi.|w:|çerçeve|2
 kafein|Kahve ve çayda bulunan uyarıcı madde.|w:|kahve|1
 kadastro|Arazilerin sınırlarını ve sahiplerini belirleyip kütüğe geçirme işi.|w:|arazi|3
-kaktüs|Çölde yetişen, gövdesinde su depolayan dikenli bitki.|w:|diken|1
 kakule|Türk kahvesine de katılan, zencefilgillerden kokulu tohum.|w:|bahar|3
 kadran|Saatin rakamlarının bulunduğu yüz.|w:|saat|2
 kadirşinas|Yapılan iyiliğin ve insanın değerini bilen.|w:|değer|3
-laboratuvar|Bilimsel deneylerin yapıldığı yer.|w:|deney|1
 labirent|Çıkışı zor bulunan karışık yollar; Minotor da birinde yaşardı.|w:|çık|1
 laiklik|Din ile devlet işlerinin ayrılması ilkesi.|w:|din|1
 lakerda|Torik veya palamuttan yapılan tuzlu balık.|w:|balık|2
@@ -838,7 +832,6 @@ oksimoron|"Sessiz çığlık" gibi çelişen sözcüklerin yan yana gelmesi.|w:|
 oligopol|Az sayıda satıcının egemen olduğu piyasa.|w:|piyasa|3
 obsidyen|Yanardağ camı; tarih öncesinde bıçak yapımında kullanılırdı.|Obsidiyen|cam|3
 oditoryum|Konser veya konferans için büyük dinleyici salonu.|w:|salon|2
-odun|Yakmak için kesilmiş ağaç; mecazen kaba insan.|w:|ağaç|1
 ödenek|Bir iş için bütçeden ayrılan para.|w:|para|2
 öngörü|Olacakları önceden kestirebilme.|w:|önce|1
 özdeyiş|Bir düşünceyi kısaca anlatan söz, vecize.|w:|söz|2
@@ -851,14 +844,13 @@ pankreas|İnsülin salgılayan organ.||insülin|2
 panorama|Geniş bir alanın yüksekten görünüşü.|w:|görün|2
 panteon|Bir dindeki tanrıların tümü; Roma'daki kubbeli tapınak.|w:|tanrı|3
 papirüs|Eski Mısırlıların üzerine yazı yazdığı bitkiden levha.|w:|nil|2
-paragraf|Yazıda satır başıyla başlayan bölüm.|w:|satır|1
 parametre|Denklemde farklı değerler alabilen değişken.|w:|değişken|3
 paranoya|Herkesin kendisine kötülük edeceği kuruntusu.|w:|kuşku|2
 parite|İki ülke parasının birbirine göre değeri.|w:|değer|3
 parola|Nöbetçinin sorduğu, yalnız bilenin geçtiği gizli söz.|w:|giz|1
 paganizm|Çok tanrılı dinlere verilen ortak ad.|w:|tanrı|2
 rasathane|Gök cisimlerinin gözlendiği yer; Kandilli'deki ünlüdür.|w:|gözlem|1
-radar|Uçakların yerini radyo dalgalarıyla bulan aygıt.|w:|radyo|1
+radar|Uçakların yerini yansıyan dalgalarla bulan aygıt.|w:|radyo|1
 radyoaktif|Uranyum gibi kendiliğinden ışın yayan.|w:|ışın|2
 rağbet|İstekle karşılanma, çok ilgi görme.|w:|istek|2
 rahibe|Manastırda yaşayan Hristiyan kadın.|w:|kadın|1
@@ -887,7 +879,6 @@ serenat|Sevgilinin penceresi altında geceleyin söylenen şarkı.|w:|gece|2
 şaheser|Alanında en üstün sayılan yapıt, başyapıt.|w:|yapıt|1
 şakşakçı|Çıkarı için birini alkışlayıp öven kimse.|w:||2
 şamanizm|Kopuz ve davulla ruhlara ulaşan kamların inancı.||ruh|2
-şampiyon|Lig veya turnuvayı birinci bitiren.|w:|birinci|1
 şadırvan|Cami avlusunda abdest alınan çok musluklu yapı.|w:|cami|2
 şarküteri|Peynir, salam ve sucuk satılan dükkân.|w:|salam|1
 şahika|Doruk, zirve anlamındaki eski söz.|w:|doruk|3
@@ -896,7 +887,6 @@ serenat|Sevgilinin penceresi altında geceleyin söylenen şarkı.|w:|gece|2
 şato|Avrupa'da derebeylerin oturduğu kale gibi konak.|w:|soylu|1
 şovenizm|Kendi ulusunu üstün görüp ötekileri aşağılayan aşırı milliyetçilik.|w:|aşırı|2
 şizofreni|Gerçekle bağın koptuğu ağır ruh hastalığı.|w:|hastalık|2
-tabure|Arkalığı olmayan iskemle.|w:|iskemle|1
 taassup|Bir inanca körü körüne bağlılık, bağnazlık.|w:|bağnaz|3
 taarruz|Saldırı; 26 Ağustos 1922'de başlayanına "Büyük" denir.|w:|saldırı|2
 tahammül|Güç duruma dayanma, katlanma.|w:|dayan|1
@@ -917,7 +907,7 @@ ulema|Osmanlı'da din bilginleri sınıfı.|w:|bilgin|2
 ultrason|Anne karnındaki bebeği görüntülemekte kullanılan ses dalgaları.|w:|ses|2
 ulufe|Yeniçerilere üç ayda bir ödenen maaş.|w:|yeniçeri|2
 umman|Okyanus anlamında eski söz; ayrıca başkenti Maskat olan ülke.|w:|okyanus|3
-uydu|Bir gezegenin çevresinde dolanan gök cismi.|w:|gezegen|1
+uydu|1957'de Sovyetlerin yörüngeye oturttuğu Sputnik 1'in türü.|w:|gezegen|2
 uyruk|Bir devlete yurttaşlık bağıyla bağlı olma, tabiiyet.|w:|devlet|2
 ünlem|Sevinç veya korku bildiren sözlerden sonra konan işaret.|w:|duygu|1
 üreteç|Mekanik gücü elektriğe çeviren makine, jeneratör.|w:|elektrik|2
@@ -945,8 +935,6 @@ yalvaç|Peygamber; ayrıca Isparta'nın Antiokheia kentiyle ünlü ilçesi.|w:|p
 yandaş|Bir görüşten veya kişiden yana olan.|w:|yana|1
 yanardöner|Işığın yönüne göre rengi değişen kumaş, şanjan.|w:|renk|2
 yatır|Adak adanan, ermiş kişinin mezarı.|w:|mezar|2
-yeğen|Kardeş çocuğu.|w:|kardeş|1
-yelkovan|Saatin dakikaları gösteren kolu.|w:|dakika|1
 yuğ|Eski Türklerde cenaze töreni.|w:|ağla|3
 yakut|Kırmızı değerli taş; ayrıca Sibirya'da bir Türk halkı.|w:|kırmızı|2
 zaviye|Küçük tekke; ayrıca açı anlamındaki eski söz.|w:|tekke|3
@@ -962,3 +950,59 @@ zevzek|Yersiz şakalar yapan, geveze kimse.|w:|geveze|1
 zelzele|Yer sarsıntısı, deprem.|w:|deprem|1
 zerdali|Küçük ve acı çekirdekli kayısı türü.|w:|kayısı|2
 zenit|Gözlemcinin tam tepesindeki gök noktası, başucu.|w:|gök|3
+azot|Havanın yaklaşık beşte dördünü oluşturan, atom numarası 7 olan element.|w:|beşte dört|2
+cellat|Ölüm cezalarını yerine getirmekle görevli kişi.|w:|ölüm|2
+cirit|Atlıların birbirine değnek fırlatarak oynadığı geleneksel takım oyunu.|w:|değnek|2
+erozyon|Toprağın verimli üst katmanının su ve rüzgârla taşınıp yok olması.|w:|toprağın|2
+fosil|Kayaçlarda korunmuş, eski çağlardan kalma bitki veya hayvan kalıntısı.|w:|kalıntı|1
+linyit|Soma ve Afşin-Elbistan'da çıkarılan, karbon oranı düşük kahverengi kömür.|w:|kömür|2
+lodos|İstanbul'da vapur seferlerini durdurabilen güneybatı rüzgârı.|w:|güneybatı|2
+nadas|Toprak dinlensin diye tarlayı bir süre ekmeden bırakma.|w:|dinlen|2
+obruk|Konya Ovası'nda yer altı suyu çekildikçe açılan derin çökme çukuru.|w:|çukur|3
+imece|Köylülerin bir işi karşılıksız, el birliğiyle yapması.|w:|köy|2
+ihracat|Bir ülkenin ürettiği malı başka ülkelere satması.|w:|başka ülke|1
+jübile|Evliliğin veya bir kuruluşun ellinci yılında yapılan kutlama.|w:|ellinci|2
+nazar|Kem göz; mavi camdan boncuğu bundan korunmak için takılır.|w:|kem göz|1
+ülser|Mide veya onikiparmak bağırsağında oluşan yara.|w:|onikiparmak|2
+üs|Bir sayının kaçıncı kuvvete yükseltildiğini gösteren, sağ üstte küçük yazılan sayı.|w:|kuvvet|2
+vezir|Osmanlı'da paşa unvanlı en yüksek devlet görevlisi; satrançta en güçlü taş.|w:|paşa|1
+vaşak|Kulaklarının ucunda püskül bulunan, Anadolu'da da yaşayan yabani kedi.|w:|kedigil|2
+ziyafet|Bir olayı kutlamak için verilen bol yemekli davet.|w:|yemek|1
+zindan|Eski kalelerde tutsakların tutulduğu karanlık, kapalı yer.|w:|kapalı|1
+uyluk|Kalçayla diz arasındaki bacak bölümü.|w:|kalça|2
+ulak|Eskiden haber götürüp getiren kimse.|w:|haber|2
+ırgat|Tarlada gündelikle çalışan işçi, rençper.|w:|rençper|2
+ıhlamur|Çiçekleri kurutulup kışın soğuk algınlığına karşı demlenen ağaç.|w:|kurutul|1
+hendek|Kale surlarının önüne kazılan, çoğu kez suyla doldurulan derin çukur.|w:|kale|2
+hilal|Ayın yeni doğduğunda görülen ince yay biçimi; Türk bayrağında da yer alır.|w:|ayın|1
+takvim|Zamanı gün, ay ve yıllara bölen sistem; Miladi ve Hicri türleri vardır.|w:|zaman|1
+pusula|Mıknatıslı iğnesiyle kuzeyi gösteren yön bulma aracı.|w:|kuzey|1
+romatizma|Eklem ve kaslarda ağrıyla seyreden hastalıkların halk arasındaki ortak adı.|w:|eklem|2
+üzengi|Ata binerken ayağın basıldığı, eyerden sarkan demir halka.|w:|eyer|2
+destan|Dede Korkut ve Ergenekon gibi, kahramanlık olaylarını anlatan uzun anlatı türü.|w:|kahraman|1
+dalgıç|Özel donanımla su altında çalışan kimse.|w:|su altında|1
+çığ|Dağdan kopup yuvarlandıkça büyüyen kar kütlesi.|w:|kar|1
+cephe|Bir yapının ön yüzü; savaşta çarpışmanın sürdüğü hat.|w:|ön|2
+böbrek|Kanı süzüp idrar üreten, belin iki yanındaki organ.|w:|idrar|1
+lakap|Kişiye asıl adından ayrı olarak sonradan takılan ad; Fatih ve Kanuni de böyledir.|w:|ad|2
+nüfus|Bir yerde yaşayan insanların toplam sayısı; Türkiye'de sayımı TÜİK yapar.|w:|sayı|1
+ödünç|Geri verilmek üzere alınan şey; kütüphaneden kitap böyle alınır.|w:|geri|1
+şafak|Güneş doğmadan hemen önce beliren aydınlık; askerlikte kalan gün sayısına da denir.|w:|aydınlık|1
+yıldırım|Gökten yere inen elektrik boşalması; I. Bayezid'in lakabı.|w:|elektrik|1
+vadi|İki dağ arasında akarsuyun oyduğu uzun çukur alan.|w:|dağ|1
+vals|Viyana'yla özdeşleşen üç zamanlı salon dansı.|w:|dans|1
+vampir|Transilvanya efsanelerinde kan emen ölümsüz yaratık.|w:|kan|1
+satranç|Şah, vezir ve piyonlarla 64 kareli tahtada oynanan oyun.|w:|şah|1
+felsefe|Sokrates, Platon ve Aristoteles'in uğraştığı, varlığı ve bilgiyi sorgulayan alan.|w:|varlık|1
+fıkra|Nasreddin Hoca'nın anlatılarıyla bilinen kısa, güldürücü öykü.|w:|güldürücü|1
+jeoloji|Yer kabuğunu ve kayaçları inceleyen bilim.|w:|yer|2
+judo|Japon kökenli, fırlatma ve tutuşlara dayanan olimpik dövüş sporu.|w:|japon|1
+jaguar|Güney Amerika'nın en büyük kedisi; benekli ve güçlü bir yüzücü.|w:|amerika|2
+jest|Konuşurken el ve kol hareketleriyle yapılan anlatım; mimikle birlikte anılır.|w:|el|2
+kutup|Dünya'nın dönme ekseninin geçtiği iki uç noktasından her biri.|w:|eksen|1
+nişan|Evlenmeden önce yüzük takılarak verilen söz ve töreni.|w:|evlen|1
+şantiye|İnşaatın sürdüğü, malzemenin tutulduğu çalışma alanı.|w:|yapı|1
+ünlü|Türkçede a, e, ı, i, o, ö, u ve ü harflerinin dil bilgisindeki adı.|w:|sesli|1
+zafer|Kazanılan büyük başarı; 30 Ağustos bu adla kutlanan bayramdır.|w:|başarı|1
+öksüz|Anası ölmüş çocuk; Anadolu'da yetimden ayrı tutulur.|w:|anası|1
+hasat|Olgunlaşan ekinin biçilip toplanması.|w:|ekin|1
