@@ -1476,6 +1476,7 @@ body.hdark .tr-clock{color:#fff}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
 <link rel="stylesheet" href="assets/collon.css?v=duel-01">
+<link rel="stylesheet" href="assets/duel-online.css?v=20261224">
 <link rel="stylesheet" href="assets/daily-games.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-a.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-b.css?v=20261214">
@@ -3110,14 +3111,14 @@ A.jstart=()=>{
 };
 
 /* --- düello (demo rakip) --- */
-V.duello=()=>{
+V.duello=code=>{
   enterDailyStage('duello');
-  const u=U(),tr=window.collonI18n.current()==='tr';
-  setApp(`<div class="duel-entry"><p class="eyebrow">1’e 1 düello</p><h1>Rakibini bul</h1>
-   <div class="versus"><strong>${u?esc(u.name):'Sen'}</strong><i>VS</i><strong>Rakip</strong></div>
-   <div class="grid g2"><div class="card"><h3 class="row">${gl('swords',22)} <span data-i18n-ignore>${tr?'Antrenman düellosu':'Practice duel'}</span></h3><p class="mut" data-i18n-ignore>${tr?'Demo rakibe karşı 5 farklı konuda yarış. Her doğru cevap 10 puan. Eşitlikte toplam cevap süresi kısa olan kazanır.':'Face a demo rival across 5 topics. Each correct answer earns 10 points. The fastest total time wins a tie.'}</p>${u?`<button class="btn pri" data-a="duel" data-m="ranked">Eşleşme ara</button>`:`<button class="btn pri" data-i18n-ignore data-a="duel" data-m="guest">${tr?'Misafir olarak oyna':'Play as guest'}</button>`}</div>
-   <div class="card"><h3 class="row">${gl('users',22)} Arkadaşla özel düello</h3><p class="mut">Kredi kazandırmaz, beceri puanını değiştirmez. Arkadaşlar sekmesinden davet gönderebilirsin.</p>${u?'<a class="btn out" href="#/profil/arkadaslar">Arkadaşlara git</a>':'<a class="btn out" href="#/giris">Giriş yap</a>'}</div></div>
-   <p class="demo-note">Bu sürümde demo rakiple oynanır. Demo maçlar kredi vermez ve beceri puanını değiştirmez.</p></div>`);
+  // The online medallion duel (assets/duel-online.js). The old demo match stays as practice against the computer.
+  setApp('<div class="duel-entry duel-online"></div>');const host=app.querySelector('.duel-online');
+  import('./assets/duel-online.js?v=20261224').then(module=>host.isConnected&&module.mountDuel(host,{user:()=>{const u=U();return u?{name:u.name}:null},login:'#/giris',join:code||'',practice:true,
+    onResult({win,reason}){const u=U();if(!u)return;u.duels++;act(u,'1v1 düello oynadı');if(reason==='medals'||win){bump('duel');if(win){u.dw=(u.dw||0)+1;bump('duelwin')}}checkBadges();save()}}))
+   .then(stop=>{if(typeof stop!=='function')return;if(host.isConnected)FAN_CLEANUPS.push(stop);else stop()})
+   .catch(error=>{console.error('1v1 duel:',error);if(host.isConnected)host.innerHTML='<div class="card empty" role="alert">Düello yüklenemedi. Lütfen tekrar dene.</div>'});
 };
 A.duel=t=>duelRun(t.dataset.m||'friend');
 function duelRun(mode){
@@ -4202,7 +4203,7 @@ function route(){
   let h=(location.hash||'#/').slice(1);let arg='';
   const qi=h.indexOf('?');if(qi>=0){arg=h.slice(qi+1);h=h.slice(0,qi)}
   const p=h.split('/').filter(Boolean),r=p[0]||'home',a=p[1];
-  const map={home:()=>V.home(),gunluk:()=>V.gunluk(a),kesfet:()=>V.kesfet(arg),kategori:()=>V.kategori(a),quiz:()=>V.quiz(a),oyna:()=>V.oyna(a),mini:()=>a==='merge'?V.gunluk(a):V.nf(),modlar:()=>V.modlar(),sonsuz:()=>go('#/modlar'),sinav:()=>V.sinav(a),alfabe:()=>V.alfabe(),yolculuk:()=>V.yolculuk(),duello:()=>V.duello(),siralamalar:()=>V.siralamalar(arg),gorevler:()=>V.gorevler(),magaza:()=>V.magaza(arg),giris:()=>V.giris(),kayit:()=>V.kayit(),seviye:()=>V.seviye(),profil:()=>V.profil(a),u:()=>V.u(a),oner:()=>V.oner(),aktar:()=>V.aktar(),yonetim:()=>V.yonetim(a)};
+  const map={home:()=>V.home(),gunluk:()=>V.gunluk(a),kesfet:()=>V.kesfet(arg),kategori:()=>V.kategori(a),quiz:()=>V.quiz(a),oyna:()=>V.oyna(a),mini:()=>a==='merge'?V.gunluk(a):V.nf(),modlar:()=>V.modlar(),sonsuz:()=>go('#/modlar'),sinav:()=>V.sinav(a),alfabe:()=>V.alfabe(),yolculuk:()=>V.yolculuk(),duello:()=>V.duello(a),siralamalar:()=>V.siralamalar(arg),gorevler:()=>V.gorevler(),magaza:()=>V.magaza(arg),giris:()=>V.giris(),kayit:()=>V.kayit(),seviye:()=>V.seviye(),profil:()=>V.profil(a),u:()=>V.u(a),oner:()=>V.oner(),aktar:()=>V.aktar(),yonetim:()=>V.yonetim(a)};
   chrome();
   (map[r]||V.nf)();
   if(r==='gorevler'){

@@ -66,3 +66,6 @@ Yemeklerin köken ülkesi Wikidata P495 kayıtlarından (CC0) gelir; yalnız tek
 ## More or Less: tüm zamanlar popülerliği
 
 `dist/assets/daily-popular-all-time.js`: Wikimedia Pageviews API (CC0), Temmuz 2015 – Kasım 2026, yalnız kullanıcı görüntülenmeleri, 10 Wikipedia dilinin toplamı. Sayfa eşleşmeleri Wikidata (CC0) kaydından gelir. 17.12.2026'da okundu.
+
+## 1v1 Düello soruları
+`server/duel/bank.js` (yalnız sunucuda; cevaplar tarayıcıya gönderilmez) `scripts/duel/build-bank.mjs` ile üretilir. Kaynaklar: sitenin doğrulanmış soru havuzu (Spor ve Tarih); Wikidata ifadeleri (CC0 1.0, 24.12.2026'da okundu: filmler, diziler, albümler, şarkılar, oyunlar, başkentler, şehirler, adalar, en yüksek noktalar, para birimleri, UNESCO Dünya Mirası alanları, keşif ve icatlar, kitaplar, mimarlar, içecekler, peynirler, savaşlar, elementler, En İyi Film Oscar'ı); Trivia Walk ve yemek oyunlarının Wikidata ve Wikibooks kayıtları; Nobel Prize API v2.1 (CC0 1.0, https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/), her ödül Wikidata P166 ile karşılaştırıldı. Konuların bilinirliği Wikipedia dil sürümü sayısından (Wikidata sitelinks) gelir. Soru cümleleri Collon'a aittir; her soru kaynak kaydına bağlantı verir.

@@ -1,0 +1,189 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DUEL} from '../dist/assets/duel-config.js';
+import {indexBank,startMatch,pick,answer,advance,view,levelFor,standing,chooseQuestion} from '../server/duel/engine.js';
+import {handle,memoryStore,bank} from '../server/duel/service.js';
+import {redisStore} from '../server/duel/redis-store.js';
+import questions from '../server/duel/bank.js';
+
+const CATS=DUEL.categories.map(c=>c.id);
+// A tiny bank: two questions per category and level, answer always 0, so tests control right and wrong.
+const tiny=indexBank(CATS.flatMap(cat=>[1,2,3,4].flatMap(level=>[0,1].map(i=>({id:`${cat}-${level}-${i}`,cat,level,a:0,tr:{q:'S',o:['a','b','c','d']},en:{q:'Q',o:['a','b','c','d']},src:'x'})))));
+const seq=(...xs)=>{let i=0;return {int:n=>xs[i++%xs.length]%n}};
+const room=()=>({id:'r',players:[{id:'p0',lang:'tr',seen:0},{id:'p1',lang:'tr',seen:0}],asked:[]});
+const play=(r,now,cat,right)=>{const m=r.match;r.asked=[];assert.equal(pick(r,m.turn,cat,now,tiny,seq(0)),null);assert.equal(answer(r,m.turn,m.q.no,right?0:1,now,tiny),null);advance(r,now+DUEL.revealMs+1,tiny,seq(0));r.players.forEach(p=>p.seen=now)};
+
+test('duel: teams and the coin are random, the coin decides who starts',()=>{
+  for(const [a,b] of [[0,0],[0,1],[1,0],[1,1]]){const r=room(),m=startMatch(r,0,seq(a,b));
+    assert.equal(m.turn,b?'red':'blue');assert.deepEqual(r.players.map(p=>p.team),a?['red','blue']:['blue','red']);assert.equal(m.phase,'coin')}
+});
+
+test('duel: levels rise only with a right answer, per player and per category',()=>{
+  const r=room(),m=startMatch(r,0,seq(0,0));advance(r,DUEL.coinMs,tiny,seq(0));
+  assert.equal(m.phase,'pick');assert.equal(m.turn,'blue');
+  play(r,10000,'bilim',false);
+  assert.equal(levelFor(m,'blue','bilim'),1,'a wrong answer leaves the level');assert.equal(m.turn,'red','the turn passes after a wrong answer');
+  play(r,20000,'bilim',true);
+  assert.equal(levelFor(m,'red','bilim'),2);assert.equal(levelFor(m,'blue','bilim'),1,'the other player is not affected');assert.equal(levelFor(m,'red','spor'),1,'other categories stay at 1');
+  assert.equal(m.turn,'blue','the turn passes after a right answer too');
+  play(r,30000,'spor',true);play(r,40000,'bilim',true);
+  assert.equal(levelFor(m,'red','bilim'),3);
+  for(let i=0;i<4;i++){play(r,50000+i*20000,'tarih',true);play(r,60000+i*20000,'tarih',true)}
+  assert.equal(levelFor(m,'blue','tarih'),DUEL.maxLevel,'capped at the top level');
+});
+
+test('duel: a medallion in every category wins, and so do 12 medallions',()=>{
+  let r=room(),m=startMatch(r,0,seq(0,0));advance(r,DUEL.coinMs,tiny,seq(0));let now=DUEL.coinMs;
+  for(const cat of CATS){play(r,now+=10000,cat,true);if(m.phase==='done')break;play(r,now+=10000,'spor',false)}
+  assert.equal(m.phase,'done');assert.equal(m.winner,'blue');assert.equal(m.route,'every');assert.equal(standing(m,'blue').cats,9);
+  r=room();m=startMatch(r,0,seq(0,0));advance(r,DUEL.coinMs,tiny,seq(0));now=DUEL.coinMs;
+  for(let i=0;i<20&&m.phase!=='done';i++){play(r,now+=10000,i%2?'film':'yemek',true);if(m.phase==='done')break;play(r,now+=10000,'spor',false)}
+  assert.equal(m.route,'total');assert.equal(standing(m,'blue').total,DUEL.winTotal);assert.equal(standing(m,'blue').cats,2);
+});
+
+test('duel: match point is shown one answer before either route',()=>{
+  const m={medals:{blue:Object.fromEntries(CATS.slice(0,8).map(c=>[c,1])),red:{spor:11}}};
+  assert.equal(standing(m,'blue').point,true);assert.equal(standing(m,'red').point,true);
+  assert.equal(standing({medals:{blue:{spor:10}}},'blue').point,false);
+});
+
+test('duel: a used-up level falls back to harder levels, then easier ones, never a repeat',()=>{
+  const asked=new Set(['bilim-2-0','bilim-2-1']);
+  assert.equal(chooseQuestion(tiny,'bilim',2,asked,true,seq(0)).level,3);
+  for(const id of ['bilim-3-0','bilim-3-1','bilim-4-0','bilim-4-1'])asked.add(id);
+  assert.equal(chooseQuestion(tiny,'bilim',2,asked,true,seq(0)).level,1);
+  for(const id of ['bilim-1-0','bilim-1-1'])asked.add(id);
+  assert.equal(chooseQuestion(tiny,'bilim',2,asked,true,seq(0)),null);
+  const r=room();r.asked=[...asked];startMatch(r,0,seq(0,0));advance(r,DUEL.coinMs,tiny,seq(0));
+  assert.equal(pick(r,'blue','bilim',DUEL.coinMs,tiny,seq(0)),'no-question');
+});
+
+test('duel: timers pick a category, end a question as wrong and pass the turn',()=>{
+  const r=room(),m=startMatch(r,0,seq(0,0));r.players.forEach(p=>p.seen=1e9);
+  advance(r,DUEL.coinMs+DUEL.pickMs+1,tiny,seq(0,0,0));
+  assert.equal(m.phase,'answer');assert.ok(CATS.includes(m.q.cat));
+  advance(r,m.until+1,tiny,seq(0));
+  assert.equal(m.phase,'reveal');assert.equal(m.last.timedOut,true);assert.equal(m.last.correct,false);
+  advance(r,m.until+1,tiny,seq(0));assert.equal(m.turn,'red');assert.equal(m.phase,'pick');
+});
+
+test('duel: only the player on turn acts, a late or repeated answer is ignored, a quiet player loses',()=>{
+  const r=room(),m=startMatch(r,0,seq(0,0));r.players.forEach(p=>p.seen=0);advance(r,DUEL.coinMs,tiny,seq(0));
+  assert.equal(pick(r,'red','bilim',DUEL.coinMs,tiny,seq(0)),'not-your-turn');
+  assert.equal(pick(r,'blue','nope',DUEL.coinMs,tiny,seq(0)),'unknown-category');
+  pick(r,'blue','bilim',DUEL.coinMs,tiny,seq(0));
+  assert.equal(answer(r,'blue',m.q.no+1,0,DUEL.coinMs,tiny),'stale');
+  assert.equal(answer(r,'blue',m.q.no,0,DUEL.coinMs,tiny),null);
+  assert.equal(answer(r,'blue',m.last.no,0,DUEL.coinMs,tiny),'not-answering');
+  r.players[1].seen=-DUEL.awayMs;advance(r,DUEL.coinMs+1,tiny,seq(0));
+  assert.equal(m.phase,'done');assert.equal(m.reason,'left');assert.equal(m.winner,'blue');
+});
+
+test('duel: the open question never carries its answer to a player',()=>{
+  const r=room(),m=startMatch(r,0,seq(0,0));r.players.forEach(p=>p.seen=0);advance(r,DUEL.coinMs,tiny,seq(0));
+  pick(r,'blue','bilim',DUEL.coinMs,tiny,seq(0));
+  for(const s of [0,1]){const v=JSON.stringify(view(r,s,DUEL.coinMs,tiny));assert.ok(!/"a":|"answer":|"src":/.test(v),v)}
+  answer(r,'blue',m.q.no,2,DUEL.coinMs,tiny);
+  const v=view(r,1,DUEL.coinMs,tiny);assert.equal(v.match.last.answer,0);assert.equal(v.match.last.given,2);assert.equal(v.match.last.correct,false);
+});
+
+test('duel bank: every category has every level, each question is sound and sourced',()=>{
+  for(const c of CATS)for(const l of [1,2,3,4]){const n=bank.byCat(c,l).filter(q=>!q.local).length;assert.ok(n>=40,`${c} level ${l}: ${n}`)}
+  const ids=new Set();
+  for(const q of questions){
+    assert.ok(!ids.has(q.id),q.id);ids.add(q.id);
+    for(const l of ['tr','en']){assert.ok(q[l].q.endsWith('?'),q.id+l);assert.equal(q[l].o.length,4);assert.equal(new Set(q[l].o.map(o=>o.toLowerCase())).size,4,q.id+l)}
+    assert.ok(q.a>=0&&q.a<4);assert.match(q.src,/^https:\/\//);assert.ok(q.level>=1&&q.level<=DUEL.maxLevel);
+  }
+});
+
+const P=n=>({pid:('player'+n).padEnd(20,'x'),tab:'tab-'+n+'aaaa',name:'P'+n,lang:'tr'});
+test('duel service: rooms, codes, two tabs, rematch and expiry',async()=>{
+  let now=1e12;const st=memoryStore(()=>now),A=P(1),B=P(2),C=P(3);
+  const c=await handle(st,{...A,op:'create'},now);assert.ok(c.ok);assert.match(c.room.code,/^[A-Z2-9]{5}$/);
+  assert.equal((await handle(st,{...B,op:'join',code:'ZZZZZ'},now)).error,'no-room');
+  const j=await handle(st,{...B,op:'join',code:c.room.code.toLowerCase()},now);assert.equal(j.match.phase,'coin');
+  assert.equal((await handle(st,{...C,op:'join',code:c.room.code},now)).error,'no-room','the code is freed once the room is full');
+  assert.ok(!JSON.stringify(j).includes(A.pid),'player ids are never sent back');
+  // Same player, second tab: refused while the first tab is active, allowed on request.
+  assert.equal((await handle(st,{...A,tab:'other-tab-1',op:'state',room:c.room.id},now)).error,'other-tab');
+  assert.ok((await handle(st,{...A,tab:'other-tab-1',op:'takeover',room:c.room.id},now)).ok);
+  assert.equal((await handle(st,{...A,op:'state',room:c.room.id},now)).error,'other-tab');
+  assert.equal((await handle(st,{...C,op:'state',room:c.room.id},now)).error,'not-in-room');
+  // A leaves: B wins; both ask for a rematch only if both are still there.
+  const l=await handle(st,{...A,tab:'other-tab-1',op:'leave',room:c.room.id},now);assert.equal(l.match.reason,'left');
+  assert.equal((await handle(st,{...B,op:'rematch',room:c.room.id},now)).error,'opponent-left');
+  // Expiry: an open room nobody joins closes.
+  const w=await handle(st,{...C,op:'create'},now);now+=DUEL.waitMs+1;
+  assert.equal((await handle(st,{...C,op:'state',room:w.room.id},now)).error,'expired');
+});
+
+test('duel service: matchmaking pairs two searchers, a cancel empties the queue',async()=>{
+  let now=1e12;const st=memoryStore(()=>now),A=P(1),B=P(2),C=P(3);
+  const a=await handle(st,{...A,op:'queue'},now);assert.equal(a.room.kind,'queue');assert.equal(a.match,undefined);
+  assert.equal((await handle(st,{...A,op:'queue'},now)).room.id,a.room.id,'searching twice keeps one place');
+  const b=await handle(st,{...B,op:'queue'},now+500);assert.equal(b.room.id,a.room.id);assert.equal(b.match.phase,'coin');
+  const c=await handle(st,{...C,op:'queue'},now+600);assert.notEqual(c.room.id,a.room.id);
+  assert.ok((await handle(st,{...C,op:'cancel',room:c.room.id},now+700)).closed);
+  const d=await handle(st,{...A,pid:'fresh-player-0000000',op:'queue'},now+800);assert.notEqual(d.room.id,c.room.id,'a cancelled search is not joined');
+  // A searcher who went quiet is not matched.
+  const e=await handle(st,{...B,pid:'late-player-00000000',op:'queue'},now+800+DUEL.tabMs*3);assert.notEqual(e.room.id,d.room.id);
+});
+
+test('duel service: a full match through the service, rematch with new teams',async()=>{
+  let now=1e12;const st=memoryStore(()=>now),A=P(1),B=P(2);
+  const c=await handle(st,{...A,op:'create'},now);await handle(st,{...B,op:'join',code:c.room.code},now);
+  const id=c.room.id,me={[A.pid]:A,[B.pid]:B};
+  const st8=async p=>handle(st,{...p,op:'state',room:id},now);
+  now+=DUEL.coinMs+1;let v=await st8(A),guard=0;
+  while(v.match.phase!=='done'&&guard++<400){
+    const turnSeat=v.room.players.findIndex(p=>p.team===v.match.turn),p=turnSeat===0?A:B;
+    if(v.match.phase==='pick')v=await handle(st,{...p,op:'pick',room:id,cat:CATS[guard%9]},now);
+    else if(v.match.phase==='answer'){const r=await handle(st,{...p,op:'answer',room:id,qno:v.match.q.no,choice:0},now);assert.ok(r.ok,r.error);v=r}
+    else{now+=DUEL.revealMs+1;await st8(A===p?B:A);v=await st8(p)}
+  }
+  assert.equal(v.match.phase,'done');assert.ok(['every','total'].includes(v.match.route));
+  await handle(st,{...A,op:'rematch',room:id},now);const r=await handle(st,{...B,op:'rematch',room:id},now);
+  assert.equal(r.match.no,2);assert.equal(r.match.phase,'coin');assert.deepEqual(r.match.medals,{blue:{},red:{}});
+});
+
+test('duel redis store: get, set with expiry, delete and lock over the REST API',async()=>{
+  const data=new Map(),calls=[];
+  const fake=async(url,o)=>{const cmd=JSON.parse(o.body);calls.push(cmd[0]);let result=null;
+    if(cmd[0]==='GET')result=data.get(cmd[1])??null;else if(cmd[0]==='DEL')data.delete(cmd[1]);
+    else if(cmd[0]==='SET'){if(cmd.includes('NX')&&data.has(cmd[1]))result=null;else{data.set(cmd[1],cmd[2]);result='OK'}}
+    return {json:async()=>({result})}};
+  assert.equal(redisStore({},fake),null,'no store without settings');
+  const st=redisStore({KV_REST_API_URL:'https://x',KV_REST_API_TOKEN:'t'},fake);
+  await st.set('k',{a:1},1000);assert.deepEqual(await st.get('k'),{a:1});
+  assert.ok(calls.includes('SET'));
+  assert.equal(await st.lock('k',async()=>{assert.ok(data.has('lock:k'));return 5}),5);assert.ok(!data.has('lock:k'));
+  await st.del('k');assert.equal(await st.get('k'),null);
+});
+
+test('duel: simulated matches at several strengths',()=>{
+  const rows=[];
+  for(const [pb,pr,style] of [[.5,.5,'collect'],[.7,.7,'collect'],[.85,.85,'collect'],[.7,.5,'collect'],[.7,.7,'random'],[.85,.85,'random']]){
+    let turns=0,routes={every:0,total:0},firstWins=0,N=2000,s=12345;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    const rng={int:n=>Math.floor(rnd()*n)};
+    for(let g=0;g<N;g++){
+      const r=room(),m=startMatch(r,0,rng);let now=DUEL.coinMs;advance(r,now,tiny,rng);r.asked=[];
+      const first=m.turn;
+      while(m.phase!=='done'){
+        const team=m.turn,need=CATS.filter(c=>!m.medals[team][c]);
+        // A sensible player: collect missing categories, but take an easy repeat near the end of the total route.
+        const cat=style==='random'?CATS[Math.floor(rnd()*CATS.length)]:need.length&&standing(m,team).total<DUEL.winTotal-2?need[Math.floor(rnd()*need.length)]:CATS.reduce((a,b)=>levelFor(m,team,a)<=levelFor(m,team,b)?a:b);
+        pick(r,team,cat,now,tiny,rng);r.asked=[];
+        // Harder levels lower the chance a little.
+        const p=(team==='blue'?pb:pr)-.08*(m.q.level-1);
+        answer(r,team,m.q.no,rnd()<p?0:1,now,tiny);r.players.forEach(x=>x.seen=now);
+        now+=DUEL.revealMs+1;advance(r,now,tiny,rng);
+      }
+      turns+=m.turns;routes[m.route]++;if(m.winner===first)firstWins++;
+    }
+    rows.push({strength:pb+'/'+pr,style,turns:+(turns/N).toFixed(1),every:+(routes.every/N).toFixed(2),total:+(routes.total/N).toFixed(2),first:+(firstWins/N).toFixed(3)});
+  }
+  console.log(JSON.stringify(rows));
+  // Starting is worth a few points (reported to the owner); this only guards against it growing.
+  for(const r of rows)assert.ok(r.first<.66,'starting must not decide the match: '+r.first);
+});

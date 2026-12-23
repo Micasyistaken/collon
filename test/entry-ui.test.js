@@ -24,6 +24,6 @@ test('quiz entrance presents one primary start action and a quieter restart acti
 test('mode entrances and solving surfaces share task-specific layout classes',()=>{
   assert.match(html,/V\.sinav=id=>\{[\s\S]*?mode-entry/);
   assert.match(html,/V\.yolculuk=\(\)=>\{[\s\S]*?journey-entry/);
-  assert.match(html,/V\.duello=\(\)=>\{[\s\S]*?duel-entry/);
+  assert.match(html,/V\.duello=(\(\)|code)=>\{[\s\S]*?duel-entry/);
   assert.match(html,/class="run run-scene"/);
 });
