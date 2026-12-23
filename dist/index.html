@@ -1475,7 +1475,7 @@ body.hdark .tr-clock{color:#fff}
 @media(max-width:420px){.scene-entry,.scene-entry-content{min-height:570px}.scene-info-items{flex-wrap:wrap}.scene-info-item+.scene-info-item{padding-left:10px}.scene-actions .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/collon.css?v=electric-41">
+<link rel="stylesheet" href="assets/collon.css?v=electric-42">
 <link rel="stylesheet" href="assets/daily-games.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-a.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-b.css?v=20261214">
@@ -1997,16 +1997,24 @@ A.navback=()=>{
 const NAV=[['#/','Ana Sayfa','home'],['#/gunluk','Günlük','sun'],['#/kesfet','Keşfet','compass'],['#/modlar','Modlar','grid'],['#/siralamalar','Sıralamalar','trophy'],['#/gorevler','Görevler','tasks'],['#/magaza','Mağaza','bag']];
 function logo(sz){return `<span class="collon-mark" style="height:${sz}px;width:${Math.round(sz/2)}px" aria-hidden="true"></span>`}
 let CLOCK_TIMER=0;
-const turkeyTime=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
-function clockHtml(){return `<time class="tr-clock" id="tr-clock" aria-label="Türkiye saati"><span class="tr-clock-label" aria-hidden="true">TR</span><span class="tr-clock-digits" aria-hidden="true">${[...turkeyTime()].map((c,i)=>/\d/.test(c)?`<span class="clock-digit${i>=6?' clock-seconds':''}" data-clock-i="${i}"><span>${c}</span></span>`:`<span class="clock-separator${i>=5?' clock-seconds':''}">${c}</span>`).join('')}</span></time>`}
+function dailyResetTime(now=Date.now()){
+  const seconds=86400-Math.floor((now%86400000)/1000);
+  return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function resetLabel(){return window.collonI18n.current()==='tr'?'Yenilenme':'Reset'}
+function clockHtml(){return `<time class="tr-clock" id="tr-clock" data-i18n-ignore role="timer" aria-live="off"><span class="tr-clock-label" aria-hidden="true">${resetLabel()}</span><span class="tr-clock-digits" aria-hidden="true">${[...dailyResetTime()].map((c,i)=>/\d/.test(c)?`<span class="clock-digit${i>=6?' clock-seconds':''}" data-clock-i="${i}"><span>${c}</span></span>`:`<span class="clock-separator${i>=5?' clock-seconds':''}">${c}</span>`).join('')}</span></time>`}
 function initClock(){
   clearTimeout(CLOCK_TIMER);
   const root=$('#tr-clock');if(!root)return;
   const tick=()=>{
     if(!root.isConnected)return;
-    const value=turkeyTime(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    root.setAttribute('aria-label',`Türkiye saati ${value}`);
-    root.setAttribute('datetime',new Date().toISOString());
+    const value=dailyResetTime(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const label=root.querySelector('.tr-clock-label'),title=resetLabel();
+    if(label.textContent!==title)label.textContent=title;
+    const info=title==='Reset'?'Daily games reset at 00:00 UTC':'Günlük oyunlar 00.00 UTC’de yenilenir';
+    root.title=info;
+    root.setAttribute('aria-label',info+' · '+value);
+    root.setAttribute('datetime','PT'+value.replace(':','H').replace(':','M')+'S');
     [...value].forEach((digit,i)=>{
       if(!/\d/.test(digit))return;
       const cell=root.querySelector(`[data-clock-i="${i}"]`),current=cell?.querySelector('span:not(.digit-exit)');
@@ -2022,6 +2030,8 @@ function initClock(){
   };
   tick();
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)initClock()});
+window.addEventListener('collon:languagechange',initClock);
 function navMenuItems(key){
   if(key==='gunluk')return [...DAILY_FEATURED_IDS.map(id=>DAILY_MODES.find(mode=>mode.id===id)).map(m=>[`#/gunluk/${m.id}`,dailyModeTitle(m),'sun']),['#/gunluk',window.collonI18n.current()==='tr'?'Tüm günlük oyunlar':'All daily games','sun']];
   if(key==='kesfet')return MAINS().map(m=>[`#/kategori/${m.id}`,m.n,m]);
@@ -4220,18 +4230,45 @@ function enterDailyStage(id){
     document.body.style.removeProperty('--game-color');
   });
 }
-window.addEventListener('hashchange',()=>{
-  const from=launchOrigin;
+let activeGameTransition;
+function gameClip(box){
+  return `inset(${box.top}px ${innerWidth-box.right}px ${innerHeight-box.bottom}px ${box.left}px round 18px)`;
+}
+function returnClip(id){
+  const key=CSS.escape(id);
+  const targets=document.querySelectorAll(`.daily-tile[data-game="${key}"],.daily-fan-card[data-daily="${key}"],.home-daily-focus a[href="#/gunluk/${key}"]`);
+  for(const node of targets){
+    const box=node.getBoundingClientRect();
+    if(box.width&&box.height&&box.top>=0&&box.bottom<=innerHeight&&box.left>=0&&box.right<=innerWidth)return gameClip(box);
+  }
+  return 'inset(40% 36% 40% 36% round 18px)';
+}
+window.addEventListener('hashchange',event=>{
+  const from=launchOrigin,hash=location.hash,root=document.documentElement;
   launchOrigin=null;
-  if(!from||from.hash!==location.hash||performance.now()-from.time>1200||
-    !document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return route();
-  const {top,right,bottom,left}=from.box;
-  const root=document.documentElement;
-  root.style.setProperty('--launch-clip',`inset(${top}px ${innerWidth-right}px ${innerHeight-bottom}px ${left}px round 18px)`);
-  root.classList.add('launching');
-  const transition=document.startViewTransition(()=>{if(location.hash===from.hash)route()});
+  const id=app.querySelector('.daily-game[data-mini-game]')?.dataset.miniGame;
+  const leaving=id&&new URL(event.oldURL).hash.startsWith('#/gunluk/')&&['','#/','#/home','#/gunluk'].includes(hash.split('?')[0]);
+  const opening=from&&from.hash===hash&&performance.now()-from.time<=1200;
+  const previous=activeGameTransition;
+  if(previous){
+    previous.skipTransition();
+    activeGameTransition=null;
+    root.classList.remove('launching','leaving-game');
+    root.style.removeProperty('--launch-clip');
+  }
+  if((!opening&&!leaving)||!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return route();
+  if(!leaving)root.style.setProperty('--launch-clip',gameClip(from.box));
+  root.classList.add(leaving?'leaving-game':'launching');
+  const transition=document.startViewTransition(()=>{
+    if(location.hash!==hash||transition!==activeGameTransition)return;
+    route();
+    if(leaving)root.style.setProperty('--launch-clip',returnClip(id));
+  });
+  activeGameTransition=transition;
   transition.finished.finally(()=>{
-    root.classList.remove('launching');
+    if(activeGameTransition!==transition)return;
+    activeGameTransition=null;
+    root.classList.remove('launching','leaving-game');
     root.style.removeProperty('--launch-clip');
   });
 });

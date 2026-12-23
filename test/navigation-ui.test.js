@@ -5,8 +5,14 @@ import test from 'node:test';
 const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 const protocol=readFileSync(new URL('../AGENTS.md',import.meta.url),'utf8');
 
-test('Türkiye clock keeps separators fixed and animates changed digits only',()=>{
-  assert.match(html,/timeZone:'Europe\/Istanbul'/);
+test('Daily reset countdown keeps separators fixed and animates changed digits only',()=>{
+  const timer=Function(html.slice(html.indexOf('function dailyResetTime('),html.indexOf('function resetLabel('))+';return dailyResetTime')();
+  for(let day=0;day<365;day++){
+    const midnight=Date.UTC(2028,0,1+day);
+    assert.equal(timer(midnight-1),'00:00:01');
+    assert.equal(timer(midnight),'24:00:00');
+    assert.equal(timer(midnight+1000),'23:59:59');
+  }
   assert.match(html,/\$\{clockHtml\(\)\}<a class="brand"/);
   assert.match(html,/if\(!cell\|\|!current\|\|current\.textContent===digit\)return/);
   assert.match(html,/if\(reduce\|\|document\.hidden\)/);

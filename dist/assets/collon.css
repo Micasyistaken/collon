@@ -1398,3 +1398,20 @@ html[data-theme=light] body:not(.in-game) .top{background:#ffffffed;border-color
   [data-theme=light] .mqlist .mqb[id] .mqart{max-width:none;transform:scale(.8)}
 }
 @media(max-width:365px){[data-theme=light] .mqlist .mqb[id] .mqart{transform:scale(.65)}}
+
+/* Return the outgoing game to its tile while the destination stays still. */
+html.leaving-game::view-transition-new(root){animation:none;mix-blend-mode:normal;z-index:0}
+html.leaving-game::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:close-game .42s cubic-bezier(.4,0,.2,1) both}
+@keyframes close-game{
+  0%{clip-path:inset(0 round 0);opacity:1}
+  65%{opacity:1}
+  100%{clip-path:var(--launch-clip);opacity:0}
+}
+#tr-clock .tr-clock-label{letter-spacing:0;font-size:.7rem}
+#tr-clock .clock-seconds{display:inline-grid}
+@media(max-width:899px){#tr-clock{gap:4px}#tr-clock .tr-clock-label{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){html.leaving-game::view-transition-old(root){animation:none}}
+@media(min-width:900px) and (max-width:1400px){
+  #tr-clock{flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+  #tr-clock .tr-clock-label{font-size:.65rem;line-height:1.1}
+}
