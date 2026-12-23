@@ -30,10 +30,12 @@ test('hero card carousel keeps its dimensions and uses timed and explicit contro
   console.log('hero carousel behavior passed');
 });
 
-test('homepage discovery provides a daily pick, two rows of daily games and a link to the directory', () => {
+test('homepage discovery provides a fixed 1v1 entry, two rows of daily games and a link to the directory', () => {
   const home = html.slice(html.indexOf('V.home=()=>{'), html.indexOf('function searchHtml(q){'));
-  assert.match(home, /const utcDay=new Date\(\)\.toISOString\(\)\.slice\(0,10\)/);
-  assert.match(home, /data-a="homepick"/);
+  assert.match(home, /duelSpotlight\(tr\)/);
+  const spot = html.slice(html.indexOf('function duelSpotlight'),html.indexOf('V.home=()=>{'));
+  assert.ok(spot.includes('href="#/duello"') && spot.includes('href="#/gunluk"'));
+  assert.ok(!home.includes('homepick'));
   assert.doesNotMatch(home, /Bu hafta öne çıkanlar|İlgi alanından başla|home-feed-list/);
   assert.match(home, /mountGameGrid\(grid,tr,2\)/);
   assert.match(home, /games-more.*href="#\/gunluk"/);

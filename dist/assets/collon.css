@@ -1415,3 +1415,21 @@ html.leaving-game::view-transition-old(root){z-index:1;mix-blend-mode:normal;ani
   #tr-clock{flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
   #tr-clock .tr-clock-label{font-size:.65rem;line-height:1.1}
 }
+
+[data-theme] .home-daily.duel-spotlight{grid-template-columns:1fr 1fr;align-items:center}
+.duel-spotlight .home-daily-copy h2{letter-spacing:-.045em}
+[data-theme] #app .duel-spotlight .duel-link{background:#5dfbc2;color:#10142a;min-height:48px;margin-right:20px;min-width:160px}
+.duel-spotlight .home-daily-all{text-decoration:underline;text-underline-offset:4px}
+.duel-matchup{display:flex;align-items:center;justify-content:center;isolation:isolate;padding:12px 0}
+.duel-matchup>div{display:grid;justify-items:center;width:min(43%,154px);padding:4% 2% 5%;color:white;font-size:clamp(.78rem,1.4vw,1rem);font-weight:750;background:#12264c;border:2px solid var(--brand-mint);border-radius:16%;transform:rotate(-8deg);box-shadow:0 6px var(--brand-mint)}
+.duel-matchup>div:last-child{transform:rotate(8deg);background:#331b51;border-color:#ffad77;box-shadow:0 6px #ffad77}
+.duel-matchup svg{width:88%;aspect-ratio:1}
+.duel-matchup strong{z-index:1;color:white;font-size:clamp(28px,4.2vw,58px);letter-spacing:-.09em;font-weight:950;font-style:italic;margin:0 -4%;text-shadow:0 3px 0 #10142a}
+@media(max-width:700px){
+  [data-theme] .home-daily.duel-spotlight{grid-template-columns:1fr;gap:16px}
+  .duel-matchup{grid-row:1;width:min(100%,290px);justify-self:center}
+  .duel-matchup svg{width:66%}
+  .duel-spotlight .home-daily-copy{text-align:center}
+  [data-theme] .duel-spotlight .home-daily-copy p{margin-inline:auto}
+  [data-theme] #app .duel-spotlight .duel-link{display:flex;margin:0}
+}

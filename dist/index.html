@@ -1475,7 +1475,7 @@ body.hdark .tr-clock{color:#fff}
 @media(max-width:420px){.scene-entry,.scene-entry-content{min-height:570px}.scene-info-items{flex-wrap:wrap}.scene-info-item+.scene-info-item{padding-left:10px}.scene-actions .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/collon.css?v=electric-42">
+<link rel="stylesheet" href="assets/collon.css?v=duel-01">
 <link rel="stylesheet" href="assets/daily-games.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-a.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-b.css?v=20261214">
@@ -2435,16 +2435,22 @@ function exCard(c){
     <b>${esc(c.n)}</b><span>${gl('arrow',20)}</span>
   </a>`;
 }
-let HOME_PICK_ID=null;
-function homeDailyFocus(mode){
-  const tr=window.collonI18n.current()==='tr',[tone,ink]=dailyCardTone(mode);
-  return `<div class="home-daily-art" style="--c:${tone};color:${ink}"><svg aria-hidden="true" viewBox="0 0 24 24" width="60%" fill="currentColor"><path d="${(covers[mode.id]||covers.orbs)[1]}"/></svg></div><div class="home-daily-info"><span class="home-daily-sub">${tr?'Bugünün oyunu':'Today’s game'}</span><h3>${esc(dailyModeTitle(mode))}</h3><p>${esc(dailyModeLead(mode))}</p><a class="btn sun" href="#/gunluk/${mode.id}">${tr?'Şimdi oyna':'Play now'} ${gl('arrow',18)}</a></div>`;
+function duelSpotlight(tr){
+  return `<section class="home-daily duel-spotlight" aria-labelledby="duel-heading" data-i18n-ignore>
+    <div class="home-daily-copy">
+      <span class="pick-label">${tr?'REKABET MODU':'COMPETITIVE MODE'}</span>
+      <h2 id="duel-heading">${tr?'1v1 Düello':'1v1 Duel'}</h2>
+      <p>${tr?'5 tur, 5 farklı konu. Her doğru cevap 10 puan. Eşitlikte hızlı olan kazanır.':'5 rounds, 5 topics. Earn 10 points per correct answer. Speed breaks a tie.'}</p>
+      <a class="btn duel-link" href="#/duello">${tr?'Düelloya gir':'Enter duel'} ${gl('arrow',18)}</a>
+      <a class="home-daily-all" href="#/gunluk">${tr?'Tüm günlük oyunlar':'All daily games'}</a>
+    </div>
+    <div class="duel-matchup" aria-hidden="true">
+      <div><svg viewBox="0 0 100 100">${AVA.av3}</svg><span>${tr?'Sen':'You'}</span></div>
+      <strong>VS</strong>
+      <div><svg viewBox="0 0 100 100">${AVA.av1}</svg><span>${tr?'Demo rakip':'Demo rival'}</span></div>
+    </div>
+  </section>`;
 }
-
-A.homepick=()=>{
-  const modes=DAILY_MODES.filter(mode=>mode.playable&&mode.id!==HOME_PICK_ID);if(!modes.length)return;
-  const mode=rnd(modes);HOME_PICK_ID=mode.id;const el=$('#home-daily-focus');if(el)el.innerHTML=homeDailyFocus(mode);
-};
 
 V.home=()=>{
   const u=U();
@@ -2453,9 +2459,7 @@ V.home=()=>{
   let h=`<div id="sr" aria-live="polite"></div><div class="sstrip"><div><b data-n="${pub.length}">0</b><span>Quiz</span></div><div><b data-n="${DB.cats.length}">0</b><span>Kategori</span></div><div><b data-n="${pub.reduce((s,q)=>s+q.qs.length,0)}">0</b><span>Soru</span></div></div><div class="hero-discover desktop"><a href="#/kesfet">Daha fazlasını keşfet ${gl('arrow',18)}</a></div>`;
   if(u&&u.resume){const q=quiz(u.resume.quizId);if(readyQuiz(q))h+=`<section class="hsec" style="margin-top:40px"><div class="card row between"><div><p class="eyebrow">Kaldığın yerden devam et</p><h3>${esc(q.t)}</h3><span class="mut sm">Soru ${u.resume.i+1} / ${q.qs.length}</span></div><a class="btn pri" href="#/oyna/${q.id}">Devam et</a></div></section>`}
   const tr=window.collonI18n.current()==='tr';
-  const utcDay=new Date().toISOString().slice(0,10);
-  const dailyModes=DAILY_MODES.filter(mode=>mode.playable),daily=dailyModes[Math.floor(Date.parse(utcDay+'T00:00:00Z')/864e5)%dailyModes.length];HOME_PICK_ID=daily?.id||null;
-  if(daily)h+=`<section class="home-daily" aria-labelledby="home-daily-title" data-i18n-ignore><div class="home-daily-copy"><span class="pick-label">${tr?'GÜNLÜK SEÇİM':'DAILY PICK'}</span><h2 id="home-daily-title">${tr?'İlk hamle senin.':'Your move.'}</h2><p>${tr?'Önerilen oyuna dal ya da şansına başka bir oyun çek.':'Play today’s pick or draw another game.'}</p><button class="home-pick-btn" type="button" data-a="homepick">${tr?'Başka oyun çek':'Draw another game'} ${gl('arrow',16)}</button><a class="home-daily-all" href="#/gunluk">${tr?'Tüm günlük oyunlar':'All daily games'} ${gl('arrow',16)}</a></div><div class="home-daily-focus" id="home-daily-focus" aria-live="polite">${homeDailyFocus(daily)}</div></section>`;
+  h+=duelSpotlight(tr);
   const qsb=`<a class="qsb" href="#/kesfet?f=1" aria-label="Quiz ara">${gl('search',26)}<span class="qst"><b>Quiz ara</b><em>Quiz, konu veya kategori adı yaz</em></span><span class="qsa">${gl('arrow',22)}</span></a>`;
   h+=`<section class="daily-directory home-games" aria-label="${tr?'Günlük oyunlar':'Daily games'}">
     ${qsb}
@@ -2470,7 +2474,7 @@ V.home=()=>{
   const grid=$('.home-games .daily-tile-grid');
   const {allTiles}=mountGameGrid(grid,tr,2);
   import('./assets/daily-journey.js?v=gallery11').then(({homeProgress})=>{
-    if(grid.isConnected)homeProgress(allTiles,dailyModes,tr);
+    if(grid.isConnected)homeProgress(allTiles,DAILY_MODES.filter(mode=>mode.playable),tr);
   });
 
   countUp();
@@ -3108,30 +3112,30 @@ A.jstart=()=>{
 /* --- düello (demo rakip) --- */
 V.duello=()=>{
   enterDailyStage('duello');
-  const u=U();
+  const u=U(),tr=window.collonI18n.current()==='tr';
   setApp(`<div class="duel-entry"><p class="eyebrow">1’e 1 düello</p><h1>Rakibini bul</h1>
    <div class="versus"><strong>${u?esc(u.name):'Sen'}</strong><i>VS</i><strong>Rakip</strong></div>
-   <div class="grid g2"><div class="card"><h3 class="row">${gl('swords',22)} Sıralamalı düello</h3><p class="mut">Beceri puanı yakın biriyle 5 tur, her turda farklı bir alan. Her doğru 10 puan. Eşitlikte toplam cevaplama süresi belirler.</p>${u?`<button class="btn pri" data-a="duel" data-m="ranked">Eşleşme ara</button>`:'<a class="btn pri" href="#/giris">Giriş yap</a>'}</div>
+   <div class="grid g2"><div class="card"><h3 class="row">${gl('swords',22)} <span data-i18n-ignore>${tr?'Antrenman düellosu':'Practice duel'}</span></h3><p class="mut" data-i18n-ignore>${tr?'Demo rakibe karşı 5 farklı konuda yarış. Her doğru cevap 10 puan. Eşitlikte toplam cevap süresi kısa olan kazanır.':'Face a demo rival across 5 topics. Each correct answer earns 10 points. The fastest total time wins a tie.'}</p>${u?`<button class="btn pri" data-a="duel" data-m="ranked">Eşleşme ara</button>`:`<button class="btn pri" data-i18n-ignore data-a="duel" data-m="guest">${tr?'Misafir olarak oyna':'Play as guest'}</button>`}</div>
    <div class="card"><h3 class="row">${gl('users',22)} Arkadaşla özel düello</h3><p class="mut">Kredi kazandırmaz, beceri puanını değiştirmez. Arkadaşlar sekmesinden davet gönderebilirsin.</p>${u?'<a class="btn out" href="#/profil/arkadaslar">Arkadaşlara git</a>':'<a class="btn out" href="#/giris">Giriş yap</a>'}</div></div>
    <p class="demo-note">Bu sürümde demo rakiple oynanır. Demo maçlar kredi vermez ve beceri puanını değiştirmez.</p></div>`);
 };
 A.duel=t=>duelRun(t.dataset.m||'friend');
 function duelRun(mode){
   if(!document.body.classList.contains('in-game'))enterDailyStage('duello');
-  const u=U();if(!u)return go('#/giris');
+  const u=U(),tr=window.collonI18n.current()==='tr';if(!u&&mode!=='guest')return go('#/giris');
   const areas=liveAreas(['Bilim','Genel Kültür','Tarih','Spor','Coğrafya'].map(n=>MAINS().find(c=>c.n===n)?.id).filter(Boolean),Math.floor(Math.random()*9));
   const names=areas.map(id=>cat(id).n),qs=areas.length===5&&areaQuestions(areas,pool=>rnd(pool));
   if(!qs)return toast('Sorular yükleniyor. Birazdan yeniden dene.');
   const D={r:0,me:0,op:0,tm:0,to:0,ans:null,opA:null,phase:'wait',ms:0,start:0,opMs:0};
   const sec=DB.s.duelSec;
   const intro=eqItem(u,'intro');
-  setApp(`<div class="card" style="text-align:center;max-width:520px;margin:30px auto"><div class="spinner"></div><h2 style="margin-top:18px">Rakip aranıyor…</h2><p class="mut">Beceri puanın: ${u.skill}</p><button class="btn out" data-a="dquit">Vazgeç</button></div>`);
+  if(u)setApp(`<div class="card" style="text-align:center;max-width:520px;margin:30px auto"><div class="spinner"></div><h2 style="margin-top:18px">Rakip aranıyor…</h2><p class="mut">Beceri puanın: ${u.skill}</p><button class="btn out" data-a="dquit">Vazgeç</button></div>`);
   CUR={abort(){}, dquit(){go('#/duello')}};
   later(()=>{
     if(!CUR)return;
-    setApp(`<div class="card" style="max-width:560px;margin:30px auto"><div class="vs"><div>${avatar(u,64)}<br><b>${nameHtml(u)}</b></div><b class="${intro?intro.d.k:''}" style="font-size:2rem">VS</b><div><span class="av" style="width:64px;height:64px"><svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true">${AVA.av1}</svg></span><br><b>Demo Rakip</b></div></div><p class="mut" style="text-align:center;margin-top:14px">${mode==='ranked'?'Sıralamalı':'Özel'} demo maç · kredi ve puan etkilenmez</p></div>`);
+    setApp(`<div class="card" style="max-width:560px;margin:30px auto"><div class="vs"><div>${avatar(u,64)}<br><b>${u?nameHtml(u):tr?'Misafir':'Guest'}</b></div><b class="${intro?intro.d.k:''}" style="font-size:2rem">VS</b><div><span class="av" style="width:64px;height:64px"><svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true">${AVA.av1}</svg></span><br><b>Demo Rakip</b></div></div><p class="mut" style="text-align:center;margin-top:14px">${!u?(tr?'Misafir maçı · Demo rakip':'Guest match · Demo rival'):(mode==='ranked'?'Sıralamalı':'Özel')+' demo maç · kredi ve puan etkilenmez'}</p></div>`);
     later(round,1800);
-  },1800);
+  },u?1800:0);
   function round(){
     if(!CUR)return;D.phase='ans';D.ans=null;D.start=Date.now();D.end=D.start+sec*1000;
     const q=qs[D.r],opOk=Math.random()<.6,opDelay=2000+Math.random()*(sec*600);
@@ -3171,10 +3175,13 @@ function duelRun(mode){
   CUR.dnext=()=>{if(D.r>=4)finish('done');else{D.r++;round()}};
   CUR.dquit2=()=>finish('drop');
   function finish(why){
-    CUR=null;u.duels++;act(u,'Düello oynadı (demo)');
+    CUR=null;
     const win=D.me>D.op||(D.me===D.op&&D.tm<D.to),draw=D.me===D.op&&D.tm===D.to;
-    if(why==='done'){bump('duel');if(win&&!draw){u.dw=(u.dw||0)+1;bump('duelwin')}}
-    checkBadges();save();
+    if(u){
+      u.duels++;act(u,'Düello oynadı (demo)');
+      if(why==='done'){bump('duel');if(win&&!draw){u.dw=(u.dw||0)+1;bump('duelwin')}}
+      checkBadges();save();
+    }
     setApp(`<div class="run"><div class="card" style="text-align:center"><p class="eyebrow">${why==='drop'?'Bağlantı koptu · maç bitti':'Maç bitti'}</p><h1>${why==='drop'?'Maç yarıda kaldı':(draw?'Berabere':win?'Kazandın!':'Rakip kazandı')}</h1>
      <div class="score">${D.me*10} – ${D.op*10}</div><p class="mut">Toplam süre: ${(D.tm/1000).toFixed(1)} sn – ${(D.to/1000).toFixed(1)} sn</p>
      <p class="tag">Demo maç: kredi ve beceri puanı değişmedi</p><div class="row" style="justify-content:center;margin-top:12px"><a class="btn pri" href="#/duello">Düelloya dön</a></div></div></div>`);
@@ -4210,7 +4217,7 @@ let launchOrigin;
 document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#/gunluk/"],a[href^="#/sinav"],a[href="#/alfabe"],a[href="#/yolculuk"],a[href="#/duello"]');
   if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-  const box=(link.closest('.daily-tile,.daily-fan-card,.home-daily-focus,.next-stripe')||link).getBoundingClientRect();
+  const box=(link.closest('.daily-tile,.daily-fan-card,.duel-spotlight,.next-stripe')||link).getBoundingClientRect();
   launchOrigin={hash:link.hash,box,time:performance.now()};
 },true);
 function enterDailyStage(id){
