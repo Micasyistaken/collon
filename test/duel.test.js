@@ -163,27 +163,106 @@ test('duel redis store: get, set with expiry, delete and lock over the REST API'
 
 test('duel: simulated matches at several strengths',()=>{
   const rows=[];
-  for(const [pb,pr,style] of [[.5,.5,'collect'],[.7,.7,'collect'],[.85,.85,'collect'],[.7,.5,'collect'],[.7,.7,'random'],[.85,.85,'random']]){
-    let turns=0,routes={every:0,total:0},firstWins=0,N=2000,s=12345;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(const lastTurn of [false,true])for(const [pb,pr,style] of [[.5,.5,'collect'],[.7,.7,'collect'],[.85,.85,'collect'],[.7,.5,'collect'],[.7,.7,'random'],[.85,.85,'random']]){
+    const cfg={...DUEL,lastTurn};
+    let turns=0,routes={every:0,total:0,tiebreak:0,draw:0},firstWins=0,N=2000,s=12345;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
     const rng={int:n=>Math.floor(rnd()*n)};
     for(let g=0;g<N;g++){
-      const r=room(),m=startMatch(r,0,rng);let now=DUEL.coinMs;advance(r,now,tiny,rng);r.asked=[];
+      const r=room(),m=startMatch(r,0,rng,cfg);let now=DUEL.coinMs;advance(r,now,tiny,rng,cfg);r.asked=[];
       const first=m.turn;
       while(m.phase!=='done'){
+        if(m.phase==='tie'){
+          // Both answer the same level-2 question; the server's receive time settles two right answers.
+          r.asked=[];const at=m.q.at;
+          for(const team of ['blue','red'])answer(r,team,m.q.no,rnd()<(team==='blue'?pb:pr)-.08?0:1,at+Math.floor(rnd()*8000),tiny,cfg);
+          r.players.forEach(x=>x.seen=now);now=Math.max(now,m.until)+DUEL.revealMs+1;advance(r,now,tiny,rng,cfg);continue;
+        }
         const team=m.turn,need=CATS.filter(c=>!m.medals[team][c]);
         // A sensible player: collect missing categories, but take an easy repeat near the end of the total route.
         const cat=style==='random'?CATS[Math.floor(rnd()*CATS.length)]:need.length&&standing(m,team).total<DUEL.winTotal-2?need[Math.floor(rnd()*need.length)]:CATS.reduce((a,b)=>levelFor(m,team,a)<=levelFor(m,team,b)?a:b);
-        pick(r,team,cat,now,tiny,rng);r.asked=[];
+        pick(r,team,cat,now,tiny,rng,cfg);r.asked=[];
         // Harder levels lower the chance a little.
         const p=(team==='blue'?pb:pr)-.08*(m.q.level-1);
-        answer(r,team,m.q.no,rnd()<p?0:1,now,tiny);r.players.forEach(x=>x.seen=now);
-        now+=DUEL.revealMs+1;advance(r,now,tiny,rng);
+        answer(r,team,m.q.no,rnd()<p?0:1,now,tiny,cfg);r.players.forEach(x=>x.seen=now);
+        now+=DUEL.revealMs+1;advance(r,now,tiny,rng,cfg);
       }
-      turns+=m.turns;routes[m.route]++;if(m.winner===first)firstWins++;
+      turns+=m.turns;routes[m.reason==='draw'?'draw':m.route]++;if(m.winner===first)firstWins++;
     }
-    rows.push({strength:pb+'/'+pr,style,turns:+(turns/N).toFixed(1),every:+(routes.every/N).toFixed(2),total:+(routes.total/N).toFixed(2),first:+(firstWins/N).toFixed(3)});
+    // first: share of all matches the starter wins; firstOfDecided leaves draws out.
+    rows.push({lastTurn,strength:pb+'/'+pr,style,turns:+(turns/N).toFixed(1),every:+(routes.every/N).toFixed(2),total:+(routes.total/N).toFixed(2),tiebreak:+(routes.tiebreak/N).toFixed(3),draw:+(routes.draw/N).toFixed(3),first:+(firstWins/N).toFixed(3),firstOfDecided:+(firstWins/(N-routes.draw)).toFixed(3)});
   }
   console.log(JSON.stringify(rows));
   // Starting is worth a few points (reported to the owner); this only guards against it growing.
   for(const r of rows)assert.ok(r.first<.66,'starting must not decide the match: '+r.first);
+  // With the last turn the starter's edge must shrink at every strength.
+  for(const r of rows.filter(x=>x.lastTurn)){const before=rows.find(x=>!x.lastTurn&&x.strength===r.strength&&x.style===r.style);assert.ok(r.firstOfDecided<before.first,`${r.strength} ${r.style}: ${r.firstOfDecided} vs ${before.first}`)}
+});
+
+// Last turn and tiebreak. near(): blue (the starter, coin 'blue') one medallion from 12, red as given.
+const near=(red)=>{const r=room(),m=startMatch(r,0,seq(0,0));r.players.forEach(p=>p.seen=1e9);advance(r,DUEL.coinMs,tiny,seq(0));
+  m.medals.blue={spor:DUEL.winTotal-1};m.medals.red=red;return {r,m}};
+const turnOf=(r,m,cat,right,now)=>{r.asked=[];assert.equal(pick(r,m.turn,cat,now,tiny,seq(0)),null);assert.equal(answer(r,m.turn,m.q.no,right?0:1,now,tiny),null);advance(r,m.until+1,tiny,seq(0))};
+
+test('duel last turn: the starter wins at once when the rival cannot finish with one medallion',()=>{
+  const {r,m}=near({spor:5});turnOf(r,m,'spor',true,DUEL.coinMs);
+  assert.equal(m.phase,'done');assert.equal(m.winner,'blue');assert.equal(m.route,'total');assert.equal(m.final,false);
+});
+
+test('duel last turn: the rival at match point gets one turn; a miss hands the starter the win',()=>{
+  const {r,m}=near({spor:DUEL.winTotal-1});turnOf(r,m,'spor',true,DUEL.coinMs);
+  assert.equal(m.winner,null);assert.equal(m.turn,'red');assert.equal(m.phase,'pick');assert.equal(m.final,true);
+  const v=view(r,1,DUEL.coinMs,tiny);assert.equal(v.match.final.team,'red');
+  turnOf(r,m,'spor',false,m.until-1);
+  assert.equal(m.phase,'done');assert.equal(m.winner,'blue');assert.equal(m.route,'total');assert.equal(m.reason,'medals');
+});
+
+test('duel last turn: a rival who completes the every-category route on the last turn also forces a tiebreak',()=>{
+  const red=Object.fromEntries(CATS.slice(0,8).map(c=>[c,1]));
+  const {r,m}=near(red);turnOf(r,m,'spor',true,DUEL.coinMs);
+  assert.equal(m.final,true);
+  turnOf(r,m,CATS[8],true,m.until-1);
+  assert.equal(m.phase,'tie');assert.equal(m.q.tie,true);assert.equal(m.tie.round,1);assert.equal(m.q.asked,DUEL.tieLevel);
+});
+
+test('duel last turn: the second player finishing first wins at once, no extra turn',()=>{
+  const r=room(),m=startMatch(r,0,seq(0,1));r.players.forEach(p=>p.seen=1e9);advance(r,DUEL.coinMs,tiny,seq(0));
+  assert.equal(m.turn,'red');turnOf(r,m,'spor',false,DUEL.coinMs);
+  m.medals.blue={spor:DUEL.winTotal-1};m.medals.red={spor:DUEL.winTotal-1};
+  turnOf(r,m,'spor',true,m.until-1);
+  assert.equal(m.phase,'done');assert.equal(m.winner,'blue');assert.equal(m.final,false);
+});
+
+const toTie=()=>{const {r,m}=near({spor:DUEL.winTotal-1});turnOf(r,m,'spor',true,DUEL.coinMs);turnOf(r,m,'spor',true,m.until-1);assert.equal(m.phase,'tie');return {r,m}};
+
+test('duel tiebreak: one right answer wins; answers stay hidden until both are in',()=>{
+  const {r,m}=toTie(),t0=m.q.at;
+  assert.equal(answer(r,'red',m.q.no,1,t0+1000,tiny),null);
+  assert.equal(answer(r,'red',m.q.no,0,t0+1200,tiny),'already-answered');
+  const vb=view(r,0,t0+1000,tiny),json=JSON.stringify(vb);
+  assert.equal(vb.match.tie.answered.red,true);assert.equal(vb.match.tie.mine,null);assert.ok(!/"choice"/.test(json),json);
+  assert.ok(!('a' in vb.match.q)&&!vb.match.q.src&&!('answer' in vb.match.q),'the open tiebreak question carries no answer');
+  assert.equal(answer(r,'blue',m.q.no,0,t0+3000,tiny),null);
+  assert.equal(m.phase,'reveal');assert.equal(m.last.winner,'blue');advance(r,m.until+1,tiny,seq(0));
+  assert.equal(m.phase,'done');assert.equal(m.winner,'blue');assert.equal(m.reason,'tiebreak');
+});
+
+test('duel tiebreak: two right answers go to the faster one, by the time the server received them',()=>{
+  const {r,m}=toTie(),t0=m.q.at;
+  answer(r,'blue',m.q.no,0,t0+4000,tiny);answer(r,'red',m.q.no,0,t0+2500,tiny);
+  assert.equal(m.last.winner,'red');assert.deepEqual(m.last.ms,{blue:4000,red:2500});advance(r,m.until+1,tiny,seq(0));assert.equal(m.winner,'red');
+});
+
+test('duel tiebreak: two misses or silence bring another question, and after the last one a draw',()=>{
+  const {r,m}=toTie();
+  answer(r,'blue',m.q.no,1,m.q.at+100,tiny);answer(r,'red',m.q.no,2,m.q.at+100,tiny);
+  assert.equal(m.last.winner,null);advance(r,m.until+1,tiny,seq(0));
+  assert.equal(m.phase,'tie');assert.equal(m.tie.round,2);
+  // Nobody answers: the timer closes the round.
+  for(let i=2;i<=DUEL.tieRounds;i++){r.asked=[];advance(r,m.until+1,tiny,seq(0));if(m.phase==='reveal')advance(r,m.until+1,tiny,seq(0))}
+  assert.equal(m.phase,'done');assert.equal(m.winner,null);assert.equal(m.reason,'draw');assert.equal(m.tie.round,DUEL.tieRounds);
+});
+
+test('duel tiebreak: a player who leaves during it loses',()=>{
+  const {r,m}=toTie();r.players[1].seen=m.q.at-DUEL.awayMs-1;advance(r,m.q.at+1,tiny,seq(0));
+  assert.equal(m.phase,'done');assert.equal(m.reason,'left');assert.equal(m.winner,'blue');
 });

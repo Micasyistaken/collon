@@ -120,3 +120,11 @@ button.dm-opt:hover:not(:disabled){border-color:var(--brand-action)}
   .dm-turn{font-size:.72rem}
 }
 @media (max-width:380px){.dm-cats{grid-template-columns:1fr}.dm-code span{width:44px;height:52px;font-size:1.6rem}}
+
+/* Last turn and tiebreak */
+.dm-banner{margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink,currentColor) 22%,transparent);line-height:1.45}
+.dm-banner strong{margin-right:6px}
+.dm-opt.is-chosen{outline:2px solid currentColor;outline-offset:-2px}
+.dm-tie-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.dm-tie-list li{display:flex;align-items:center;gap:8px}
+.dm-tie-list .dm-mark{width:14px;height:14px;flex:none}

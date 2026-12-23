@@ -18,6 +18,11 @@ export const DUEL={
   // A player's level in a category is their medallions there + 1, up to maxLevel. Level 1 is the normal duel level:
   // a well-known subject, not a giveaway. A wrong answer leaves the level where it was.
   maxLevel:4,
+  // The starter has had one turn more when they finish a route: if one medallion could still finish a route for the
+  // second player, that player gets a last turn. Matching it leads to a tiebreak question for both, at tieLevel, up to
+  // tieRounds times; then the match is a draw.
+  tieRounds:5,
+  tieLevel:2,
   answerMs:20000,   // time to answer a question
   pickMs:15000,     // time to choose a category; when it runs out a random open category is chosen
   coinMs:3600,      // the coin flip shown to both players

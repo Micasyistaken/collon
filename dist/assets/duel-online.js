@@ -26,7 +26,12 @@ const T={
     rematch:'Rövanş',rematchWait:'Rövanş isteğin gönderildi, rakibin bekleniyor.',rematchAsk:'Rakibin rövanş istiyor.',lobby:'Lobiye dön',leave:'Düellodan çık',leaveAsk:'Düellodan çıkarsan maçı kaybedersin. Çıkılsın mı?',
     otherTab:'Bu düello başka bir sekmede açık.',takeover:'Buradan devam et',expired:'Bu oda kapandı.',noRoom:'Bu kodla açık oda bulunamadı.',full:'Bu oda dolu.',
     offline:'Sunucuya ulaşılamıyor. Yeniden deneniyor…',notReady:'Çevrimiçi düello bu sunucuda henüz açılmadı.',seconds:'saniye',reconnect:'Maçına geri döndün.',levelHelp:'Seviye: bu kategoride bir sonraki sorunun zorluğu',
-    gone:'Rakibin bağlantısı koptu, bekleniyor…',youWord:'sen',theyWord:'rakibin'},
+    gone:'Rakibin bağlantısı koptu, bekleniyor…',youWord:'sen',theyWord:'rakibin',
+    rule5:'Başlayan oyuncu bitirdiğinde rakibi tek madalyonla bitirebilecek durumdaysa son bir tur hakkı alır; o da bitirirse eşitlik sorusu gelir.',
+    lastTurn:'Son tur hakkı',lastYou:'Rakibin bitirdi, ama ilk sıra ondaydı. Bu turu bilirsen eşitlik sorusu gelir.',lastThey:'İlk sıra sendeydi, bu yüzden rakibin son bir tur alıyor. Bilirse eşitlik sorusu gelir.',
+    tie:'Eşitlik sorusu {r}/{m}',tieNote:'Aynı soru ikinize birden. Tek doğru bilen kazanır; ikiniz de bilirseniz önce cevaplayan.',tieSent:'Cevabın alındı. Rakibin bekleniyor.',tieTheyIn:'Rakibin cevapladı.',
+    tieYou:'Eşitlik sorusunu sen kazandın.',tieThey:'Eşitlik sorusunu rakibin kazandı.',tieFast:'İkiniz de bildiniz; daha hızlı olan kazandı ({a} sn – {b} sn).',tieAgain:'Kazanan çıkmadı. Yeni bir eşitlik sorusu geliyor.',
+    draw:'Berabere',drawWhy:'Eşitlik sorularında kazanan çıkmadı.',byTie:'Eşitlik sorusunu kazandı.',youAns:'Sen',theyAns:'Rakibin',noAns:'cevap yok'},
   en:{title:'1v1 Duel',lead:'Take turns to pick a category, answer its question and collect its medallion. First to hold a medallion in every category, or 12 in total, wins.',
     as:'Playing as {n}',guestNote:'You are playing as a guest.',login:'Sign in',search:'Find a player',searchNote:'You are matched with someone searching at the same time.',
     create:'Create a room',createNote:'You get a code; a friend joins with it.',join:'Join with a code',code:'Room code',joinBtn:'Join',
@@ -45,7 +50,12 @@ const T={
     rematch:'Rematch',rematchWait:'Rematch asked, waiting for your rival.',rematchAsk:'Your rival wants a rematch.',lobby:'Back to the lobby',leave:'Leave the duel',leaveAsk:'Leaving loses the match. Leave?',
     otherTab:'This duel is open in another tab.',takeover:'Continue here',expired:'This room has closed.',noRoom:'No open room has this code.',full:'This room is full.',
     offline:'Can’t reach the server. Trying again…',notReady:'Online duels are not switched on for this server yet.',seconds:'seconds',reconnect:'You are back in your match.',levelHelp:'Level: how hard your next question in this category is',
-    gone:'Your rival lost connection, waiting…',youWord:'you',theyWord:'your rival'}
+    gone:'Your rival lost connection, waiting…',youWord:'you',theyWord:'your rival',
+    rule5:'If the starter finishes and their rival could finish with one more medallion, the rival gets a last turn; if they finish too, a tiebreak question follows.',
+    lastTurn:'Last turn',lastYou:'Your rival has finished, but they went first. Answer this one right and a tiebreak question follows.',lastThey:'You went first, so your rival gets a last turn. If they get it right, a tiebreak question follows.',
+    tie:'Tiebreak {r}/{m}',tieNote:'The same question for both of you. The only right answer wins; if you both get it, the faster one does.',tieSent:'Answer received. Waiting for your rival.',tieTheyIn:'Your rival has answered.',
+    tieYou:'You won the tiebreak.',tieThey:'Your rival won the tiebreak.',tieFast:'You both got it; the faster answer won ({a} s – {b} s).',tieAgain:'No winner yet. Another tiebreak question is coming.',
+    draw:'Draw',drawWhy:'The tiebreak questions found no winner.',byTie:'Won the tiebreak.',youAns:'You',theyAns:'Your rival',noAns:'no answer'}
 };
 
 // Medallion glyphs, drawn for Collon (24×24, stroked in white on the category colour).
@@ -159,7 +169,7 @@ export function mountDuel(host,hooks={}){
       </div>
       <section class="dm-rules"><h2>${t('rules')}</h2>
         <div class="dm-routes"><p>${medalRow()}<strong>${t('win1')}</strong></p><p><span class="dm-twelve">12</span><strong>${t('win2')}</strong></p></div>
-        <ol><li>${t('rule1')}</li><li>${t('rule2')}</li><li>${t('rule3')}</li><li>${t('rule4')}</li></ol>
+        <ol><li>${t('rule1')}</li><li>${t('rule2')}</li><li>${t('rule3')}</li><li>${t('rule4')}</li><li>${t('rule5')}</li></ol>
         ${hooks.practice?`<button class="dm-link" data-a="duel" data-m="${u?'ranked':'guest'}">${t('practice')}</button>`:''}</section>`;
   }
   const medalRow=()=>`<span class="dm-row" aria-hidden="true">${DUEL.categories.map(c=>medal(c.id,{size:26})).join('')}</span>`;
@@ -180,7 +190,7 @@ export function mountDuel(host,hooks={}){
   const catName=c=>CATEGORY[c][lang()];
 
   function playerCard(team){
-    const m=state.match,p=state.room.players.find(x=>x.team===team),s=m.standing[team],on=m.phase!=='done'&&m.turn===team&&m.phase!=='coin';
+    const m=state.match,p=state.room.players.find(x=>x.team===team),s=m.standing[team],on=['pick','answer','reveal'].includes(m.phase)&&!m.last?.tie&&m.turn===team;
     const medals=m.medals[team];
     return `<section class="dm-player is-${team}${on?' is-on':''}${s.point?' is-point':''}" aria-label="${t(team)}: ${esc(p?.name)}">
       <header><span class="dm-team">${teamMark(team)}${t(team)}</span>${on?`<span class="dm-turn">${t('turn')}</span>`:''}</header>
@@ -199,9 +209,13 @@ export function mountDuel(host,hooks={}){
         return `<button class="dm-cat" data-pick="${c.id}" data-focus="cat-${c.id}" ${i===0?'data-autofocus="pick-'+m.turns+'"':''} style="--tone:${c.tone}">${medal(c.id,{size:40,dim:false})}<span class="dm-cat-name">${esc(c[lang()])}</span><span class="dm-cat-meta"><span title="${t('levelHelp')}">${t('level',{n:l})}</span>${n?`<span>${t('owned',{n})}</span>`:''}</span></button>`}).join('')}</div></div>`;
     else if(m.phase==='pick')stage=`<div class="dm-stage dm-center"><header class="dm-stage-head"><h2>${t('theyPick')}</h2>${timerHtml(m.until)}</header><p class="dm-sub">${medalRow()}</p></div>`;
     else if(m.phase==='answer'&&m.q)stage=question(m.q,mineTurn,null);
+    else if(m.phase==='tie'&&m.q)stage=tieQuestion(m.q);
+    else if(m.phase==='reveal'&&m.last?.tie)stage=tieReveal(m.last);
     else if(m.phase==='reveal'&&m.last)stage=question(m.last,m.last.team===my,m.last);
     else if(m.phase==='done')stage=done();
-    return `<div class="dm-match"><div class="dm-players">${playerCard(my)}${playerCard(my==='blue'?'red':'blue')}</div>${stage}
+    // The last turn of the second player is announced while it lasts, and in the reveal that leads to it.
+    const banner=m.final&&m.phase!=='done'&&!m.tie?`<p class="dm-banner" role="status"><strong>${t('lastTurn')}</strong> ${m.final.team===my?t('lastYou'):t('lastThey')}</p>`:'';
+    return `<div class="dm-match"><div class="dm-players">${playerCard(my)}${playerCard(my==='blue'?'red':'blue')}</div>${banner}${stage}
       ${m.phase!=='done'?`<p class="dm-foot"><button class="dm-link" data-do="leave">${t('leave')}</button></p>`:''}</div>`;
   }
 
@@ -223,11 +237,30 @@ export function mountDuel(host,hooks={}){
     return `<div class="dm-stage">${head}${who}${result}<h2 class="dm-q">${esc(q.q)}</h2><div class="dm-opts">${opts}</div></div>`;
   }
 
+  // Tiebreak: both answer the same question; the choice stays hidden until both have answered or time is up.
+  function tieQuestion(q){
+    const m=state.match,my=mine(),c=CATEGORY[q.cat],sent=m.tie.mine,they=m.tie.answered[my==='blue'?'red':'blue'];
+    const head=`<header class="dm-stage-head"><p class="dm-chip" style="--tone:${c.tone}">${medal(q.cat,{size:28})}<span>${t('tie',{r:m.tie.round,m:m.tie.max})} · ${esc(c[lang()])}</span></p>${timerHtml(m.until)}</header>`;
+    const opts=q.o.map((o,i)=>{const label=`<span class="dm-key" aria-hidden="true">${'ABCD'[i]}</span><span class="dm-opt-text">${esc(o)}</span>`;
+      return sent==null?`<button class="dm-opt" data-answer="${i}" data-qno="${q.no}" data-focus="opt-${i}" ${i===0?`data-autofocus="q-${q.no}"`:''}>${label}</button>`:`<div class="dm-opt${i===sent?' is-chosen':''}">${label}</div>`}).join('');
+    const note=sent==null?`<p class="dm-sub">${t('tieNote')}${they?' '+t('tieTheyIn'):''}</p>`:`<p class="dm-sub" role="status">${t('tieSent')}</p>`;
+    return `<div class="dm-stage dm-tie">${head}${note}<h2 class="dm-q">${esc(q.q)}</h2><div class="dm-opts">${opts}</div></div>`;
+  }
+  function tieReveal(r){
+    const my=mine(),them=my==='blue'?'red':'blue',c=CATEGORY[r.cat],sec=v=>v==null?'–':(v/1000).toFixed(1);
+    const line=r.winner?(r.correct.blue&&r.correct.red?t('tieFast',{a:sec(r.ms[r.winner]),b:sec(r.ms[r.winner==='blue'?'red':'blue'])})+' ':'')+(r.winner===my?t('tieYou'):t('tieThey')):t('tieAgain');
+    const who=(team,label)=>`<li>${teamMark(team)}<span>${label}: ${r.given[team]==null?t('noAns'):esc(r.o[r.given[team]])} ${r.correct[team]?'✓':'✕'}${r.given[team]!=null?` · ${sec(r.ms[team])} ${t('seconds')}`:''}</span></li>`;
+    return `<div class="dm-stage"><header class="dm-stage-head"><p class="dm-chip" style="--tone:${c.tone}">${medal(r.cat,{size:28})}<span>${t('tie',{r:r.round,m:state.match.tie?.max||DUEL.tieRounds})}</span></p></header>
+      <p class="dm-result ${r.winner===my?'is-right':'is-wrong'}" role="status"><span>${line}</span></p>
+      <ul class="dm-tie-list">${who(my,t('youAns'))}${who(them,t('theyAns'))}</ul>
+      <p class="dm-src">${esc(t('answerWas',{a:r.o[r.answer]}))} · <a href="${esc(r.src)}" target="_blank" rel="noopener">${t('source')}</a></p><h2 class="dm-q">${esc(r.q)}</h2></div>`;
+  }
+
   function done(){
     const m=state.match,my=mine(),win=m.winner===my,asked=m.rematch.includes(state.room.players.findIndex(p=>p.me)),theyAsk=m.rematch.length&&!asked;
-    const why=m.reason==='left'?(win?t('left'):t('youLeft')):m.route==='every'?t('byEvery'):t('byTotal');
+    const why=m.reason==='draw'?t('drawWhy'):m.reason==='left'?(win?t('left'):t('youLeft')):m.reason==='tiebreak'?t('byTie'):m.route==='every'?t('byEvery'):t('byTotal');
     const rivalGone=state.room.players.some(p=>!p.me&&!p.online);
-    return `<div class="dm-stage dm-center dm-done"><p class="dm-win-team">${teamMark(m.winner)}${t(m.winner)}</p><h2>${win?t('won'):t('lost')}</h2><p>${why}</p>
+    return `<div class="dm-stage dm-center dm-done">${m.winner?`<p class="dm-win-team">${teamMark(m.winner)}${t(m.winner)}</p>`:''}<h2>${m.reason==='draw'?t('draw'):win?t('won'):t('lost')}</h2><p>${why}</p>
       ${theyAsk?`<p class="dm-note" role="status">${t('rematchAsk')}</p>`:''}
       <div class="dm-acts">${m.reason==='left'&&!win||rivalGone&&m.reason==='left'?'':`<button class="dm-btn pri" data-do="rematch" data-focus="rematch" data-autofocus="done-${m.no}" ${asked?'disabled':''}>${asked?t('rematchWait'):t('rematch')}</button>`}
       <button class="dm-btn out" data-do="lobby" data-focus="lobby">${t('lobby')}</button></div></div>`;
@@ -247,7 +280,7 @@ export function mountDuel(host,hooks={}){
   function reportResult(){
     const m=state?.match;if(!m||m.phase!=='done')return;
     const k=state.room.id+':'+m.no;if(shown.has(k))return;shown.add(k);sessionStorage.setItem('collon-duel-done',JSON.stringify([...shown].slice(-20)));
-    hooks.onResult?.({win:m.winner===mine(),route:m.route,reason:m.reason});
+    hooks.onResult?.({win:m.winner===mine(),draw:m.reason==='draw',route:m.route,reason:m.reason});
   }
 
   async function act(op,extra){

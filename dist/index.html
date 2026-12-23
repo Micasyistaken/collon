@@ -3116,7 +3116,7 @@ V.duello=code=>{
   // The online medallion duel (assets/duel-online.js). The old demo match stays as practice against the computer.
   setApp('<div class="duel-entry duel-online"></div>');const host=app.querySelector('.duel-online');
   import('./assets/duel-online.js?v=20261224').then(module=>host.isConnected&&module.mountDuel(host,{user:()=>{const u=U();return u?{name:u.name}:null},login:'#/giris',join:code||'',practice:true,
-    onResult({win,reason}){const u=U();if(!u)return;u.duels++;act(u,'1v1 düello oynadı');if(reason==='medals'||win){bump('duel');if(win){u.dw=(u.dw||0)+1;bump('duelwin')}}checkBadges();save()}}))
+    onResult({win,reason}){const u=U();if(!u)return;u.duels++;act(u,'1v1 düello oynadı');if(reason!=='left'||win){bump('duel');if(win){u.dw=(u.dw||0)+1;bump('duelwin')}}checkBadges();save()}}))
    .then(stop=>{if(typeof stop!=='function')return;if(host.isConnected)FAN_CLEANUPS.push(stop);else stop()})
    .catch(error=>{console.error('1v1 duel:',error);if(host.isConnected)host.innerHTML='<div class="card empty" role="alert">Düello yüklenemedi. Lütfen tekrar dene.</div>'});
 };
