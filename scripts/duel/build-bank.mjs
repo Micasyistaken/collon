@@ -44,6 +44,8 @@ function finish(c,level){
   // Year questions: wrong years close to the right one, closer at higher levels.
   if(c.year!=null){
     const y=c.year,span=Math.round((y<0?80:y<1500?40:y<1900?16:8)*[2,1.4,1,.6][level-1]),r=seeded(c.id+':y'),got=new Set([y]);
+    // An event dated by its start year may run into the next one: that year is never offered as wrong.
+    if(c.id.startsWith('wd-battle-'))got.add(y+1);
     const show=v=>v<0?[`${-v} BC`,`MÖ ${-v}`]:[String(v),String(v)];
     c.answer=show(y);c.others=[];
     while(c.others.length<3){const v=y+(r()<.5?-1:1)*(1+Math.floor(r()*span));if(got.has(v)||(y>0&&v<=0)||v>2026)continue;got.add(v);c.others.push([...show(v),50])}
@@ -205,7 +207,7 @@ const KIND={battle:'tarih',politics:'tarih',treaty:'tarih',disaster:'tarih',spac
 for(const e of famousEvents)cand('event:'+KIND[e.kind],{id:'wd-event-'+e.id,cat:KIND[e.kind],pop:POP[e.id]||0,hard:0,year:e.year,tr:`${clean(e.tr)} hangi yılda gerçekleşti?`,en:`In which year did this happen: ${clean(e.en)}?`,src:'https://www.wikidata.org/wiki/'+e.id});
 {const years=new Map();for(const r of W.battle||[]){const m=years.get(r.item)||{...r,ys:new Set()};m.ys.add(+r.year);years.set(r.item,m)}
  for(const m of years.values()){if(m.ys.size!==1){skip('battle: more than one year');continue}const y=[...m.ys][0];if(y>=2014){skip('battle: recent or ongoing');continue}
-  cand('rel:battle',{id:'wd-battle-'+m.item,cat:'tarih',pop:+m.links,hard:0,year:y,tr:`${fixS(m)} hangi yılda başladı?`,en:`In which year did the ${clean(m.en)} begin?`,src:'https://www.wikidata.org/wiki/'+m.item})}}
+  cand('rel:battle',{id:'wd-battle-'+m.item,cat:'tarih',pop:+m.links,hard:0,year:y,tr:`${fixS(m)} hangi yılda ${/(Muharebesi|Çıkarması|Baskını|Katliamı)$/.test(fixS(m))?'yapıldı':/Olayı$/.test(fixS(m))?'oldu':'başladı'}?`,en:`In which year did the ${clean(m.en)} begin?`,src:'https://www.wikidata.org/wiki/'+m.item})}}
 // Nobel Prizes (Nobel Prize API, CC0, each prize confirmed by Wikidata). Laureates of other years are wrong answers.
 {const N=JSON.parse(read('scripts/duel/nobel.json')),NAME={Physics:['Fizik','Physics','bilim'],Chemistry:['Kimya','Chemistry','bilim'],'Physiology or Medicine':['Tıp','Medicine','bilim'],Literature:['Edebiyat','Literature','sanat'],Peace:['Barış','Peace','genel'],'Economic Sciences':['Ekonomi','Economics','genel']};
  const by=new Map();for(const p of N.people)for(const x of p.prizes){const k=x.cat+'|'+x.year;(by.get(k)||by.set(k,[]).get(k)).push(p)}
@@ -326,9 +328,17 @@ for(const [, list] of groups){
   });
 }
 
+// Turkish readers' names for clubs, channels and places. Applied to every option and the question text,
+// so the right answer is written in the same style as the wrong ones.
+const TR_NAMES=[['Fox Broadcasting Company','FOX'],['American Broadcasting Company','ABC'],['Columbia Broadcasting System','CBS'],['National Broadcasting Company','NBC'],
+  ['Trafford (Manchester)','Manchester'],['FK Crvena zvezda','Kızılyıldız'],['Crvena zvezda','Kızılyıldız'],['FC Internazionale Milano','Inter'],['Internazionale Milano','Inter'],
+  ['A.C. Milan','Milan'],['AC Milan','Milan'],['Hamburger SV','Hamburg'],['FC Bayern Münih','Bayern Münih'],['FC Bayern Munich','Bayern Münih']];
+const trName=t=>{for(const [a,b] of TR_NAMES)t=t.split(a).join(b);
+  return t.replace(/\b(?:FC|AFC|FK|SL|CF|SK) (?=\p{Lu})/gu,'').replace(/(\p{L}) (?:FC|AFC|CF)\b/gu,'$1')};
+for(const q of out){q.tr.q=trName(q.tr.q);q.tr.o=q.tr.o.map(trName)}
 // Drop repeated question texts and write the bank.
 const seen=new Set(),bank=[];
-for(const q of out){const k=(q.tr.q+'|'+q.tr.o.slice().sort().join('|')).toLowerCase();if(seen.has(k)){skip('repeated question');continue}seen.add(k);bank.push(q)}
+for(const q of out){if(new Set(q.tr.o).size!==q.tr.o.length){skip('options equal after renaming');continue}const k=(q.tr.q+'|'+q.tr.o.slice().sort().join('|')).toLowerCase();if(seen.has(k)){skip('repeated question');continue}seen.add(k);bank.push(q)}
 const counts={};for(const c of DUEL.categories)counts[c.id]={1:0,2:0,3:0,4:0,local:0};
 for(const q of bank){counts[q.cat][q.level]++;if(q.local)counts[q.cat].local++}
 fs.mkdirSync(new URL('server/duel/',here),{recursive:true});
