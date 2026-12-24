@@ -152,7 +152,7 @@ test('duel service: a full match through the service, rematch with new teams',as
 test('duel redis store: get, set with expiry, delete and lock over the REST API',async()=>{
   const data=new Map(),calls=[];
   const fake=async(url,o)=>{const cmd=JSON.parse(o.body);calls.push(cmd[0]);let result=null;
-    if(cmd[0]==='GET')result=data.get(cmd[1])??null;else if(cmd[0]==='DEL')data.delete(cmd[1]);
+    if(cmd[0]==='GET')result=data.get(cmd[1])??null;else if(cmd[0]==='DEL')data.delete(cmd[1]);else if(cmd[0]==='EVAL'){if(data.get(cmd[3])===cmd[4]){data.delete(cmd[3]);result=1}else result=0}
     else if(cmd[0]==='SET'){if(cmd.includes('NX')&&data.has(cmd[1]))result=null;else{data.set(cmd[1],cmd[2]);result='OK'}}
     return {json:async()=>({result})}};
   assert.equal(redisStore({},fake),null,'no store without settings');
@@ -267,4 +267,61 @@ test('duel tiebreak: two misses or silence bring another question, and after the
 test('duel tiebreak: a player who leaves during it loses',()=>{
   const {r,m}=toTie();r.players[1].seen=m.q.at-DUEL.awayMs-1;advance(r,m.q.at+1,tiny,seq(0));
   assert.equal(m.phase,'done');assert.equal(m.reason,'left');assert.equal(m.winner,'blue');
+});
+
+// Store use: a poll that changes nothing is one read; deadlines and absences still go through the locked path.
+const counted=st=>{const n={get:0,set:0,del:0,mget:0,lock:0};const w={};for(const k of Object.keys(n))w[k]=(...a)=>{n[k]++;return st[k](...a)};w.n=n;w.reset=()=>{for(const k in n)n[k]=0};return w};
+async function started(now,cfg=DUEL){const st=counted(memoryStore(()=>now.t)),A=P(1),B=P(2);
+  const c=await handle(st,{...A,op:'create'},now.t,cfg);await handle(st,{...B,op:'join',code:c.room.code},now.t,cfg);return {st,A,B,id:c.room.id}}
+
+test('duel store use: a quiet poll is one read with no lock and no write; presence is written every seenMs',async()=>{
+  const now={t:1e12};const slow={...DUEL,coinMs:60000},{st,A,B,id}=await started(now,slow);
+  st.reset();const v=await handle(st,{...A,op:'state',room:id},now.t+100,slow);
+  assert.equal(v.match.phase,'coin');assert.deepEqual(st.n,{get:0,set:0,del:0,mget:1,lock:0});
+  st.reset();await handle(st,{...A,op:'state',room:id},now.t+DUEL.seenMs+200,slow);
+  assert.deepEqual(st.n,{get:0,set:1,del:0,mget:1,lock:0},'presence record once seenMs has passed');
+  st.reset();await handle(st,{...A,op:'state',room:id},now.t+DUEL.seenMs+900,slow);assert.equal(st.n.set,0,'not again right away');
+  assert.ok(v.room.players.every(p=>p.online));void B;
+});
+
+test('duel store use: a read after a deadline never misses it; two readers at once advance it once',async()=>{
+  const now={t:1e12};const {st,A,B,id}=await started(now);
+  const t=now.t+DUEL.coinMs+5;st.reset();
+  const [a,b]=await Promise.all([handle(st,{...A,op:'state',room:id},t),handle(st,{...B,op:'state',room:id},t)]);
+  assert.equal(a.match.phase,'pick');assert.equal(b.match.phase,'pick');assert.ok(st.n.lock>=1,'the deadline goes through the lock');
+  // The pick timer runs out for both readers together: one category is chosen, one question shown to both.
+  const t2=a.match.until+5;const [c,d]=await Promise.all([handle(st,{...A,op:'state',room:id},t2),handle(st,{...B,op:'state',room:id},t2)]);
+  assert.equal(c.match.phase,'answer');assert.equal(c.match.q.no,d.match.q.no);assert.equal(c.match.q.cat,d.match.q.cat);assert.equal(c.match.q.q,d.match.q.q);
+});
+
+test('duel store use: a double submit counts once',async()=>{
+  const now={t:1e12};const {st,A,B,id}=await started(now);
+  let v=await handle(st,{...A,op:'state',room:id},now.t+DUEL.coinMs+5);const t=now.t+DUEL.coinMs+50;
+  const p=v.room.players.findIndex(x=>x.team===v.match.turn)===0?A:B;
+  v=await handle(st,{...p,op:'pick',room:id,cat:'bilim'},t);const q=v.match.q,k=bank.get(questions.find(x=>x[p.lang||'tr']?.q===q.q&&x.tr.q===q.q)?.id)?.a??0;
+  const rs=await Promise.all([1,2].map(()=>handle(st,{...p,op:'answer',room:id,qno:q.no,choice:k},t+100)));
+  assert.equal(rs.filter(r=>r.ok).length,1,'one answer is taken');assert.ok(rs.some(r=>r.error));
+  const team=v.match.turn,medals=Object.values(rs.find(r=>r.ok).match.medals[team]).reduce((a,b)=>a+b,0);assert.ok(medals<=1);
+});
+
+test('duel store use: presence keeps a quiet-but-polling player in; a player gone for awayMs loses, back sooner is fine',async()=>{
+  const now={t:1e12};const {st,A,B,id}=await started(now);
+  // A polls every 2.5 s for two minutes; B polls only now and then but within awayMs.
+  let t=now.t,last;for(;t<now.t+120000;t+=2500){last=await handle(st,{...A,op:'state',room:id},t);if((t-now.t)%40000<2500)await handle(st,{...B,op:'state',room:id},t)}
+  assert.notEqual(last.match.phase,'done',JSON.stringify(last.match.reason));
+  // B now stays away: A's next read after awayMs ends the match for A.
+  const gone=t+DUEL.awayMs+10;let r;for(let x=t;x<=gone;x+=2500)r=await handle(st,{...A,op:'state',room:id},x);
+  assert.equal(r.match.phase,'done');assert.equal(r.match.reason,'left');
+  assert.equal(r.room.players.find(p=>p.me).team,r.match.winner,'the player who stayed wins');
+});
+
+test('duel store use: a store request limit becomes a plain "capacity" error',async()=>{
+  const {storeError}=await import('../server/duel/service.js');
+  const full=memoryStore();full.mget=full.get=async()=>{throw Error('ERR max requests limit exceeded. Limit: 500000, Usage: 500000')};
+  const e=await handle(full,{...P(1),op:'state',room:'abcdefgh'}).catch(x=>x);assert.equal(storeError(e),'capacity');
+  assert.equal(storeError(Error('429 too many requests')),'capacity');assert.equal(storeError(Error('fetch failed')),'server');
+  const st=redisStore({KV_REST_API_URL:'https://x',KV_REST_API_TOKEN:'t'},async()=>({status:429,json:async()=>({})}));
+  assert.equal(storeError(await st.get('k').catch(x=>x)),'capacity');
+  const many=redisStore({KV_REST_API_URL:'https://x',KV_REST_API_TOKEN:'t'},async(u,o)=>({json:async()=>({result:JSON.parse(o.body).slice(1).map(k=>k==='a'?'{"x":1}':null)})}));
+  assert.deepEqual(await many.mget(['a','b']),[{x:1},null]);
 });

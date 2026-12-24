@@ -25,7 +25,7 @@ const T={
     won:'Kazandın!',lost:'Rakibin kazandı',byEvery:'Her kategoride madalyonu tamamladı.',byTotal:'12 madalyona ulaştı.',left:'Rakibin düellodan ayrıldı.',youLeft:'Düellodan ayrıldın.',
     rematch:'Rövanş',rematchWait:'Rövanş isteğin gönderildi, rakibin bekleniyor.',rematchAsk:'Rakibin rövanş istiyor.',lobby:'Lobiye dön',leave:'Düellodan çık',leaveAsk:'Düellodan çıkarsan maçı kaybedersin. Çıkılsın mı?',
     otherTab:'Bu düello başka bir sekmede açık.',takeover:'Buradan devam et',expired:'Bu oda kapandı.',noRoom:'Bu kodla açık oda bulunamadı.',full:'Bu oda dolu.',
-    offline:'Sunucuya ulaşılamıyor. Yeniden deneniyor…',notReady:'Çevrimiçi düello bu sunucuda henüz açılmadı.',seconds:'saniye',reconnect:'Maçına geri döndün.',levelHelp:'Seviye: bu kategoride bir sonraki sorunun zorluğu',
+    offline:'Sunucuya ulaşılamıyor. Yeniden deneniyor…',capacity:'Çevrimiçi düello şu an dolu. Bu arada bilgisayara karşı antrenman yapabilirsin.',notReady:'Çevrimiçi düello bu sunucuda henüz açılmadı.',seconds:'saniye',reconnect:'Maçına geri döndün.',levelHelp:'Seviye: bu kategoride bir sonraki sorunun zorluğu',
     gone:'Rakibin bağlantısı koptu, bekleniyor…',youWord:'sen',theyWord:'rakibin',
     rule5:'Başlayan oyuncu bitirdiğinde rakibi tek madalyonla bitirebilecek durumdaysa son bir tur hakkı alır; o da bitirirse eşitlik sorusu gelir.',
     lastTurn:'Son tur hakkı',lastYou:'Rakibin bitirdi, ama ilk sıra ondaydı. Bu turu bilirsen eşitlik sorusu gelir.',lastThey:'İlk sıra sendeydi, bu yüzden rakibin son bir tur alıyor. Bilirse eşitlik sorusu gelir.',
@@ -49,7 +49,7 @@ const T={
     won:'You win!',lost:'Your rival wins',byEvery:'A medallion in every category.',byTotal:'12 medallions reached.',left:'Your rival left the duel.',youLeft:'You left the duel.',
     rematch:'Rematch',rematchWait:'Rematch asked, waiting for your rival.',rematchAsk:'Your rival wants a rematch.',lobby:'Back to the lobby',leave:'Leave the duel',leaveAsk:'Leaving loses the match. Leave?',
     otherTab:'This duel is open in another tab.',takeover:'Continue here',expired:'This room has closed.',noRoom:'No open room has this code.',full:'This room is full.',
-    offline:'Can’t reach the server. Trying again…',notReady:'Online duels are not switched on for this server yet.',seconds:'seconds',reconnect:'You are back in your match.',levelHelp:'Level: how hard your next question in this category is',
+    offline:'Can’t reach the server. Trying again…',capacity:'Online duels are full right now. You can practise against the computer meanwhile.',notReady:'Online duels are not switched on for this server yet.',seconds:'seconds',reconnect:'You are back in your match.',levelHelp:'Level: how hard your next question in this category is',
     gone:'Your rival lost connection, waiting…',youWord:'you',theyWord:'your rival',
     rule5:'If the starter finishes and their rival could finish with one more medallion, the rival gets a last turn; if they finish too, a tiebreak question follows.',
     lastTurn:'Last turn',lastYou:'Your rival has finished, but they went first. Answer this one right and a tiebreak question follows.',lastThey:'You went first, so your rival gets a last turn. If they get it right, a tiebreak question follows.',
@@ -90,7 +90,7 @@ function ids(){
 /** Mounts the duel in host. hooks: user() → {name}|null, login (hash), practice(), onResult({win,route}), join (room code from the URL). */
 export function mountDuel(host,hooks={}){
   const me=ids();
-  let state=null,mode='lobby',err='',off=0,timer=0,stopped=false,busy=false,lastKey='',seenCoin=0,failing=0,notice='',shown=new Set(JSON.parse(sessionStorage.getItem('collon-duel-done')||'[]'));
+  let capacity=0,hiddenAt=0,waitFrom=0,state=null,mode='lobby',err='',off=0,timer=0,stopped=false,busy=false,lastKey='',seenCoin=0,failing=0,notice='',shown=new Set(JSON.parse(sessionStorage.getItem('collon-duel-done')||'[]'));
   const t=(k,v={})=>(T[lang()][k]||k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
   const name=()=>{const u=hooks.user?.();return u?u.name:t('guest')+' '+me.guest};
   const savedRoom=()=>{try{const r=JSON.parse(localStorage.getItem('collon-duel-room')||'null');return r&&Date.now()-r.at<DUEL.doneMs+DUEL.waitMs?r.id:null}catch{return null}};
@@ -102,7 +102,8 @@ export function mountDuel(host,hooks={}){
     try{const res=await fetch(API(),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});r=await res.json().catch(()=>({error:'server'}));if(res.status===404)r={error:'not-configured'}}
     catch{r={error:'offline'}}
     if(r.error==='offline'||r.error==='server'){failing++;return r}
-    failing=0;
+    if(r.error==='capacity'){capacity=Date.now();return r}
+    failing=0;capacity=0;
     if(r.now)off=r.now-Date.now();
     if(r.room){state=r;keepRoom(r.room.id)}
     if(r.closed||['expired','no-room','not-in-room'].includes(r.error)&&op!=='join'){state=null;keepRoom(null);if(mode!=='lobby'||op==='state')mode='lobby'}
@@ -122,11 +123,30 @@ export function mountDuel(host,hooks={}){
       polling=true;const r=await send('state').finally(()=>{polling=false});
       if(r.error==='other-tab'){mode='other-tab'}
       else if(r.error==='not-configured'){err=t('notReady')}
+      else if(r.error==='capacity'){err=t('capacity')}
+      else if(err===t('capacity'))err='';
       else if(state)mode='room';
       if(['expired'].includes(r.error))err=t('expired');
       draw();
     }
-    timer=setTimeout(poll,failing?Math.min(5000,DUEL.pollMs*(1+failing)):DUEL.pollMs);
+    const d=delay();if(d!=null)timer=setTimeout(poll,d);
+  }
+  // How long until the next poll. Quick while the rival can act or a short phase ends; slower on your own turn
+  // (your own action answers at once), in a long wait and after the match; rare while the page is hidden.
+  function delay(){
+    const base=DUEL.pollMs,jit=x=>Math.round(x*(0.85+Math.random()*0.3));
+    if(document.visibilityState==='hidden'){if(!hiddenAt)hiddenAt=Date.now();return Date.now()-hiddenAt>120000?null:10000}
+    hiddenAt=0;
+    if(capacity)return jit(60000);
+    if(failing)return jit(Math.min(30000,base*2**Math.min(failing,6)));
+    const m=state?.match,mine=state?.room?.players?.find(p=>p.me)?.team;
+    if(!state||state.room.status==='waiting'){if(!waitFrom)waitFrom=Date.now();return Date.now()-waitFrom>30000?jit(3000):base}
+    waitFrom=0;
+    if(!m)return base;
+    if(m.phase==='done')return m.rematch?.length?base:jit(3000);
+    if(m.phase==='coin'||m.phase==='reveal')return Math.max(base,Math.min(4000,left(m.until)+120));
+    if((m.phase==='pick'||m.phase==='answer')&&m.turn===mine)return Math.max(base,Math.min(2500,left(m.until)+120));
+    return base;
   }
   const tick=setInterval(()=>{if(!host.isConnected){stop();return}host.querySelectorAll('[data-until]').forEach(el=>clock(el,secs(+el.dataset.until)))},250);
   function stop(){stopped=true;clearTimeout(timer);clearInterval(tick);window.removeEventListener('collon:languagechange',redraw);document.removeEventListener('visibilitychange',wake);window.removeEventListener('pageshow',wake);window.removeEventListener('online',wake)}
@@ -292,10 +312,13 @@ export function mountDuel(host,hooks={}){
     if(busy)return;busy=true;err='';notice='';
     const r=await send(op,extra);busy=false;
     if(r.error){
-      const msg={'no-room':t('noRoom'),full:t('full'),expired:t('expired'),'not-configured':t('notReady'),offline:t('offline'),server:t('offline')}[r.error];
+      const msg={'no-room':t('noRoom'),full:t('full'),expired:t('expired'),'not-configured':t('notReady'),capacity:t('capacity'),offline:t('offline'),server:t('offline')}[r.error];
       if(msg)err=msg;if(r.error==='other-tab')mode='other-tab';
     }else if(state)mode='room';
-    lastKey='';draw();return r;
+    lastKey='';draw();
+    // The phase may have changed: the next poll follows the new pace.
+    if(!polling&&!stopped&&state){clearTimeout(timer);const d=delay();if(d!=null)timer=setTimeout(poll,d)}
+    return r;
   }
 
   host.addEventListener('click',async e=>{

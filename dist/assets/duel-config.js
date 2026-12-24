@@ -31,6 +31,7 @@ export const DUEL={
   waitMs:600000,    // an open room or a search with nobody joining closes after this
   doneMs:900000,    // a finished room is kept this long for a rematch
   pollMs:900,       // how often the page asks the server for news
-  tabMs:6000        // another tab of the same player can take over after this long without news
+  tabMs:20000,      // another tab of the same player can take over after this long without news
+  seenMs:10000      // presence is written at most this often; a poll that changes nothing only reads
 };
 export const CATEGORY=Object.fromEntries(DUEL.categories.map(c=>[c.id,c]));

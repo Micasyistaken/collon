@@ -78,7 +78,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     ok(`${A.tag} vs ${B.tag}: the match ends${draw?' in a draw':''}`,draw?res.every(x=>/Berabere|draw/i.test(x)):res.every(Boolean),res.join(' / ').replace(/\s+/g,' ').slice(0,120));
     await layout(A,draw?'draw':'done');await layout(B,draw?'draw':'done');
     await A.page.locator('[data-do=rematch]').tap();await B.page.locator('[data-do=rematch]').tap();
-    await A.page.waitForSelector('.dm-coin',{timeout:6000}).then(()=>ok(`${A.tag}: rematch`,true)).catch(()=>ok(`${A.tag}: rematch`,false));
+    // The test coin lasts under a second: a new match may already be past it, so a new running match counts.
+    await A.page.waitForFunction(()=>!document.querySelector('.dm-done')&&document.querySelector('.dm-players'),null,{timeout:6000}).then(()=>ok(`${A.tag}: rematch`,true)).catch(async()=>ok(`${A.tag}: rematch`,false,(await A.page.locator('.dm').innerText()).replace(/\s+/g,' ').slice(0,200)+' || B: '+(await B.page.locator('.dm').innerText()).replace(/\s+/g,' ').slice(0,200)));
     return {A,B};
   }
   const P=(w,h,theme,lang)=>({w,h,theme,lang});
@@ -111,6 +112,16 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await B.page.reload();await B.page.waitForSelector('.dm-players',{timeout:8000}).catch(()=>{});ok('a reload returns to the match',await B.page.locator('.dm-players').count()===1);
     await A.ctx.close();await B.ctx.close();
   }
+  // A full store (monthly limit reached): a plain message, practice still offered, no rapid retries.
+  {
+    const A=await open(P(390,844,'light','tr'));let n=0;
+    await A.page.route('**/api/duel',r=>{n++;r.fulfill({status:503,contentType:'application/json',body:'{"error":"capacity"}'})});
+    await A.page.locator('[data-do=create]').tap();await A.page.waitForTimeout(400);
+    const txt=await A.page.locator('.dm').innerText();ok('a full store shows a plain message',/şu an dolu/.test(txt)&&/antrenman/.test(txt),txt.match(/.*dolu.*/)?.[0]||'none');
+    ok('practice is still offered',await A.page.locator('[data-a=duel]').count()>0);
+    n=0;await A.page.waitForTimeout(5000);ok('no rapid retries while full',n<=1,n+' requests in 5 s');
+    await A.ctx.close();
+  }
   // Reaching the duel from the phone home page and the Modes menu.
   {
     const A=await open(P(390,844,'light','tr'));
@@ -124,7 +135,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     }
     await A.ctx.close();
   }
-  const real=errors.filter(e=>!/ERR_INTERNET_DISCONNECTED/.test(e));ok('no console errors',real.length===0,real.slice(0,3).join(' | '));
+  const real=errors.filter(e=>!/ERR_INTERNET_DISCONNECTED|status of 503/.test(e));ok('no console errors',real.length===0,real.slice(0,3).join(' | '));
   await browser.close();server.kill();
   const f=rows.filter(r=>r.startsWith('FAIL'));console.log(f.join('\n'));console.log(`duel-mobile: ${rows.length-failed}/${rows.length} PASS`);
   process.exit(failed?1:0);

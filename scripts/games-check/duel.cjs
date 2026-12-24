@@ -81,6 +81,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     {const v=await view(first.p.page),k=right.get(v.q+'|'+v.o.join('|'));
       await first.p.page.locator('button[data-answer]').nth((k+1)%4).click();await sleep(400);
       const wait=await first.p.page.locator('.dm-tie .dm-sub').innerText();ok('a tiebreak answer waits for the rival',/Rakibin bekleniyor/.test(wait),wait);
+      await other.page.waitForFunction(()=>/Rakibin cevapladı/.test(document.querySelector('.dm-tie .dm-sub')?.textContent||''),null,{timeout:3000}).catch(()=>{});
       const hint=await other.page.locator('.dm-tie .dm-sub').innerText();ok('the rival sees that an answer is in, not which',/Rakibin cevapladı/.test(hint)&&!/✓|✕/.test(hint),hint);
       await other.page.locator('button[data-answer]').nth(k).click()}
     await sleep(500);const tr=await Promise.all([A,B].map(p=>p.page.locator('.dm-result').innerText({timeout:1500}).catch(()=>'')));
