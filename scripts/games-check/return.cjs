@@ -17,8 +17,14 @@ require('./lib.cjs').run('return',async({matrix,ok})=>{
   await page.locator('.sudoku9').waitFor();await page.waitForTimeout(800);
   await page.goBack();await page.waitForTimeout(750);
   ok(tag+' back',await page.evaluate(()=>location.hash==='#/gunluk'&&seen.includes('open-game')&&seen.filter(n=>n==='close-game').length===2));
+  await tile.click();await page.locator('.sudoku9').waitFor();await page.waitForTimeout(800);
+  const back=page.locator('.daily-retry-toolbar .pageback');
+  ok(tag+' button',await back.isVisible()&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(width<500)await back.tap();else await back.press('Enter');
+  await tile.waitFor();await page.waitForTimeout(750);
+  ok(tag+' animated exit',await page.evaluate(()=>location.hash==='#/gunluk'&&seen.filter(n=>n==='close-game').length===3));
   await page.emulateMedia({reducedMotion:'reduce'});
   await tile.click();await page.locator('.sudoku9').waitFor();await page.goBack();await tile.waitFor();
-  ok(tag+' reduced',await page.evaluate(()=>!document.documentElement.matches('.launching,.leaving-game')&&seen.filter(n=>n==='close-game').length===2));
+  ok(tag+' reduced',await page.evaluate(()=>!document.documentElement.matches('.launching,.leaving-game')&&seen.filter(n=>n==='close-game').length===3));
  });
 });

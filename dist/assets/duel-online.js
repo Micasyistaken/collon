@@ -1,6 +1,6 @@
 // 1v1 medallion duel: lobby, room code, matchmaking, coin flip and the match itself.
 // The server (api/duel) decides everything; this page only shows its state and sends the player's choices.
-import {DUEL,CATEGORY} from './duel-config.js?v=20261224';
+import {DUEL,CATEGORY,MODES,SHORT_CATS,LENGTHS} from './duel-config.js?v=arena2';
 
 const API=()=>new URL('api/duel',document.baseURI).href;
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,20 +92,31 @@ export function mountDuel(host,hooks={}){
   const me=ids();
   let capacity=0,hiddenAt=0,waitFrom=0,state=null,mode='lobby',err='',off=0,timer=0,stopped=false,busy=false,lastKey='',seenCoin=0,failing=0,notice='',shown=new Set(JSON.parse(sessionStorage.getItem('collon-duel-done')||'[]'));
   const t=(k,v={})=>(T[lang()][k]||k).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
+  let variant='classic',count=5,practice=false;
+  const trEn=(tr,en)=>lang()==='tr'?tr:en;
+  const game=()=>state?.room?.mode||variant;
+  const cats=()=>game()==='short'?SHORT_CATS.map(id=>CATEGORY[id]):DUEL.categories;
+  const modeTitle=v=>({classic:trEn('Klasik','Classic'),short:trEn('Kısa','Short'),sync:trEn('Eşzamanlı','Head to head')})[v];
+  const description=()=>variant==='classic'?t('lead'):variant==='short'?
+    trEn('Beş kategorinin her birinden bir madalyon kazan. Eğlence turunda film, dizi, oyun ve müzik var.','Win one medallion in each of five categories. Entertainment covers movies, TV, games and music.'):
+    trEn('İkiniz de aynı soruyu cevaplayın. Süre dolunca yanıtlar açılır. En çok doğruyu yapan kazanır.','Answer the same question together. Both choices appear when time runs out. Most correct answers wins.');
   const name=()=>{const u=hooks.user?.();return u?u.name:t('guest')+' '+me.guest};
   const savedRoom=()=>{try{const r=JSON.parse(localStorage.getItem('collon-duel-room')||'null');return r&&Date.now()-r.at<DUEL.doneMs+DUEL.waitMs?r.id:null}catch{return null}};
   const keepRoom=id=>id?localStorage.setItem('collon-duel-room',JSON.stringify({id,at:Date.now()})):localStorage.removeItem('collon-duel-room');
 
+  let revision=0;
   async function send(op,extra={}){
-    const body={op,pid:me.pid,tab:me.tab,name:name(),signed:!!hooks.user?.(),lang:lang(),room:state?.room?.id||savedRoom(),...extra};
+    const request=++revision;
+    const body={op,mode:variant,length:count,pid:me.pid,tab:me.tab,name:name(),signed:!!hooks.user?.(),lang:lang(),room:state?.room?.id||savedRoom(),...extra};
     let r;
     try{const res=await fetch(API(),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});r=await res.json().catch(()=>({error:'server'}));if(res.status===404)r={error:'not-configured'}}
     catch{r={error:'offline'}}
+    if(stopped||request!==revision)return {error:'superseded'};
     if(r.error==='offline'||r.error==='server'){failing++;return r}
     if(r.error==='capacity'){capacity=Date.now();return r}
     failing=0;capacity=0;
     if(r.now)off=r.now-Date.now();
-    if(r.room){state=r;keepRoom(r.room.id)}
+    if(r.room){practice=!!hooks.practice&&r.room.kind==='practice';variant=r.room.mode||'classic';if(r.room.length)count=r.room.length;state=r;keepRoom(r.room.id)}
     if(r.closed||['expired','no-room','not-in-room'].includes(r.error)&&op!=='join'){state=null;keepRoom(null);if(mode!=='lobby'||op==='state')mode='lobby'}
     return r;
   }
@@ -119,7 +130,7 @@ export function mountDuel(host,hooks={}){
 
   async function poll(){
     if(stopped||!host.isConnected){stop();return}
-    if(state||savedRoom()){
+    if(!busy&&(state||savedRoom())){
       polling=true;const r=await send('state').finally(()=>{polling=false});
       if(r.error==='other-tab'){mode='other-tab'}
       else if(r.error==='not-configured'){err=t('notReady')}
@@ -143,6 +154,8 @@ export function mountDuel(host,hooks={}){
     if(!state||state.room.status==='waiting'){if(!waitFrom)waitFrom=Date.now();return Date.now()-waitFrom>30000?jit(3000):base}
     waitFrom=0;
     if(!m)return base;
+    if(game()==='sync'&&m.phase!=='done'&&m.phase!=='vote')return Math.max(120,Math.min(3500,left(m.until)+70));
+    if(m.phase==='done'&&state.room.kind==='practice')return null;
     if(m.phase==='done')return m.rematch?.length?base:jit(3000);
     if(m.phase==='coin'||m.phase==='reveal')return Math.max(base,Math.min(4000,left(m.until)+120));
     if((m.phase==='pick'||m.phase==='answer')&&m.turn===mine)return Math.max(base,Math.min(2500,left(m.until)+120));
@@ -179,23 +192,41 @@ export function mountDuel(host,hooks={}){
     if(mode==='other-tab')return `<section class="dm-panel dm-center"><h2>${t('otherTab')}</h2><button class="dm-btn pri" data-do="takeover" data-focus="takeover">${t('takeover')}</button></section>`;
     if(!state)return lobby();
     const r=state.room,m=state.match;
-    if(!m)return r.kind==='queue'?searching():waiting();
+    if(!m)return `<p class="dm-format">${modeTitle(game())} · ${r.length?r.length+trEn(' soru',' questions'):cats().length+trEn(' kategori',' categories')}</p>`+(r.kind==='queue'?searching():waiting());
     return match();
   }
 
+  function chooser(){
+    return `<div class="dm-modes" role="group" aria-label="${trEn('Düello modu','Duel mode')}">${MODES.map((v,i)=>
+      `<button data-do="variant" data-mode="${v}" data-focus="mode-${v}" aria-pressed="${v===variant}">
+        <strong>${modeTitle(v)}</strong><span>${[trEn('9 kategori','9 categories'),trEn('5 kategori','5 categories'),trEn('5 / 10 / 15 soru','5 / 10 / 15 questions')][i]}</span></button>`).join('')}</div>
+      ${variant==='sync'?`<div class="dm-length" role="group" aria-label="${trEn('Soru sayısı','Questions')}">${LENGTHS.map(n=>`<button data-do="length" data-length="${n}" data-focus="len-${n}" aria-pressed="${count===n}">${n} ${trEn('soru','questions')}</button>`).join('')}</div>`:''}
+      <p class="dm-explain" aria-live="polite">${description()}</p>`;
+  }
+  function rules(){
+    if(variant==='sync')return `<p>${trEn('Her doğru 1 puan. Hız puanı yok. Eşitlikte iki oyuncu da devam derse altın gol başlar. Yalnız bir kişinin doğru bildiği ilk soru maçı bitirir. Diğer durumlarda maç berabere biter.','Each correct answer scores one point. Speed does not matter. On a tie, both players must opt into sudden death. The first question only one player gets right decides the game. Otherwise the tie stands.')}</p>`;
+    if(variant==='short')return `<div class="dm-short-list">${cats().map(c=>`<span>${medal(c.id,{size:30})}${esc(c[lang()])}</span>`).join('')}</div>
+      <ol><li>${t('rule1')}</li><li>${trEn('Eksik bir madalyon seç. Yanlış cevaptan sonra aynı kategoriyi tekrar deneyebilirsin.','Pick a missing medallion. You can retry a missed category on your next turn.')}</li><li>${t('rule4')}</li><li>${t('rule5')}</li></ol>`;
+    return `<div class="dm-routes"><p>${medalRow()}<strong>${t('win1')}</strong></p><p><span class="dm-twelve">12</span><strong>${t('win2')}</strong></p></div>
+      <ol>${[1,2,3,4,5].map(i=>`<li>${t('rule'+i)}</li>`).join('')}</ol>`;
+  }
   function lobby(){
     const u=hooks.user?.();
-    return `<header class="dm-head"><h1>${t('title')}</h1><p>${t('lead')}</p>
+    return `<header class="dm-head"><h1>${t('title')}</h1>
       <p class="dm-who">${u?esc(t('as',{n:u.name})):`${esc(t('as',{n:name()}))} · <a href="${hooks.login||'#/giris'}">${t('login')}</a>`}</p></header>
+      ${hooks.practice?`<div class="dm-opponents" role="group" aria-label="${trEn('Rakip','Opponent')}">
+        <button data-do="opponent" data-opponent="online" data-focus="online" aria-pressed="${!practice}">${trEn('Çevrimiçi','Online')}</button>
+        <button data-do="opponent" data-opponent="bot" data-focus="bot" aria-pressed="${practice}">${trEn('Bilgisayara karşı','Vs computer')}</button>
+      </div>`:''}
+      ${chooser()}
+      ${practice?`<button class="dm-btn pri dm-practice" data-do="practice" data-focus="practice">${trEn('Antrenmana başla','Start practice')} →</button>`:`
       <div class="dm-start">
         <section class="dm-panel"><h2>${t('search')}</h2><p>${t('searchNote')}</p><button class="dm-btn pri" data-do="queue" data-focus="queue">${t('search')}</button></section>
         <section class="dm-panel"><h2>${t('create')}</h2><p>${t('createNote')}</p><button class="dm-btn out" data-do="create" data-focus="create">${t('create')}</button>
           <form class="dm-join" data-form="join"><label for="dm-code">${t('join')}</label><div><input id="dm-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="5" placeholder="ABC12" value="${esc(hooks.join||'')}" data-focus="code"><button class="dm-btn out" data-focus="joinbtn">${t('joinBtn')}</button></div></form></section>
-      </div>
+      </div>`}
       <section class="dm-rules"><h2>${t('rules')}</h2>
-        <div class="dm-routes"><p>${medalRow()}<strong>${t('win1')}</strong></p><p><span class="dm-twelve">12</span><strong>${t('win2')}</strong></p></div>
-        <ol><li>${t('rule1')}</li><li>${t('rule2')}</li><li>${t('rule3')}</li><li>${t('rule4')}</li><li>${t('rule5')}</li></ol>
-        ${hooks.practice?`<button class="dm-link" data-a="duel" data-m="${u?'ranked':'guest'}">${t('practice')}</button>`:''}</section>`;
+        ${rules()}</section>`;
   }
   const medalRow=()=>`<span class="dm-row" aria-hidden="true">${DUEL.categories.map(c=>medal(c.id,{size:26})).join('')}</span>`;
 
@@ -216,21 +247,32 @@ export function mountDuel(host,hooks={}){
 
   function playerCard(team){
     const m=state.match,p=state.room.players.find(x=>x.team===team),s=m.standing[team],on=['pick','answer','reveal'].includes(m.phase)&&!m.last?.tie&&m.turn===team;
-    const medals=m.medals[team];
+    const medals=m.medals[team],sync=game()==='sync';
+    const score=sync?`<strong class="dm-count">${m.scores[team]} ${trEn('doğru','correct')}</strong>`:'';
+
     return `<section class="dm-player is-${team}${on?' is-on':''}${s.point?' is-point':''}" aria-label="${t(team)}: ${esc(p?.name)}">
-      <header><span class="dm-team">${teamMark(team)}${t(team)}</span>${on?`<span class="dm-turn">${t('turn')}</span>`:''}</header>
-      <p class="dm-name">${esc(p?.name)} <small>${p?.me?t('you'):t('rival')} · ${p?.signed?t('account'):t('guest')}${p&&!p.online&&m.phase!=='done'?' · '+t('gone'):''}</small></p>
-      <p class="dm-score"><b>${t('medals',{n:s.total,t:DUEL.winTotal})}</b><b>${t('cats',{n:s.cats,t:DUEL.categories.length})}</b>${s.point?`<em>${t('point')}</em>`:''}</p>
-      <ul class="dm-shelf">${DUEL.categories.map(c=>{const n=medals[c.id]||0;return `<li title="${esc(c[lang()])}${n?' ×'+n:''}">${medal(c.id,{size:30,dim:!n})}${n>1?`<span>×${n}</span>`:''}<span class="sr">${esc(c[lang()])}: ${n}</span></li>`}).join('')}</ul></section>`;
+      <header><span class="dm-team">${teamMark(team)}${t(team)}</span>${score}${on?`<span class="dm-turn">${t('turn')}</span>`:''}</header>
+      <p class="dm-name">${esc(p?.name)} <small>${p?.me?t('you'):t('rival')} · ${!p.me&&state.room.kind==='practice'?'Bot':p?.signed?t('account'):t('guest')}${p&&!p.online&&m.phase!=='done'?' · '+t('gone'):''}</small></p>
+      ${sync?'':`<p class="dm-score">${game()==='short'?'':`<b>${t('medals',{n:s.total,t:DUEL.winTotal})}</b>`}<b>${t('cats',{n:s.cats,t:cats().length})}</b>${s.point?`<em>${t('point')}</em>`:''}</p>
+      <ul class="dm-shelf">${cats().map(c=>{const n=medals[c.id]||0;return `<li title="${esc(c[lang()])}${n?' ×'+n:''}">${medal(c.id,{size:30,dim:!n})}${n>1?`<span>×${n}</span>`:''}<span class="sr">${esc(c[lang()])}: ${n}</span></li>`}).join('')}</ul>`}</section>`;
   }
 
   function match(){
     const m=state.match,my=mine(),mineTurn=m.turn===my;
     let stage='';
-    if(m.phase==='coin')stage=`<div class="dm-coinbox"><div class="dm-coin" data-face="${m.coin}" data-no="${m.no}"><span class="dm-side is-blue">${teamMark('blue')}</span><span class="dm-side is-red">${teamMark('red')}</span></div>
+    const sync=game()==='sync',short=game()==='short';
+    const turn=m.phase==='pick'||m.phase==='answer';
+    const line=turn?(mineTurn?trEn('Sıra sende','Your turn'):trEn('Sıra rakibinde','Rival’s turn')):
+      m.phase==='tie'?trEn('Eşitlik sorusu','Tiebreak'):sync&&m.phase!=='done'?
+      (m.phase==='ready'?(m.golden?trEn('Altın gol','Sudden death'):trEn('Maç başlıyor','Starting soon')):m.phase==='vote'?trEn('Karar zamanı','Tie vote'):m.golden?trEn('Altın gol','Sudden death')+' · '+(m.turns-state.room.length):
+        trEn('Soru ','Question ')+m.turns+' / '+state.room.length):'';
+    const strip=line?`<div class="dm-cue ${turn?(mineTurn?'own':'watch'):'both'}" role="status"><strong>${line}</strong><span>${modeTitle(game())}</span></div>`:'';
+
+    if(sync&&m.phase!=='done')stage=sharedStage(m,my);
+    else if(m.phase==='coin')stage=`<div class="dm-coinbox"><div class="dm-coin" data-face="${m.coin}" data-no="${m.no}"><span class="dm-side is-blue">${teamMark('blue')}</span><span class="dm-side is-red">${teamMark('red')}</span></div>
       <p class="dm-coin-text" aria-live="polite">${t('coin')}…</p><p class="dm-coin-result" hidden>${t('starts',{t:t(m.coin)})} · ${m.coin===my?t('youStart'):t('theyStart')}</p></div>`;
     else if(m.phase==='pick'&&mineTurn)stage=`<div class="dm-stage"><header class="dm-stage-head"><h2>${t('pick')}</h2>${timerHtml(m.until)}</header><p class="dm-sub">${t('pickNote')}</p>
-      <div class="dm-cats" role="group" aria-label="${t('pick')}">${DUEL.categories.map((c,i)=>{const n=m.medals[my][c.id]||0,l=m.levels[my][c.id];
+      <div class="dm-cats" role="group" aria-label="${t('pick')}">${cats().filter(c=>!short||!m.medals[my][c.id]).map((c,i)=>{const n=m.medals[my][c.id]||0,l=m.levels[my][c.id];
         return `<button class="dm-cat" data-pick="${c.id}" data-focus="cat-${c.id}" ${i===0?'data-autofocus="pick-'+m.turns+'"':''} style="--tone:${c.tone}">${medal(c.id,{size:40,dim:false})}<span class="dm-cat-name">${esc(c[lang()])}</span><span class="dm-cat-meta"><span title="${t('levelHelp')}">${t('level',{n:l})}</span>${n?`<span>${t('owned',{n})}</span>`:''}</span></button>`}).join('')}</div></div>`;
     else if(m.phase==='pick')stage=`<div class="dm-stage dm-center"><header class="dm-stage-head"><h2>${t('theyPick')}</h2>${timerHtml(m.until)}</header><p class="dm-sub">${medalRow()}</p></div>`;
     else if(m.phase==='answer'&&m.q)stage=question(m.q,mineTurn,null);
@@ -240,8 +282,27 @@ export function mountDuel(host,hooks={}){
     else if(m.phase==='done')stage=done();
     // The last turn of the second player is announced while it lasts, and in the reveal that leads to it.
     const banner=m.final&&m.phase!=='done'&&!m.tie?`<p class="dm-banner" role="status"><strong>${t('lastTurn')}</strong> ${m.final.team===my?t('lastYou'):t('lastThey')}</p>`:'';
-    return `<div class="dm-match"><div class="dm-players">${playerCard(my)}${playerCard(my==='blue'?'red':'blue')}</div>${banner}${stage}
+    // Hold the team colour through its answer reveal. Shared questions have no owner.
+    const active=turn||(m.phase==='reveal'&&!m.last?.tie&&!sync)?m.turn:'';
+    return `<div data-active-team="${active}" class="dm-match${turn&&!mineTurn?' dm-watching':''}">${strip}<div class="dm-players">${playerCard(my)}${playerCard(my==='blue'?'red':'blue')}</div>${banner}${stage}
       ${m.phase!=='done'?`<p class="dm-foot"><button class="dm-link" data-do="leave">${t('leave')}</button></p>`:''}</div>`;
+  }
+
+  function sharedStage(m,my){
+    if(m.phase==='ready')return `<div class="dm-stage dm-center"><h2>${trEn('İki oyuncu da hazır','Both players are ready')}</h2>${timerHtml(m.until)}</div>`;
+
+    if(m.phase==='vote')return `<div class="dm-stage dm-center"><header class="dm-stage-head"><h2>${t('draw')}</h2>${timerHtml(m.until)}</header>
+      <p>${trEn('İkiniz de devam derseniz altın gol oynanır. Aksi halde maç berabere biter.','Both players must agree to sudden death. Otherwise the match ends in a draw.')}</p>
+      ${m.vote?`<p role="status">${trEn('Seçimin kaydedildi. Rakibin bekleniyor.','Vote recorded. Waiting for your rival.')}</p>`:
+      `<div class="dm-acts"><button class="dm-btn out" data-do="vote" data-vote="draw">${trEn('Beraberliği kabul et','Take the draw')}</button><button class="dm-btn pri" data-do="vote" data-vote="continue">${trEn('Altın gole devam','Play sudden death')}</button></div>`}</div>`;
+    const r=m.last,q=r||m.q,c=CATEGORY[q.cat],them=my==='blue'?'red':'blue';
+    const response=(team,label)=>`<li class="is-${team}">${teamMark(team)}<span>${label} · ${r.given[team]==null?t('noAns'):esc(r.o[r.given[team]])} ${r.correct[team]?'✓':'✕'}</span></li>`;
+    return `<div class="dm-stage"><header class="dm-stage-head"><p class="dm-chip">${medal(q.cat,{size:28})}${esc(c[lang()])}</p>${timerHtml(m.until)}</header>
+      <h2 class="dm-q">${esc(q.q)}</h2>
+      ${r?`<p class="dm-result ${r.correct[my]?'is-right':'is-wrong'}" role="status">${esc(t('answerWas',{a:r.o[r.answer]}))}</p>
+        <ul class="dm-tie-list">${response(my,t('youAns'))}${response(them,t('theyAns'))}</ul><a class="dm-src" target="_blank" rel="noopener" href="${esc(r.src)}">${t('source')}</a>`:
+      `<div class="dm-opts">${q.o.map((o,i)=>`<button class="dm-opt${m.mine===i?' is-chosen':''}" data-focus="shared-${i}" data-answer="${i}" data-qno="${q.no}" ${m.mine!=null?'disabled':''} aria-pressed="${m.mine===i}"><span class="dm-key">${'ABCD'[i]}</span><span class="dm-opt-text">${esc(o)}</span></button>`).join('')}</div>
+        <p class="dm-sub" role="status">${m.mine==null?trEn('İkiniz de aynı anda cevaplayın.','Both players answer now.'):trEn('Yanıtın kaydedildi. Süre dolunca iki yanıt da açılacak.','Locked in. Both answers appear when time runs out.')}</p>`}</div>`;
   }
 
   function question(q,mineQ,res){
@@ -283,7 +344,7 @@ export function mountDuel(host,hooks={}){
 
   function done(){
     const m=state.match,my=mine(),win=m.winner===my,asked=m.rematch.includes(state.room.players.findIndex(p=>p.me)),theyAsk=m.rematch.length&&!asked;
-    const why=m.reason==='draw'?t('drawWhy'):m.reason==='left'?(win?t('left'):t('youLeft')):m.reason==='tiebreak'?t('byTie'):m.route==='every'?t('byEvery'):t('byTotal');
+    const why=game()==='sync'&&m.reason!=='left'?(m.reason==='draw'?trEn('Puanlar eşit.','Scores are level.'):m.golden?trEn('Altın gol maçı belirledi.','Decided by sudden death.'):trEn('En çok doğru cevap kazandı.','Most correct answers wins.')):game()==='short'&&m.reason==='medals'?trEn('Beş madalyon tamamlandı.','All five medallions collected.'):m.reason==='draw'?t('drawWhy'):m.reason==='left'?(win?t('left'):t('youLeft')):m.reason==='tiebreak'?t('byTie'):m.route==='every'?t('byEvery'):t('byTotal');
     const rivalGone=state.room.players.some(p=>!p.me&&!p.online);
     return `<div class="dm-stage dm-center dm-done">${m.winner?`<p class="dm-win-team">${teamMark(m.winner)}${t(m.winner)}</p>`:''}<h2>${m.reason==='draw'?t('draw'):win?t('won'):t('lost')}</h2><p>${why}</p>
       ${theyAsk?`<p class="dm-note" role="status">${t('rematchAsk')}</p>`:''}
@@ -303,7 +364,7 @@ export function mountDuel(host,hooks={}){
   }
 
   function reportResult(){
-    const m=state?.match;if(!m||m.phase!=='done')return;
+    const m=state?.match;if(!m||m.phase!=='done'||state.room.kind==='practice')return;
     const k=state.room.id+':'+m.no;if(shown.has(k))return;shown.add(k);sessionStorage.setItem('collon-duel-done',JSON.stringify([...shown].slice(-20)));
     hooks.onResult?.({win:m.winner===mine(),draw:m.reason==='draw',route:m.route,reason:m.reason});
   }
@@ -323,10 +384,19 @@ export function mountDuel(host,hooks={}){
 
   host.addEventListener('click',async e=>{
     const b=e.target.closest('[data-do],[data-pick],[data-answer]');if(!b||b.disabled)return;
+    if(busy)return;
     if(b.dataset.pick){host.querySelectorAll('[data-pick]').forEach(x=>x.disabled=true);return act('pick',{cat:b.dataset.pick})}
     if(b.dataset.answer){host.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);b.classList.add('is-chosen');return act('answer',{qno:+b.dataset.qno,choice:+b.dataset.answer})}
     const d=b.dataset.do;
-    if(d==='queue'||d==='create'){state=null;return act(d)}
+    if(d==='opponent'){
+      practice=b.dataset.opponent==='bot';lastKey='';draw();return;
+    }
+    if(d==='variant'||d==='length'){
+      if(d==='variant')variant=b.dataset.mode;else count=Number(b.dataset.length);
+      lastKey='';draw();return;
+    }
+    if(d==='vote')return act('vote',{vote:b.dataset.vote});
+    if(d==='queue'||d==='create'||d==='practice'){state=null;return act(d)}
     if(d==='cancel'){await act('cancel');state=null;keepRoom(null);mode='lobby';lastKey='';draw();return}
     if(d==='copy'){const link=location.href.split('#')[0]+'#/duello/'+state.room.code;if(canShare()){try{await navigator.share({title:'Collon',text:t('shareText')+state.room.code,url:link});return}catch(x){if(x&&x.name==='AbortError')return}}try{await navigator.clipboard.writeText(link);b.textContent=t('copied')}catch{prompt(t('copy'),link)}return}
     if(d==='leave'){if(!confirm(t('leaveAsk')))return;return act('leave')}

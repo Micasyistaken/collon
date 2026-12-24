@@ -1475,8 +1475,8 @@ body.hdark .tr-clock{color:#fff}
 @media(max-width:420px){.scene-entry,.scene-entry-content{min-height:570px}.scene-info-items{flex-wrap:wrap}.scene-info-item+.scene-info-item{padding-left:10px}.scene-actions .btn{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){.scene-entry,.quiz-scene{scroll-behavior:auto}.bar i{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/collon.css?v=duel-01">
-<link rel="stylesheet" href="assets/duel-online.css?v=20261224">
+<link rel="stylesheet" href="assets/collon.css?v=duel-02">
+<link rel="stylesheet" href="assets/duel-online.css?v=arena4">
 <link rel="stylesheet" href="assets/daily-games.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-a.css?v=20261214">
 <link rel="stylesheet" href="assets/daily-extra-b.css?v=20261214">
@@ -2084,7 +2084,7 @@ function initThemeSwitch(){
     document.startViewTransition(apply).ready.catch(()=>{});
   });
 }
-const MAGNETIC_SELECTOR='a.btn[href^="#/"],a.hero-daily-cta,a.hero-card-play,a.hero-discover a,a.home-feed-more,.qc .qbtn,a.tkgo[href],a.tkcta[href],a.tkcta2[href],a.mgxlog,a.pfpill[href],a.pfback[href],a.lbpl[href],button[data-a="krnd"],button[data-a="restart"],button[data-a="tkgo"],button[data-a="mgall"],button[data-a="duel"],#go,#ps';
+const MAGNETIC_SELECTOR='a.btn[href^="#/"],a.hero-daily-cta,a.hero-card-play,a.hero-discover a,a.home-feed-more,.qc .qbtn,a.tkgo[href],a.tkcta[href],a.tkcta2[href],a.mgxlog,a.pfpill[href],a.pfback[href],a.lbpl[href],button[data-a="krnd"],button[data-a="restart"],button[data-a="tkgo"],button[data-a="mgall"],button[data-do="practice"],#go,#ps';
 function initMagneticButtons(){
   const states=new WeakMap();let current=null;
   const stateFor=el=>{let s=states.get(el);if(!s){s={x:0,y:0,vx:0,vy:0,tx:0,ty:0,raf:0};states.set(el,s)}return s};
@@ -2441,14 +2441,14 @@ function duelSpotlight(tr){
     <div class="home-daily-copy">
       <span class="pick-label">${tr?'REKABET MODU':'COMPETITIVE MODE'}</span>
       <h2 id="duel-heading">${tr?'1v1 Düello':'1v1 Duel'}</h2>
-      <p>${tr?'5 tur, 5 farklı konu. Her doğru cevap 10 puan. Eşitlikte hızlı olan kazanır.':'5 rounds, 5 topics. Earn 10 points per correct answer. Speed breaks a tie.'}</p>
+      <p>${tr?'Klasik veya kısa madalyon düellosu oyna ya da aynı sorularda rakibinle yarış.':'Play a classic or short medallion duel, or answer the same questions head to head.'}</p>
       <a class="btn duel-link" href="#/duello">${tr?'Düelloya gir':'Enter duel'} ${gl('arrow',18)}</a>
       <a class="home-daily-all" href="#/gunluk">${tr?'Tüm günlük oyunlar':'All daily games'}</a>
     </div>
     <div class="duel-matchup" aria-hidden="true">
       <div><svg viewBox="0 0 100 100">${AVA.av3}</svg><span>${tr?'Sen':'You'}</span></div>
       <strong>VS</strong>
-      <div><svg viewBox="0 0 100 100">${AVA.av1}</svg><span>${tr?'Demo rakip':'Demo rival'}</span></div>
+      <div><svg viewBox="0 0 100 100">${AVA.av1}</svg><span>${tr?'Rakip':'Rival'}</span></div>
     </div>
   </section>`;
 }
@@ -2656,7 +2656,7 @@ const MQ=[
  {id:'mq-yolculuk',href:'#/yolculuk',cta:'Yola çık',t:'Yolculuk',ic:'flag',ac:'var(--collon-cool-white)',bg:'var(--brand-feature-mint)',art:mqJr,
   tags:["5 taş","Her taşta 1 joker"],enTags:["5 stones","1 lifeline per stone"],items:["Her taşta beş farklı alandan birer soru çöz.","2:2 jokeriyle iki yanlış seçeneği ele.","Son taşı süre dolmadan geç, seviye atla."],enItems:["Answer five questions from five different topics on each stone.","Use the 2:2 lifeline to remove two wrong choices.","Beat the clock on the final stone to level up."]},
  {id:'mq-duello',href:'#/duello',cta:'Eşleşme ara',t:'1’e 1 düello',ic:'swords',ac:'var(--collon-lime)',bg:'var(--brand-feature-amber)',art:mqDuel,
-  tags:["5 tur","Demo rakip"],enTags:["5 rounds","Demo rival"],items:["Her turda farklı bir konuda yarış.","Her doğru cevap sana 10 puan kazandırır.","Puanlar eşitse toplamda daha hızlı olan kazanır."],enItems:["Compete in a different topic each round.","Earn 10 points for each correct answer.","If scores tie, the fastest total time wins."]}
+  tags:["3 mod","1v1"],enTags:["3 modes","1v1"],items:["Klasikte 9 kategoriyi tamamla veya 12 madalyon topla.","Kısa modda 5 farklı madalyon kazan.","Eşzamanlı modda aynı 5, 10 veya 15 soruyu cevapla."],enItems:["Classic: collect all 9 categories or 12 medallions.","Short: win 5 different medallions.","Head to head: answer the same 5, 10 or 15 questions."]}
 ];
 A.mscroll=t=>{const e=$('#'+t.dataset.id);if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'})};
 V.modlar=()=>setApp(`<h1 class="visually-hidden">Oyun modları</h1><div class="mqlist">${MQ.map(m=>`<section class="mqb" id="${m.id}" style="background:${m.bg};--ac:${m.ac}"><div class="mqt"><div class="mqtags">${(window.collonI18n.current()==='tr'?m.tags:m.enTags).map(t=>`<span class="mqtag">${t}</span>`).join('')}</div><h2>${m.t}</h2><ul class="mql" data-i18n-ignore>${(window.collonI18n.current()==='tr'?m.items:m.enItems).map(item=>`<li>${esc(item)}</li>`).join('')}</ul><a class="btn" href="${m.href}">${m.cta} ${gl('arrow',18)}</a></div>${m.art()}</section>`).join('')}</div>`);
@@ -3110,86 +3110,16 @@ A.jstart=()=>{
     }});
 };
 
-/* --- düello (demo rakip) --- */
+/* --- madalyon düellosu --- */
 V.duello=code=>{
   enterDailyStage('duello');
-  // The online medallion duel (assets/duel-online.js). The old demo match stays as practice against the computer.
+  // The online medallion duel (assets/duel-online.js).
   setApp('<div class="duel-entry duel-online"></div>');const host=app.querySelector('.duel-online');
-  import('./assets/duel-online.js?v=20261224').then(module=>host.isConnected&&module.mountDuel(host,{user:()=>{const u=U();return u?{name:u.name}:null},login:'#/giris',join:code||'',practice:true,
+  import('./assets/duel-online.js?v=arena4').then(module=>host.isConnected&&module.mountDuel(host,{user:()=>{const u=U();return u?{name:u.name}:null},login:'#/giris',join:code||'',practice:true,
     onResult({win,reason}){const u=U();if(!u)return;u.duels++;act(u,'1v1 düello oynadı');if(reason!=='left'||win){bump('duel');if(win){u.dw=(u.dw||0)+1;bump('duelwin')}}checkBadges();save()}}))
    .then(stop=>{if(typeof stop!=='function')return;if(host.isConnected)FAN_CLEANUPS.push(stop);else stop()})
    .catch(error=>{console.error('1v1 duel:',error);if(host.isConnected)host.innerHTML='<div class="card empty" role="alert">Düello yüklenemedi. Lütfen tekrar dene.</div>'});
 };
-A.duel=t=>duelRun(t.dataset.m||'friend');
-function duelRun(mode){
-  if(!document.body.classList.contains('in-game'))enterDailyStage('duello');
-  const u=U(),tr=window.collonI18n.current()==='tr';if(!u&&mode!=='guest')return go('#/giris');
-  const areas=liveAreas(['Bilim','Genel Kültür','Tarih','Spor','Coğrafya'].map(n=>MAINS().find(c=>c.n===n)?.id).filter(Boolean),Math.floor(Math.random()*9));
-  const names=areas.map(id=>cat(id).n),qs=areas.length===5&&areaQuestions(areas,pool=>rnd(pool));
-  if(!qs)return toast('Sorular yükleniyor. Birazdan yeniden dene.');
-  const D={r:0,me:0,op:0,tm:0,to:0,ans:null,opA:null,phase:'wait',ms:0,start:0,opMs:0};
-  const sec=DB.s.duelSec;
-  const intro=eqItem(u,'intro');
-  if(u)setApp(`<div class="card" style="text-align:center;max-width:520px;margin:30px auto"><div class="spinner"></div><h2 style="margin-top:18px">Rakip aranıyor…</h2><p class="mut">Beceri puanın: ${u.skill}</p><button class="btn out" data-a="dquit">Vazgeç</button></div>`);
-  CUR={abort(){}, dquit(){go('#/duello')}};
-  later(()=>{
-    if(!CUR)return;
-    setApp(`<div class="card" style="max-width:560px;margin:30px auto"><div class="vs"><div>${avatar(u,64)}<br><b>${u?nameHtml(u):tr?'Misafir':'Guest'}</b></div><b class="${intro?intro.d.k:''}" style="font-size:2rem">VS</b><div><span class="av" style="width:64px;height:64px"><svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true">${AVA.av1}</svg></span><br><b>Demo Rakip</b></div></div><p class="mut" style="text-align:center;margin-top:14px">${!u?(tr?'Misafir maçı · Demo rakip':'Guest match · Demo rival'):(mode==='ranked'?'Sıralamalı':'Özel')+' demo maç · kredi ve puan etkilenmez'}</p></div>`);
-    later(round,1800);
-  },u?1800:0);
-  function round(){
-    if(!CUR)return;D.phase='ans';D.ans=null;D.start=Date.now();D.end=D.start+sec*1000;
-    const q=qs[D.r],opOk=Math.random()<.6,opDelay=2000+Math.random()*(sec*600);
-    D.opA=opOk?q.a:rnd([0,1,2,3].filter(x=>x!==q.a));D.opAt=D.start+opDelay;
-    drawQ();
-  }
-  function scoreboard(timed){
-    return `<div class="versus"><strong>Sen <b>${D.me*10}</b></strong>${timed?'<i id="clk" role="timer"></i>':'<i>VS</i>'}<strong><b>${D.op*10}</b> Rakip</strong></div>`;
-  }
-  function drawQ(){
-    const q=qs[D.r];
-    setApp(`<div class="run arena"><div class="round-name">Tur ${D.r+1} / 5 · ${names[D.r]}</div>${scoreboard(true)}
-     <div class="card"><h2 class="qt">${esc(q.q)}</h2><div class="opts tiles">${q.o.map((o,k)=>`<button class="opt t${k} ${D.ans===k?'sel':''}" data-a="dpick" data-v="${k}" ${D.ans!=null?'disabled':''}><i>${LET[k]}</i>${esc(o)}</button>`).join('')}</div>
-     <p class="mut sm" style="margin-top:12px">${D.ans!=null?'Cevabın gönderildi. Rakibi bekliyorsun…':'Rakibin cevabı tur bitene kadar görünmez.'}</p><div class="acts"><button class="btn out sm" data-a="dquit2">Bağlantıyı kopar (demo)</button></div></div></div>`);
-    tickD();
-  }
-  function tickD(){
-    const el=$('#clk');if(el){const s=(D.end-Date.now())/1000;el.textContent=fmtT(s);el.classList.toggle('low',s<5)}
-    if(D.phase!=='ans')return;
-    const opDone=Date.now()>=D.opAt;
-    if((D.ans!=null&&opDone)||Date.now()>=D.end)reveal();
-  }
-  every(tickD,300);
-  function reveal(){
-    if(D.phase!=='ans')return;D.phase='rev';
-    const q=qs[D.r],now=Date.now();
-    const myOk=D.ans===q.a,opOk=D.opA===q.a;
-    if(myOk)D.me++;if(opOk)D.op++;
-    D.tm+=D.ans!=null?D.ms:sec*1000;D.to+=Math.min(D.opAt,D.end)-D.start;
-    const last=D.r===4;
-    setApp(`<div class="run arena"><div class="round-name">Tur ${D.r+1} sonucu</div>${scoreboard(false)}<div class="card"><h2 class="qt">${esc(q.q)}</h2>
-     <div class="opts">${q.o.map((o,k)=>`<div class="opt ${k===q.a?'good':(k===D.ans||k===D.opA?'bad':'')}"><i>${LET[k]}</i><span style="flex:1">${esc(o)}</span><span class="tag">${k===D.ans?'Sen ':''}${k===D.opA?'Rakip':''}</span></div>`).join('')}</div>
-     <p style="margin-top:12px">Sen: ${D.ans==null?'Süre doldu':(myOk?'Doğru':'Yanlış')} · Rakip: ${opOk?'Doğru':'Yanlış'}</p><p class="mut">${esc(q.e)}</p>
-     <div class="acts"><button class="btn pri grow" data-a="dnext">${last?'Maçı bitir':'Sonraki tur'}</button></div></div></div>`);
-  }
-  CUR.dpick=k=>{if(D.phase!=='ans'||D.ans!=null)return;D.ans=k;D.ms=Date.now()-D.start;drawQ()};
-  CUR.dnext=()=>{if(D.r>=4)finish('done');else{D.r++;round()}};
-  CUR.dquit2=()=>finish('drop');
-  function finish(why){
-    CUR=null;
-    const win=D.me>D.op||(D.me===D.op&&D.tm<D.to),draw=D.me===D.op&&D.tm===D.to;
-    if(u){
-      u.duels++;act(u,'Düello oynadı (demo)');
-      if(why==='done'){bump('duel');if(win&&!draw){u.dw=(u.dw||0)+1;bump('duelwin')}}
-      checkBadges();save();
-    }
-    setApp(`<div class="run"><div class="card" style="text-align:center"><p class="eyebrow">${why==='drop'?'Bağlantı koptu · maç bitti':'Maç bitti'}</p><h1>${why==='drop'?'Maç yarıda kaldı':(draw?'Berabere':win?'Kazandın!':'Rakip kazandı')}</h1>
-     <div class="score">${D.me*10} – ${D.op*10}</div><p class="mut">Toplam süre: ${(D.tm/1000).toFixed(1)} sn – ${(D.to/1000).toFixed(1)} sn</p>
-     <p class="tag">Demo maç: kredi ve beceri puanı değişmedi</p><div class="row" style="justify-content:center;margin-top:12px"><a class="btn pri" href="#/duello">Düelloya dön</a></div></div></div>`);
-  }
-}
-A.dquit=()=>CUR&&CUR.dquit&&CUR.dquit();A.dpick=t=>CUR&&CUR.dpick&&CUR.dpick(+t.dataset.v);A.dnext=()=>CUR&&CUR.dnext&&CUR.dnext();A.dquit2=()=>CUR&&CUR.dquit2&&CUR.dquit2();
-
 /* --- sıralamalar --- */
 function board(t0,t1,cid){
   const rows=[];
@@ -3991,8 +3921,8 @@ V.profil=tab=>{
     b=own.length?`<div class="grid g3">${own.map(i=>`<div class="card">${preview(i)}<h3 style="margin-top:10px">${esc(i.n)}</h3><div class="row">${u.eq[i.type]===i.id?'<span class="tag ok">Kullanılıyor</span><button class="btn sm out" data-a="unuse" data-t="'+i.type+'">Bırak</button>':`<button class="btn sm mint" data-a="use" data-id="${i.id}">Kullan</button>`}</div></div>`).join('')}</div>`:'<div class="card empty"><p>Koleksiyonun henüz boş.</p><a class="btn pri" href="#/magaza">Mağazaya git</a></div>';
   }else if(tab==='arkadaslar'){
     b=`<div class="card"><h3>Arkadaş ekle</h3><div class="row"><input id="fn" placeholder="Kullanıcı adı" aria-label="Kullanıcı adı" style="flex:1;min-width:160px"><button class="btn pri" data-a="addf">Ekle</button></div><p class="err" id="fe" role="alert"></p></div>
-     ${section('Arkadaş listesi',u.friends.length?`<div class="grid g2">${u.friends.map(n=>{const f=DB.users[n.toLowerCase()];return f?`<div class="card row between"><a class="row" href="#/u/${encodeURIComponent(f.name)}" style="text-decoration:none;color:var(--txt)">${avatar(f,44)}<b>${nameHtml(f)}</b></a><button class="btn sm out" data-a="duel" data-m="friend">Özel düello (kredisiz)</button></div>`:''}).join('')}</div>`:'<div class="card empty">Henüz arkadaşın yok. Bir kullanıcı adı yazıp ekle.</div>')}
-     <p class="mut sm">Arkadaşla özel düello kredi vermez ve beceri puanını değiştirmez. Bu sürümde davet demo rakiple açılır.</p>`;
+     ${section('Arkadaş listesi',u.friends.length?`<div class="grid g2">${u.friends.map(n=>{const f=DB.users[n.toLowerCase()];return f?`<div class="card row between"><a class="row" href="#/u/${encodeURIComponent(f.name)}" style="text-decoration:none;color:var(--txt)">${avatar(f,44)}<b>${nameHtml(f)}</b></a><a class="btn sm out" href="#/duello" data-i18n-ignore>${window.collonI18n.current()==='tr'?'Özel düello':'Private duel'}</a></div>`:''}).join('')}</div>`:'<div class="card empty">Henüz arkadaşın yok. Bir kullanıcı adı yazıp ekle.</div>')}
+     <p class="mut sm" data-i18n-ignore>${window.collonI18n.current()==='tr'?'Düello ekranında oda oluştur ve kodu arkadaşınla paylaş.':'Create a room in the duel lobby and share its code with your friend.'}</p>`;
   }else if(tab==='ayarlar'){
     b=`<div class="card"><h3>Hesap</h3><label for="bio">Kısa biyografi</label><textarea id="bio" rows="3" maxlength="160">${esc(u.bio)}</textarea><p class="mut sm">E-posta: ${esc(u.email)} (başkalarına gösterilmez)</p>
      <h3 style="margin-top:18px">Gizlilik</h3>

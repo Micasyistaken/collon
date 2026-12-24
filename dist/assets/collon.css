@@ -1015,7 +1015,7 @@ html[data-theme] body.in-game {
   color:var(--game-color);opacity:.085;transform:rotate(-14deg);pointer-events:none;
 }
 .in-game .foot,.in-game #bnav,.in-game #hero,.in-game #topbar .tright,
-.in-game #topbar .top-left>:not(.brand),.in-game #app .pageback {display:none!important}
+.in-game #topbar .top-left>:not(.brand),.in-game #app > .pageback {display:none!important}
 body.in-game header.top {
   background:transparent;border:0;box-shadow:none;backdrop-filter:none;position:relative;top:auto;
 }
@@ -1036,7 +1036,7 @@ body.in-game header.top {
 .in-game #app .daily-game:has(.intro) {
   display:grid;align-content:center;min-height:calc(100dvh - 86px);padding:8px 0 40px;
 }
-.in-game .daily-game:has(.intro) .daily-retry-toolbar {display:none}
+.in-game .daily-game:has(.intro) .daily-retry-toolbar > :not(.pageback) {display:none}
 .in-game .daily-game-host {width:100%;min-width:0}
 .in-game .intro {margin:auto;--demo:var(--game-color);--demo-text:#101723}
 .in-game #app .intro h1 {font-size:clamp(2.2rem,5vw,4.4rem);color:white;line-height:1.08;letter-spacing:-.045em}
@@ -1044,6 +1044,8 @@ body.in-game header.top {
 .in-game #app .intro-demo {background:#0d152b40;border:1px solid var(--brand-line);border-radius:24px}
 .in-game #app .intro-play {background:var(--game-color);color:#101723;border:0;box-shadow:0 10px 34px color-mix(in srgb,var(--game-color) 21%,transparent)}
 .in-game #app .daily-retry-toolbar {justify-content:flex-end}
+.in-game #app .daily-retry-toolbar .pageback{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 auto 0 0;padding:0 6px;color:var(--brand-text);font-size:.875rem}
+.in-game .daily-retry-toolbar .pageback:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .in-game #app .daily-help-btn {margin-left:0}
 @media(max-width:680px){
  .in-game #topbar {display:flex;flex-direction:column;height:auto;gap:10px;padding:12px 0}

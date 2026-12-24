@@ -4,7 +4,7 @@ import {DUEL} from '../dist/assets/duel-config.js';
 import {indexBank,startMatch,pick,answer,advance,view,levelFor,standing,chooseQuestion} from '../server/duel/engine.js';
 import {handle,memoryStore,bank} from '../server/duel/service.js';
 import {redisStore} from '../server/duel/redis-store.js';
-import questions from '../server/duel/bank.js';
+import {activeQuestions as questions} from '../server/duel/service.js';
 
 const CATS=DUEL.categories.map(c=>c.id);
 // A tiny bank: two questions per category and level, answer always 0, so tests control right and wrong.
@@ -324,4 +324,62 @@ test('duel store use: a store request limit becomes a plain "capacity" error',as
   assert.equal(storeError(await st.get('k').catch(x=>x)),'capacity');
   const many=redisStore({KV_REST_API_URL:'https://x',KV_REST_API_TOKEN:'t'},async(u,o)=>({json:async()=>({result:JSON.parse(o.body).slice(1).map(k=>k==='a'?'{"x":1}':null)})}));
   assert.deepEqual(await many.mget(['a','b']),[{x:1},null]);
+});
+
+test('practice uses the real engine, private seats, category medals, a bot turn and a rematch',async()=>{
+  const store=memoryStore(), cfg={...DUEL,coinMs:100,pickMs:5000,answerMs:10000,revealMs:100,winTotal:2};
+  let room;
+  const call=(op,time,extra={})=>handle(store,{pid:'practice-player-123',tab:'player-tab',lang:'en',op,room,...extra},time,cfg,seq(0));
+  const first=await call('practice',0);
+  assert.equal(first.match?.phase,'coin');
+  room=first.room.id;
+  assert.equal(first.room.kind,'practice');
+  assert.equal((await call('state',1,{pid:'other-player-1234'})).error,'not-in-room');
+  assert.equal((await call('join',1,{code:first.room.code})).error,'no-room');
+  const human=async(time)=>{
+    const a=await call('pick',time,{cat:'spor'});
+    assert.equal(a.match.phase,'answer');
+    assert.equal(a.match.q.a,undefined);
+    const q=questions.find(q=>q.en.q===a.match.q.q&&q.en.o.join()===a.match.q.o.join());
+    return call('answer',time+1,{qno:a.match.q.no,choice:q.a});
+  };
+  const r=await human(101);
+  assert.equal(r.match.medals.blue.spor,1);
+  assert.equal(r.match.levels.blue.spor,2);
+  assert.equal((await call('state',202)).match.turn,'red');
+  const bot=await call('state',3000);
+  assert.equal(bot.match.phase,'answer');
+  assert.equal((await call('answer',3001,{qno:bot.match.q.no,choice:0})).error,'not-your-turn');
+  const reveal=await call('state',7000);
+  assert.equal(reveal.match.last.team,'red');
+  assert.equal(reveal.match.last.timedOut,false);
+  await call('leave',7200);
+  assert.equal((await call('state',7201)).match.phase,'done');
+  assert.equal((await call('rematch',7202)).match.no,2);
+});
+
+test('practice: final turn leads to a shared timed tiebreak and a clean replay',async()=>{
+  const store=memoryStore(),cfg={...DUEL,coinMs:100,revealMs:100,winTotal:1};
+  const body={pid:'practice-player-tie',tab:'tab-tie',lang:'tr'};
+  const call=(op,time,extra={})=>handle(store,{...body,op,...extra},time,cfg,seq(0));
+  const right=q=>questions.find(x=>x.tr.q===q.q&&x.tr.o.join()===q.o.join()).a;
+  const first=await call('practice',0);
+  body.room=first.room.id;
+  assert.equal(first.room.players[1].name,'Bilgisayar');
+  const {match:{q}}=await call('pick',101,{cat:'spor'});
+  await call('answer',102,{choice:right(q),qno:q.no});
+  assert.equal((await call('state',203)).match.final.team,'red');
+  const tie=await call('state',5010);
+  assert.equal(tie.match.phase,'tie');
+  const ans={choice:right(tie.match.q),qno:tie.match.q.no};
+  await call('answer',5200,ans);
+  assert.equal((await call('answer',5300,ans)).error,'already-answered');
+  const end=await call('state',9200);
+  assert.equal(end.match.phase,'done');
+  assert.equal(end.match.winner,'blue');
+  assert.equal(end.match.reason,'tiebreak');
+  const next=await call('rematch',9300);
+  assert.equal(next.match.phase,'coin');
+  assert.equal(next.match.standing.blue.total,0);
+  assert.equal(next.match.standing.red.total,0);
 });

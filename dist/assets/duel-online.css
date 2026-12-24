@@ -130,3 +130,95 @@ button.dm-opt:hover:not(:disabled){border-color:var(--brand-action)}
 .dm-tie-list .dm-mark{width:14px;height:14px;flex:none}
 .dm-tie-list .is-blue .dm-mark{fill:var(--blue)}
 .dm-tie-list .is-red .dm-mark{fill:var(--red)}
+
+/* Mode, length and possession stay readable without team colour. */
+.dm-modes,.dm-length,.dm-short-list{display:flex;align-items:stretch;justify-content:center;gap:8px;flex-wrap:wrap}
+.dm-modes{margin:20px auto 10px;max-width:780px}
+.dm-modes button,.dm-length button{background:var(--brand-surface);color:var(--brand-text);border:1px solid var(--brand-line);border-radius:12px;min-height:44px;padding:12px 10px;cursor:pointer;font:inherit}
+.dm-modes button{flex:1;min-width:0;text-align:left;padding:16px 20px}
+.dm-modes strong,.dm-modes span{display:block}
+.dm-modes strong{font-size:1.08rem;font-weight:740}
+.dm-modes span{font-size:.83rem;margin-top:5px}
+.dm-modes [aria-pressed=true],.dm-length [aria-pressed=true],.dm-cue.own{background:var(--brand-action);color:var(--brand-action-text);border-color:transparent}
+.dm-explain,.dm-format{max-width:640px;text-align:center;margin:14px auto;line-height:1.5}
+.dm-length{margin:12px auto}
+.dm-opponents{display:flex;max-width:380px;margin:0 auto 16px;padding:4px;border:1px solid var(--brand-line);background:var(--brand-surface);border-radius:14px}
+.dm-opponents button{flex:1;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;font-size:.875rem;font-weight:700;border-radius:10px;cursor:pointer}
+.dm-opponents button[aria-pressed=true]{background:var(--brand-text);color:var(--brand-surface)}
+.dm-opponents button:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+.dm .dm-practice{display:block;margin:0 auto 16px;min-height:44px;font-weight:700;white-space:normal}
+.dm-short-list{justify-content:flex-start;gap:10px 20px}
+.dm-short-list span{display:flex;align-items:center;gap:6px}
+.dm-cue{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;border-radius:12px;padding:10px 18px;margin:0 0 12px}
+.dm-cue strong{font-size:clamp(1rem,2vw,1.25rem)}
+.dm-cue span,.dm-count{font-weight:650;font-size:.86rem}
+.dm-cue.watch{background:#ffdbac;color:#462000}
+.dm-cue.both{background:#cee4ff;color:#133066}
+.dm-player.is-on{background:color-mix(in srgb,var(--team) 10%,var(--brand-surface))}
+.dm-watching .dm-stage{border-style:dashed}
+.dm-watching .dm-opt:not(.is-right,.is-wrong){cursor:default;background:transparent}
+.dm .dm-opt[aria-pressed=true]{outline:2px solid var(--brand-accent);opacity:1}
+.dm .dm-opt[disabled]{cursor:default}
+.dm button:focus-visible{outline:3px solid var(--brand-accent);outline-offset:3px}
+@media(max-width:560px){
+ .dm-modes{gap:4px;margin-top:12px}
+ .dm-modes button{padding:10px 2px;text-align:center;border-radius:9px}
+ .dm-modes strong{font-size:clamp(.73rem,3.7vw,.95rem)}
+ .dm-modes span{font-size:.7rem;line-height:1.2}
+ .dm-cue{padding:9px 12px;margin-bottom:8px;min-height:44px}
+ .dm-cue span,.dm-count{font-size:.73rem}
+ .dm-player header{flex-wrap:wrap}
+ .dm-explain{font-size:.9rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dm-modes button,.dm-length button{transition:background-color .18s,color .18s}
+ .dm-cue,.dm-stage{animation:duelEnter .24s cubic-bezier(.2,.65,.3,1)}
+ @keyframes duelEnter{from{opacity:.52;transform:translateY(5px)}}
+}
+
+.dm-cat{grid-template-columns:auto minmax(0,1fr)}
+.dm-cat-name,.dm-opt-text{overflow-wrap:anywhere}
+.dm-player .dm-turn{background:var(--brand-text);color:var(--brand-surface)}
+@media(max-width:560px){
+  .dm-player header{min-height:42px;flex-direction:column;align-items:flex-start;gap:3px}
+  .dm-player .dm-turn{display:none}
+  .dm-player header:not(:has(.dm-count)){min-height:0}
+  .dm-cats .dm-cat:last-child:nth-child(odd){grid-column:1/-1}
+  .dm-cat{padding:9px 7px;column-gap:6px}
+  .dm-cat .dm-medal{width:28px;height:28px}
+  .dm-cat-name{font-size:.9rem}
+  .dm-shelf{gap:2px}
+  .dm-player .dm-shelf .dm-medal{width:clamp(18px,5.4vw,24px);height:auto}
+}
+
+/* Keep the layers outside the redrawn question so the sweep only tracks possession. */
+html[data-theme] body.in-game[data-stage=duello]{
+  isolation:isolate;background:#0b1124;
+}
+body.in-game[data-stage=duello]::before,
+body.in-game[data-stage=duello]::after{
+  content:"";display:block;position:fixed;inset:0;width:auto;height:auto;border-radius:0;
+  z-index:-1;pointer-events:none;opacity:1;transform:scaleX(1);
+}
+body.in-game[data-stage=duello]::before{
+  background:radial-gradient(ellipse 78% 90% at 0 45%,#163fa7,transparent 82%);
+  transform-origin:left center;
+}
+body.in-game[data-stage=duello]::after{
+  background:radial-gradient(ellipse 78% 90% at 100% 55%,#981a49,transparent 82%);
+  transform-origin:right center;
+}
+body.in-game[data-stage=duello]:has(.dm-match[data-active-team=blue])::before,
+body.in-game[data-stage=duello]:has(.dm-match[data-active-team=red])::after{
+  transform:scale(2.65,1.48);
+}
+body.in-game[data-stage=duello]:has(.dm-match[data-active-team=red])::before,
+body.in-game[data-stage=duello]:has(.dm-match[data-active-team=blue])::after{
+  opacity:0;
+}
+@media(prefers-reduced-motion:no-preference){
+  body.in-game[data-stage=duello]::before,
+  body.in-game[data-stage=duello]::after{
+    transition:transform .78s cubic-bezier(.22,.72,.22,1),opacity .52s ease-in-out;
+  }
+}

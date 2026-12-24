@@ -11,7 +11,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
   const server=spawn(process.execPath,[path.join(__dirname,'server.cjs')],{env:{...process.env,PORT:String(PORT),DUEL_TIMERS:JSON.stringify(TIMERS)},stdio:'inherit'});
   await sleep(700);
-  const {default:bank}=await import(path.join(__dirname,'../../server/duel/bank.js').replace(/\\/g,'/').replace(/^/,'file:///'));
+  const {activeQuestions:bank}=await import(path.join(__dirname,'../../server/duel/service.js').replace(/\\/g,'/').replace(/^/,'file:///'));
   const right=new Map(bank.flatMap(q=>[[q.tr.q+'|'+q.tr.o.join('|'),q.a],[q.en.q+'|'+q.en.o.join('|'),q.a]]));
   let browser;for(const o of [{},{channel:'chrome'},{channel:'msedge'}]){try{browser=await chromium.launch(o);break}catch{}}
   const errors=[];
@@ -114,8 +114,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     // Nobody picked: a category was chosen for the player on turn.
     const q=await Promise.all([A,B].map(p=>view(p.page)));ok('the pick timer chooses a category',q.some(v=>v.phase==='answer'||v.q),JSON.stringify(q.map(v=>v.phase)));
     for(const p of [A,B])if((await view(p.page)).phase==='answer'){await p.page.screenshot({path:path.join(out,'question-'+p.tag+'.png')});await layout(p,'question')}
-    await sleep(TIMERS.answerMs+300);
-    const r=await Promise.all([A,B].map(p=>p.page.locator('.dm-result').innerText({timeout:1500}).catch(()=>'')));ok('the answer timer ends the question',r.some(x=>/time|Time/.test(x)),r.join(' / '));
+    // Observe the short reveal as soon as it appears on each device; screenshots take variable time.
+    const r=await Promise.all([A,B].map(p=>p.page.locator('.dm-result').innerText({timeout:TIMERS.answerMs+1500}).catch(()=>'')));ok('the answer timer ends the question',r.some(x=>/time|Time/.test(x)),r.join(' / '));
     // Keyboard: the picker gets focus and Enter picks.
     await sleep(TIMERS.revealMs+400);
     {let done=false;for(let i=0;i<20&&!done;i++){for(const p of [A,B])if(!done&&(await view(p.page)).phase==='pick'){const f=await p.page.evaluate(()=>document.activeElement?.dataset.pick||'');await p.page.keyboard.press('Enter');await sleep(500);ok('keyboard picks a category',f&&(await view(p.page)).phase==='answer',f);done=true}if(!done)await sleep(250)}if(!done)ok('keyboard picks a category',false,'no pick turn')}

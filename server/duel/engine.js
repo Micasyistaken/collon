@@ -1,20 +1,23 @@
 // Rules of the 1v1 medallion duel. Pure functions over plain objects: the service stores the room, passes the time
 // and a random source in, and sends each player only what view() returns. Nothing here reads a clock or Math.random.
-import {DUEL} from '../../dist/assets/duel-config.js';
+import {DUEL,SHORT_CATS} from '../../dist/assets/duel-config.js';
 
 export const TEAMS=['blue','red'];
 const other=t=>t==='blue'?'red':'blue';
 const CATS=DUEL.categories.map(c=>c.id);
+
+const categories=m=>m.mode==='short'?SHORT_CATS:CATS;
+const available=m=>categories(m).filter(c=>m.mode!=='short'||!m.medals[m.turn][c]);
 
 /** A level for this player in this category: medallions held there + 1, capped. */
 export const levelFor=(match,team,cat,cfg=DUEL)=>Math.min(cfg.maxLevel,(match.medals[team][cat]||0)+1);
 
 /** Medallion totals and the two routes to a win. */
 export function standing(match,team,cfg=DUEL){
-  const m=match.medals[team],total=CATS.reduce((n,c)=>n+(m[c]||0),0),cats=CATS.filter(c=>m[c]>0).length;
-  const every=cfg.winEvery&&cats===CATS.length,enough=total>=cfg.winTotal;
+  const ids=categories(match),m=match.medals[team],total=ids.reduce((n,c)=>n+(m[c]||0),0),cats=ids.filter(c=>m[c]>0).length;
+  const every=cfg.winEvery&&cats===ids.length,enough=match.mode!=="short"&&total>=cfg.winTotal;
   // Match point: one more correct answer, in some category the player may choose, wins.
-  const point=!every&&!enough&&((cfg.winEvery&&cats===CATS.length-1)||total===cfg.winTotal-1);
+  const point=!every&&!enough&&((cfg.winEvery&&cats===ids.length-1)||(match.mode!=="short"&&total===cfg.winTotal-1));
   return {total,cats,won:every||enough,route:every?'every':enough?'total':null,point};
 }
 
@@ -22,31 +25,98 @@ export function standing(match,team,cfg=DUEL){
  * Chooses a question: the wanted level first, then the nearest harder levels, then the nearest easier ones, never
  * one already asked in this room. Turkish-only questions are used only when both players play in Turkish.
  */
-export function chooseQuestion(bank,cat,level,asked,localOk,rng,cfg=DUEL){
+function family(q){
+  if(q.family)return q.family;
+  if(q.cat==='film')return q.id.startsWith('wd-tv-')?'tv':'film';
+  if(q.cat==='eglence')return /^wd-(game|developer)-/.test(q.id)?'game':'music';
+  return q.id.startsWith('wd-')?q.id.split('-')[1]:q.id.split('-')[0];
+}
+export function chooseQuestion(bank,cat,level,asked,localOk,rng,cfg=DUEL,mode='classic'){
   const order=[level];for(let l=level+1;l<=cfg.maxLevel;l++)order.push(l);for(let l=level-1;l>=1;l--)order.push(l);
   for(const l of order){
-    const list=bank.byCat(cat,l).filter(q=>!asked.has(q.id)&&(localOk||!q.local));
+    const mix=mode==='short'&&cat==='eglence';
+    const pool=mix?bank.byCat(cat,l).concat(bank.byCat('film',l)):bank.byCat(cat,l);
+    let list=pool.filter(q=>!asked.has(q.id)&&(localOk||!q.local));
+    // Bank levels rank popularity within a subject. Specialist families can still be
+    // obscure at level 1, so reserve technical formulas and dates for later rounds.
+    if(l<=2){
+      const core=list.filter(q=>!/^pubchem-|^mb-|^wd-(origin|founded|highpoint|discovery)-/.test(q.id));
+      if(core.length)list=core;
+    }
+    if(cat==='spor'&&list.length){
+      const roll=rng.int(100),sport=roll<60?'football':roll<85?'basketball':'other';
+      const preferred=list.filter(q=>q.sport===sport);
+      if(sport==='football'&&preferred.length){
+        // Give each subject a chance, independent of the number of seasons imported.
+        const topic=q=>q.topic||(q.id.startsWith('q_')?'stars':q.family==='football'?'premier':
+          ({stadium:'grounds',ground:'grounds',winner:'cups',wc:'cups',euro:'cups'}[q.id.split('-')[1]]||q.id.split('-')[1]));
+        const groups=new Map();
+        for(const q of preferred){
+          const k=topic(q);
+          if(!groups.has(k))groups.set(k,[]);
+          groups.get(k).push(q);
+        }
+        const recent=[...asked].reverse().map(id=>bank.get(id)).filter(q=>q?.sport==='football').map(topic);
+        const excluded=recent.slice(0,Math.min(3,groups.size-1));
+        const topics=[...groups.keys()].filter(k=>!excluded.includes(k));
+        // Individual domestic competitions are a smaller part of a global quiz.
+        if(topics.length>1&&topics.includes('premier')&&rng.int(2))topics.splice(topics.indexOf('premier'),1);
+        const batch=groups.get(topics[rng.int(topics.length)]);
+        return batch[rng.int(batch.length)];
+      }
+      if(sport==='other'&&l<=2){
+        const stars=preferred.filter(q=>q.id.startsWith('wd-athlete-'));
+        if(stars.length&&rng.int(3)!==0)return stars[rng.int(stars.length)];
+      }
+      if(preferred.length){
+        const group=q=>q.family||q.id.split('-')[1];
+        const last=[...asked].reverse().map(id=>bank.get(id)).find(q=>q?.sport===sport);
+        const fresh=last?preferred.filter(q=>group(q)!==group(last)):[];
+        const options=fresh.length?fresh:preferred;
+        return options[rng.int(options.length)];
+      }
+    }
+    if(cat==='tarih'&&l<=2&&list.length){
+      const timeline=list.filter(q=>q.family==='timeline');
+      const dates=list.filter(q=>!q.family&&q.id.startsWith('wd-event-'));
+      const last=[...asked].reverse().map(id=>bank.get(id)).find(q=>q?.cat==='tarih');
+      if(timeline.length&&last?.family!=='timeline')return timeline[rng.int(timeline.length)];
+      if(dates.length)return dates[rng.int(dates.length)];
+
+    }
+    if(list.length&&(cat==='genel'||mix||cat==='eglence')){
+      const groups=new Map();
+      for(const q of list){const k=family(q);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(q)}
+      const recent=[...asked].reverse().map(id=>bank.get(id)).filter(q=>q&&(q.cat===cat||(mix&&q.cat==='film'))).map(family);
+      const keys=[...groups.keys()].filter(k=>!recent.slice(0,Math.min(4,groups.size-1)).includes(k));
+      if(keys.length>1&&keys.includes('heritage')&&rng.int(4)!==0)keys.splice(keys.indexOf('heritage'),1);
+      const batch=groups.get(keys[rng.int(keys.length)]);
+      return batch[rng.int(batch.length)];
+    }
     if(list.length)return list[rng.int(list.length)];
   }
   return null;
 }
 
 /** Index the bank once: questions by category and level. */
-export function indexBank(list){
-  const by=new Map(),ids=new Map();
+export function indexBank(list,legacy=[]){
+  const by=new Map(),ids=new Map(legacy.map(q=>[q.id,q]));
   for(const q of list){const k=q.cat+':'+q.level;(by.get(k)||by.set(k,[]).get(k)).push(q);ids.set(q.id,q)}
   return {byCat:(c,l)=>by.get(c+':'+l)||[],get:id=>ids.get(id),size:list.length};
 }
 
 /** A new match between the two seated players: random teams, then a fair coin decides who starts. */
-export function startMatch(room,now,rng,cfg=DUEL){
+export function startMatch(room,now,rng,cfg=DUEL,bank){
   const blueSeat=rng.int(2),face=rng.int(2)?'red':'blue';
   room.players.forEach((p,i)=>p.team=i===blueSeat?'blue':'red');
-  room.match={no:(room.match?.no||0)+1,phase:'coin',coin:face,turn:face,until:now+cfg.coinMs,
+  room.match={mode:room.mode||'classic',no:(room.match?.no||0)+1,phase:'coin',coin:face,turn:face,until:now+cfg.coinMs,
     medals:{blue:{},red:{}},turns:0,q:null,last:null,winner:null,route:null,reason:null,rematch:{},
     // The starter's finished route waits while the second player takes a last turn (see resolve).
     pending:null,final:false,tie:null};
   room.asked=room.asked||[];
+  if(room.mode==='sync'){
+    Object.assign(room.match,{length:room.length,scores:{blue:0,red:0},turn:null,coin:null,golden:false,phase:'ready'});
+  }
   return room.match;
 }
 
@@ -57,9 +127,9 @@ export function pick(room,team,cat,now,bank,rng,cfg=DUEL){
   const m=room.match;
   if(!m||m.phase!=='pick')return 'not-picking';
   if(m.turn!==team)return 'not-your-turn';
-  if(!CATS.includes(cat))return 'unknown-category';
+  if(!available(m).includes(cat))return 'unknown-category';
   const level=levelFor(m,team,cat,cfg),asked=new Set(room.asked),localOk=room.players.every(p=>p.lang==='tr');
-  const q=chooseQuestion(bank,cat,level,asked,localOk,rng,cfg);
+  const q=chooseQuestion(bank,cat,level,asked,localOk,rng,cfg,m.mode);
   if(!q)return 'no-question';
   room.asked.push(q.id);
   m.turns++;
@@ -71,6 +141,13 @@ export function pick(room,team,cat,now,bank,rng,cfg=DUEL){
 /** An answer to the open question. qno guards against a late or repeated submit. */
 export function answer(room,team,qno,choice,now,bank,cfg=DUEL){
   const m=room.match;
+  if(m?.phase==='shared'){
+    if(qno!==m.q.no)return 'stale';
+    if(m.given[team]!=null)return 'already-answered';
+    if(!Number.isInteger(choice)||choice<0||choice>3)return 'bad-choice';
+    m.given[team]=choice;
+    return null; // even two early answers stay hidden until the common deadline
+  }
   if(m?.phase==='tie')return tieAnswer(room,team,qno,choice,now,bank,cfg);
   if(!m||m.phase!=='answer')return 'not-answering';
   if(m.turn!==team)return 'not-your-turn';
@@ -99,9 +176,45 @@ function resolve(room,choice,now,bank,cfg){
 }
 
 /** Tiebreak: one question at level 2 in a random category, shown to both players at once. */
+function nextShared(room,now,bank,rng,cfg){
+  const m=room.match,local=room.players.every(p=>p.lang==='tr');
+  const order=CATS.filter(c=>c!==m.last?.cat);
+  while(order.length){
+    const cat=order.splice(rng.int(order.length),1)[0];
+    const q=chooseQuestion(bank,cat,1+rng.int(2),new Set(room.asked),local,rng,{...cfg,maxLevel:2});
+    if(!q)continue;
+    room.asked.push(q.id);
+    m.phase='shared';m.until=now+cfg.answerMs;m.given={};m.votes=null;m.last=null;
+    m.q={id:q.id,cat,level:q.level,at:now,no:++m.turns,team:null};
+    return;
+  }
+  finish(m,null,'draw',now);
+}
+function revealShared(m,bank){
+  const q=bank.get(m.q.id),correct={};
+  for(const team of TEAMS){
+    correct[team]=m.given[team]===q.a;
+    if(correct[team])m.scores[team]++;
+  }
+  m.last={id:q.id,cat:q.cat,no:m.turns,answer:q.a,correct,given:m.given,shared:true};
+  m.q=null;m.phase='reveal';
+}
+export function vote(room,team,value,now,bank,rng,cfg=DUEL){
+  const m=room.match;
+  if(m?.phase!=='vote')return 'not-voting';
+  if(!['draw','continue'].includes(value)||m.votes[team])return 'bad-vote';
+  m.votes[team]=value;
+  if(room.kind==='practice')m.votes[room.players[1].team]=value;
+  if(TEAMS.every(t=>m.votes[t])){
+    if(TEAMS.every(t=>m.votes[t]==='continue')){m.golden=true;m.phase='ready';m.until=now+cfg.coinMs}
+    else finish(m,null,'draw',now);
+  }
+  return null;
+}
+
 function startTie(room,now,bank,rng,cfg){
-  const m=room.match,cat=CATS[rng.int(CATS.length)],localOk=room.players.every(p=>p.lang==='tr');
-  const q=chooseQuestion(bank,cat,cfg.tieLevel,new Set(room.asked),localOk,rng,cfg)||CATS.map(c=>chooseQuestion(bank,c,cfg.tieLevel,new Set(room.asked),localOk,rng,cfg)).find(Boolean);
+  const m=room.match,ids=categories(m),cat=ids[rng.int(ids.length)],localOk=room.players.every(p=>p.lang==='tr');
+  const q=chooseQuestion(bank,cat,cfg.tieLevel,new Set(room.asked),localOk,rng,cfg,m.mode)||ids.map(c=>chooseQuestion(bank,c,cfg.tieLevel,new Set(room.asked),localOk,rng,cfg,m.mode)).find(Boolean);
   if(!q){finish(m,null,'draw',now);return}
   room.asked.push(q.id);m.turns++;m.tie.round++;
   m.q={no:m.turns,id:q.id,cat,level:q.level,asked:cfg.tieLevel,team:null,at:now,tie:true};
@@ -143,10 +256,20 @@ export function advance(room,now,bank,rng,cfg=DUEL){
     if(now<m.until)break;
     changed=true;
     // Each phase starts when the last one ran out, so a late request sees the same sequence as a punctual one.
+    if(m.mode==='sync'){
+      if(m.phase==='ready')nextShared(room,now,bank,rng,cfg);
+      else if(m.phase==='shared'){revealShared(m,bank);m.until=now+cfg.revealMs}
+      else if(m.phase==='vote')finish(m,null,'draw',now);
+      else if(m.turns>=m.length&&m.scores.blue!==m.scores.red){
+        finish(m,m.scores.blue>m.scores.red?'blue':'red',m.golden?'golden':'score',now);
+      }else if(m.turns===m.length){m.phase='vote';m.votes={};m.until=now+30000}
+      else nextShared(room,now,bank,rng,cfg);
+      break;
+    }
     if(m.phase==='coin')startPick(m,m.until,cfg);
     else if(m.phase==='pick'){
       // Time ran out: a random category is chosen for the player on turn.
-      const err=pick(room,m.turn,CATS[rng.int(CATS.length)],m.until,bank,rng,cfg);
+      const opts=available(m);const err=pick(room,m.turn,opts[rng.int(opts.length)],m.until,bank,rng,cfg);
       if(err)startPick(m,now,cfg);
     }
     else if(m.phase==='answer')resolve(room,null,m.until,bank,cfg);
@@ -170,7 +293,7 @@ export function finish(m,winner,reason,now){
 /** What one player may see. The right answer of an open question is never in it. */
 export function view(room,seat,now,bank,cfg=DUEL){
   const me=room.players[seat],m=room.match,lang=me?.lang==='en'?'en':'tr';
-  const out={room:{id:room.id,code:room.code,kind:room.kind,status:room.status,players:room.players.map((p,i)=>({name:p.name,signed:!!p.signed,team:p.team||null,me:i===seat,online:now-p.seen<cfg.tabMs*2}))},now};
+  const out={room:{id:room.id,code:room.code,kind:room.kind,mode:room.mode||'classic',length:room.length,status:room.status,players:room.players.map((p,i)=>({name:p.name,signed:!!p.signed,team:p.team||null,me:i===seat,online:now-p.seen<cfg.tabMs*2}))},now};
   if(!m)return out;
   const text=id=>{const q=bank.get(id);return q?{q:q[lang].q,o:q[lang].o,src:q.src}:null};
   const levels={};for(const t of TEAMS){levels[t]={};for(const c of CATS)levels[t][c]=levelFor(m,t,c,cfg)}
@@ -179,6 +302,8 @@ export function view(room,seat,now,bank,cfg=DUEL){
     rematch:Object.keys(m.rematch||{}).map(Number),starter:m.coin,
     final:m.final?{team:other(m.pending.team),route:m.pending.route}:m.pending?{team:other(m.pending.team),route:m.pending.route,next:true}:null,
     tie:m.tie?{round:m.tie.round,max:m.tie.max,answered:Object.fromEntries(TEAMS.map(t=>[t,!!m.tie.given?.[t]])),mine:m.tie.given?.[me?.team]?.choice??null}:null};
+  if(m.mode==='sync')Object.assign(out.match,{scores:m.scores,golden:m.golden,
+    mine:m.phase==='shared'?m.given[me.team]??null:null,vote:m.votes?.[me.team]||null});
   if(m.q)out.match.q={no:m.q.no,team:m.q.team,cat:m.q.cat,level:m.q.level,tie:!!m.q.tie,...text(m.q.id),src:undefined};
   if(m.last)out.match.last={...m.last,id:undefined,...text(m.last.id)};
   return out;

@@ -8,14 +8,27 @@ run('home-duel',async({matrix,ok})=>{
     if(lang==='tr'&&theme===(width===320?'light':'dark'))await promo.screenshot({path:require('path').join(require('os').tmpdir(),'collon-duel-'+width+'.png')});
     if(width===320)await link.tap();else{await link.focus();await page.keyboard.press('Enter')}
     await page.locator('.duel-entry').waitFor();
-    await page.locator('[data-m=guest]').click();
-    const pick=page.locator('[data-a=dpick]').first();
-    await pick.waitFor();
-    ok(tag+' guest entry',page.url().endsWith('#/duello'));
-    if(lang==='tr'&&width===320&&theme==='light'){
-      for(let i=0;i<5;i++){await pick.tap();await page.locator('[data-a=dnext]').tap({timeout:22000})}
-      await page.locator('.score').waitFor();
-      ok(tag+' guest result',await page.evaluate(()=>!U()));
+    await page.locator('[data-opponent=bot]').click();
+    const start=page.locator('[data-do=practice]');
+    if(width===320)await start.tap();else await start.press('Enter');
+    await page.locator('.dm-coin').waitFor();
+    ok(tag+' computer',await page.locator('.dm-player').count()===2 && (await page.locator('.dm-name').allTextContents()).some(n=>n.includes(lang==='tr'?'Bilgisayar':'Computer')));
+    const pick=page.locator('[data-pick]');
+    await pick.first().waitFor({timeout:25000});
+    ok(tag+' 9 categories',await pick.count()===9);
+    ok(tag+' game fits',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await pick.first().click();
+    const opts=page.locator('button[data-answer]');
+    await opts.first().waitFor();
+    ok(tag+' four answers',await opts.count()===4);
+    await opts.first().click();
+    await page.locator('.dm-result').waitFor();
+    ok(tag+' guest result',await page.evaluate(()=>!U()));
+    if(width===320&&lang==='tr'&&theme==='light'){
+      await page.reload();
+      await page.locator('.dm-player').first().waitFor();
+      await pick.first().waitFor({timeout:25000});
+      ok(tag+' bot passed turn after refresh',await pick.count()===9);
     }
   });
 });

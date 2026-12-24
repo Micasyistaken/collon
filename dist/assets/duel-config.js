@@ -35,3 +35,7 @@ export const DUEL={
   seenMs:10000      // presence is written at most this often; a poll that changes nothing only reads
 };
 export const CATEGORY=Object.fromEntries(DUEL.categories.map(c=>[c.id,c]));
+
+export const SHORT_CATS=['spor','tarih','cografya','sanat','eglence'];
+export const MODES=['classic','short','sync'];
+export const LENGTHS=[5,10,15];
