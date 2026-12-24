@@ -12,7 +12,7 @@ import fs from 'node:fs';
 const here=new URL('./',import.meta.url),save=(f,d)=>fs.writeFileSync(new URL(f,here),JSON.stringify(d));
 const UA='collon-duel-bank/1.0'+(process.env.WIKI_CONTACT?` (${process.env.WIKI_CONTACT})`:'');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const get=async(u,type='json')=>{for(let i=0;;i++){const r=await fetch(u,{headers:{'user-agent':UA,accept:type==='json'?'application/json':'text/html'}});if(r.ok)return type==='json'?r.json():r.text();if(i>3||r.status<500&&r.status!==429)throw Error(r.status+' '+u);await sleep(2000*(i+1))}};
+const get=async(u,type='json')=>{for(let i=0;;i++){const r=await fetch(u,{headers:{'user-agent':UA,accept:type==='json'?'application/json':'text/html'},signal:AbortSignal.timeout(20000)}).catch(e=>({ok:false,status:599}));if(r.ok)return type==='json'?r.json():r.text();if(i>3||r.status<500&&r.status!==429)throw Error(r.status+' '+u);await sleep(2000*(i+1))}};
 const sparql=async q=>{for(let i=0;;i++){const r=await fetch('https://query.wikidata.org/sparql',{method:'POST',headers:{'user-agent':UA,accept:'application/sparql-results+json','content-type':'application/x-www-form-urlencoded'},body:'query='+encodeURIComponent(q)});if(r.ok)return (await r.json()).results.bindings;if(i>3)throw Error('sparql '+r.status);await sleep(3000*(i+1))}};
 const id=u=>u.split('/').pop();
 const want=process.argv.slice(2),on=k=>!want.length||want.includes(k);
@@ -129,15 +129,19 @@ if(on('mb')){
   const albums=[...new Map(W.album.filter(r=>+r.links>=32).map(r=>[r.item,r])).values()];
   const rows=await sparql(`SELECT ?a ?rg (MIN(YEAR(?d)) AS ?y) WHERE { VALUES ?a {${albums.map(r=>'wd:'+r.item).join(' ')}} ?a wdt:P436 ?rg; wdt:P577 ?d } GROUP BY ?a ?rg`);
   const wd=new Map();for(const b of rows){const a=id(b.a.value);(wd.get(a)||wd.set(a,[]).get(a)).push({rg:b.rg.value,y:+b.y.value})}
-  const out=[];let off=0,n=0;
+  // Resumable: albums already checked are kept from the last run.
+  const prev=fs.existsSync(new URL('musicbrainz.json',here))?JSON.parse(fs.readFileSync(new URL('musicbrainz.json',here))):{albums:[],checked:[]};
+  const out=prev.albums,checked=new Set(prev.checked||[]);let off=0,n=0;
+  const keep=()=>save('musicbrainz.json',{read:today,licence:'CC0 1.0 (MusicBrainz core data), checked against Wikidata P577 (CC0)',source:'https://musicbrainz.org/',albums:out,checked:[...checked]});
   for(const r of albums){const w=wd.get(r.item);if(!w||w.length!==1){off++;continue}
-    const j=await get(`https://musicbrainz.org/ws/2/release-group/${w[0].rg}?fmt=json`).catch(()=>null);await sleep(1100);n++;
+    if(checked.has(r.item))continue;
+    const j=await Promise.race([get(`https://musicbrainz.org/ws/2/release-group/${w[0].rg}?fmt=json`).catch(()=>null),sleep(30000).then(()=>null)]);await sleep(1100);n++;checked.add(r.item);if(n%10===0)keep();
     const y=+(j?.['first-release-date']||'').slice(0,4);
     if(!y||y!==w[0].y){off++;continue}
     out.push({item:r.item,rg:w[0].rg,en:r.en,tr:r.tr,artistEn:r.ansEn,artistTr:r.ansTr,links:+r.links,year:y});
-    if(n%50===0)console.log('mb',n,'checked');
+    if(n%25===0)console.log('mb',n,'checked',out.length,'kept');
   }
-  save('musicbrainz.json',{read:today,licence:'CC0 1.0 (MusicBrainz core data), checked against Wikidata P577 (CC0)',source:'https://musicbrainz.org/',albums:out});
+  keep();
   console.log('musicbrainz albums',out.length,'dropped (no single release group or year disagrees)',off);
 }
 
@@ -185,14 +189,16 @@ if(on('sport')){
 // have bot-made articles in many languages. Views of 2025, user agents only. At most 2 requests at a time.
 if(on('views')){
   const W=JSON.parse(fs.readFileSync(new URL('wikidata.json',here)));
-  const qs=[...new Set(['city','heritage','island'].flatMap(k=>W[k].map(r=>r.item)))];
+  const {dishes}=await import(new URL('../../dist/assets/daily-dishes-data.js',import.meta.url));
+  const old=fs.existsSync(new URL('views.json',here))?JSON.parse(fs.readFileSync(new URL('views.json',here))).views:{};
+  const qs=[...new Set([...['city','heritage','island','drink','cheese'].flatMap(k=>W[k].map(r=>r.item)),...dishes.map(d=>d.id)])].filter(q=>!(q in old));
   const titles={};
   for(let i=0;i<qs.length;i+=200){const rows=await sparql(`SELECT ?x ?t WHERE { VALUES ?x {${qs.slice(i,i+200).map(q=>'wd:'+q).join(' ')}} ?a schema:about ?x; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?t }`);for(const b of rows)titles[id(b.x.value)]=b.t.value;await sleep(800)}
-  const views={};let n=0;
-  const one=async q=>{const t=titles[q];if(!t)return;const u=`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/user/${encodeURIComponent(t.replace(/ /g,'_'))}/monthly/2025010100/2025123100`;
+  const views={...old};let n=0;
+  const one=async q=>{const t=titles[q];if(!t)return;const u=`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(t.replace(/ /g,'_'))}/monthly/20250101/20251231`;
     const j=await get(u).catch(()=>null);views[q]=j?j.items.reduce((s,x)=>s+x.views,0):0;if(++n%200===0)console.log('views',n)};
   const list=qs.filter(q=>titles[q]);
   for(let i=0;i<list.length;i+=2){await Promise.all(list.slice(i,i+2).map(one));await sleep(850)}
   save('views.json',{read:today,licence:'CC0 1.0 (Wikimedia Pageviews API)',period:'2025, en.wikipedia, user',views});
-  console.log('views for',Object.keys(views).length,'of',qs.length);
+  console.log('views for',Object.keys(views).length,'new',qs.length);
 }

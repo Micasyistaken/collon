@@ -17,6 +17,10 @@ const seeded=s=>{let h=createHash('sha256').update(String(s)).digest(),i=0;retur
 const shuffle=(list,seed)=>{const r=seeded(seed),a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clean=s=>String(s||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
 const POP=JSON.parse(read('scripts/duel/popularity.json')).links,W=JSON.parse(read('scripts/duel/wikidata.json'));
+// Items whose single Wikidata answer is disputed or misleading (Tesla's founders; Sesame Street first aired on NET/PBS, not HBO).
+const ITEM_SKIP=new Set(['Q478214','Q155629']);
+const COUNTRY_TR=new Set(W.capital.map(r=>clean(r.tr||r.en)));
+const VIEWS0=fs.existsSync(new URL('scripts/duel/views.json',here))?JSON.parse(read('scripts/duel/views.json')).views:null;
 const qid=s=>(String(s||'').match(/\bQ\d+\b/)||[])[0];
 const skipped={},skip=why=>skipped[why]=(skipped[why]||0)+1;
 
@@ -34,6 +38,7 @@ const out=[];
 // so “Smolensk” cannot be answered by ruling out Turkey and Finland.
 const CONT=JSON.parse(read('scripts/duel/continents.json')).continents,countryQ=new Map();
 for(const r of W.capital){countryQ.set(clean(r.en).toLowerCase(),r.item);countryQ.set(clean(r.tr).toLowerCase(),r.item)}
+for(const [alias,q] of [['china','Q148'],['çin','Q148'],['korea','Q884'],['kore','Q884'],['czechia','Q213'],['çekya','Q213'],['ireland','Q27'],['i̇rlanda','Q27'],['irlanda','Q27']])countryQ.set(alias,q);
 const region=name=>CONT[countryQ.get(String(name).toLowerCase())]||null;
 function finish(c,level){
   // Year questions: wrong years close to the right one, closer at higher levels.
@@ -90,10 +95,12 @@ for(const q of pool){
   const player=cat==='spor'&&/(forması giymiş|millî takımı temsil|hangi mevkide)/.test(q.question);
   if(player&&(POP[qid(q.source_url)]||0)<(/mevkide/.test(q.question)?90:70)){skip('pool: player not widely known');continue}
   if(cat==='tarih'&&vital&&((POP[qid(q.source_url)]||0)<(local?60:120)||q.options.some(o=>/MÖ|BC/.test(o)))){skip('pool: birth or death year of a lesser-known or ancient figure');continue}
+  if(cat==='tarih'&&/hangi ülkede gerçekleşmiştir\?$/.test(q.question)&&q.options.some(o=>!COUNTRY_TR.has(o))){skip('pool: a historic state among the options');continue}
+  if(/cepheleri hangi/.test(q.question)){skip('pool: a front, not an event');continue}
   if(cat==='tarih'&&/nerede gerçekleşmiştir\?$/.test(q.question)){skip('pool: battle site');continue}
   if(cat==='tarih'&&/(nerede (doğmuştur|ölmüştür)|vatandaşıdır)\?$/.test(q.question)){skip('pool: place of birth or death, or a modern citizenship for a historical figure');continue}
   // Kept whole: options and answer are the pool's own, already verified.
-  cand('pool:'+q.category_name,{id:q.id,cat,local,pop:POP[qid(q.source_url)]||0,hard:(HARD[q.difficulty]??0)+(vital?2:0),abs:local?[70,45,30,20]:cat==='spor'?[100,65,45,30]:[120,80,50,32],fixed:{tr:{q:q.question,o:q.options},en:{q:en,o:eo},a:q.answer_index},src:q.source_url});
+  cand('pool:'+q.category_name,{id:q.id,cat,local,pop:POP[qid(q.source_url)]||0,hard:(HARD[q.difficulty]??0)+(vital?2:0),abs:local?[70,45,30,20]:cat==='spor'?[100,65,45,30]:[120,80,50,32],fixed:{tr:{q:q.question.replace('Kulikovskaya','Kulikovo').replace(/^(İlk Çağ'daki|Orta Çağ'daki|Osmanlı dönemindeki|Dünya savaşları kapsamındaki|Yakın dönemdeki|Avrupa tarihindeki|İlk Çağ düşünürü|Tarihî düşünür)\s+/,(m,x)=>/düşünür/.test(x)?m:'').replace(/^\p{Ll}/u,c=>c.toUpperCase()),o:q.options},en:{q:en.replace('Kulikovskaya','Kulikovo'),o:eo},a:q.answer_index},src:q.source_url});
 }
 
 // 2) Trivia Walk's Wikidata facts: [English, Turkish, answer, level, item, other true answers].
@@ -122,6 +129,8 @@ for(const g of general){
   const [cat,trq,enq]=ASK[g.key]||[];if(!cat){skip('general: not used by the duel');continue}
   for(const f of g.facts){
     const [en,tr,ai,level,item,also=[]]=f;
+    if(ITEM_SKIP.has(item)){skip('general: disputed answer');continue}
+    if(g.key==='inventor'&&(POP[item]||0)<90){skip('general: invention not widely known');continue}
     cand('general:'+g.key,{id:'wd-'+g.key+'-'+item,cat,pop:POP[item]||0,hard:level-2,tr:trq.replace('{}',clean(tr)),en:enq.replace('{}',clean(en)),answer:g.answers[ai],others:g.answers.filter((_,i)=>i!==ai&&!also.includes(i)),src:'https://www.wikidata.org/wiki/'+item});
   }
 }
@@ -133,50 +142,61 @@ const countries=[...new Map(dishes.map(d=>[d.country.en,[d.country.en,d.country.
 for(const d of dishes){
   const name=(d.name.tr+' '+d.name.en).toLowerCase(),c=d.country;
   if([c.tr,c.en].some(n=>name.includes(n.toLowerCase().slice(0,4)))){skip('dish: name gives the country');continue}
-  cand('dish',{id:'dish-'+d.id,cat:'yemek',pop:POP[d.id]||0,hard:0,tr:`${d.name.tr} hangi ülkenin mutfağından çıkmıştır?`,en:`Which country's cuisine does ${d.name.en} come from?`,answer:[c.en,c.tr],apop:countryPop.get(c.en),others:countries.filter(x=>x[0]!==c.en),src:d.factSource});
+  // Readers of the English article, where known, rank dishes better than language counts.
+  const dv=VIEWS0?.[d.id];if(dv!=null&&dv<25000){skip('dish: few readers');continue}
+  cand('dish',{id:'dish-'+d.id,cat:'yemek',pop:dv??POP[d.id]??0,hard:0,tr:`${d.name.tr} hangi ülkenin mutfağından çıkmıştır?`,en:`Which country's cuisine does ${d.name.en} come from?`,answer:[c.en,c.tr],apop:countryPop.get(c.en),others:countries.filter(x=>x[0]!==c.en),src:d.factSource});
 }
 
 // 4) Statements from scripts/duel/wikidata.json. One true answer only; wrong answers come from the same statement kind.
 const REL={
   film:{cat:'film',tr:'“{}” filmini kim yönetti?',en:'Who directed “{}”?',min:50},
   tv:{cat:'film',tr:'“{}” dizisi ilk olarak hangi kanalda ya da platformda yayımlandı?',en:'Which channel or service first aired “{}”?',min:36,uses:3},
-  album:{cat:'eglence',tr:'“{}” albümü kime aittir?',en:'Whose album is “{}”?',min:32},
-  song:{cat:'eglence',tr:'“{}” şarkısını kim seslendirdi?',en:'Who recorded “{}”?',min:32},
+  album:{cat:'eglence',tr:'“{}” albümü kime aittir?',en:'Whose album is “{}”?',min:32,amin:150},
+  song:{cat:'eglence',tr:'“{}” şarkısını kim seslendirdi?',en:'Who recorded “{}”?',min:32,amin:60},
   game:{cat:'eglence',tr:'“{}” oyununu hangi stüdyo geliştirdi?',en:'Which studio developed “{}”?',min:38,uses:2},
   capital:{cat:'cografya',tr:'{} ülkesinin başkenti neresidir?',en:'What is the capital of {}?',min:0,amin:60,by:'ans',easy:.12},
-  city:{cat:'cografya',tr:'{} hangi ülkenin şehridir?',en:'Which country is the city of {} in?',min:120,easy:.1,views:250000},
-  island:{cat:'cografya',tr:'{} hangi ülkeye bağlıdır?',en:'Which country does {} belong to?',min:62,views:150000},
-  highpoint:{cat:'cografya',tr:'{} ülkesinin en yüksek noktası hangisidir?',en:'What is the highest point of {}?',min:0,amin:30,by:'ans'},
+  city:{cat:'cografya',tr:'{} hangi ülkenin şehridir?',en:'Which country is the city of {} in?',min:120,easy:.1,views:150000},
+  island:{cat:'cografya',tr:'{} hangi ülkeye bağlıdır?',en:'Which country does {} belong to?',min:62,views:100000},
+  highpoint:{cat:'cografya',tr:'{} ülkesinin en yüksek noktası hangisidir?',en:'What is the highest point of {}?',min:0,amin:60,by:'ans'},
   currency:{cat:'genel',tr:'{} ülkesinin para birimi hangisidir?',en:'What is the currency of {}?',min:0,by:'ans',easy:.1},
-  heritage:{cat:'genel',tr:'UNESCO Dünya Mirası {} hangi ülkededir?',en:'In which country is the World Heritage Site {}?',min:52,views:200000},
+  heritage:{cat:'genel',tr:'UNESCO Dünya Mirası {} hangi ülkededir?',en:'In which country is the World Heritage Site {}?',min:52,views:90000},
   discovery:{cat:'bilim',tr:'{} kimin keşfi ya da icadı olarak bilinir?',en:'Who is credited with discovering or inventing {}?',min:100,amin:90},
-  book:{cat:'sanat',tr:'“{}” adlı eseri kim yazdı?',en:'Who wrote “{}”?',min:55},
+  book:{cat:'sanat',tr:'“{}” adlı eseri kim yazdı?',en:'Who wrote “{}”?',min:55,amin:60},
   building:{cat:'sanat',tr:'{} yapısının mimarı kimdir?',en:'Who was the architect of {}?',min:72,amin:20},
-  drink:{cat:'yemek',tr:'{} hangi ülkenin içeceğidir?',en:'Which country does the drink {} come from?',min:28,countries:true},
-  cheese:{cat:'yemek',tr:'{} peyniri hangi ülkeden çıkmıştır?',en:'Which country does {} cheese come from?',min:22,countries:true}
+  drink:{cat:'yemek',tr:'{} hangi ülkenin içeceğidir?',en:'Which country does the drink {} come from?',min:28,countries:true,views:40000},
+  cheese:{cat:'yemek',tr:'{} peyniri hangi ülkeden çıkmıştır?',en:'Which country does {} cheese come from?',min:22,countries:true,views:25000}
 };
 // Origins must be sovereign countries (the subjects of the capital statements), not regions.
 const COUNTRIES=new Set(W.capital.map(r=>r.item));
 const VIEWS=fs.existsSync(new URL('scripts/duel/views.json',here))?JSON.parse(read('scripts/duel/views.json')).views:null;
-const LABEL_FIX={Gietaga:'Gitega'};
+const LABEL_FIX={Gietaga:'Gitega',Mename:'Manama'};
+// Turkish Wikidata labels that are not the names Turkish readers use.
+const SUBJECT_FIX={'Kızılyar':'Krasnoyarsk','Kulikovskaya Muharebesi':'Kulikovo Muharebesi'};
+const fixS=m=>{const t=clean(m.tr||m.en).replace(/\s+(PDO|DOP|AOP|AOC|DOC)$/,'').replace(/^[\p{L}]{2,12}:(?=\S)/u,'');return SUBJECT_FIX[t]||t};
+const CITY_NAMES=new Set([...W.city,...W.capital].map(r=>clean(r.en||'').toLowerCase()).concat(W.capital.map(r=>clean(r.ansEn||'').toLowerCase())));
 for(const [key,o] of Object.entries(REL)){
   const items=new Map();
   for(const r of W[key]||[]){const m=items.get(r.item)||{...r,ans:new Map()};m.ans.set(r.ans,[clean(r.ansEn),clean(r.ansTr||r.ansEn),+r.alinks||0]);items.set(r.item,m)}
   const uses=new Map();for(const m of items.values())for(const k of m.ans.keys())uses.set(k,(uses.get(k)||0)+1);
-  const answers=new Map();for(const m of items.values())for(const [k,v] of m.ans){if(LABEL_FIX[v[1]])v[1]=LABEL_FIX[v[1]];if(!o.countries||COUNTRIES.has(k))answers.set(k,v)}
+  const answers=new Map();for(const m of items.values())for(const [k,v] of m.ans){if(LABEL_FIX[v[1]])v[1]=LABEL_FIX[v[1]];if(key==='currency'){v[0]=v[0].replace(/^\p{Ll}/u,x=>x.toUpperCase());v[1]=v[1].replace(/^\p{Ll}/u,x=>x.toUpperCase());if(/^[A-Z]{2,4}$/.test(v[0]))continue}if(!o.countries||COUNTRIES.has(k))answers.set(k,v)}
   for(const m of items.values()){
     if(m.ans.size!==1){skip(key+': more than one true answer');continue}
     const [k,answer]=[...m.ans][0];
     if(+m.links<o.min||answer[2]<(o.amin||0)){skip(key+': below the popularity floor');continue}
     // Places: yearly English Wikipedia views decide fame, since bot-made articles inflate language counts.
-    if(o.views&&VIEWS){const v=VIEWS[m.item]||0;if(v<o.views){skip(key+': too few readers');continue}m.links=v}
-    if(/^(bilinmiyor|unknown|anonymous|anonim)$/i.test(answer[0])||/^(bilinmiyor|anonim)$/i.test(answer[1])){skip(key+': unknown author');continue}
+    if(o.views&&VIEWS&&m.item in VIEWS){const v=VIEWS[m.item]||0;if(v<o.views){skip(key+': too few readers');continue}m.links=v}
+    if(/^(bilinmiyor|unknown|anonymous|anonim|various|çeşitli)/i.test(answer[0])||/^(bilinmiyor|anonim|çeşitli)/i.test(answer[1])){skip(key+': unknown author');continue}
+    if(key==='building'&&CITY_NAMES.has(clean(m.en).toLowerCase())){skip('building: a city, not a building');continue}
+    if(ITEM_SKIP.has(m.item)){skip(key+': disputed answer');continue}
+    if(clean(m.en).length<3){skip(key+': title too short to recognise');continue}
+    if(key==='drink'&&clean(m.tr||m.en)===clean(m.en)&&/^\p{Ll}/u.test(clean(m.en))){skip('drink: no Turkish name, a generic drink');continue}
+    if(key==='album'&&clean(m.en).toLowerCase()===clean(m.ansEn||'').toLowerCase()){skip('album: titled after the artist');continue}
     if(key==='album'&&/^(greatest hits|the best of|best of|gold|live|hits|the hits|the singles|singles|anthology|collection|the collection|unplugged|mtv unplugged|essential|the essential)\b/i.test(m.en)){skip('album: a title many artists share');continue}
     if((uses.get(k)||0)<(o.uses||1)){skip(key+': rare answer');continue}
     if(o.countries&&!COUNTRIES.has(k)){skip(key+': answer is not a country');continue}
     if(key==='book'&&/Epistle|Gospel|Book of|Psalm|Acts of|Revelation|Beatitudes|Quran|Bible/.test(m.en)){skip('book: scripture');continue}
     if([answer[0],m.en].some(x=>/^Q\d+$/.test(x))){skip(key+': no label');continue}
-    cand('rel:'+key,{id:'wd-'+key+'-'+m.item,cat:o.cat,pop:o.by==='ans'?answer[2]:+m.links,hard:0,easy:o.easy,tr:o.tr.replace('{}',clean(m.tr||m.en)),en:o.en.replace('{}',clean(m.en)),answer:answer.slice(0,2),apop:answer[2],others:[...answers].filter(([x])=>x!==k&&(uses.get(x)||0)>=(o.uses||1)).map(([,v])=>v),src:'https://www.wikidata.org/wiki/'+m.item});
+    cand('rel:'+key,{id:'wd-'+key+'-'+m.item,cat:o.cat,pop:o.by==='ans'?answer[2]:+m.links,hard:0,easy:o.easy,tr:o.tr.replace('{}',fixS(m)).replace(/(\S+) peyniri peyniri/,'$1 peyniri'),en:o.en.replace('{}',clean(m.en)),answer:answer.slice(0,2),apop:answer[2],others:[...answers].filter(([x])=>x!==k&&(uses.get(x)||0)>=(o.uses||1)).map(([,v])=>v),src:'https://www.wikidata.org/wiki/'+m.item});
   }
 }
 // Famous events with their year (Wikidata, Trivia Walk's history set) and well-known battles and wars.
@@ -185,7 +205,7 @@ const KIND={battle:'tarih',politics:'tarih',treaty:'tarih',disaster:'tarih',spac
 for(const e of famousEvents)cand('event:'+KIND[e.kind],{id:'wd-event-'+e.id,cat:KIND[e.kind],pop:POP[e.id]||0,hard:0,year:e.year,tr:`${clean(e.tr)} hangi yılda gerçekleşti?`,en:`In which year did this happen: ${clean(e.en)}?`,src:'https://www.wikidata.org/wiki/'+e.id});
 {const years=new Map();for(const r of W.battle||[]){const m=years.get(r.item)||{...r,ys:new Set()};m.ys.add(+r.year);years.set(r.item,m)}
  for(const m of years.values()){if(m.ys.size!==1){skip('battle: more than one year');continue}const y=[...m.ys][0];if(y>=2014){skip('battle: recent or ongoing');continue}
-  cand('rel:battle',{id:'wd-battle-'+m.item,cat:'tarih',pop:+m.links,hard:0,year:y,tr:`${clean(m.tr||m.en)} hangi yılda başladı?`,en:`In which year did the ${clean(m.en)} begin?`,src:'https://www.wikidata.org/wiki/'+m.item})}}
+  cand('rel:battle',{id:'wd-battle-'+m.item,cat:'tarih',pop:+m.links,hard:0,year:y,tr:`${fixS(m)} hangi yılda başladı?`,en:`In which year did the ${clean(m.en)} begin?`,src:'https://www.wikidata.org/wiki/'+m.item})}}
 // Nobel Prizes (Nobel Prize API, CC0, each prize confirmed by Wikidata). Laureates of other years are wrong answers.
 {const N=JSON.parse(read('scripts/duel/nobel.json')),NAME={Physics:['Fizik','Physics','bilim'],Chemistry:['Kimya','Chemistry','bilim'],'Physiology or Medicine':['Tıp','Medicine','bilim'],Literature:['Edebiyat','Literature','sanat'],Peace:['Barış','Peace','genel'],'Economic Sciences':['Ekonomi','Economics','genel']};
  const by=new Map();for(const p of N.people)for(const x of p.prizes){const k=x.cat+'|'+x.year;(by.get(k)||by.set(k,[]).get(k)).push(p)}
@@ -197,7 +217,7 @@ for(const e of famousEvents)cand('event:'+KIND[e.kind],{id:'wd-event-'+e.id,cat:
     others:N.people.filter(o=>!winners.has(o.q)&&o.prizes.some(x=>x.cat===cat)).map(o=>[o.en,o.tr,POP[o.q]||0]),src:'https://www.nobelprize.org/laureate/'+p.id});
    if(!shared)break}}}
 // Chemical symbols: the most common elements are giveaways.
-for(const r of W.element||[])cand('rel:element',{id:'wd-element-'+r.item,cat:'bilim',pop:+r.links,hard:0,easy:.25,tr:`${clean(r.tr||r.en)} elementinin simgesi hangisidir?`,en:`What is the chemical symbol of ${clean(r.en)}?`,answer:[r.ansEn,r.ansEn],others:W.element.filter(x=>x.item!==r.item).map(x=>[x.ansEn,x.ansEn,+x.links]),apop:+r.links,src:'https://www.wikidata.org/wiki/'+r.item});
+for(const r of (W.element||[]).filter(r=>+r.links>=145))cand('rel:element',{id:'wd-element-'+r.item,cat:'bilim',pop:+r.links,hard:0,easy:.25,tr:`${clean(r.tr||r.en)} elementinin simgesi hangisidir?`,en:`What is the chemical symbol of ${clean(r.en)}?`,answer:[r.ansEn,r.ansEn],others:W.element.filter(x=>x.item!==r.item).map(x=>[x.ansEn,x.ansEn,+x.links]),apop:+r.links,src:'https://www.wikidata.org/wiki/'+r.item});
 // Best Picture: other winners are wrong for that ceremony.
 for(const r of W.oscar||[])cand('rel:oscar',{id:'wd-oscar-'+r.item,cat:'film',pop:+r.links,hard:0,tr:`${r.year} Oscar töreninde En İyi Film ödülünü hangi film aldı?`,en:`Which film won Best Picture at the ${r.year} Academy Awards?`,answer:[clean(r.en),clean(r.tr||r.en)],others:W.oscar.filter(x=>x.year!==r.year&&Math.abs(x.year-r.year)<=12).map(x=>[clean(x.en),clean(x.tr||x.en),+x.links]),src:'https://www.wikidata.org/wiki/'+r.item});
 
@@ -228,7 +248,7 @@ for(const r of W.oscar||[])cand('rel:oscar',{id:'wd-oscar-'+r.item,cat:'film',po
  const grounds=[...new Map(S.club.filter(r=>r.st).map(r=>[r.st,[...lab(r.st),+r.sn]])).values()];
  for(const c of clubs.values()){const [en,tr]=lab(c.e);if(!en)continue;if(c.n<70){skip('club: not widely known');continue}
   ask('ground',c,0,grounds,`${tr} iç saha maçlarını hangi stadyumda oynuyor?`,`Which stadium is the home ground of ${en}?`,{easy:.1});
-  if(c.ys.size===1&&c.n>=100)cand('sport:founded',{id:'wd-founded-'+c.e,cat:'spor',pop:c.n,hard:1,year:[...c.ys][0],tr:`${tr} hangi yılda kuruldu?`,en:`In which year was ${en} founded?`,src:'https://www.wikidata.org/wiki/'+c.e});
+  if(c.ys.size===1&&c.n>=120)cand('sport:founded',{id:'wd-founded-'+c.e,cat:'spor',pop:c.n,hard:1,year:[...c.ys][0],tr:`${tr} hangi yılda kuruldu?`,en:`In which year was ${en} founded?`,src:'https://www.wikidata.org/wiki/'+c.e});
  }
  const origins=winners(S.origin,'c').filter(o=>countryQ.has(o[0].toLowerCase()));
  for(const e of edition(S.origin,'c'))if(e.v.size===1&&(FIX[[...e.v][0]]||COUNTRIES.has([...e.v][0])))ask('origin',e,0,origins.length>=8?origins:ALLC,`${lab(e.e)[1]} hangi ülkede ortaya çıkmıştır?`,`In which country did ${lab(e.e)[0]} originate?`);
@@ -237,6 +257,8 @@ for(const r of W.oscar||[])cand('rel:oscar',{id:'wd-oscar-'+r.item,cat:'film',po
 // Nutrients per 100 g (USDA FoodData Central, CC0): SR Legacy and, where it has the food, Foundation Foods must agree.
 {const F=JSON.parse(read('scripts/duel/fdc.json')),foods=F.foods;
  const M={protein:['protein','protein'],fat:['yağ','fat'],fiber:['lif','fibre'],vitc:['C vitamini','vitamin C'],potassium:['potasyum','potassium'],calcium:['kalsiyum','calcium'],iron:['demir','iron'],sugar:['şeker','sugar'],kcal:['kalori','calories']};
+// The winner must hold a real amount, not the largest of four near-zero values.
+ const FLOOR={protein:3,fat:3,fiber:2,vitc:15,potassium:250,calcium:60,iron:1.5,sugar:5,kcal:150};
  const giveaway={fat:['oliveoil','butter'],kcal:['oliveoil','butter'],sugar:['honey','date'],water:[]};
  for(const [m,[tr,en]] of Object.entries(M)){
   const r=seeded('fdc:'+m),got={2:0,3:0,4:0},seenSets=new Set();
@@ -245,7 +267,7 @@ for(const r of W.oscar||[])cand('rel:oscar',{id:'wd-oscar-'+r.item,cat:'film',po
    if(set.some(f=>f.sr.v[m]==null||(giveaway[m]||[]).includes(f.id)))continue;
    const key=set.map(f=>f.id).sort().join();if(seenSets.has(key))continue;seenSets.add(key);
    set.sort((a,b)=>b.sr.v[m]-a.sr.v[m]);const ratio=set[0].sr.v[m]/Math.max(set[1].sr.v[m],.01);
-   if(ratio<1.25)continue;
+   if(ratio<1.25||set[0].sr.v[m]<FLOOR[m])continue;
    // The second analysis, where present, must put the same food first by a clear margin.
    const fo=set.filter(f=>f.fo&&f.fo.v[m]!=null);if(set[0].fo&&set[0].fo.v[m]!=null&&fo.some(f=>f!==set[0]&&f.fo.v[m]*1.1>=set[0].fo.v[m]))continue;
    const level=ratio>=5?2:ratio>=2?3:4;if(got[level]>=(level===2?1:4))continue;got[level]++;
@@ -275,13 +297,16 @@ for(const r of W.oscar||[])cand('rel:oscar',{id:'wd-oscar-'+r.item,cat:'film',po
 // Molecular formulas (PubChem, matched with Wikidata P274).
 {const C=JSON.parse(read('scripts/duel/pubchem.json')),atoms=f=>{const c={};for(const [,e,n] of f.replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).matchAll(/([A-Z][a-z]?)(\d*)/g))c[e]=(c[e]||0)+(+n||1);return JSON.stringify(Object.entries(c).sort())};
  const name=s=>s.split(' ').map((w,i)=>w.length>1&&w===w.toUpperCase()?w:w.toLocaleLowerCase('tr')).join(' ').replace(/^\p{Ll}/u,x=>x.toLocaleUpperCase('tr'));
- const list=C.compounds.filter(c=>c.links>=40&&c.tr&&!/[⁺⁻]/.test(c.formula)&&!/^Ca?H₂O₂$|CaH₂O₂/.test(c.formula));
+ const cap=s=>s.replace(/^\p{Ll}/u,x=>x.toUpperCase());
+ const size=f=>[...f.replace(/[₀-₉]/g,d=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).matchAll(/[A-Z][a-z]?(\d*)/g)].reduce((a,m)=>a+(+m[1]||1),0);
+ const list=C.compounds.filter(c=>c.links>=40&&size(c.formula)<=30&&c.tr&&!/[⁺⁻]/.test(c.formula)&&!/^Ca?H₂O₂$|CaH₂O₂/.test(c.formula));
  for(const c of list)cand('pubchem',{id:'pubchem-'+c.cid,cat:'bilim',pop:c.links,hard:0,easy:.1,tr:`Kapalı formülü ${c.formula} olan bileşik hangisidir?`,en:`Which compound has the molecular formula ${c.formula}?`,
-  answer:[c.en,name(c.tr)],apop:c.links,others:list.filter(o=>atoms(o.formula)!==atoms(c.formula)).map(o=>[o.en,name(o.tr),o.links]),src:'https://pubchem.ncbi.nlm.nih.gov/compound/'+c.cid,at:C.read})}
+  answer:[cap(c.en),name(c.tr)],apop:c.links,others:list.filter(o=>atoms(o.formula)!==atoms(c.formula)).map(o=>[cap(o.en),name(o.tr),o.links]),src:'https://pubchem.ncbi.nlm.nih.gov/compound/'+c.cid,at:C.read})}
 
 // Album years (MusicBrainz first release, equal to Wikidata P577).
 if(fs.existsSync(new URL('scripts/duel/musicbrainz.json',here))){const B=JSON.parse(read('scripts/duel/musicbrainz.json'));
- for(const a of B.albums)cand('mb:album',{id:'mb-'+a.rg,cat:'eglence',pop:a.links,hard:1,year:a.year,tr:`${clean(a.artistTr||a.artistEn)} albümü “${clean(a.tr||a.en)}” hangi yıl yayımlandı?`,en:`In which year was ${clean(a.artistEn)}'s album “${clean(a.en)}” released?`,src:'https://musicbrainz.org/release-group/'+a.rg,at:B.read})}
+ const GENERIC_ALBUM=/^(greatest hits|the best of|best of|gold|live|hits|the hits|the singles|singles|anthology|collection|the collection|unplugged|mtv unplugged|essential|the essential)\b/i;
+ for(const a of B.albums.filter(a=>a.links>=40&&!GENERIC_ALBUM.test(a.en)&&a.en.toLowerCase()!==a.artistEn.toLowerCase()))cand('mb:album',{id:'mb-'+a.rg,cat:'eglence',pop:a.links,hard:1,year:a.year,tr:`“${clean(a.tr||a.en)}” albümü (${clean(a.artistTr||a.artistEn)}) hangi yıl yayımlandı?`,en:`In which year was ${clean(a.artistEn)}'s album “${clean(a.en)}” released?`,src:'https://musicbrainz.org/release-group/'+a.rg,at:B.read})}
 
 // Levels: rank each kind by popularity, drop the giveaways at the top, split the rest into bands, then add the
 // question's own hardness. Level 4 is the ceiling.

@@ -23,13 +23,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     await page.reload();await page.waitForSelector('.dm h1');
     return {ctx,page,tag:`${lang}-${width}-${theme}${account?'-account':''}`};
   }
-  const view=p=>p.evaluate(()=>({phase:document.querySelector('.dm-coin')?'coin':document.querySelector('[data-pick]')?'pick':document.querySelector('button[data-answer]')?'answer':document.querySelector('.dm-result')?'reveal':document.querySelector('.dm-done')?'done':'wait',
+  const view=p=>p.evaluate(()=>({phase:document.querySelector('.dm-coin')?'coin':document.querySelector('[data-pick]')?'pick':document.querySelector('.dm-tie')?'tie':document.querySelector('button[data-answer]')?'answer':document.querySelector('.dm-result')?'reveal':document.querySelector('.dm-done')?'done':'wait',
     q:document.querySelector('.dm-q')?.textContent,o:[...document.querySelectorAll('.dm-opt .dm-opt-text')].map(x=>x.textContent)}));
   // Plays one turn for whichever page is on turn. right: answer correctly or not.
   async function turn(a,b,rightAnswer,cat){
     for(let i=0;i<60;i++){
       for(const p of [a,b]){
-        const v=await view(p.page);if(v.phase==='done')return null;
+        const v=await view(p.page);if(v.phase==='done'||v.phase==='tie')return null;
         if(v.phase==='pick'){await p.page.locator(cat?`[data-pick=${cat}]`:'[data-pick]').first().click();await sleep(300);continue}
         if(v.phase==='answer'){const k=right.get(v.q+'|'+v.o.join('|'));if(k==null)throw Error('question not in the bank: '+v.q);const pickIdx=rightAnswer?k:(k+1)%4;await p.page.locator('button[data-answer]').nth(pickIdx).click();return {p,k}}
       }
@@ -57,7 +57,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     // Right answer: medallion and a level up for that category; the other player sees the result.
     const first=await turn(A,B,true,'bilim');await sleep(350);
     const other=first.p===A?B:A;
-    const seen=await other.page.locator('.dm-result').innerText().catch(()=>'');ok('the rival sees the result',/bildi|got it/.test(seen),seen);
+    const seen=await other.page.locator('.dm-result').innerText({timeout:1500}).catch(()=>'');ok('the rival sees the result',/bildi|got it/.test(seen),seen);
     await first.p.page.screenshot({path:path.join(out,'reveal-'+first.p.tag+'.png')});await other.page.screenshot({path:path.join(out,'reveal-'+other.tag+'.png')});
     await sleep(TIMERS.revealMs+400);
     // Wrong answer: the turn passes, no medallion.
@@ -68,10 +68,26 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const sp=await first.p.page.locator('[data-pick=spor] .dm-cat-meta').innerText();ok('other categories keep level 1',/Seviye 1|Level 1/.test(sp),sp);
     // Refresh in the middle of a match: back in the same match.
     await other.page.reload();await other.page.waitForSelector('.dm-players',{timeout:8000}).catch(()=>{});ok('refresh returns to the match',await other.page.locator('.dm-players').count()===1);
-    // Win by total (3 in this test server).
-    for(let i=0;i<12;i++){const t=await turn(A,B,true,i%2?'tarih':'cografya');if(!t)break;await sleep(TIMERS.revealMs+500);if(await A.page.locator('.dm-done').count())break}
+    // The starter (first.p) misses once, then everyone is right: the starter reaches 3 (this server's total) while the
+    // rival has 2, so the rival gets a last turn; their right answer leads to a tiebreak.
+    let banner=['',''];
+    for(let i=0;i<8;i++){const t=await turn(A,B,i>0,i%2?'tarih':'cografya');if(!t)break;await sleep(TIMERS.revealMs+500);
+      const b=await Promise.all([first.p,other].map(p=>p.page.locator('.dm-banner').innerText({timeout:1500}).catch(()=>'')));if(b[0]&&!banner[0]){banner=b;await other.page.screenshot({path:path.join(out,'lastturn-'+other.tag+'.png')})}
+      if(await A.page.locator('.dm-tie, .dm-done').count())break}
+    ok('the rival gets a last turn, both are told',/Son tur hakkı/.test(banner[0])&&/Son tur hakkı/.test(banner[1])&&/son bir tur/.test(banner[0])&&/Bu turu bilirsen/.test(banner[1]),banner.join(' | '));
+    await Promise.all([A,B].map(p=>p.page.waitForSelector('.dm-tie',{timeout:8000}))).then(()=>ok('a finished last turn leads to a tiebreak on both screens',true)).catch(()=>ok('a finished last turn leads to a tiebreak on both screens',false));
+    const tieHead=await A.page.locator('.dm-tie .dm-chip').innerText({timeout:1500}).catch(()=>'');ok('the tiebreak is labelled',/Eşitlik sorusu 1\/5/.test(tieHead),tieHead);
+    await A.page.screenshot({path:path.join(out,'tie-'+A.tag+'.png')});await B.page.screenshot({path:path.join(out,'tie-'+B.tag+'.png')});
+    {const v=await view(first.p.page),k=right.get(v.q+'|'+v.o.join('|'));
+      await first.p.page.locator('button[data-answer]').nth((k+1)%4).click();await sleep(400);
+      const wait=await first.p.page.locator('.dm-tie .dm-sub').innerText();ok('a tiebreak answer waits for the rival',/Rakibin bekleniyor/.test(wait),wait);
+      const hint=await other.page.locator('.dm-tie .dm-sub').innerText();ok('the rival sees that an answer is in, not which',/Rakibin cevapladı/.test(hint)&&!/✓|✕/.test(hint),hint);
+      await other.page.locator('button[data-answer]').nth(k).click()}
+    await sleep(500);const tr=await Promise.all([A,B].map(p=>p.page.locator('.dm-result').innerText({timeout:1500}).catch(()=>'')));
+    ok('the tiebreak result shows on both screens',tr.some(x=>/sen kazandın/.test(x))&&tr.some(x=>/rakibin kazandı/.test(x)),tr.join(' / '));
+    await other.page.screenshot({path:path.join(out,'tie-result-'+other.tag+'.png')});
     await A.page.waitForSelector('.dm-done',{timeout:8000});await B.page.waitForSelector('.dm-done',{timeout:8000});
-    const res=await Promise.all([A,B].map(p=>p.page.locator('.dm-done h2').innerText()));ok('one wins, one loses',res.includes('Kazandın!')&&res.includes('Rakibin kazandı'),res.join(' / '));
+    const res=await Promise.all([A,B].map(p=>p.page.locator('.dm-done').innerText()));ok('the tiebreak decides the match',res.some(x=>/Kazandın!/.test(x)&&/Eşitlik sorusunu kazandı/.test(x))&&res.some(x=>/Rakibin kazandı/.test(x)),res.join(' / ').replace(/\n/g,' '));
     await A.page.screenshot({path:path.join(out,'done-'+A.tag+'.png')});await B.page.screenshot({path:path.join(out,'done-'+B.tag+'.png')});
     const duels=await A.page.evaluate(()=>U()?.duels);ok('the account records the duel',duels>=1,duels);
     // Rematch: both ask, a new coin.
@@ -83,7 +99,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     // Disconnect: B closes; A wins when B has been away too long.
     await B.ctx.close();
     await A.page.waitForSelector('.dm-done',{timeout:TIMERS.awayMs+8000}).catch(()=>{});
-    const left=await A.page.locator('.dm-done').innerText().catch(()=>'');ok('a rival who leaves loses',/ayrıldı|left/.test(left),left.replace(/\n/g,' ').slice(0,80));
+    const left=await A.page.locator('.dm-done').innerText({timeout:1500}).catch(()=>'');ok('a rival who leaves loses',/ayrıldı|left/.test(left),left.replace(/\n/g,' ').slice(0,80));
     await A.ctx.close();
   }
   // 2) Matchmaking, English, guest vs guest, desktop light vs phone dark; timeouts and cancel.
@@ -98,7 +114,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const q=await Promise.all([A,B].map(p=>view(p.page)));ok('the pick timer chooses a category',q.some(v=>v.phase==='answer'||v.q),JSON.stringify(q.map(v=>v.phase)));
     for(const p of [A,B])if((await view(p.page)).phase==='answer'){await p.page.screenshot({path:path.join(out,'question-'+p.tag+'.png')});await layout(p,'question')}
     await sleep(TIMERS.answerMs+300);
-    const r=await Promise.all([A,B].map(p=>p.page.locator('.dm-result').innerText().catch(()=>'')));ok('the answer timer ends the question',r.some(x=>/time|Time/.test(x)),r.join(' / '));
+    const r=await Promise.all([A,B].map(p=>p.page.locator('.dm-result').innerText({timeout:1500}).catch(()=>'')));ok('the answer timer ends the question',r.some(x=>/time|Time/.test(x)),r.join(' / '));
     // Keyboard: the picker gets focus and Enter picks.
     await sleep(TIMERS.revealMs+400);
     {let done=false;for(let i=0;i<20&&!done;i++){for(const p of [A,B])if(!done&&(await view(p.page)).phase==='pick'){const f=await p.page.evaluate(()=>document.activeElement?.dataset.pick||'');await p.page.keyboard.press('Enter');await sleep(500);ok('keyboard picks a category',f&&(await view(p.page)).phase==='answer',f);done=true}if(!done)await sleep(250)}if(!done)ok('keyboard picks a category',false,'no pick turn')}

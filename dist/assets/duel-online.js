@@ -249,7 +249,7 @@ export function mountDuel(host,hooks={}){
   function tieReveal(r){
     const my=mine(),them=my==='blue'?'red':'blue',c=CATEGORY[r.cat],sec=v=>v==null?'–':(v/1000).toFixed(1);
     const line=r.winner?(r.correct.blue&&r.correct.red?t('tieFast',{a:sec(r.ms[r.winner]),b:sec(r.ms[r.winner==='blue'?'red':'blue'])})+' ':'')+(r.winner===my?t('tieYou'):t('tieThey')):t('tieAgain');
-    const who=(team,label)=>`<li>${teamMark(team)}<span>${label}: ${r.given[team]==null?t('noAns'):esc(r.o[r.given[team]])} ${r.correct[team]?'✓':'✕'}${r.given[team]!=null?` · ${sec(r.ms[team])} ${t('seconds')}`:''}</span></li>`;
+    const who=(team,label)=>`<li class="is-${team}">${teamMark(team)}<span>${label}: ${r.given[team]==null?t('noAns'):esc(r.o[r.given[team]])} ${r.correct[team]?'✓':'✕'}${r.given[team]!=null?` · ${sec(r.ms[team])} ${t('seconds')}`:''}</span></li>`;
     return `<div class="dm-stage"><header class="dm-stage-head"><p class="dm-chip" style="--tone:${c.tone}">${medal(r.cat,{size:28})}<span>${t('tie',{r:r.round,m:state.match.tie?.max||DUEL.tieRounds})}</span></p></header>
       <p class="dm-result ${r.winner===my?'is-right':'is-wrong'}" role="status"><span>${line}</span></p>
       <ul class="dm-tie-list">${who(my,t('youAns'))}${who(them,t('theyAns'))}</ul>

@@ -140,9 +140,11 @@ test('duel service: a full match through the service, rematch with new teams',as
     const turnSeat=v.room.players.findIndex(p=>p.team===v.match.turn),p=turnSeat===0?A:B;
     if(v.match.phase==='pick')v=await handle(st,{...p,op:'pick',room:id,cat:CATS[guard%9]},now);
     else if(v.match.phase==='answer'){const r=await handle(st,{...p,op:'answer',room:id,qno:v.match.q.no,choice:0},now);assert.ok(r.ok,r.error);v=r}
+    // A last turn can end level and go to the shared question: both answer it.
+    else if(v.match.phase==='tie'){for(const q of [A,B]){const r=await handle(st,{...q,op:'answer',room:id,qno:v.match.q.no,choice:q===A?0:1},now);assert.ok(r.ok,r.error);v=r}}
     else{now+=DUEL.revealMs+1;await st8(A===p?B:A);v=await st8(p)}
   }
-  assert.equal(v.match.phase,'done');assert.ok(['every','total'].includes(v.match.route));
+  assert.equal(v.match.phase,'done');assert.ok(['every','total'].includes(v.match.route)||v.match.reason==='draw',JSON.stringify([v.match.route,v.match.reason]));
   await handle(st,{...A,op:'rematch',room:id},now);const r=await handle(st,{...B,op:'rematch',room:id},now);
   assert.equal(r.match.no,2);assert.equal(r.match.phase,'coin');assert.deepEqual(r.match.medals,{blue:{},red:{}});
 });
