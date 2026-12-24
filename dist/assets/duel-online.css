@@ -1,5 +1,5 @@
 /* 1v1 medallion duel. Colours come from the site tokens; team colours are always paired with a shape and a word. */
-.dm{--blue:#2f7bff;--red:#e5484d;max-width:1040px;margin:0 auto;color:var(--brand-text)}
+.dm{--blue:#2f7bff;--red:#e5484d;max-width:1040px;margin:0 auto;color:var(--brand-text);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 html[data-theme=dark] .dm{--blue:#5c9bff;--red:#ff6b6f}
 .dm .dm-rules,.dm .dm-player,.dm .dm-stage{text-align:left}
 .dm .dm-center{text-align:center}
@@ -95,7 +95,7 @@ button.dm-opt:hover:not(:disabled){border-color:var(--brand-action)}
 .dm-tick{font-weight:900}
 .dm-result{display:flex;align-items:center;gap:10px;margin:10px 0 2px!important;font-weight:800;font-size:1.05rem}
 .dm-src{color:var(--brand-muted);font-size:.9rem}
-.dm-src a{color:inherit}
+.dm-src a{color:inherit;display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .dm-foot{text-align:center;margin-top:10px!important}
 /* Coin */
 .dm-coinbox{display:grid;justify-items:center;padding:28px 16px;border:1px solid var(--brand-line);border-radius:14px;background:var(--brand-surface);perspective:600px}

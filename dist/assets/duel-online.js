@@ -15,7 +15,7 @@ const T={
     rule3:'Aynı kategoriyi yeniden seçebilirsin; o kategoride her madalyon bir sonraki soruyu zorlaştırır.',rule4:'Doğru da bilsen yanlış da bilsen sıra rakibe geçer.',
     win1:'9 kategorinin hepsinde en az bir madalyon',win2:'ya da toplam 12 madalyon',practice:'Bilgisayara karşı antrenman',
     searching:'Rakip aranıyor',searchingNote:'Bu sayfayı açık tut. Biri aramaya başlayınca maç kendiliğinden başlar.',cancel:'Vazgeç',
-    roomTitle:'Odan hazır',roomNote:'Kodu ya da bağlantıyı arkadaşına gönder. Katıldığında maç başlar.',copy:'Bağlantıyı kopyala',copied:'Kopyalandı',
+    roomTitle:'Odan hazır',roomNote:'Kodu ya da bağlantıyı arkadaşına gönder. Katıldığında maç başlar.',copy:'Bağlantıyı kopyala',share:'Bağlantıyı paylaş',shareText:'Collon’da 1’e 1 düelloya gel! Oda kodu: ',copied:'Kopyalandı',
     blue:'Mavi',red:'Kırmızı',you:'Sen',rival:'Rakip',guest:'Misafir',account:'Hesap',turn:'Sırada',medals:'{n}/{t} madalyon',cats:'{n}/{t} kategori',point:'Maç sayısı',
     coin:'Yazı tura atılıyor',starts:'{t} başlıyor',youStart:'İlk sıra sende',theyStart:'İlk sıra rakibinde',
     pick:'Kategorini seç',pickNote:'Süre biterse rastgele bir kategori seçilir.',theyPick:'Rakibin kategori seçiyor',level:'Seviye {n}',owned:'×{n}',
@@ -39,7 +39,7 @@ const T={
     rule3:'You can pick a category again; each medallion there makes your next question in it harder.',rule4:'Right or wrong, the turn then passes to your rival.',
     win1:'At least one medallion in all 9 categories',win2:'or 12 medallions in total',practice:'Practise against the computer',
     searching:'Looking for a rival',searchingNote:'Keep this page open. The match starts as soon as someone else searches.',cancel:'Cancel',
-    roomTitle:'Your room is ready',roomNote:'Send the code or the link to a friend. The match starts when they join.',copy:'Copy link',copied:'Copied',
+    roomTitle:'Your room is ready',roomNote:'Send the code or the link to a friend. The match starts when they join.',copy:'Copy link',share:'Share link',shareText:'Join my 1v1 duel on Collon! Room code: ',copied:'Copied',
     blue:'Blue',red:'Red',you:'You',rival:'Rival',guest:'Guest',account:'Account',turn:'On turn',medals:'{n}/{t} medallions',cats:'{n}/{t} categories',point:'Match point',
     coin:'Flipping the coin',starts:'{t} starts',youStart:'You go first',theyStart:'Your rival goes first',
     pick:'Pick your category',pickNote:'If time runs out, a random category is picked.',theyPick:'Your rival is picking a category',level:'Level {n}',owned:'×{n}',
@@ -108,13 +108,18 @@ export function mountDuel(host,hooks={}){
     if(r.closed||['expired','no-room','not-in-room'].includes(r.error)&&op!=='join'){state=null;keepRoom(null);if(mode!=='lobby'||op==='state')mode='lobby'}
     return r;
   }
+  // Phones: the share sheet where there is one; desktops keep copying the link.
+  const canShare=()=>typeof navigator.share==='function'&&matchMedia('(pointer:coarse)').matches;
+  // Back from the background, a locked screen or a lost connection: ask the server at once.
+  const wake=()=>{if(stopped||document.visibilityState==='hidden'||!(state||savedRoom()))return;if(polling)return;clearTimeout(timer);failing=0;poll()};let polling=false;
+  document.addEventListener('visibilitychange',wake);window.addEventListener('pageshow',wake);window.addEventListener('online',wake);
   const left=until=>Math.max(0,until-(Date.now()+off));
   const secs=until=>Math.ceil(left(until)/1000);
 
   async function poll(){
     if(stopped||!host.isConnected){stop();return}
     if(state||savedRoom()){
-      const r=await send('state');
+      polling=true;const r=await send('state').finally(()=>{polling=false});
       if(r.error==='other-tab'){mode='other-tab'}
       else if(r.error==='not-configured'){err=t('notReady')}
       else if(state)mode='room';
@@ -124,7 +129,7 @@ export function mountDuel(host,hooks={}){
     timer=setTimeout(poll,failing?Math.min(5000,DUEL.pollMs*(1+failing)):DUEL.pollMs);
   }
   const tick=setInterval(()=>{if(!host.isConnected){stop();return}host.querySelectorAll('[data-until]').forEach(el=>clock(el,secs(+el.dataset.until)))},250);
-  function stop(){stopped=true;clearTimeout(timer);clearInterval(tick);window.removeEventListener('collon:languagechange',redraw)}
+  function stop(){stopped=true;clearTimeout(timer);clearInterval(tick);window.removeEventListener('collon:languagechange',redraw);document.removeEventListener('visibilitychange',wake);window.removeEventListener('pageshow',wake);window.removeEventListener('online',wake)}
   const redraw=()=>{lastKey='';draw()};window.addEventListener('collon:languagechange',redraw);
 
   // A countdown in the Collon style: only the digit that changes moves, unless motion is reduced.
@@ -165,7 +170,7 @@ export function mountDuel(host,hooks={}){
       <div class="dm-start">
         <section class="dm-panel"><h2>${t('search')}</h2><p>${t('searchNote')}</p><button class="dm-btn pri" data-do="queue" data-focus="queue">${t('search')}</button></section>
         <section class="dm-panel"><h2>${t('create')}</h2><p>${t('createNote')}</p><button class="dm-btn out" data-do="create" data-focus="create">${t('create')}</button>
-          <form class="dm-join" data-form="join"><label for="dm-code">${t('join')}</label><div><input id="dm-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="5" placeholder="ABC12" value="${esc(hooks.join||'')}" data-focus="code"><button class="dm-btn out" data-focus="joinbtn">${t('joinBtn')}</button></div></form></section>
+          <form class="dm-join" data-form="join"><label for="dm-code">${t('join')}</label><div><input id="dm-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" maxlength="5" placeholder="ABC12" value="${esc(hooks.join||'')}" data-focus="code"><button class="dm-btn out" data-focus="joinbtn">${t('joinBtn')}</button></div></form></section>
       </div>
       <section class="dm-rules"><h2>${t('rules')}</h2>
         <div class="dm-routes"><p>${medalRow()}<strong>${t('win1')}</strong></p><p><span class="dm-twelve">12</span><strong>${t('win2')}</strong></p></div>
@@ -183,7 +188,7 @@ export function mountDuel(host,hooks={}){
     const code=state.room.code;
     return `<section class="dm-panel dm-center"><h2>${t('roomTitle')}</h2><p>${t('roomNote')}</p>
       <p class="dm-code" aria-label="${t('code')}: ${[...code].join(' ')}">${[...code].map(c=>`<span>${c}</span>`).join('')}</p>
-      <div class="dm-acts"><button class="dm-btn pri" data-do="copy" data-focus="copy" data-autofocus="copy">${t('copy')}</button><button class="dm-btn out" data-do="cancel" data-focus="cancel">${t('cancel')}</button></div></section>`;
+      <div class="dm-acts"><button class="dm-btn pri" data-do="copy" data-focus="copy" data-autofocus="copy">${canShare()?t('share'):t('copy')}</button><button class="dm-btn out" data-do="cancel" data-focus="cancel">${t('cancel')}</button></div></section>`;
   }
 
   const mine=()=>state.room.players.find(p=>p.me)?.team;
@@ -300,12 +305,13 @@ export function mountDuel(host,hooks={}){
     const d=b.dataset.do;
     if(d==='queue'||d==='create'){state=null;return act(d)}
     if(d==='cancel'){await act('cancel');state=null;keepRoom(null);mode='lobby';lastKey='';draw();return}
-    if(d==='copy'){const link=location.href.split('#')[0]+'#/duello/'+state.room.code;try{await navigator.clipboard.writeText(link);b.textContent=t('copied')}catch{prompt(t('copy'),link)}return}
+    if(d==='copy'){const link=location.href.split('#')[0]+'#/duello/'+state.room.code;if(canShare()){try{await navigator.share({title:'Collon',text:t('shareText')+state.room.code,url:link});return}catch(x){if(x&&x.name==='AbortError')return}}try{await navigator.clipboard.writeText(link);b.textContent=t('copied')}catch{prompt(t('copy'),link)}return}
     if(d==='leave'){if(!confirm(t('leaveAsk')))return;return act('leave')}
     if(d==='rematch')return act('rematch');
     if(d==='lobby'){if(state?.match?.phase!=='done'&&state)await send('leave');state=null;keepRoom(null);mode='lobby';err='';lastKey='';draw();return}
     if(d==='takeover'){mode='room';return act('takeover')}
   });
+  host.addEventListener('focusin',e=>{if(e.target.id==='dm-code'&&matchMedia('(pointer:coarse)').matches)setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'}),300)});
   host.addEventListener('submit',e=>{
     if(e.target.dataset.form!=='join')return;e.preventDefault();
     const code=String(new FormData(e.target).get('code')||'').toUpperCase().trim();
