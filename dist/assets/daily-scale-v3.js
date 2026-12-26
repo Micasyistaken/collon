@@ -1,6 +1,6 @@
 // Scale, third edition: one-colour silhouettes on one ground line, always drawn to the same scale.
 import {makeScale,scaleScore} from './daily-scale-v2.js?v=20261217c';
-import {shapeOf} from './daily-scale-shapes.js';
+import {shapeOf} from './daily-scale-shapes.js?v=pulse1';
 import {mountKit,esc,btn} from './daily-kit.js?v=20261217a';
 export const makeScale3=day=>makeScale(day);
 const LIMIT=15,ratioOf=v=>LIMIT**v;
@@ -26,7 +26,7 @@ const T={
 };
 const cap=(x,l)=>x.charAt(0).toLocaleUpperCase(l)+x.slice(1);
 export function sizeText(v,unit,measure,l){const n=unit==='km'?Number(v.toPrecision(3)):v<100?Math.round(v*10)/10:Math.round(v),s=n.toLocaleString(l==='tr'?'tr-TR':'en-US',{maximumFractionDigits:1})+' '+unit;return l==='tr'?s:s+' '+T.en.measure[measure]}
-const art=(x,cls)=>{const s=shapeOf(x);return `<svg class="${cls}" viewBox="0 0 ${s.w} ${s.h}" aria-hidden="true"><path d="${s.d}" fill-rule="${s.rule}"/></svg>`};
+import {illustration as art} from './daily-illustration.js';
 /** Pixel boxes of both objects: one factor for everything, so the proportion on screen is the true one. */
 export function boxes(a,b,ratio,W,H){
   const real=(x,size)=>{const s=shapeOf(x),k=x.measure==='height'?size/s.h:size/s.w;return {w:s.w*k,h:s.h*k}},A=real(a,1),B=real(b,ratio),k=Math.min((W-28)/(A.w+B.w),(H-10)/Math.max(A.h,B.h));

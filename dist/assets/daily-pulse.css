@@ -1,0 +1,58 @@
+html[data-theme] body.in-game{background-color:#101522}
+.pulse label.pulse-audio{display:flex;justify-content:center;min-height:44px;cursor:pointer}
+.pulse-audio input{width:20px;height:20px;accent-color:var(--tone)}
+.sense-preview svg{width:86px;height:86px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round}
+.v2-perception .see5-stage.is-idle:not(.is-tempo){height:145px}
+.daily-e-panel .last3-board button.is-held{background:#ffd76a}
+@media(max-width:440px){.last3-side .daily-e-row{display:grid;grid-template-columns:auto auto auto;gap:5px}.last3-side .daily-e-btn{min-width:0;padding:6px;font-size:.84rem;min-height:44px}}
+.pulse{--ink:var(--brand-text);--tone:#7489fb;max-width:660px;margin:auto;display:grid;gap:18px;justify-items:stretch;text-align:center;color:var(--ink)}
+.pulse-time{--tone:#1dbb9d}.pulse-tempo{--tone:#ff8050}
+.pulse-progress,.sense-progress{display:flex;gap:8px;justify-content:space-between;font-variant-numeric:tabular-nums;font-weight:700}
+.pulse-progress span{flex:1;border-bottom:3px solid var(--brand-line);padding:0 0 8px}
+.pulse-progress .now{border-color:var(--tone)}
+.pulse-cue,.pulse-end{min-height:185px;display:grid;align-content:center;gap:8px}
+.pulse-cue svg{width:min(200px,70%);justify-self:center;color:var(--tone)}
+.pulse-lane b.even{background:#fbcf75}
+.pulse-cue b,.pulse-end strong{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.045em}
+.pulse .daily-e-btn{min-height:48px;min-width:min(100%,220px);justify-self:center}
+.pulse-colour{height:clamp(145px,31vh,310px);border-radius:14px}
+.pulse progress{width:100%;height:8px;accent-color:var(--brand-action)}
+.pulse label{display:grid;grid-template-columns:7em minmax(0,1fr) 3ch;text-align:left;align-items:center;gap:10px;font-size:.92rem;font-weight:650}
+.pulse output{text-align:right;font-variant-numeric:tabular-nums}
+.pulse input.pulse-slider{appearance:none;display:block;min-width:0;width:100%;height:44px;padding:0;border:none;border-radius:12px;background:linear-gradient(90deg,red,#ff0,#0f0,cyan,blue,#f0f,red);cursor:pointer;touch-action:pan-y}
+.pulse-slider::-webkit-slider-thumb{appearance:none;height:38px;width:15px;border-radius:6px;border:3px solid white;background:#162038;box-shadow:0 0 0 1px #14203c}
+.pulse-slider::-moz-range-thumb{height:34px;width:12px;border:3px solid white;background:#162038;border-radius:6px}
+.pulse-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pulse-pair i{height:clamp(120px,26vh,260px);display:block;border-radius:12px;margin-top:10px}
+.pulse-pair b{display:block;margin-top:12px;font-variant-numeric:tabular-nums;font-size:clamp(.84rem,3vw,1.4rem)}
+.pulse-pad,.pulse-ring{justify-self:center;width:min(200px,70vw);aspect-ratio:1;border-radius:50%}
+.pulse-pad{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;font:inherit;font-weight:800;background:var(--tone);color:#10182a;border:6px solid color-mix(in srgb,var(--tone) 65%,var(--ink))}
+.pulse-pad.pressed{background:var(--ink);color:var(--brand-surface)}
+.pulse :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pulse-ring{transform:rotate(-90deg);fill:none;stroke:var(--brand-line);stroke-width:9}
+.pulse-ring circle+circle{stroke:var(--tone)}
+.pulse-lane{background:#151d34;border-radius:12px;position:relative;overflow:hidden;height:106px}
+.pulse-lane b,.pulse-lane i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:white}
+.pulse-lane b{width:3px;height:74%;box-shadow:0 0 0 10px #ffffff19}
+.pulse-lane i{width:17px;height:17px;left:110%;background:var(--tone);border-radius:50%}
+.pulse-lane i.hit{background:#5dfbc2;border:4px solid white}
+.pop3-card:has(.pop-flag){position:relative;isolation:isolate;overflow:hidden}
+.pop3-card .pop-flag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;z-index:-1;pointer-events:none;mask-image:linear-gradient(150deg,#000,#0006)}
+.sense-progress{font-size:.92rem;margin:0 0 14px}
+.v2-perception .size3-control{position:relative;margin-top:42px}
+.sense-value{position:absolute;inset:auto 0 calc(100% + 4px);text-align:center;font-size:1.25rem;font-weight:750;font-variant-numeric:tabular-nums}
+.v2-perception .see5-stage{border-radius:14px;border:1px solid var(--brand-line);background:color-mix(in srgb,var(--brand-surface),#5687fc 7%)}
+.v2-perception .see5-tabs .is-now{border-color:var(--brand-action);font-weight:750}
+.v2-perception .see5-tabs .is-done b{font-variant-numeric:tabular-nums}
+.last3-board button{touch-action:none;position:relative}
+.last3-board button small{position:absolute;bottom:2%;left:4%;font-size:clamp(9px,1.1vw,12px);font-weight:700;color:#243a55;pointer-events:none}
+.last3-board .chess3{width:90%;height:90%;margin:5%}
+.last3-board button:not(.royal,.is-held) .chess3{fill:#172942;stroke:#071523}
+.last3-board button:not(.royal,.is-held) .chess3 :is(.d,.l){stroke:#fff;fill:none}
+.last3-board button.is-held .chess3{fill:#fffdf6}
+.last3-board .mobile-piece:not(.is-held,.is-target):before{content:"";position:absolute;top:6%;right:6%;width:8%;height:8%;background:#265795;border-radius:50%}
+.daily-e-panel .last3-board button.is-target{background:#81ebcf}
+.last3-board button.is-target:after{border-color:#0d645d;inset:4%;border-width:3px}
+.last3-note{font-weight:650;font-variant-numeric:tabular-nums}
+.last3-note.is-stuck{border-inline-start:4px solid #ec8754;padding-inline-start:12px}
+@media(max-width:520px){.pulse-colour{height:clamp(120px,22svh,180px)}.pulse label{grid-template-columns:1fr auto;gap:5px}.pulse input.pulse-slider{grid-row:2;grid-column:1/-1}.pulse{gap:12px}.last3-side .last3-note{margin:6px 0}.v2-perception .see5-stage{height:clamp(215px,37vh,320px)}}

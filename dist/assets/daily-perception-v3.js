@@ -63,6 +63,7 @@ const ray=(deg,r=165)=>{const a=deg*Math.PI/180;return [200+r*Math.cos(a),200-r*
 const line=(deg,cls,r)=>{const [x,y]=ray(deg,r);return `<line class="${cls}" x1="200" y1="200" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`};
 function stage(p,s,t,v,told){
   const k=t.kind,show=s.phase==='show';
+  if(s.phase==='idle'&&k!=='tempo')return `<div class="sense-preview" aria-hidden="true">${icon(k)}</div>`;
   if(k==='count')return `<svg viewBox="0 0 600 400" aria-hidden="true">${show||told?p.dots.map(([x,y])=>`<circle class="see5-dot" cx="${x}" cy="${y}" r="9"/>`).join(''):s.phase==='answer'?`<text class="see5-big" x="300" y="200">${v}</text>`:''}</svg>`;
   if(k==='track')return `<svg viewBox="0 0 600 400" aria-hidden="true"><path class="see5-ground" d="M20 ${GROUND+13}H580"/>${s.phase==='idle'?'':`<path class="see5-trail" d="${s.phase==='show'?'':trail(t.answer,0,told?1:HIDE)}"/>`}<circle class="see5-ball" cx="30" cy="230" r="12" ${s.phase==='answer'?'visibility="hidden"':''}/>${s.phase==='answer'||told?`<g class="see5-pin" transform="translate(${X(v)} ${GROUND+13})"><path d="M0 0L-13-24A15 15 0 1 1 13-24z"/></g>`:''}${told?`<circle class="see5-ball" cx="${X(t.answer)}" cy="${GROUND}" r="12"/>`:''}</svg>`;
   if(k==='angle')return `<svg viewBox="0 0 400 400" aria-hidden="true"><circle class="see5-dial" cx="200" cy="200" r="180"/><path class="see5-zero" d="M200 200H380"/><text class="see5-label" x="352" y="188">0°</text>${told?line(t.answer,'see5-true',178):''}${line(v,'see5-ray')}<circle class="see5-knob" cx="${ray(v)[0]}" cy="${ray(v)[1]}" r="15"/><circle class="see5-hub" cx="200" cy="200" r="8"/></svg>`;
@@ -79,12 +80,12 @@ export function mountPerception3(element){
       const t=T[l],told=s.phase==='told',at=told?s.values.length-1:s.values.length;
       if(s.status!=='playing')return `<div class="see5-end" role="status"><strong>${average(p,s)}</strong><p>${t.done}</p></div><ol class="see5-list">${p.targets.map((x,i)=>{const n=points(x,s.values[i]);return `<li>${icon(x.kind)}<div><b>${t.name[x.kind]}</b><span>${t.told(x,s.values[i])}</span><i aria-hidden="true"><em style="width:${n}%"></em></i></div><strong>${n}</strong></li>`}).join('')}</ol>`;
       const now=p.targets[at],k=now.kind,v=told?s.values[at]:s.value,ask=t.ask[k],got=told?points(now,v):0;
-      return `<ol class="see5-tabs">${p.targets.map((x,i)=>{const n=i<s.values.length?points(x,s.values[i]):null;return `<li class="${i===at?'is-now':n!==null?'is-done':''}" ${i===at?'aria-current="step"':''}>${icon(x.kind)}<span>${t.name[x.kind]}</span><b>${n??''}</b></li>`}).join('')}</ol>
+      return `<div class="sense-progress"><b>${at+1} / 5 · ${t.name[k]}</b><span>${s.values.reduce((sum,val,j)=>sum+points(p.targets[j],val),0)} / 500</span></div><ol class="see5-tabs">${p.targets.map((x,i)=>{const n=i<s.values.length?points(x,s.values[i]):null;return `<li class="${i===at?'is-now':n!==null?'is-done':''}" ${i===at?'aria-current="step"':''}>${icon(x.kind)}<span>${t.name[x.kind]}</span><b>${n??''}</b></li>`}).join('')}</ol>
       <div class="see5-ask"><h2>${esc(typeof ask==='function'?ask(now):ask)}</h2><p>${t.tip[k]}</p></div>
       <div class="see5-stage is-${k} is-${s.phase}">${stage(p,s,now,v,told).replace(/(<button[^>]*class="see5-pad"[^>]*>)[^<]*/,'$1'+t.tap)}</div>
       ${told?`<div class="see5-told" role="status"><strong>${t.pts(got)}</strong><p>${t.told(now,v)}</p></div><div class="daily-e-row v3-center">${btn('next',at===4?t.end:t.next,{primary:true}).replace('data-act','data-focus data-act')}</div>`
       :s.phase==='idle'?`<div class="daily-e-row v3-center">${k==='tempo'?`<label class="see5-sound"><input type="checkbox" ${sound?'checked':''}> ${t.sound}</label>`:''}${btn('start',t.go[k],{primary:true}).replace('data-act','data-focus data-act')}</div>`
-      :s.phase==='answer'&&k!=='tempo'?`<div class="size3-control">${btn('less','−').replace('data-act',`aria-label="${t.less}" data-act`)}<input type="range" data-focus min="0" max="${MAX[k]}" value="${v}" aria-label="${t.ctl[k]}">${btn('more','+').replace('data-act',`aria-label="${t.more}" data-act`)}</div><div class="daily-e-row v3-center">${btn('lock',t.lock,{primary:true})}</div>`:'<div class="see5-hold" aria-hidden="true"></div>'}`;
+      :s.phase==='answer'&&k!=='tempo'?`<div class="size3-control"><output class="sense-value">${v}${k==='angle'?'°':k==='count'?'':'%'}</output>${btn('less','−').replace('data-act',`aria-label="${t.less}" data-act`)}<input type="range" data-focus min="0" max="${MAX[k]}" value="${v}" aria-label="${t.ctl[k]}">${btn('more','+').replace('data-act',`aria-label="${t.more}" data-act`)}</div><div class="daily-e-row v3-center">${btn('lock',t.lock,{primary:true})}</div>`:'<div class="see5-hold" aria-hidden="true"></div>'}`;
     },
     after:(el,p,s,{save,commit})=>{
       const t=p.targets[s.phase==='told'?s.values.length-1:s.values.length],box=el.querySelector('.see5-stage');if(!box||!t)return null;
@@ -93,7 +94,7 @@ export function mountPerception3(element){
       const input=el.querySelector('.size3-control input');
       if(input){
         const svg=box.querySelector('svg'),paint=()=>{const n=document.createElement('div');n.innerHTML=stage(p,s,t,s.value,false);svg.innerHTML=n.firstElementChild.innerHTML};
-        const set=v=>{s.value=Math.max(0,Math.min(MAX[t.kind],Math.round(v)));s.moved=true;input.value=s.value;paint()};
+        const set=v=>{s.value=Math.max(0,Math.min(MAX[t.kind],Math.round(v)));s.moved=true;input.value=s.value;el.querySelector('.sense-value').value=s.value+(t.kind==='angle'?'°':t.kind==='count'?'':'%');paint()};
         input.oninput=()=>set(Number(input.value));input.onchange=save;
         if(t.kind!=='count'){
           const move=e=>{const r=svg.getBoundingClientRect(),w=svg.viewBox.baseVal.width,x=(e.clientX-r.left)/r.width*w,y=(e.clientY-r.top)/r.height*400;set(t.kind==='angle'?(Math.atan2(200-y,x-200)*180/Math.PI+360)%360%359.5:(x-30)/5.4)};

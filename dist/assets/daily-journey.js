@@ -48,7 +48,7 @@ export function journey(root,modes,id,title,refresh,colors={}){
     try{stats=readLedger(dailyStorage,modes,day,lang,id,host?.dataset.level)}catch{panel.hidden=false;panel.textContent=t('Local history unavailable','Cihaz geçmişi kullanılamıyor');return}
     const {today,active,current,total,streak,best,days}=stats;
     const result=current.get(id);
-    const scale=result?.display?.split('/')[1],shown=id==='gradient'&&scale==='16'?t('in place','yerinde'):id==='mix'&&scale==='300'||id==='mini-sudoku'&&scale==='81'?'':unit;
+    const scale=result?.display?.split('/')[1],shown=id==='gradient'&&scale==='16'?t('in place','yerinde'):id==='mix'&&scale||id==='mini-sudoku'&&scale==='81'?'':unit;
     const metric=result?.display?[result.display,shown].filter(Boolean).join(' '):'';
     const pattern=id==='five'&&result?Array.from(host.querySelectorAll('.daily-five-row'),row=>
       Array.from(row.querySelectorAll('span.correct,span.present,span.absent'),el=>

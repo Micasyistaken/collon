@@ -103,10 +103,10 @@ export function summary(rows,day,size){
 export function priorBest(id,history){
   if(id==='rng')history=history.filter(r=>typeof r?.display==='string'&&r.display.endsWith('/17'));
   // A new edition with another scale is not compared with the scores of the old one.
-  const scale={'food-duel':'/5',jar:'/5',morse:'/4',gradient:'/16',mix:'/300'}[id];
+  const scale={'food-duel':'/5',jar:'/5',morse:'/4',gradient:'/16',mix:id==='mix'&&history.some(r=>r?.display?.endsWith('/500'))?'/500':'/300'}[id];
   if(scale&&history.some(r=>r?.display?.endsWith(scale)))history=history.filter(r=>r?.display?.endsWith(scale));
-  const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id)&&!(id==='mix'&&history.some(r=>r?.display?.endsWith('/300')));
-  if(!lower&&!['map','chain','moreless','population','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals','mix'].includes(id))return '';
+  const lower=['rng','five','flag','weave','putt','mix','morse','mystery','history'].includes(id)&&!(id==='mix'&&history.some(r=>r?.display?.endsWith(scale)));
+  if(!lower&&!['map','chain','moreless','population','food-duel','magnitude','trivia-walk','revealed','border','perception','jar','animals','mix','time','tempo'].includes(id))return '';
   const scores=history.filter(r=>r&&typeof r.display==='string'&&(!lower||r.status==='won')&&/^\d{1,4}\/[1-9]\d{0,3}$/.test(r.display)&&parseInt(r.display)<=Number(r.display.split('/')[1]));
   return scores.sort((a,b)=>(parseInt(a.display)-parseInt(b.display))*(lower?1:-1))[0]?.display||'';
 }

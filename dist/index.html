@@ -1490,6 +1490,7 @@ body.hdark .tr-clock{color:#fff}
 <link rel="stylesheet" href="assets/daily-studio.css?v=20261217f">
 <link rel="stylesheet" href="assets/daily-v2.css?v=20261217a">
 <link rel="stylesheet" href="assets/daily-v3.css?v=20261218a">
+<link rel="stylesheet" href="assets/daily-pulse.css?v=1">
 <link rel="stylesheet" href="assets/alphabet-run.css?v=20261223">
 </head>
 <body>
@@ -2474,7 +2475,7 @@ V.home=()=>{
   initFan(document.querySelector('#hero .fan'));
   const grid=$('.home-games .daily-tile-grid');
   const {allTiles}=mountGameGrid(grid,tr,2);
-  import('./assets/daily-journey.js?v=gallery11').then(({homeProgress})=>{
+  import('./assets/daily-journey.js?v=pulse1').then(({homeProgress})=>{
     if(grid.isConnected)homeProgress(allTiles,DAILY_MODES.filter(mode=>mode.playable),tr);
   });
 
@@ -2662,17 +2663,19 @@ A.mscroll=t=>{const e=$('#'+t.dataset.id);if(e&&e.scrollIntoView)e.scrollIntoVie
 V.modlar=()=>setApp(`<h1 class="visually-hidden">Oyun modları</h1><div class="mqlist">${MQ.map(m=>`<section class="mqb" id="${m.id}" style="background:${m.bg};--ac:${m.ac}"><div class="mqt"><div class="mqtags">${(window.collonI18n.current()==='tr'?m.tags:m.enTags).map(t=>`<span class="mqtag">${t}</span>`).join('')}</div><h2>${m.t}</h2><ul class="mql" data-i18n-ignore>${(window.collonI18n.current()==='tr'?m.items:m.enItems).map(item=>`<li>${esc(item)}</li>`).join('')}</ul><a class="btn" href="${m.href}">${m.cta} ${gl('arrow',18)}</a></div>${m.art()}</section>`).join('')}</div>`);
 
 const DAILY_MODES=[
+  {id:'time',title:'Zamanı Yakala',enTitle:'Time Echo',lead:'Süreyi izle, basılı tutarak tekrarla.',enLead:'Watch the interval and hold to match it.',family:'visual',group:'a',art:'time',playable:true},
+  {id:'tempo',title:'Tempo',enTitle:'Tempo',lead:'Vuruşları merkezde yakala.',enLead:'Tap as each beat reaches the centre.',family:'visual',group:'a',art:'tempo',playable:true},
   {id:'chain',title:'Günlük Kelime Zinciri',enTitle:'Daily Word Chain',lead:'Beş bağlantı, her biri için üç deneme. İpuçlarını birleştiren kelimeyi bul.',enLead:'Five links, three tries each. Find the word connecting the clues.',family:'words',bg:'var(--brand-feature)',art:'chain',playable:true},
   {id:'map',title:'Günlük Harita',enTitle:'Daily Map',lead:'Beş konumu haritada işaretle ve hedefe ne kadar yaklaşabildiğini gör.',enLead:'Pin five places on the map and see how close you can get.',family:'world',bg:'var(--brand-feature-mint)',art:'map',playable:true},
   {id:'globe',title:'Günlük Dünya',enTitle:'Daily Globe',lead:'Gizli ülkeyi sıcaklık ipuçlarıyla keşfet.',enLead:'Find the hidden country with warmer and colder clues.',family:'world',bg:'var(--brand-feature-amber)',art:'globe',playable:true},
   {id:'flag',title:'Günlük Bayrak',enTitle:'Daily Flag',lead:'Açılan bayrağı ve yön ipuçlarını kullanarak ülkeyi bul.',enLead:'Reveal the flag and use direction clues to name the country.',family:'world',bg:'var(--brand-feature)',art:'flag',playable:true},
-  {id:'five',title:'Günlük Beş Harf',enTitle:'Daily Five',lead:'Altı tahminde beş harfli günün kelimesini çöz.',enLead:'Solve today’s five-letter word in six guesses.',family:'words',bg:'var(--brand-feature-mint)',art:'five',playable:true},
+  {id:'five',title:'Günlük Kelime',enTitle:'Daily Word',lead:'Altı tahminde beş harfli günün kelimesini çöz.',enLead:'Solve today’s five-letter word in six guesses.',family:'words',bg:'var(--brand-feature-mint)',art:'five',playable:true},
   {id:'food-duel',title:'Yemek Düellosu',enTitle:'Food Faceoff',lead:'İki tariften hangisinde daha fazla farklı malzeme var?',enLead:'Which of two recipes has more distinct ingredients?',family:'food',group:'a',bg:'var(--brand-feature-amber)',art:'food-duel',playable:true},
   {id:'perception',title:'Beş Algı Oyunu',enTitle:'Perception Five',lead:'Say, izle, ölç ve ritmi yakala: beş kısa algı turu.',enLead:'Count, track, measure and keep time in five quick rounds.',family:'visual',group:'a',bg:'var(--brand-feature)',art:'perception',playable:true},
   {id:'estimate',title:'Üç Tahmin',enTitle:'Estimate Three',lead:'Üç kaynaklı tarihi olayın üzerinden geçen yılı tahmin et.',enLead:'Estimate the years elapsed since three sourced historical events.',family:'numbers',group:'a',bg:'var(--brand-feature-mint)',art:'estimate',playable:true},
   {id:'gradient',title:'Renk Sırası',enTitle:'Gradient Order',lead:'Karışmış renkleri kusursuz bir geçişe dönüştür.',enLead:'Put scrambled swatches into a smooth color sequence.',family:'visual',group:'a',bg:'var(--brand-feature-amber)',art:'gradient',playable:true},
   {id:'jar',title:'Kavanozu Say',enTitle:'Count the Jar',lead:'Kısa süre görünen toplar verilen sayıdan fazla mıydı, az mı?',enLead:'Balls flash for a moment: more or fewer than the number shown?',family:'visual',group:'a',bg:'var(--brand-feature)',art:'jar',playable:true},
-  {id:'mix',title:'Renk Karışımı',enTitle:'Color Mix',lead:'Üç rengi aklında tut, renk seçicide yeniden oluştur.',enLead:'Remember three colors and rebuild them in a color picker.',family:'visual',group:'b',bg:'var(--brand-feature-mint)',art:'mix',playable:true},
+  {id:'mix',title:'Renk Karışımı',enTitle:'Color Mix',lead:'Beş rengi ton, doygunluk ve parlaklıkla yeniden oluştur.',enLead:'Recreate five colours from memory.',family:'visual',group:'b',bg:'var(--brand-feature-mint)',art:'mix',playable:true},
   {id:'enclose',title:'Alanı Çevir',enTitle:'Fence the Field',lead:'Sınırlı çitlerle kaçış yolunu kapat.',enLead:'Place a few fences to close the escape route.',family:'logic',group:'b',bg:'var(--brand-feature-amber)',art:'enclose',playable:true},
   {id:'path',title:'Sayı Yolu',enTitle:'Number Path',lead:'Tüm karelerden geçerek sayıları sırayla bağla.',enLead:'Visit every square while connecting numbered checkpoints.',family:'logic',group:'b',bg:'var(--brand-feature)',art:'path',playable:true},
   {id:'tango',title:'Güneş ve Ay',enTitle:'Sun & Moon',lead:'Satır, sütun ve komşuluk kurallarıyla ızgarayı doldur.',enLead:'Fill the grid using row, column and neighbor rules.',family:'logic',group:'b',bg:'var(--brand-feature-mint)',art:'tango',playable:true},
@@ -2709,17 +2712,19 @@ const DAILY_MODES=[
   {id:'pixel',title:'Günlük Pixel Quiz',enTitle:'Daily Pixel Quiz',lead:'Piksellerin ardındaki görüntüyü tahmin et.',enLead:'A new picture puzzle is being prepared.',bg:'var(--brand-feature-amber)',art:'pixel'},
   {id:'film',title:'Günlük Film Quiz',enTitle:'Daily Film Quiz',lead:'Film dünyasından bir ipucuyla tahminini yap.',enLead:'A new movie challenge is being prepared.',bg:'var(--brand-feature)',art:'film'}
 ];
-const retiredGames=new Set('path queens domino nodes estimate districts lawn rng'.split(' '));
-const labGames='mix tango mystery revealed putt enclose perception wend one-up border magnitude population'.split(' ').map(id=>DAILY_MODES.find(m=>m.id===id));
+const retiredGames=new Set('path queens domino nodes estimate districts lawn rng revealed mystery wend one-up animals'.split(' '));
+const labGames='enclose'.split(' ').map(id=>DAILY_MODES.find(m=>m.id===id));
 
 for(let i=DAILY_MODES.length-1;i>=0;i--){
   const game=DAILY_MODES[i];
   if(retiredGames.has(game.id)||labGames.includes(game))DAILY_MODES.splice(i,1);
 }
-const DAILY_FEATURED_IDS=['trivia-walk','weave','moreless','globe','five'];
+const DAILY_FEATURED_IDS=['tango','five','time','tempo','mix'];
 const dailyModeTitle=mode=>window.collonI18n.current()==='tr'?mode.title:mode.enTitle;
 const dailyModeLead=mode=>window.collonI18n.current()==='tr'?mode.lead:mode.enLead;
 const DAILY_EXTRA_ART={
+  time:'<circle cx="80" cy="65" r="39"/><path d="M70 14h20M80 26V14M80 40v25l15 8"/>',
+  tempo:'<path d="M30 58v10M50 39v48M70 14v94M90 34v56M110 25v75M130 50v26"/>',
   'food-duel':'<circle cx="49" cy="60" r="29"/><circle cx="111" cy="60" r="29"/><circle cx="49" cy="60" r="17"/><circle cx="111" cy="60" r="17"/><path d="M76 60h8"/>',
   perception:'<circle cx="48" cy="38" r="8"/><circle cx="78" cy="38" r="8"/><circle cx="108" cy="38" r="8"/><path d="M25 88c25-37 60-42 108-15"/><circle cx="122" cy="69" r="5"/>',
   estimate:'<path d="M33 48h38m-38 16h38M91 42c7-10 29-10 36 1 8 13-3 22-17 25v10"/><circle cx="110" cy="90" r="2"/>',
@@ -2812,7 +2817,7 @@ function initDailyTilt(){
   });
 }
 V.gunluk=id=>{
-  const attachJourney=root=>import('./assets/daily-journey.js?v=gallery11').then(({journey})=>{
+  const attachJourney=root=>import('./assets/daily-journey.js?v=pulse1').then(({journey})=>{
     if(root.isConnected)FAN_CLEANUPS.push(journey(root,DAILY_MODES.filter(m=>m.playable),id,dailyModeTitle,route,covers));
   }).catch(()=>{if(root.isConnected)root.dataset.history='unavailable'});
   const tr=window.collonI18n.current()==='tr';
@@ -2842,13 +2847,13 @@ V.gunluk=id=>{
       const extraModules={a:['./assets/daily-extra-a.js?v=20261217a','mountGroupA'],b:['./assets/daily-extra-b.js?v=20261217a','mountGroupB'],c:['./assets/daily-extra-c.js?v=20261217c','mountGroupC'],d:['./assets/daily-extra-d.js?v=merge1','mountGroupD'],e:['./assets/daily-extra-e.js?v=20261217i','mountGroupE'],f:['./assets/daily-moreless.js?v=20261214','mountMoreLess']};
       // Third editions open on their first UTC day; a page left open overnight moves to them by itself.
       const today=()=>new Date().toISOString().slice(0,10);
-      const edition={mines:['mines-v3','mountMines3'],jar:['jar-v3','mountJar3'],gradient:['gradient-v3','mountGradient3'],morse:['morse-v3','mountMorse3'],'mini-sudoku':['sudoku-v3','mountSudoku3'],patches:['patchwork-v3','mountPatchwork3'],history:['history-v3','mountHistory3'],captures:['pieces-v3','mountPieces3'],mix:['mix-v3','mountMix3'],tango:['sunmoon-v3','mountSunMoon3'],weave:['weave-v3','mountWeave3'],'trivia-walk':['trivia-v3','mountTrivia3'],magnitude:['scale-v3','mountScale3'],perception:['perception-v3','mountPerception3'],moreless:['popular-v3','mountPopular3'],population:['popular-v3','mountPopulation']}[id];
+      const edition={time:['pulse','mountTime'],tempo:['pulse','mountTempo'],mines:['mines-v3','mountMines3'],jar:['jar-v3','mountJar3'],gradient:['gradient-v3','mountGradient3'],morse:['morse-v3','mountMorse3'],'mini-sudoku':['sudoku-v3','mountSudoku3'],patches:['patchwork-v3','mountPatchwork3'],history:['history-v3','mountHistory3'],captures:['pieces-v3','mountPieces3'],mix:['pulse','mountColour'],tango:['sunmoon-v3','mountSunMoon3'],weave:['weave-v3','mountWeave3'],'trivia-walk':['trivia-v3','mountTrivia3'],magnitude:['scale-v3','mountScale3'],perception:['perception-v3','mountPerception3'],moreless:['popular-v3','mountPopular3'],population:['popular-v3','mountPopulation']}[id];
       const third=edition&&(today()>='2026-12-16');
       if(edition&&!third){const hop=setInterval(()=>{if(today()>='2026-12-16'){clearInterval(hop);route()}},1000);FAN_CLEANUPS.push(()=>clearInterval(hop))}
-      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v='+(id==='mini-sudoku'?'20261218a':'20261217m'),edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=20261217g','mountDailyGame'];
+      const [modulePath,mountName]=third?['./assets/daily-'+edition[0]+'.js?v='+(id==='mini-sudoku'?'20261218a':['mix','time','tempo','captures','magnitude','population','moreless','perception'].includes(id)?'pulse1':'20261217m'),edition[1]]:mode.group?extraModules[mode.group]:['./assets/daily-games.js?v=pulse1','mountDailyGame'];
       const startGame=()=>import(modulePath).then(module=>(third?module[mountName](host):module[mountName](id,host))).then(cleanup=>{if(host.isConnected)FAN_CLEANUPS.push(cleanup);else if(typeof cleanup==='function')cleanup()}).catch(error=>{console.error('Daily game:',error);if(host.isConnected)host.innerHTML=`<div class="daily-stage" role="alert">${window.collonI18n.current()==='tr'?'Oyun yüklenemedi. Lütfen tekrar dene.':'The game could not load. Please try again.'}</div><a class="btn" href="#/gunluk">${window.collonI18n.current()==='tr'?'Günlük oyunlar':'Daily games'}</a>`});
       const introTitle=l=>l==='tr'?mode.title:mode.enTitle,langNow=()=>window.collonI18n.current()==='tr'?'tr':'en';
-      import('./assets/daily-intro.js?v=20261217m').then(async intro=>{
+      import('./assets/daily-intro.js?v=pulse1').then(async intro=>{
         if(!host.isConnected)return;
         if(!intro.hasIntro(id,today()))return startGame();
         const help=document.createElement('button');help.type='button';help.className='daily-retry-btn daily-help-btn';help.onclick=()=>intro.openHelp({id,title:introTitle,lang:langNow()});
@@ -2889,7 +2894,7 @@ V.gunluk=id=>{
   initDailyTilt();
 };
 function orderedGames(){
-  const dailyOrder='five path mini-sudoku mines flag queens globe map tango weave trivia-walk moreless ladder chain food-atlas mystery gradient animals patches domino revealed jar mix food-duel putt history rng enclose nodes perception morse estimate wend one-up border magnitude population captures districts lawn orbs merge'.split(' ');
+  const dailyOrder='tango five time tempo mix mini-sudoku mines flag globe map weave trivia-walk moreless ladder chain food-atlas gradient patches jar food-duel putt history perception morse border magnitude population captures orbs merge'.split(' ');
   const priority=mode=>{const i=dailyOrder.indexOf(mode.id);return i<0?-1:dailyOrder.length-i};
   const playable=DAILY_MODES.filter(mode=>mode.playable).sort((a,b)=>priority(b)-priority(a));
   return playable;
@@ -2897,6 +2902,8 @@ function orderedGames(){
   // Keep colours and corner illustrations tied to the game, even after reordering.
   // Material Design Icons 7.4.47 (Apache-2.0)
   const covers={
+    time:['#6fdad7','M9 1H15V3H9ZM11 7H13V13H11ZM12 4A10 10 0 1 0 12.01 4M12 6A8 8 0 1 1 11.99 6','#124153'],
+    tempo:['#ff9266','M2 10H5V14H2ZM7 5H10V19H7ZM12 2H15V22H12ZM17 7H20V17H17ZM22 10H24V14H22Z','#702645'],
     five:['#428aff','M3,5A2,2 0 0,1 5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5M11,7A2,2 0 0,0 9,9V17H11V13H13V17H15V9A2,2 0 0,0 13,7H11M11,9H13V11H11V9Z','#163b85'],
     'mini-sudoku':['#b992ff','M3,11H11V3H3M3,21H11V13H3M13,21H21V13H13M13,3V11H21V3','#53328a'],
     mines:['#ff5260','M11.25,6A3.25,3.25 0 0,1 14.5,2.75A3.25,3.25 0 0,1 17.75,6C17.75,6.42 18.08,6.75 18.5,6.75C18.92,6.75 19.25,6.42 19.25,6V5.25H20.75V6A2.25,2.25 0 0,1 18.5,8.25A2.25,2.25 0 0,1 16.25,6A1.75,1.75 0 0,0 14.5,4.25A1.75,1.75 0 0,0 12.75,6H14V7.29C16.89,8.15 19,10.83 19,14A7,7 0 0,1 12,21A7,7 0 0,1 5,14C5,10.83 7.11,8.15 10,7.29V6H11.25M22,6H24V7H22V6M19,4V2H20V4H19M20.91,4.38L22.33,2.96L23.04,3.67L21.62,5.09L20.91,4.38Z','#862035'],
@@ -2947,7 +2954,7 @@ function mountGameGrid(board,tr,maxRows=Infinity){
     closePreview();
     current=tile;
     tile.classList.add('show-game');
-    const intro=await import('./assets/daily-intro.js?v=20261217m');
+    const intro=await import('./assets/daily-intro.js?v=pulse1');
     if(current===tile&&tile.isConnected&&!stopDemo&&intro.hasIntro(tile.dataset.game)){
       stopDemo=intro.playDemo(tile.querySelector('.intro-demo'),tile.dataset.game,tr?'tr':'en');
     }
