@@ -58,6 +58,27 @@ test('duel: a used-up level falls back to harder levels, then easier ones, never
   assert.equal(pick(r,'blue','bilim',DUEL.coinMs,tiny,seq(0)),'no-question');
 });
 
+test('duel: film and history rotate question types and avoid repeated stems',()=>{
+  const sample=indexBank([
+    ...['wd-film-a','wd-director-b','wd-tv-c','wd-oscar-d'].map(id=>({id,cat:'film',level:1,tr:{q:id},en:{q:id}})),
+    ...['wd-event-a','wd-battle-b','timeline-wd-c','q_history'].map(id=>({id,cat:'tarih',level:1,family:id.startsWith('timeline')?'timeline':undefined,tr:{q:id},en:{q:id}}))
+  ]);
+  const first=chooseQuestion(sample,'film',1,new Set(),true,seq(0));
+  assert.equal(first.id,'wd-film-a');
+  const second=chooseQuestion(sample,'film',1,new Set([first.id]),true,seq(0));
+  assert.equal(second.id,'wd-tv-c','another director should not immediately follow');
+  const history=chooseQuestion(sample,'tarih',1,new Set(),true,seq(0));
+  assert.equal(history.id,'wd-event-a');
+  assert.equal(chooseQuestion(sample,'tarih',1,new Set([history.id]),true,seq(0)).id,'timeline-wd-c');
+
+  const repeated=indexBank([
+    {id:'wd-film-a',cat:'film',level:1,tr:{q:'Aynı cümle?'},en:{q:'Same sentence?'}},
+    {id:'wd-tv-b',cat:'film',level:1,tr:{q:'Aynı cümle?'},en:{q:'Same sentence?'}},
+    {id:'wd-oscar-c',cat:'film',level:1,tr:{q:'Başka cümle?'},en:{q:'Another sentence?'}}
+  ]);
+  assert.equal(chooseQuestion(repeated,'film',1,new Set(['wd-film-a']),true,seq(0)).id,'wd-oscar-c');
+});
+
 test('duel: timers pick a category, end a question as wrong and pass the turn',()=>{
   const r=room(),m=startMatch(r,0,seq(0,0));r.players.forEach(p=>p.seen=1e9);
   advance(r,DUEL.coinMs+DUEL.pickMs+1,tiny,seq(0,0,0));
@@ -92,7 +113,12 @@ test('duel bank: every category has every level, each question is sound and sour
   const ids=new Set();
   for(const q of questions){
     assert.ok(!ids.has(q.id),q.id);ids.add(q.id);
-    for(const l of ['tr','en']){assert.ok(q[l].q.endsWith('?'),q.id+l);assert.equal(q[l].o.length,4);assert.equal(new Set(q[l].o.map(o=>o.toLowerCase())).size,4,q.id+l)}
+    for(const l of ['tr','en']){
+      assert.ok(q[l].q.endsWith('?'),q.id+l);assert.equal(q[l].o.length,4);
+      assert.equal(new Set(q[l].o.map(o=>o.toLowerCase())).size,4,q.id+l);
+      const locale=l==='tr'?'tr':'en',answer=q[l].o[q.a].toLocaleLowerCase(locale);
+      if(answer.length>=3)assert.ok(!q[l].q.toLocaleLowerCase(locale).includes(answer),`${q.id}: answer appears in ${l} question`);
+    }
     assert.ok(q.a>=0&&q.a<4);assert.match(q.src,/^https:\/\//);assert.ok(q.level>=1&&q.level<=DUEL.maxLevel);
   }
 });
@@ -133,15 +159,25 @@ test('duel service: matchmaking pairs two searchers, a cancel empties the queue'
 test('duel service: a full match through the service, rematch with new teams',async()=>{
   let now=1e12;const st=memoryStore(()=>now),A=P(1),B=P(2);
   const c=await handle(st,{...A,op:'create'},now);await handle(st,{...B,op:'join',code:c.room.code},now);
-  const id=c.room.id,me={[A.pid]:A,[B.pid]:B};
+  const id=c.room.id;
   const st8=async p=>handle(st,{...p,op:'state',room:id},now);
+  const rightChoice=q=>{
+    const source=questions.find(x=>x.tr.q===q.q&&x.tr.o.join('|')===q.o.join('|'));
+    assert.ok(source,`question missing from bank: ${q.q}`);return source.a;
+  };
   now+=DUEL.coinMs+1;let v=await st8(A),guard=0;
   while(v.match.phase!=='done'&&guard++<400){
     const turnSeat=v.room.players.findIndex(p=>p.team===v.match.turn),p=turnSeat===0?A:B;
     if(v.match.phase==='pick')v=await handle(st,{...p,op:'pick',room:id,cat:CATS[guard%9]},now);
-    else if(v.match.phase==='answer'){const r=await handle(st,{...p,op:'answer',room:id,qno:v.match.q.no,choice:0},now);assert.ok(r.ok,r.error);v=r}
+    else if(v.match.phase==='answer'){
+      const right=rightChoice(v.match.q),choice=p===A?right:(right+1)%4;
+      const r=await handle(st,{...p,op:'answer',room:id,qno:v.match.q.no,choice},now);assert.ok(r.ok,r.error);v=r
+    }
     // A last turn can end level and go to the shared question: both answer it.
-    else if(v.match.phase==='tie'){for(const q of [A,B]){const r=await handle(st,{...q,op:'answer',room:id,qno:v.match.q.no,choice:q===A?0:1},now);assert.ok(r.ok,r.error);v=r}}
+    else if(v.match.phase==='tie'){
+      const right=rightChoice(v.match.q);
+      for(const q of [A,B]){const r=await handle(st,{...q,op:'answer',room:id,qno:v.match.q.no,choice:q===A?right:(right+1)%4},now);assert.ok(r.ok,r.error);v=r}
+    }
     else{now+=DUEL.revealMs+1;await st8(A===p?B:A);v=await st8(p)}
   }
   assert.equal(v.match.phase,'done');assert.ok(['every','total'].includes(v.match.route)||v.match.reason==='draw',JSON.stringify([v.match.route,v.match.reason]));

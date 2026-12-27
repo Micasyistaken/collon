@@ -338,7 +338,14 @@ const trName=t=>{for(const [a,b] of TR_NAMES)t=t.split(a).join(b);
 for(const q of out){q.tr.q=trName(q.tr.q);q.tr.o=q.tr.o.map(trName)}
 // Drop repeated question texts and write the bank.
 const seen=new Set(),bank=[];
-for(const q of out){if(new Set(q.tr.o).size!==q.tr.o.length){skip('options equal after renaming');continue}const k=(q.tr.q+'|'+q.tr.o.slice().sort().join('|')).toLowerCase();if(seen.has(k)){skip('repeated question');continue}seen.add(k);bank.push(q)}
+for(const q of out){
+  if(new Set(q.tr.o).size!==q.tr.o.length){skip('options equal after renaming');continue}
+  if(['tr','en'].some(lang=>{
+    const answer=q[lang].o[q.a]?.toLocaleLowerCase(lang==='tr'?'tr':'en');
+    return answer?.length>=3&&q[lang].q.toLocaleLowerCase(lang==='tr'?'tr':'en').includes(answer);
+  })){skip('answer appears in question');continue}
+  const k=(q.tr.q+'|'+q.tr.o.slice().sort().join('|')).toLowerCase();if(seen.has(k)){skip('repeated question');continue}seen.add(k);bank.push(q)
+}
 const counts={};for(const c of DUEL.categories)counts[c.id]={1:0,2:0,3:0,4:0,local:0};
 for(const q of bank){counts[q.cat][q.level]++;if(q.local)counts[q.cat].local++}
 fs.mkdirSync(new URL('server/duel/',here),{recursive:true});

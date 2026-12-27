@@ -91,6 +91,20 @@ test('active pool and selection mix over 365 seeds',()=>{
  console.log('Sports picks',stats);
 });
 
+test('film and history avoid repeated stems over 365 seeded selections',()=>{
+ for(let day=1;day<=365;day++)for(const cat of ['film','tarih']){
+  let seed=Math.imul(day,2654435761)>>>0;
+  const rng={int:n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(n*seed/2**32)}};
+  const asked=new Set(),stems=new Set();
+  for(let i=0;i<6;i++){
+   const q=chooseQuestion(bank,cat,1,asked,false,rng);
+   assert.ok(q,`${cat} day ${day}`);
+   assert.ok(!stems.has(q.tr.q),`${cat} repeated on day ${day}: ${q.tr.q}`);
+   asked.add(q.id);stems.add(q.tr.q);
+  }
+ }
+});
+
 test('practice answers the shared challenge on the clock and accepts a draw',async()=>{
  const store=memoryStore(),who={pid:'shared-practice-client',tab:'tab-shared',lang:'tr',mode:'sync',length:5};
  const call=(op,time,data={})=>handle(store,{...who,op,...data},time,cfg,rng);

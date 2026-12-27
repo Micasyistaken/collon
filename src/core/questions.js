@@ -28,6 +28,10 @@ const TEMPLATE = {
 
 export const questionText = (fact) => {
   const localized = { ...fact, subject: localizeHistorySubject(fact.subject, fact.entity) };
+  if (['doğum yılı', 'ölüm yılı', 'olay yılı'].includes(fact.predicate)) {
+    const suffix = ` (${fact.object})`;
+    if (localized.subject.endsWith(suffix)) localized.subject = localized.subject.slice(0, -suffix.length);
+  }
   const result = (TEMPLATE[fact.predicate] || ((entry) => `${entry.subject} için “${entry.predicate}” bilgisi hangisidir?`))(localized);
   return result[0].toLocaleUpperCase('tr-TR') + result.slice(1);
 };

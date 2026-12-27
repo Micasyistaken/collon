@@ -31,6 +31,21 @@ function family(q){
   if(q.cat==='eglence')return /^wd-(game|developer)-/.test(q.id)?'game':'music';
   return q.id.startsWith('wd-')?q.id.split('-')[1]:q.id.split('-')[0];
 }
+export function selectionFamily(q){
+  if(q.cat==='tarih'){
+    if(q.family==='timeline')return 'timeline';
+    if(/^wd-(event|battle)-/.test(q.id))return 'year';
+    if(q.id.startsWith('q_'))return 'pool';
+  }
+  if(q.cat==='film'){
+    if(/^wd-(film|director)-/.test(q.id))return 'director';
+    if(q.id.startsWith('wd-tv-'))return 'television';
+    if(q.id.startsWith('wd-oscar-'))return 'award';
+    if(q.id.startsWith('q_'))return 'pool';
+  }
+  if(q.cat==='yemek'&&/^(dish-|wd-(drink|cheese|origin)-)/.test(q.id))return 'origin';
+  return family(q);
+}
 export function chooseQuestion(bank,cat,level,asked,localOk,rng,cfg=DUEL,mode='classic'){
   const order=[level];for(let l=level+1;l<=cfg.maxLevel;l++)order.push(l);for(let l=level-1;l>=1;l--)order.push(l);
   for(const l of order){
@@ -43,6 +58,13 @@ export function chooseQuestion(bank,cat,level,asked,localOk,rng,cfg=DUEL,mode='c
       const core=list.filter(q=>!/^pubchem-|^mb-|^wd-(origin|founded|highpoint|discovery)-/.test(q.id));
       if(core.length)list=core;
     }
+    // Identical stems with different answer options still feel like a repeated question.
+    // Keep the old pool as a fallback so a long match never runs out of questions.
+    const prior=[...asked].map(id=>bank.get(id)).filter(Boolean);
+    const stemsTr=new Set(prior.map(q=>q.tr?.q).filter(Boolean));
+    const stemsEn=new Set(prior.map(q=>q.en?.q).filter(Boolean));
+    const fresh=list.filter(q=>!stemsTr.has(q.tr?.q)&&!stemsEn.has(q.en?.q));
+    if(fresh.length)list=fresh;
     if(cat==='spor'&&list.length){
       const roll=rng.int(100),sport=roll<60?'football':roll<85?'basketball':'other';
       const preferred=list.filter(q=>q.sport===sport);
@@ -76,18 +98,10 @@ export function chooseQuestion(bank,cat,level,asked,localOk,rng,cfg=DUEL,mode='c
         return options[rng.int(options.length)];
       }
     }
-    if(cat==='tarih'&&l<=2&&list.length){
-      const timeline=list.filter(q=>q.family==='timeline');
-      const dates=list.filter(q=>!q.family&&q.id.startsWith('wd-event-'));
-      const last=[...asked].reverse().map(id=>bank.get(id)).find(q=>q?.cat==='tarih');
-      if(timeline.length&&last?.family!=='timeline')return timeline[rng.int(timeline.length)];
-      if(dates.length)return dates[rng.int(dates.length)];
-
-    }
-    if(list.length&&(cat==='genel'||mix||cat==='eglence')){
+    if(list.length&&(cat==='genel'||mix||cat==='eglence'||cat==='tarih'||cat==='film')){
       const groups=new Map();
-      for(const q of list){const k=family(q);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(q)}
-      const recent=[...asked].reverse().map(id=>bank.get(id)).filter(q=>q&&(q.cat===cat||(mix&&q.cat==='film'))).map(family);
+      for(const q of list){const k=selectionFamily(q);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(q)}
+      const recent=prior.reverse().filter(q=>q.cat===cat||(mix&&q.cat==='film')).map(selectionFamily);
       const keys=[...groups.keys()].filter(k=>!recent.slice(0,Math.min(4,groups.size-1)).includes(k));
       if(keys.length>1&&keys.includes('heritage')&&rng.int(4)!==0)keys.splice(keys.indexOf('heritage'),1);
       const batch=groups.get(keys[rng.int(keys.length)]);

@@ -17,6 +17,7 @@ for(const q of pool){
   if(q.options.some(o=>!String(o).trim()))add('boş şık',{});
   if(new Set(q.options.map(normalize)).size<4)add('yinelenen şık',{options:q.options});
   if(q.options.some(o=>/^Q\d+$/.test(o))||/\bQ\d{3,}\b/.test(q.question))add('etiketsiz kayıt',{});
+  if(String(answer).length>=3&&q.question.toLocaleLowerCase('tr').includes(String(answer).toLocaleLowerCase('tr')))add('cevap soru metninde',{});
   if(p){
     if(!e)add('kaynak kaydı yok',{});
     else{
@@ -39,3 +40,5 @@ for(const q of pool){
 }
 const count={};for(const r of report)for(const i of r.issues)count[i.type]=(count[i.type]||0)+1;
 writeFileSync('artifacts/audit/report.json',JSON.stringify(report,null,1));console.log(pool.length,'soru,',report.length,'işaretli');console.log(count);
+if(process.argv.includes('--critical'))for(const r of report.filter(x=>x.issues.some(i=>['konu adı kaynakta yok','cevap tercih edilen değer değil','cevap kaynakta yok','cevap soru metninde'].includes(i.type))))
+  console.log(JSON.stringify({id:r.id,category:r.category,question:r.question,answer:r.answer,source:r.source,issues:r.issues.filter(i=>['konu adı kaynakta yok','cevap tercih edilen değer değil','cevap kaynakta yok','cevap soru metninde'].includes(i.type))}));

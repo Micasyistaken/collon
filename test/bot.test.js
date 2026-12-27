@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { createBot } from '../src/bot.js';
 import { WikidataSourceAdapter } from '../src/sources/wikidata.js';
 import { exportQuestionPool } from '../src/core/export.js';
+import { questionText } from '../src/core/questions.js';
 
 const workspace = async () => mkdtemp(join(tmpdir(), 'quizlora-bot-'));
 const sourceFile = resolve('dist', 'index.html');
@@ -14,6 +15,12 @@ async function botFor(folder) {
   await bot.categories.sync(); return bot;
 }
 const fact = (subject, object, predicate = 'başkent') => ({ subject, entity: subject, predicate, object, source_name: 'Test primary source', source_url: `https://example.test/${encodeURIComponent(subject)}`, source_type: 'manual', confidence_score: 0.99 });
+
+test('a year already present in the subject is removed from the question, not the fact', () => {
+  const item=fact('Örnek Muharebe (MÖ 338)','MÖ 338','olay yılı');
+  assert.equal(questionText(item),'Örnek Muharebe hangi yılda gerçekleşmiştir?');
+  assert.equal(item.subject,'Örnek Muharebe (MÖ 338)');
+});
 
 test('current Quizlora categories are discovered from the public bundle', async (t) => {
   const folder = await workspace(); t.after(() => rm(folder, { recursive: true, force: true }));
