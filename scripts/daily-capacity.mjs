@@ -58,9 +58,6 @@ for(let i=0;i<cycles;i++){
  record('food-duel',duel);
  record('estimate',a.estimateSet(day));record('perception',a.perceptionTargets(day));record('jar',a.jarTargets(day));record('gradient',a.gradientPuzzle(day));
  const mix=b.generateMix(day);assert.equal(b.mixScore(mix.sources,mix.sources),3);record('mix',mix.hex);
- const field=b.generateEnclosure(day);
- assert.ok(b.scoreEnclosure(field,[-field.size,-1,1,field.size].map(n=>n+field.horse))>0);
- record('enclose',field);
  for(const k of ['Path','Queens','Tango']){
  const board=b['generate'+k](day);assert.equal(b['count'+(k==='Queens'?'Queen':k)+'Solutions'](board),1,k+day);record(k.toLowerCase(),board)}
  const events=c.selectHistory(history,day);assert.equal(new Set(events.map(v=>v.year)).size,6);record('history',events);

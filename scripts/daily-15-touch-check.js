@@ -2,7 +2,7 @@ async page=>{
   const context=await page.context().browser().newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
   const tab=await context.newPage(),result=[];
   try{
-    for(const [id,selector] of [['food-duel','[data-side="0"]'],['enclose','[data-cell="17"]'],['one-up','[data-one-cell]:not([disabled])']]){
+    for(const [id,selector] of [['food-duel','[data-side="0"]'],['one-up','[data-one-cell]:not([disabled])']]){
       await tab.goto(`http://localhost:3000/?touch=2#/gunluk/${id}`);
       await tab.waitForFunction(id=>!!document.querySelector(`[data-daily-game="${id}"]`),id);
       await tab.locator(selector).first().tap();

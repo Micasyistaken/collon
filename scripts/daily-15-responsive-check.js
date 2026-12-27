@@ -1,5 +1,5 @@
 async page=>{
-  const ids=['food-duel','perception','estimate','gradient','jar','mix','enclose','path','tango','queens','history','border','food-atlas','one-up','putt'];
+  const ids=['food-duel','perception','estimate','gradient','jar','mix','path','tango','queens','history','border','food-atlas','one-up','putt'];
   const errors=[],results=[];page.on('pageerror',error=>errors.push(error.message));
   await page.setViewportSize({width:390,height:844});
   for(const mode of ['dark','light']){

@@ -33,12 +33,12 @@ require('./lib.cjs').run('pulse',async({open,ok})=>{
      ok(id+' result',result===(await q('.pulse-end').innerText())&&result.includes('/500'));
     }
     if(id==='captures'){
-      for(let j=0;j<8&&await q('[data-act=hint]').count();j++){
-       await act('[data-act=hint]');
-       const dest=await q('.last3-board .is-target').getAttribute('data-act');
-       await act('.last3-board .is-tip.is-held');await act('[data-act="'+dest+'"]');
+      for(let j=0;j<3&&!await q('.tactic .won').count();j++){
+       await act('[data-act=hint]');await act('[data-act=hint]');
+       await act('.tactic-board .hint');
+       await page.waitForTimeout(650);
       }
-      ok('chess finish',await q('.last3 .won').isVisible());
+      ok('chess finish',await q('.tactic .won').isVisible());
     }
     if(id==='population')ok('flags',await page.locator('.pop-flag').evaluateAll(a=>a.length===2&&a.every(x=>x.naturalWidth)));
     ok(id+' fits',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

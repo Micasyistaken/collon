@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 
 const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
-const newIds=['food-duel','perception','estimate','gradient','jar','mix','enclose','path','tango','queens','history','border','food-atlas','one-up','putt'];
+const newIds=['food-duel','perception','estimate','gradient','jar','mix','path','tango','queens','history','border','food-atlas','one-up','putt'];
 
 test('all fifteen original daily games have catalog entries and dedicated group loaders',()=>{
   for(const id of newIds)assert.match(html,new RegExp(`id:'${id}'`));

@@ -56,3 +56,27 @@ html[data-theme] body.in-game{background-color:#101522}
 .last3-note{font-weight:650;font-variant-numeric:tabular-nums}
 .last3-note.is-stuck{border-inline-start:4px solid #ec8754;padding-inline-start:12px}
 @media(max-width:520px){.pulse-colour{height:clamp(120px,22svh,180px)}.pulse label{grid-template-columns:1fr auto;gap:5px}.pulse input.pulse-slider{grid-row:2;grid-column:1/-1}.pulse{gap:12px}.last3-side .last3-note{margin:6px 0}.v2-perception .see5-stage{height:clamp(215px,37vh,320px)}}
+.tactic{display:grid;grid-template-columns:minmax(0,540px) minmax(180px,1fr);gap:24px;align-items:center;max-width:860px;margin:auto}
+.tactic-top{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:10px;font-size:.94rem}
+.tactic-board{display:grid;grid-template-columns:repeat(8,1fr);container-type:inline-size;border-radius:8px;aspect-ratio:1;isolation:isolate}
+.daily-e-panel .tactic-board button{display:grid;place-items:center;min-width:0;min-height:0;position:relative;background:#e4eee7;color:#122837;padding:0;margin:0;border:0;border-radius:0;opacity:1;touch-action:none;user-select:none;cursor:pointer}
+.daily-e-panel .tactic-board .dark{background:#759b97}
+.daily-e-panel .tactic-board .last{background:#c1d979}
+.daily-e-panel .tactic-board .check{background:#ff8274}
+.daily-e-panel .tactic-board .selected{background:#ffcc62}
+.tactic-board .man{position:absolute;inset:0;display:grid;place-items:center;font:10.8cqw/1 "Segoe UI Symbol","DejaVu Sans","Apple Symbols",serif;pointer-events:none;letter-spacing:0;color:#122034;text-shadow:0 1px 1px #fff7}
+.tactic-board .man.w{color:#fffdf6;-webkit-text-stroke:.32cqw #152338;text-shadow:0 2px 1px #0004}
+.tactic-board .moving{z-index:4}
+.tactic-board small{position:absolute;top:2%;left:4%;font-size:2.2cqw;line-height:1;font-weight:700}
+.tactic-board .file{top:auto;left:auto;right:4%;bottom:3%}
+.tactic-board .target:after{position:absolute;content:"";width:28%;height:28%;border-radius:50%;background:#124d61aa}
+.tactic-board .target:has(.man):after{width:89%;height:89%;background:none;border:.6cqw solid #075064}
+.tactic-board button.hint,.tactic-board button:focus-visible{outline:3px solid #3522c2;outline-offset:-3px;z-index:2}
+.daily-e-panel .tactic-board button.hint{background:#73f5bc}
+.tactic-info{display:grid;gap:12px;justify-items:start}
+.tactic-info strong{font-size:1.15rem}
+.tactic-info p{margin:0;font-size:.93rem}
+.tactic-log{display:flex;flex-wrap:wrap;gap:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.tactic-log span:nth-child(even){color:var(--brand-muted);margin-right:6px}
+.tactic-log:empty{display:none}
+@media(max-width:720px){.tactic{grid-template-columns:1fr;gap:12px}.tactic-info{grid-template-columns:1fr auto;gap:6px}.tactic-info strong,.tactic-log{grid-column:1/-1}.tactic-info p{align-self:center}.tactic-top{font-size:.85rem}}

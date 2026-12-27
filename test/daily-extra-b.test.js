@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  generateMix,mixScore,generateEnclosure,scoreEnclosure,
+  generateMix,mixScore,
   generatePath,countPathSolutions,isPathMove,
   generateTango,countTangoSolutions,validateTango,
   generateQueens,countQueenSolutions,validateQueens
@@ -20,18 +20,12 @@ test('color mixes are daily, deterministic, unique source triplets and bounded f
   }
 });
 
-test('enclosure has a valid horse, unique water and a known enclosed solution',()=>{
-  for(const day of days){
-    const puzzle=generateEnclosure(day);
-    assert.deepEqual(puzzle,generateEnclosure(day));
-    assert.equal(new Set(puzzle.water).size,puzzle.water.length);
-    assert.equal(puzzle.water.includes(puzzle.horse),false);
-    const r=Math.floor(puzzle.horse/puzzle.size),c=puzzle.horse%puzzle.size;
-    const walls=[puzzle.horse-puzzle.size,puzzle.horse+puzzle.size,puzzle.horse-1,puzzle.horse+1];
-    assert.ok(r>0&&r<puzzle.size-1&&c>0&&c<puzzle.size-1);
-    assert.ok(scoreEnclosure(puzzle,walls)>0);
-    assert.equal(scoreEnclosure(puzzle,[]),0);
-  }
+test('retired field has no entry, tutorial or empty lab section',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+  assert.doesNotMatch(html,/\benclose\b|game-lab|Alanı Çevir|Fence the Field/);
+  const {DEMOS}=await import('../dist/assets/daily-intro-demos.js');
+  assert.ok(!Object.hasOwn(DEMOS,'enclose'));
 });
 
 test('number path boards have a complete unique ordered route',()=>{
