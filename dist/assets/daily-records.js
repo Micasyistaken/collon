@@ -55,7 +55,6 @@ export function outcome(id,s,level){
   }
   if(id==='putt'&&!within(s.shots,1,8))return null;
   if(id==='border'&&(!within(s.attempts,1,3)||!within(s.best,0,100)))return null;
-  if(id==='enclose'&&!within(s.score,0,49))return null;
   if(id==='trivia-walk'&&(!within(s.round,0,s.total===12?12:9)||!within(s.misses,0,3)||(s.status==='won'?s.round!==(s.total===12?12:9):s.misses!==3)))return null;
   if(id==='revealed'&&(!within(s.score,0,100)||!within(s.attempts,1,4)))return null;
   if(id==='mystery'&&(!within(s.attempts,0,3)||!s.person||!s.weapon||!s.room))return null;

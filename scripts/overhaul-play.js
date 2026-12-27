@@ -70,7 +70,7 @@ async page=>{
   });
   await done('jar',async()=>{for(let i=0;i<5;i++){await page.locator('.a-start').click();await page.locator('#a-number').waitFor({timeout:6000});await page.locator('#a-number').fill('40');await page.locator('form button[type="submit"]').click();await page.locator('.a-next').click()}});
   await done('putt',async()=>{for(let i=0;i<8;i++){await page.locator('[data-action="putt-shoot"]').click();await page.waitForFunction(n=>document.querySelector('.daily-c-toolbar strong')?.textContent?.includes(`${n} / 8`)||document.querySelector('[data-daily-game]')?.getAttribute('data-daily-status')!=='playing',i+1,{timeout:12000});if((await page.locator('[data-daily-game]').getAttribute('data-daily-status'))!=='playing')break;await page.locator('[data-action="putt-shoot"]').waitFor({timeout:12000})}});
- for(const id of ['mix','enclose','path','queens','tango','history','gradient','one-up','food-atlas','border'])await run(id,async()=>{
+ for(const id of ['mix','path','queens','tango','history','gradient','one-up','food-atlas','border'])await run(id,async()=>{
      if(id==='border'){
       const svg=page.locator('.daily-c-border-map');
       await svg.scrollIntoViewIfNeeded();
@@ -141,11 +141,6 @@ async page=>{
       if(id==='mix'){
         b.generateMix(day).sources.forEach(i=>click('[data-swatch="'+i+'"]'));
         click('[data-action="mix-submit"]');
-      }
-      if(id==='enclose'){
-        const {size,horse}=b.generateEnclosure(day);
-        [-size,-1,1,size].forEach(n=>cell(horse+n));
-        click('[data-action="enclose-submit"]');if(document.querySelector('[data-action=enclose-submit]'))click('[data-action=enclose-submit]');
       }
       if(id==='path')b.generatePath(day).solution.slice(1).forEach(cell);
       if(id==='queens'){

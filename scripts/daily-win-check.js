@@ -6,7 +6,7 @@ async page=>{
   page.setDefaultTimeout(3000);
   const passed=[];
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const id of ['mix','enclose','path','queens','tango','history','gradient','one-up','food-atlas','putt','border']){
+  for(const id of ['mix','path','queens','tango','history','gradient','one-up','food-atlas','putt','border']){
     await page.goto(base+id);
     if(id==='putt')await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('[data-daily-game="'+id+'"]').waitFor();
@@ -80,11 +80,6 @@ async page=>{
       if(id==='mix'){
         b.generateMix(day).sources.forEach(i=>click('[data-swatch="'+i+'"]'));
         click('[data-action="mix-submit"]');
-      }
-      if(id==='enclose'){
-        const {size,horse}=b.generateEnclosure(day);
-        [-size,-1,1,size].forEach(n=>cell(horse+n));
-        click('[data-action="enclose-submit"]');
       }
       if(id==='path')b.generatePath(day).solution.slice(1).forEach(cell);
       if(id==='queens'){

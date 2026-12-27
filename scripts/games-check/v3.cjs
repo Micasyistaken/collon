@@ -12,7 +12,7 @@ run('v3',async({ok,matrix,layout})=>{
     'mini-sudoku':{ready:'.sudoku9',go:async p=>{await act(p,'grade-hard');await p.locator('.sudoku9 button:not(.is-given)').nth(3).click();await act(p,'pencil');await act(p,'n-2');await act(p,'n-5');await act(p,'pencil');await p.locator('.sudoku9 button:not(.is-given)').nth(8).click();await act(p,'n-4')}},
     patches:{ready:'.patch3',go:async p=>{await act(p,'p-0');await p.locator('.patch3-grid button').nth(14).click({force:true});await act(p,'p-1')}},
     history:{ready:'.time3',go:async p=>{await act(p,'row-0');for(let i=0;i<3;i++)await act(p,'check')}},
-    captures:{ready:'.last3',go:async p=>{const c=p.locator('.last3-board button:has(svg)');for(let i=0;i<await c.count();i++){await c.nth(i).click();if(await p.locator('.is-target').count())break}}},
+    captures:{ready:'.tactic-board',go:async p=>{await act(p,'hint');await act(p,'hint');await p.locator('.tactic-board .hint').click();await p.waitForTimeout(650)}},
     mix:{ready:'.pulse-mix',go:async p=>{await act(p,'start');await p.clock.runFor(5100);for(const slider of await p.locator('.pulse-slider').all())await slider.press('ArrowRight');await act(p,'confirm');await act(p,'next')}},
     time:{ready:'.pulse-time',go:async p=>{await act(p,'start');await p.clock.runFor(5000);await p.locator('.pulse-pad').focus();await p.keyboard.down('Space');await p.clock.runFor(1500);await p.keyboard.up('Space');await act(p,'next')}},
     tempo:{ready:'.pulse-tempo',go:async p=>{await act(p,'start');await p.clock.runFor(1250);await p.locator('.pulse-pad').press('Space');await p.clock.runFor(9000);await act(p,'next')}},

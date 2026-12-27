@@ -21,7 +21,7 @@ const G={
  'food-duel':day=>a.foodPairs(day).flat().map(x=>x.en||x.id||x.name?.en||S(x.name)),
  estimate:day=>a.estimateSet(day).map(x=>x.en),
  perception:day=>[S(a.perceptionTargets(day))],jar:day=>[S(a.jarTargets(day))],gradient:day=>[S(a.gradientPuzzle(day,11))],
- mix:day=>[b.generateMix(day).hex],enclose:day=>[S(b.generateEnclosure(day))],path:day=>[S(b.generatePath(day))],queens:day=>[S(b.generateQueens(day))],tango:day=>[S(b.generateTango(day))],
+ mix:day=>[b.generateMix(day).hex],path:day=>[S(b.generatePath(day))],queens:day=>[S(b.generateQueens(day))],tango:day=>[S(b.generateTango(day))],
  history:day=>hi.makeHistory(day).events.map(x=>x.id||x.en),
  border:day=>{const x=c.makeBorderPuzzle(countries,day);return [x.a.code+x.b.code]},
  'food-atlas':day=>c.planFoodRounds(food.concat(fac.active(day)?.food??[]),day,5).map(r=>r.answer),

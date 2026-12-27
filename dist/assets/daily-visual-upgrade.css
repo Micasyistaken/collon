@@ -4,14 +4,14 @@
 .daily-game:is([data-mini-game="map"],[data-mini-game="globe"],[data-mini-game="flag"],[data-mini-game="border"],[data-mini-game="food-atlas"]){--game-accent:#75cbe5}
 .daily-game:is([data-mini-game="food-duel"],[data-mini-game="mystery"],[data-mini-game="history"],[data-mini-game="trivia-walk"],[data-mini-game="revealed"]){--game-accent:#f4bd7b}
 .daily-game:is([data-mini-game="mix"],[data-mini-game="gradient"],[data-mini-game="orbs"],[data-mini-game="perception"]){--game-accent:#f49bb7}
-.daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#8de3ad}
+.daily-game:is([data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#8de3ad}
 .daily-game:is([data-mini-game="estimate"],[data-mini-game="jar"],[data-mini-game="merge"],[data-mini-game="magnitude"],[data-mini-game="rng"],[data-mini-game="moreless"]){--game-accent:#c1acff}
 .daily-game:is([data-mini-game="putt"],[data-mini-game="lawn"],[data-mini-game="captures"],[data-mini-game="animals"]){--game-accent:#c5e38b}
 :root[data-theme="light"] .daily-game:is([data-mini-game="chain"],[data-mini-game="five"],[data-mini-game="ladder"],[data-mini-game="weave"],[data-mini-game="wend"],[data-mini-game="morse"]){--game-accent:#5340b5}
 :root[data-theme="light"] .daily-game:is([data-mini-game="map"],[data-mini-game="globe"],[data-mini-game="flag"],[data-mini-game="border"],[data-mini-game="food-atlas"]){--game-accent:#176c96}
 :root[data-theme="light"] .daily-game:is([data-mini-game="food-duel"],[data-mini-game="mystery"],[data-mini-game="history"],[data-mini-game="trivia-walk"],[data-mini-game="revealed"]){--game-accent:#a25121}
 :root[data-theme="light"] .daily-game:is([data-mini-game="mix"],[data-mini-game="gradient"],[data-mini-game="orbs"],[data-mini-game="perception"]){--game-accent:#a33267}
-:root[data-theme="light"] .daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#15734d}
+:root[data-theme="light"] .daily-game:is([data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"],[data-mini-game="mines"],[data-mini-game="mini-sudoku"],[data-mini-game="patches"],[data-mini-game="domino"],[data-mini-game="nodes"],[data-mini-game="districts"],[data-mini-game="one-up"]){--game-accent:#15734d}
 :root[data-theme="light"] .daily-game:is([data-mini-game="estimate"],[data-mini-game="jar"],[data-mini-game="merge"],[data-mini-game="magnitude"],[data-mini-game="rng"],[data-mini-game="moreless"]){--game-accent:#6941a5}
 :root[data-theme="light"] .daily-game:is([data-mini-game="putt"],[data-mini-game="lawn"],[data-mini-game="captures"],[data-mini-game="animals"]){--game-accent:#4d6212}
 
@@ -74,10 +74,7 @@
 .daily-game[data-mini-game="jar"] .a-jar-objects i:nth-child(7n){width:12px;height:12px;background:#f4bd7b;border-radius:3px;rotate:-20deg}
 
 /* Logic boards: the board surface carries the color, controls stay neutral. */
-.daily-game:is([data-mini-game="enclose"],[data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"]) .daily-b-board{padding:6px;gap:3px;background:var(--game-rule);box-shadow:0 0 0 6px color-mix(in srgb,var(--game-accent) 10%,transparent)}
-.daily-game[data-mini-game="enclose"] .daily-b-field.grass{background:color-mix(in srgb,#8de3ad 34%,var(--brand-surface))}
-.daily-game[data-mini-game="enclose"] .daily-b-field.water{background:color-mix(in srgb,#75cbe5 42%,var(--brand-surface))}
-.daily-game[data-mini-game="enclose"] .daily-b-field.horse{background:color-mix(in srgb,#f4bd7b 70%,var(--brand-surface));color:#292b3a}
+.daily-game:is([data-mini-game="path"],[data-mini-game="tango"],[data-mini-game="queens"]) .daily-b-board{padding:6px;gap:3px;background:var(--game-rule);box-shadow:0 0 0 6px color-mix(in srgb,var(--game-accent) 10%,transparent)}
 .daily-game[data-mini-game="path"] .daily-b-path-cell.visited{background:color-mix(in srgb,#a9b9ff 32%,var(--brand-surface))}
 .daily-game[data-mini-game="tango"] .daily-b-tango-cell.sun{color:#eeb65a}
 .daily-game[data-mini-game="tango"] .daily-b-tango-cell.moon{color:#a9b9ff}

@@ -34,7 +34,6 @@ async page=>{
   });
   await done('jar',async()=>{for(let i=0;i<5;i++){await page.locator('.a-start').click();await page.locator('#a-number').waitFor({timeout:6000});await page.locator('#a-number').fill('40');await page.locator('form button[type="submit"]').click();await page.locator('.a-next').click()}});
   await done('mix',async()=>{for(let i=0;i<6;i++){for(let n=0;n<3;n++)await page.locator('[data-swatch]:not([disabled])').first().click();await page.locator('[data-action="mix-submit"]').click();if((await page.locator('[data-daily-game]').getAttribute('data-daily-status'))!=='playing')break}});
-  await done('enclose',async()=>{await page.locator('[data-action="enclose-submit"]').click()});
   for(const id of ['path','tango','queens'])await done(id,async()=>{await page.locator('[data-action="give-up"]').click();await page.locator('[data-action="give-up"]').click()});
   await done('history',async()=>{for(let i=0;i<3;i++){await page.locator('[data-action="history-check"]').click();if((await page.locator('[data-daily-game]').getAttribute('data-daily-status'))!=='playing')break}});
   await done('border',async()=>{

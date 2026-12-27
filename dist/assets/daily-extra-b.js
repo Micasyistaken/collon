@@ -39,23 +39,6 @@ export function blendedHex(palette,sources){
 }
 export function mixScore(guess,sources){return guess.reduce((score,value,index)=>score+(value===sources[index]?1:0),0)}
 
-export const generateEnclosure=day=>enclosure(day>=DECK_START?seedDay('enclose',day):day);
-function enclosure(day){
-  const size=7,horse=day<"2026-12-14"?24:dailySample([16,17,18,23,24,25,30,31,32],day,"pasture",1)[0],boundary=[];
-  for(let index=0;index<size*size;index++){const r=Math.floor(index/size),c=index%size;if(r===0||c===0||r===size-1||c===size-1)boundary.push(index)}
-  return {size,horse,water:dailySample(boundary,day,'collon-enclose-water',4).sort((a,b)=>a-b),budget:9};
-}
-export function scoreEnclosure(board,walls){
-  const blocked=new Set([...board.water,...walls]);if(blocked.has(board.horse))return 0;
-  const seen=new Set([board.horse]),queue=[board.horse];let escaped=false;
-  for(let head=0;head<queue.length;head++){
-    const index=queue[head],r=Math.floor(index/board.size),c=index%board.size;
-    if(r===0||c===0||r===board.size-1||c===board.size-1)escaped=true;
-    for(const [dr,dc] of [[-1,0],[1,0],[0,-1],[0,1]]){const nr=r+dr,nc=c+dc;if(nr<0||nc<0||nr>=board.size||nc>=board.size)continue;const next=nr*board.size+nc;if(!blocked.has(next)&&!seen.has(next)){seen.add(next);queue.push(next)}}
-  }
-  return escaped?0:seen.size;
-}
-
 export function generatePath(day){
   const size=5,random=randomizer(`${day}:collon-path`),rotation=Math.floor(random()*4),flip=random()<.5;
   const transform=(r,c)=>{if(flip)c=size-1-c;for(let i=0;i<rotation;i++)[r,c]=[c,size-1-r];return r*size+c};
@@ -176,16 +159,15 @@ function tangoConflicts(puzzle,cells){
   return bad;
 }
 const COPY={
-  en:{back:'All daily games',today:'Today’s challenge',newDay:'New puzzle at 00:00 UTC',saved:'Progress saved in this browser',play:'Play',submit:'Submit',check:'Check board',clear:'Clear',undo:'Undo',giveUp:'Reveal answer',confirmGiveUp:'Tap again to reveal and end today’s game',won:'Solved',lost:'Finished',tomorrow:'Come back tomorrow for a new puzzle.',invalid:'That move is not allowed.',exact:'in the right slot',present:'in the mix',remaining:'tries left',walls:'walls left',area:'enclosed tiles',escape:'The horse can reach the edge.',score:'Score',steps:'cells covered',constraints:'Equals must match; × must differ.',fillAll:'Fill every open cell first.',notYet:'The board does not satisfy all rules yet.',good:'The board satisfies every rule.',queensPlaced:'queens placed',mixTitle:'Color Mix',mixHelp:'Remember the shade for three seconds. Find it among the samples.',encloseTitle:'Fence the Field',encloseHelp:'Place up to nine walls. Seal the horse inside before you submit; a larger enclosed field scores higher. Water also blocks movement.',pathTitle:'Number Path',pathHelp:'Start at 1, visit every square once, pass numbered checkpoints in order and finish at 5. Walls block movement.',tangoTitle:'Sun & Moon',tangoHelp:'Each row and column needs three suns and three moons. Never place three identical symbols in a row; obey = and × clues.',queensTitle:'Queen Regions',queensHelp:'Place one queen in every row, column and region. Queens may not touch diagonally. Tap cycles empty, mark and queen.',select:'Select three colors in order',horse:'Horse',water:'Water',grass:'Grass',wall:'Wall',checkpoint:'Checkpoint',empty:'Empty',sun:'Sun',moon:'Moon',queen:'Queen',mark:'Mark',fixed:'Fixed',region:'Region',row:'Row',column:'column',mixAnswer:'Today’s mix',surrendered:'Answer revealed',notAvailable:'No more attempts today.'},
-  tr:{back:'Tüm günlük oyunlar',today:'Günün oyunu',newDay:'Yeni bulmaca 00.00 UTC’de',saved:'İlerleme bu tarayıcıda saklanır',play:'Oyna',submit:'Gönder',check:'Tahtayı kontrol et',clear:'Temizle',undo:'Geri al',giveUp:'Cevabı göster',confirmGiveUp:'Cevabı gösterip bugünkü oyunu bitirmek için tekrar dokun',won:'Çözüldü',lost:'Bitti',tomorrow:'Yeni bulmaca için yarın tekrar gel.',invalid:'Bu hamle geçerli değil.',exact:'doğru yerde',present:'karışımda',remaining:'hak kaldı',walls:'duvar kaldı',area:'çevrili kare',escape:'At, tahtanın kenarına ulaşabiliyor.',score:'Puan',steps:'kare doldu',constraints:'Eşitlik aynı; × farklı sembol demek.',fillAll:'Önce tüm boş kareleri doldur.',notYet:'Tahta henüz bütün kuralları sağlamıyor.',good:'Tahta tüm kuralları sağlıyor.',queensPlaced:'vezir yerleştirildi',mixTitle:'Renk Karışımı',mixHelp:'Rengi üç saniye incele. Kaybolunca aynı tonu seç.',encloseTitle:'Alanı Çevir',encloseHelp:'En fazla dokuz duvar koy. Göndermeden önce atı içeride tut; daha geniş çevrili alan daha fazla puan getirir. Su da geçişi engeller.',pathTitle:'Sayı Yolu',pathHelp:'1’den başla, her kareyi bir kez ziyaret et, numaralı noktalardan sırayla geç ve 5’te bitir. Duvarlardan geçemezsin.',tangoTitle:'Güneş ve Ay',tangoHelp:'Her satır ve sütunda üç güneş ve üç ay olmalı. Aynı sembolden üçü yan yana gelmez; = ve × ipuçlarına uy.',queensTitle:'Vezir Bölgeleri',queensHelp:'Her satıra, sütuna ve bölgeye bir vezir koy. Vezirler çapraz komşu olamaz. Dokunarak boş, işaret ve vezir arasında geç.',select:'Üç rengi sırayla seç',horse:'At',water:'Su',grass:'Çimen',wall:'Duvar',checkpoint:'Kontrol noktası',empty:'Boş',sun:'Güneş',moon:'Ay',queen:'Vezir',mark:'İşaret',fixed:'Sabit',region:'Bölge',row:'Satır',column:'sütun',mixAnswer:'Günün karışımı',surrendered:'Cevap gösterildi',notAvailable:'Bugünkü hakkın bitti.'}
+  en:{back:'All daily games',today:'Today’s challenge',newDay:'New puzzle at 00:00 UTC',saved:'Progress saved in this browser',play:'Play',submit:'Submit',check:'Check board',clear:'Clear',undo:'Undo',giveUp:'Reveal answer',confirmGiveUp:'Tap again to reveal and end today’s game',won:'Solved',lost:'Finished',tomorrow:'Come back tomorrow for a new puzzle.',invalid:'That move is not allowed.',exact:'in the right slot',present:'in the mix',remaining:'tries left',score:'Score',steps:'cells covered',constraints:'Equals must match; × must differ.',fillAll:'Fill every open cell first.',notYet:'The board does not satisfy all rules yet.',good:'The board satisfies every rule.',queensPlaced:'queens placed',mixTitle:'Color Mix',mixHelp:'Remember the shade for three seconds. Find it among the samples.',pathTitle:'Number Path',pathHelp:'Start at 1, visit every square once, pass numbered checkpoints in order and finish at 5. Walls block movement.',tangoTitle:'Sun & Moon',tangoHelp:'Each row and column needs three suns and three moons. Never place three identical symbols in a row; obey = and × clues.',queensTitle:'Queen Regions',queensHelp:'Place one queen in every row, column and region. Queens may not touch diagonally. Tap cycles empty, mark and queen.',select:'Select three colors in order',checkpoint:'Checkpoint',empty:'Empty',sun:'Sun',moon:'Moon',queen:'Queen',mark:'Mark',fixed:'Fixed',region:'Region',row:'Row',column:'column',mixAnswer:'Today’s mix',surrendered:'Answer revealed',notAvailable:'No more attempts today.'},
+  tr:{back:'Tüm günlük oyunlar',today:'Günün oyunu',newDay:'Yeni bulmaca 00.00 UTC’de',saved:'İlerleme bu tarayıcıda saklanır',play:'Oyna',submit:'Gönder',check:'Tahtayı kontrol et',clear:'Temizle',undo:'Geri al',giveUp:'Cevabı göster',confirmGiveUp:'Cevabı gösterip bugünkü oyunu bitirmek için tekrar dokun',won:'Çözüldü',lost:'Bitti',tomorrow:'Yeni bulmaca için yarın tekrar gel.',invalid:'Bu hamle geçerli değil.',exact:'doğru yerde',present:'karışımda',remaining:'hak kaldı',score:'Puan',steps:'kare doldu',constraints:'Eşitlik aynı; × farklı sembol demek.',fillAll:'Önce tüm boş kareleri doldur.',notYet:'Tahta henüz bütün kuralları sağlamıyor.',good:'Tahta tüm kuralları sağlıyor.',queensPlaced:'vezir yerleştirildi',mixTitle:'Renk Karışımı',mixHelp:'Rengi üç saniye incele. Kaybolunca aynı tonu seç.',pathTitle:'Sayı Yolu',pathHelp:'1’den başla, her kareyi bir kez ziyaret et, numaralı noktalardan sırayla geç ve 5’te bitir. Duvarlardan geçemezsin.',tangoTitle:'Güneş ve Ay',tangoHelp:'Her satır ve sütunda üç güneş ve üç ay olmalı. Aynı sembolden üçü yan yana gelmez; = ve × ipuçlarına uy.',queensTitle:'Vezir Bölgeleri',queensHelp:'Her satıra, sütuna ve bölgeye bir vezir koy. Vezirler çapraz komşu olamaz. Dokunarak boş, işaret ve vezir arasında geç.',select:'Üç rengi sırayla seç',checkpoint:'Kontrol noktası',empty:'Boş',sun:'Güneş',moon:'Ay',queen:'Vezir',mark:'İşaret',fixed:'Sabit',region:'Bölge',row:'Satır',column:'sütun',mixAnswer:'Günün karışımı',surrendered:'Cevap gösterildi',notAvailable:'Bugünkü hakkın bitti.'}
 };
-const titles={mix:'mixTitle',enclose:'encloseTitle',path:'pathTitle',tango:'tangoTitle',queens:'queensTitle'};
-const helps={mix:'mixHelp',enclose:'encloseHelp',path:'pathHelp',tango:'tangoHelp',queens:'queensHelp'};
+const titles={mix:'mixTitle',path:'pathTitle',tango:'tangoTitle',queens:'queensTitle'};
+const helps={mix:'mixHelp',path:'pathHelp',tango:'tangoHelp',queens:'queensHelp'};
 const escapeHtml=value=>String(value).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
-const puzzleFor=(id,day)=>({mix:generateMix,enclose:generateEnclosure,path:generatePath,tango:generateTango,queens:generateQueens})[id](day);
+const puzzleFor=(id,day)=>({mix:generateMix,path:generatePath,tango:generateTango,queens:generateQueens})[id](day);
 function initialFor(id,puzzle){
   if(id==='mix')return {status:'playing',selected:[],guesses:[],notice:''};
-  if(id==='enclose')return {status:'playing',walls:[],score:0,notice:''};
   if(id==='path')return {status:'playing',path:[puzzle.checkpoints[0].index],notice:''};
   if(id==='tango')return {status:'playing',cells:puzzle.givens.slice(),notice:''};
   if(id==='queens')return {status:'playing',marks:Array.from({length:puzzle.size*puzzle.size},(_,index)=>puzzle.givens[Math.floor(index/puzzle.size)]===index%puzzle.size?2:0),notice:''};
@@ -197,7 +179,6 @@ function loadState(key,id,puzzle){
     const state=JSON.parse(dailyStorage.getItem(key));if(!state||!['playing','won','lost'].includes(state.status))return initial;
     const validIndex=value=>Number.isInteger(value)&&value>=0&&value<puzzle.size**2;
     if(id==='mix'&&['playing','won','lost'].includes(state.status)&&Number.isFinite(state.until)&&Number.isInteger(state.choice)&&state.choice>=-1&&state.choice<9)return {...initial,status:state.status,until:state.until,choice:state.choice};
-    if(id==='enclose'&&Array.isArray(state.walls)&&state.walls.length<=puzzle.budget&&state.walls.every(validIndex)&&new Set(state.walls).size===state.walls.length&&Number.isFinite(state.score))return {...initial,...state,notice:''};
     if(id==='path'&&Array.isArray(state.path)&&state.path.length>=1&&state.path.length<=puzzle.size**2&&state.path[0]===puzzle.checkpoints[0].index&&state.path.every(validIndex)&&new Set(state.path).size===state.path.length&&state.path.every((cell,index)=>index===0||isPathMove(puzzle,state.path[index-1],cell)))return {...initial,...state,notice:''};
     if(id==='tango'&&Array.isArray(state.cells)&&state.cells.length===puzzle.size**2&&state.cells.every(value=>value===null||value===0||value===1)&&state.cells.every((value,index)=>puzzle.givens[index]===null||value===puzzle.givens[index]))return {...initial,...state,notice:''};
     if(id==='queens'&&Array.isArray(state.marks)&&state.marks.length===puzzle.size**2&&state.marks.every(value=>[0,1,2].includes(value))&&puzzle.givens.every((col,row)=>col===null||state.marks[row*puzzle.size+col]===2))return {...initial,...state,notice:''};
@@ -235,10 +216,6 @@ export function mountGroupB(id,element){
     shell(`<div class="memory-grid">${colors.map((c,i)=>`<button data-action="shade" data-number="${i}" aria-label="${tr?'Renk':'Color'} ${i+1}" style="background:${c}" ${done?'disabled':''}>${done&&c===puzzle.hex?'✓':state.choice===i?'×':''}</button>`).join('')}</div>${done?`<p role="status">${state.status==='won'?(tr?'Doğru!':'Correct!'):(tr?'Doğru ton ✓ ile işaretlendi.':'The check marks the target.')}</p>`:''}`);
     correctShade=colors.indexOf(puzzle.hex);
   }
-  function renderEnclose(){
-    const water=new Set(puzzle.water),walls=new Set(state.walls),done=state.status!=='playing',area=scoreEnclosure(puzzle,state.walls);
-    shell(`<div class="daily-b-duo"><div class="daily-b-board daily-b-enclose" role="group" aria-label="${copy().encloseTitle}">${Array.from({length:puzzle.size**2},(_,index)=>{const kind=index===puzzle.horse?'horse':water.has(index)?'water':walls.has(index)?'wall':'grass';return `<button type="button" data-cell="${index}" class="daily-b-field ${kind}" ${done||kind==='horse'||kind==='water'?'disabled':''} aria-label="${copy().row} ${Math.floor(index/puzzle.size)+1}, ${copy().column} ${index%puzzle.size+1}: ${copy()[kind]}"><span aria-hidden="true">${kind==='horse'?'♞':kind==='water'?'≈':kind==='wall'?'▦':''}</span></button>`}).join('')}</div><div class="daily-b-side"><div class="daily-b-stat"><strong>${puzzle.budget-state.walls.length}</strong><span>${copy().walls}</span></div><div class="daily-b-stat"><strong>${area}</strong><span>${copy().area}</span></div>${done?finish(`${state.score} ${copy().area}`):`<p>${area?`${area} ${copy().area}`:copy().escape}</p><button type="button" data-action="enclose-submit" class="btn pri">${copy().submit}</button>`}${notice()}</div></div>`);
-  }
   function renderPath(){
     const numbered=new Map(puzzle.checkpoints.map(item=>[item.index,item.number])),route=state.status==='lost'?puzzle.solution:state.path,visited=new Map(route.map((cell,index)=>[cell,index])),done=state.status!=='playing';
     shell(`<div class="daily-b-duo"><div class="daily-b-board daily-b-path" role="group" aria-label="${copy().pathTitle}">${Array.from({length:puzzle.size**2},(_,index)=>{const r=Math.floor(index/puzzle.size),c=index%puzzle.size,right=c<puzzle.size-1&&puzzle.walls.includes(edge(index,index+1)),bottom=r<puzzle.size-1&&puzzle.walls.includes(edge(index,index+puzzle.size)),number=numbered.get(index),step=visited.get(index);return `<button type="button" data-cell="${index}" class="daily-b-path-cell${right?' wall-right':''}${bottom?' wall-bottom':''}${step!==undefined?' visited':''}${route.at(-1)===index?' active':''}" ${done?'disabled':''} aria-label="${copy().row} ${r+1}, ${copy().column} ${c+1}${number?`, ${copy().checkpoint} ${number}`:''}${step!==undefined?`, ${copy().steps} ${step+1}`:''}">${number||''}${step!==undefined?`<small>${step+1}</small>`:''}</button>`}).join('')}</div><div class="daily-b-side"><div class="daily-b-stat"><strong>${route.length}/${puzzle.size**2}</strong><span>${copy().steps}</span></div><ol class="daily-b-checkpoints">${puzzle.checkpoints.map(item=>`<li class="${visited.has(item.index)?'done':''}">${item.number}</li>`).join('')}</ol>${done?finish(state.status==='won'?`${puzzle.size**2}/${puzzle.size**2}`:copy().surrendered):`<button type="button" data-action="path-undo" class="btn out" ${state.path.length<=1?'disabled':''}>${copy().undo}</button><button type="button" data-action="path-clear" class="btn out">${copy().clear}</button>${quitControl()}`}${notice()}</div></div>`);
@@ -257,7 +234,7 @@ export function mountGroupB(id,element){
     const active=element.contains(document.activeElement)?document.activeElement:null;
     const attr=['data-cell','data-swatch','data-slot','data-action'].find(a=>active?.hasAttribute(a));
     const value=attr&&active.getAttribute(attr);
-    ({mix:renderMix,enclose:renderEnclose,path:renderPath,tango:renderTango,queens:renderQueens})[id]();
+    ({mix:renderMix,path:renderPath,tango:renderTango,queens:renderQueens})[id]();
     if(attr&&/^[a-z0-9-]+$/.test(value)){
       const node=element.querySelector(`[${attr}="${value}"]`);
       const focus=node?.disabled&&attr==='data-swatch'?element.querySelector('[data-action="mix-submit"]:enabled,[data-swatch]:enabled'):node;
@@ -282,7 +259,7 @@ export function mountGroupB(id,element){
     }
     if(swatch&&id==='mix'){const index=Number(swatch.dataset.swatch);if(state.selected.length<3&&!state.selected.includes(index)){state.selected.push(index);state.notice='';save();render()}return}
     if(slot&&id==='mix'){state.selected.splice(Number(slot.dataset.slot),1);save();render();return}
-    if(cell){const index=Number(cell.dataset.cell);if(id==='enclose'){if(index===puzzle.horse||puzzle.water.includes(index))return;state.notice='';const at=state.walls.indexOf(index);if(at>=0)state.walls.splice(at,1);else if(state.walls.length<puzzle.budget)state.walls.push(index);else state.notice=copy().walls;save();render()}
+    if(cell){const index=Number(cell.dataset.cell);
       if(id==='path')pathCell(index);
       if(id==='tango'&&puzzle.givens[index]===null){state.cells[index]=state.cells[index]===null?0:state.cells[index]===0?1:null;state.notice='';if(validateTango(puzzle,state.cells))state.status='won';save();render()}
       if(id==='queens'&&puzzle.givens[Math.floor(index/puzzle.size)]!==index%puzzle.size){state.marks[index]=(state.marks[index]+1)%3;state.notice='';const cols=Array.from({length:puzzle.size},(_,row)=>{const found=[];for(let col=0;col<puzzle.size;col++)if(state.marks[row*puzzle.size+col]===2)found.push(col);return found.length===1?found[0]:null});if(cols.every(col=>col!==null)&&validateQueens(puzzle,cols))state.status='won';save();render()}return}
@@ -290,10 +267,6 @@ export function mountGroupB(id,element){
     if(action==='mix-submit'&&state.selected.length===3){
       if(state.guesses.some(g=>g.every((x,i)=>state.selected[i]===x))){state.notice=lang()==='tr'?'Bu karışımı zaten denedin.':'You already tried this blend.';render();return}
       state.guesses.push(state.selected.slice());state.status=mixScore(state.selected,puzzle.sources)===3?'won':state.guesses.length>=6?'lost':'playing';state.selected=[];save();render()}
-    if(action==='enclose-submit'){state.score=scoreEnclosure(puzzle,state.walls);
-      const confirm=lang()==='tr'?'Alan açık. Sıfır puanla bitirmek için tekrar gönder.':'The field is open. Submit again to finish with zero points.';
-      if(!state.score&&state.notice!==confirm){state.notice=confirm;render();return}
-      state.notice='';state.status=state.score>0?'won':'lost';save();render()}
     if(action==='path-undo'&&state.path.length>1){state.path.pop();save();render()}
     if(action==='path-clear'){state.path=[puzzle.checkpoints[0].index];save();render()}
     if(action==='tango-check'){state.notice=state.cells.includes(null)?copy().fillAll:validateTango(puzzle,state.cells)?copy().good:copy().notYet;render()}
